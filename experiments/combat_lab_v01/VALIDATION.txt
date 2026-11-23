@@ -1,4 +1,23 @@
-Swordplay Study II — validation, 2026-11-23
+Swordplay Study III — validation, 2026-11-23
+
+Current / Tuned combat feel comparison
+
+216 gameplay checks passed headless and with the native Metal renderer in
+Godot 4.7.2. This includes the preceding 127 checks plus 89 comparison and
+motion checks. All five sword moves ran through the actual physics controller
+at 30, 60 and 120 physics ticks per second: planted early windup, consistent
+authored travel distance and no damage on misses. Further checks cover all
+eight incoming view registrations, independent fur measurements from actual
+source pixels, boots at the ground anchor, correct contact drawings, continuous
+charged-heavy release, stopped recovery travel, hurt/exhaustion anchors, shield recoil,
+collision against the arena wall, original 2/2/3 combo damage, and comparison
+reset through keyboard and controller input.
+
+Tuned is the default; Current preserves the preceding movement and timing.
+F2 / Compare / Create restarts the same encounter when changing versions.
+The main game, campaign assets and saves are unchanged.
+
+Previous study validation follows.
 
 93 gameplay checks passed in Godot 4.7.2 headless. The preceding 92-check
 suite also passed using the native Metal renderer. The last added check

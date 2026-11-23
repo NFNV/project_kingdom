@@ -13,6 +13,7 @@ extends Resource
 @export var reach := 112.0
 @export var cosine := .25
 @export var advance := 125.0
+@export var step_distance := 22.0
 @export_enum("cut","backhand","overhead","thrust") var art := "cut"
 @export var ink := Color("c7eee0")
 @export var next_combo := 1

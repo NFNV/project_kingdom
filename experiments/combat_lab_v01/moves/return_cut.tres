@@ -17,6 +17,7 @@ poise_damage = 20.0
 reach = 118.0
 cosine = 0.05
 advance = 75.0
+step_distance = 20.0
 art = "backhand"
 ink = Color(0.83, 0.91, 1, 1)
 next_combo = 2

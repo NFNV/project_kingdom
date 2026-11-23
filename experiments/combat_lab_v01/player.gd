@@ -4,6 +4,8 @@ const MOVES := [preload("res://experiments/combat_lab_v01/moves/cut.tres"),prelo
 const HEAVY := preload("res://experiments/combat_lab_v01/moves/heavy.tres")
 const COUNTER := preload("res://experiments/combat_lab_v01/moves/counter.tres")
 const CHARGE_TIME := .60
+const Feel := preload("res://experiments/combat_lab_v01/feel.gd")
+var step_stopped := false
 var read_input := true
 var move: Resource
 var next_combo := 0
@@ -147,6 +149,7 @@ func start_move(next: Resource) -> bool:
 		hub.announce("Catch your breath",Color("ddb07a"))
 		return false
 	move = next
+	step_stopped = false
 	spend_stamina(move.stamina_cost)
 	stamina_delay = .65
 	attack_duration = move.duration
@@ -267,8 +270,13 @@ func _physics_process(delta: float) -> void:
 	if swing>0 or hurt_left>0 or guard_break>0: speed = 0
 	var before := position
 	velocity = Vector2(intent.x,intent.y*GROUND_Y)*speed+knockback
-	if swing>0 and move!=null and attack_duration-swing<move.contact_end:
-		velocity += forward*move.advance
+	if swing>0 and move!=null:
+		var time := attack_duration-swing
+		if hub.tuned:
+			if not step_stopped:
+				velocity += forward*(Feel.travel(move,time+delta)-Feel.travel(move,time))/delta
+		elif time<move.contact_end:
+			velocity += forward*move.advance
 	if roll_left>0: velocity = Vector2(roll_heading.x,roll_heading.y*GROUND_Y)*390.0
 	move_and_slide()
 	moved_distance = ground_vector(position-before).length()
@@ -284,8 +292,8 @@ func _physics_process(delta: float) -> void:
 			start_move(MOVES[move.next_combo])
 	_update_animation(delta,moved_distance)
 	if hurt_left>0:
-		sprite.rotation = -.12*sin(hurt_left/.28*PI)
-		sprite.position = Vector2(-4*sin(hurt_left/.28*PI),0)
+		sprite.rotation = (-.065 if hub.tuned else -.12)*sin(hurt_left/.28*PI)
+		if not hub.tuned: sprite.position = Vector2(-4*sin(hurt_left/.28*PI),0)
 	sprite.modulate = hub.actor_tint.lerp(Color("ffd0ad"),flash*.75)
 	_update_combat_art()
 	shield.sync_pose()
@@ -296,12 +304,15 @@ func _physics_process(delta: float) -> void:
 	else: shield.rotation = 0
 	if exhausted and swing<=0 and roll_left<=0:
 		sprite.rotation += .045*sin(hub.elapsed*4)
-		sprite.position.y += 3
+		if not hub.tuned: sprite.position.y += 3
 	if guarding: sprite.rotation += -.055*facing.x
 	queue_redraw()
 
 func _update_combat_art() -> void:
 	if not is_instance_valid(combat_art): return
+	if hub.tuned:
+		var reference := Feel.view_reference(sprite,facing)
+		for view in ["se","sw","ne","nw"]: combat_art.references[view] = reference
 	var attacking := swing>0 and move!=null
 	sprite.visible = not attacking and not charging and cast_left<=0
 	combat_art.visible = (attacking or charging or cast_left>0) and active
@@ -323,9 +334,10 @@ func _update_combat_art() -> void:
 		else:
 			phase = lerpf(.67,1.0,(elapsed-move.contact_end)/(move.duration-move.contact_end))
 		if move.art=="backhand" and phase<.75: phase = .85-phase*.65
+		if hub.tuned: phase = Feel.pose_progress(move,elapsed)
 		combat_art.pose(facing,phase,move.art=="overhead")
 		combat_art.modulate = sprite.modulate
-		if move.art=="overhead": combat_art.rotation = -.065*sin(phase*PI)*(1 if facing.x>0 else -1)
+		if move.art=="overhead" and not hub.tuned: combat_art.rotation = -.065*sin(phase*PI)*(1 if facing.x>0 else -1)
 		else: combat_art.rotation = 0
 	weapon.sync_pose()
 	if charging or cast_left>0: weapon.hide()
@@ -340,7 +352,14 @@ func resolve_hits() -> void:
 		if offset.length()>move.reach or (offset.length()>15 and facing.dot(offset.normalized())<move.cosine): continue
 		if not hub.clear_line(position,target.position): continue
 		swing_hits.append(target)
-		target.receive_strike(self,move)
+		var guards_before: int = target.guarded_hits
+		var accepted: bool = target.receive_strike(self,move)
+		if hub.tuned:
+			if target.guarded_hits>guards_before:
+				step_stopped = true
+				knockback = -Vector2(facing.x,facing.y*GROUND_Y)*65
+			elif accepted:
+				hub.strike_contact(self,target,move)
 
 func receive_hit(from: Vector2, damage := 1, force := 170.0, source: Node2D = null) -> bool:
 	if not active or hub.paused or hub.transitioning or grace>0: return false

@@ -17,6 +17,7 @@ poise_damage = 80.0
 reach = 140.0
 cosine = 0.32
 advance = 130.0
+step_distance = 36.0
 art = "overhead"
 ink = Color(1, 0.76, 0.4, 1)
 next_combo = 0

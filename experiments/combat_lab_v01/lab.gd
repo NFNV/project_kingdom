@@ -37,6 +37,7 @@ var elapsed := 0.0
 var selected_shield := false
 var encounter := "swordsman"
 var passive := false
+var tuned := true
 var status := "Charge a heavy to break the shield."
 var status_ink := Color("e7d5a4")
 var shake := 0.0
@@ -109,6 +110,12 @@ func _install_input() -> void:
 
 func reset_round(shielded := true) -> void:
 	reset_encounter("shieldbearer" if shielded else "swordsman")
+
+func toggle_feel() -> void:
+	controller.clear_state()
+	tuned = not tuned
+	reset_encounter(encounter)
+	announce(("TUNED" if tuned else "CURRENT")+" · same encounter restarted for comparison")
 
 func reset_encounter(kind: String) -> void:
 	encounter = kind
@@ -240,6 +247,14 @@ func impact(at: Vector2, words: String, ink: Color, pause_time: float) -> void:
 	elif words=="BLOCK": controller.rumble(.16,.1,.07)
 	elif words.begins_with("−"): controller.rumble(.1,.4,.12)
 
+func strike_contact(source: Node2D, target: Node2D, move: Resource) -> void:
+	var heavy: bool = move.art in ["overhead","thrust"]
+	var at: Vector2 = target.position-Vector2(source.facing.x,source.facing.y*.65)*14
+	var previous_shake := shake
+	impact(at,"",move.ink,.065 if heavy else .04)
+	shake = maxf(previous_shake,1.3 if heavy else .65)
+	controller.rumble(.08,.24 if heavy else .12,.065)
+
 func actor_yielded(actor: Node2D) -> void:
 	var restart := "L3" if controller.using_pad else "R"
 	if actor==player:
@@ -278,6 +293,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			KEY_R:
 				reset_encounter.call_deferred(encounter)
+				return
+			KEY_F2:
+				toggle_feel.call_deferred()
 				return
 			KEY_1,KEY_2,KEY_3,KEY_4:
 				reset_encounter.call_deferred(["swordsman","shieldbearer","spearman","skirmish"][event.physical_keycode-KEY_1])

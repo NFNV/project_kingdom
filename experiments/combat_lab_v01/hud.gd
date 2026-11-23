@@ -11,6 +11,9 @@ var defence_label: Label
 var lesson: Label
 var tools_label: Label
 var controls: Label
+var comparison: Button
+var feel_hint: Label
+var subtitle: Label
 var encounter_buttons: Array[Button] = []
 
 func _ready() -> void:
@@ -22,7 +25,7 @@ func _ready() -> void:
 	UI.panel(self,Vector2(650,28),Vector2(620,110),true)
 	var title := UI.text(self,"Swordplay Study",Vector2(670,39),580,38,Color("f7e6c3"),true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var subtitle := UI.text(self,"II   ·   READ THE OPENING",Vector2(680,91),560,14,Color("d2bb86"))
+	subtitle = UI.text(self,"",Vector2(680,91),560,14,Color("d2bb86"))
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lock_label = UI.text(self,"",Vector2(650,153),620,16,Color("f2d6a2"))
 	lock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -37,6 +40,9 @@ func _ready() -> void:
 		button.pressed.connect(func(): lab.reset_encounter(role))
 	mode = UI.button(self,"",Vector2(1480,300),Vector2(408,40))
 	mode.pressed.connect(func(): lab.passive = not lab.passive)
+	comparison = UI.button(self,"",Vector2(1480,354),Vector2(408,43))
+	comparison.pressed.connect(func(): lab.toggle_feel.call_deferred())
+	feel_hint = UI.text(self,"",Vector2(1490,410),388,16,Color("e5d9bc"))
 	UI.panel(self,Vector2(32,226),Vector2(310,225),true)
 	UI.text(self,"Read the duel",Vector2(50,239),272,25,Color("f6e6c0"),true)
 	lesson = UI.text(self,"",Vector2(50,282),272,17,Color("d6d9c8"))
@@ -71,6 +77,9 @@ func _process(_delta: float) -> void:
 	event_label.text = lab.status
 	event_label.modulate = lab.status_ink
 	mode.text = "T   Resume enemy attacks" if lab.passive else "T   Passive practice target"
+	subtitle.text = "III   ·   "+("TUNED · PLANTED SWORDPLAY" if lab.tuned else "CURRENT · ORIGINAL MOVEMENT")
+	comparison.text = "F2   Compare: "+("Tuned → Current" if lab.tuned else "Current → Tuned")
+	feel_hint.text = ("Planted windup · short contact step\nStopped recovery · matched head size" if lab.tuned else "Original constant forward push\nOriginal pose timing and registration")+"\nSwitching restarts this encounter."
 	pause_label.visible = lab.paused
 	lock_label.text = "LOCKED  ·  "+target.enemy_name+"     E / wheel to switch" if is_instance_valid(player.locked_target) else "Tab / middle click to lock onto a target"
 	defence_label.text = "EXHAUSTED  ·  extra damage" if player.exhausted else "G parry  ·  F hold shield"
@@ -82,7 +91,8 @@ func _process(_delta: float) -> void:
 		lock_label.text = "LOCKED  ·  "+target.enemy_name+"     Right stick to switch" if is_instance_valid(player.locked_target) else "R3 to lock onto a target"
 		defence_label.text = "EXHAUSTED  ·  extra damage" if player.exhausted else "L1 parry  ·  L2 hold shield"
 		pause_label.text = "PAUSED\nOptions to continue"
-		mode.text = "Touchpad / Create · "+("Resume attacks" if lab.passive else "Passive target")
+		mode.text = "Touchpad · "+("Resume attacks" if lab.passive else "Passive target")
+		comparison.text = "Create   Compare: "+("Tuned → Current" if lab.tuned else "Current → Tuned")
 		tools_label.text = "Cross   Dart · "+cooldown_text(player.projectile_cooldown)+"\nSquare   Wind · "+cooldown_text(player.wind_cooldown)+"\nTriangle   Moonfire · "+str(player.bombs)+" left"
 		lesson.text = lesson.text.replace("Use E","Flick the right stick").replace("G parry","L1 parry")
 		var names := ["↑   Swordsman","→   Shieldbearer","↓   Spearman","←   Skirmish"]

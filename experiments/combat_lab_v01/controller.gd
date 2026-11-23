@@ -70,7 +70,8 @@ func handle(event: InputEvent) -> bool:
 		JOY_BUTTON_DPAD_RIGHT: lab.reset_encounter.call_deferred(ENCOUNTERS[1])
 		JOY_BUTTON_DPAD_DOWN: lab.reset_encounter.call_deferred(ENCOUNTERS[2])
 		JOY_BUTTON_DPAD_LEFT: lab.reset_encounter.call_deferred(ENCOUNTERS[3])
-		JOY_BUTTON_TOUCHPAD,JOY_BUTTON_BACK: lab.passive = not lab.passive
+		JOY_BUTTON_TOUCHPAD: lab.passive = not lab.passive
+		JOY_BUTTON_BACK: lab.toggle_feel.call_deferred()
 		_:
 			if not can_act(): return true
 			aim_player()

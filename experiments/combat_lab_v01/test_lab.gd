@@ -44,6 +44,7 @@ func run() -> void:
 	capture_frames = "--capture-combat-lab" in OS.get_cmdline_user_args()
 	lab = load("res://experiments/combat_lab_v01/arena.tscn").instantiate()
 	root.add_child(lab)
+	lab.tuned = false # Preserve the original 127-check regression baseline.
 	await frames(2)
 	setup(false)
 	await frames(2)
@@ -195,6 +196,7 @@ func run() -> void:
 	check(not lab.paused,"Escape resumes through the real input handler")
 	await extended_checks()
 	await controller_checks()
+	await feel_checks()
 	lab.reset_round(true)
 	lab.passive = true
 	lab.player.read_input = false
@@ -204,6 +206,133 @@ func run() -> void:
 	await process_frame
 	print("COMBAT LAB CHECKS ",checks," FAILURES ",failures)
 	quit(0 if failures.is_empty() else 1)
+
+func painted_head_width(sprite: AnimatedSprite2D, view: String) -> float:
+	# Independent pixel check: do not validate registration constants against
+	# themselves. Measure the connected fur patch in the actual source image.
+	var texture := sprite.sprite_frames.get_frame_texture("idle_"+view,0) as AtlasTexture
+	var image := Image.load_from_file(ProjectSettings.globalize_path(texture.atlas.resource_path))
+	var pose: Dictionary = sprite.metadata[view].body_registration.idle.poses[0]
+	var bitmap := BitMap.new()
+	var size := Vector2i(int(texture.region.size.x),int(float(pose.head_center[1])*2))
+	bitmap.create(size)
+	for y in size.y:
+		for x in size.x:
+			var ink := image.get_pixel(int(texture.region.position.x)+x,int(texture.region.position.y)+y)
+			bitmap.set_bit(x,y,ink.a>=220.0/255 and ink.h>.045 and ink.h<.15 and ink.s>.32 and ink.v>.6)
+	var greatest_area := 0.0
+	var width := 0.0
+	for polygon in bitmap.opaque_to_polygons(Rect2i(Vector2i.ZERO,size),.1):
+		var area := 0.0
+		var bounds := Rect2(polygon[0],Vector2.ZERO)
+		for i in polygon.size():
+			area += polygon[i].cross(polygon[(i+1)%polygon.size()])
+			bounds = bounds.expand(polygon[i])
+		if absf(area)>greatest_area:
+			greatest_area = absf(area)
+			width = bounds.size.x
+	return width
+
+func feel_checks() -> void:
+	lab.controller.clear_state()
+	lab.tuned = true
+	# Exercise the actual collision controller at three physics rates, not just
+	# the curve formula. Misses must finish at the authored distance exactly.
+	for rate in [30,60,120]:
+		Engine.physics_ticks_per_second = rate
+		for attack in lab.player.MOVES+[lab.player.HEAVY,lab.player.COUNTER]:
+			setup(false,400)
+			await frames(2)
+			var p: Node2D = lab.player
+			var start: Vector2 = p.position
+			p.start_move(attack)
+			await frames(1)
+			check(p.position.distance_to(start)<.01,"Tuned windup stays planted at %s Hz: %s" % [rate,attack.title])
+			await frames(ceili(attack.duration*rate)+5)
+			check(absf(p.position.x-start.x-attack.step_distance)<.05,"Tuned full step has the same distance at %s Hz: %s" % [rate,attack.title])
+			check(lab.dogs[0].health==lab.dogs[0].maximum_health,"A tuned miss deals no damage")
+	Engine.physics_ticks_per_second = 60
+	setup(false,400)
+	await frames(2)
+	var p: Node2D = lab.player
+	for view in ["e","se","s","sw","w","nw","n","ne"]:
+		check(absf(painted_head_width(p.sprite,view)-p.Feel.HEAD_WIDTHS[view])<=1,"Registration matches actual painted source pixels: "+view)
+	# Every available painted locomotion direction registers onto a four-view
+	# combat drawing without scaling its head to a different direction's size.
+	for direction_index in 8:
+		p.facing = Vector2.from_angle(direction_index*PI/4)
+		p.move = p.MOVES[0]
+		p.attack_duration = p.move.duration
+		p.swing = p.attack_duration-p.move.contact
+		p._update_combat_art()
+		var reference: Dictionary = p.Feel.view_reference(p.sprite,p.facing)
+		check(absf(p.combat_art.display_head_width-reference.width)<.01,"Attack head size matches incoming view %s" % direction_index)
+		var lowest := -INF
+		for layer in p.combat_art.layers:
+			if not layer.visible: continue
+			for point in layer.polygon: lowest = maxf(lowest,point.y)
+		check(lowest<=1 and lowest>=-2 and p.combat_art.position==Vector2.ZERO and p.combat_art.rotation==0,"Painted attack boots stay on the actor ground anchor in view %s" % direction_index)
+	for attack in p.MOVES+[p.HEAVY,p.COUNTER]:
+		var power: bool = attack.art=="overhead"
+		var duration: float = p.Feel.Timing.WIND_DURATION if power else p.Feel.Timing.LIGHT_DURATION
+		var selection: Array = p.Feel.Timing.selection(p.Feel.pose_progress(attack,attack.contact+.0001)*duration,power)
+		check(selection[1]=="attack" and selection[2]==1,"The contact drawing starts at the gameplay hit window: "+attack.title)
+		check(is_equal_approx(p.Feel.travel(attack,attack.contact_end),p.Feel.travel(attack,attack.duration)),"Recovery adds no forward travel: "+attack.title)
+	var raised: Array = p.Feel.Timing.selection(p.Feel.pose_progress(p.HEAVY,0)*p.Feel.Timing.WIND_DURATION,true)
+	check(raised[1]=="attack" and raised[2]==0,"Releasing a charged heavy keeps the raised drawing instead of sheathing again")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.hurt_left = .28
+	await frames(3)
+	check(p.sprite.position==Vector2.ZERO,"Hurt reaction keeps the ground anchor instead of translating the artwork")
+	p.hurt_left = 0
+	p.exhausted = true
+	p.stamina = 0
+	p.stamina_delay = 2
+	await frames(2)
+	check(p.sprite.position.y==0,"Exhaustion does not sink the boots below the ground")
+	setup(true,45)
+	await frames(2)
+	p = lab.player
+	p.try_attack()
+	await frames(20)
+	check(lab.dogs[0].guarded_hits==1 and p.step_stopped,"A shield contact stops the remaining attack step")
+	check(p.position.distance_to(lab.dogs[0].position)>=29,"Attack physics preserve separation from a shieldbearer")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.position = Vector2(2125,1100)
+	p.reset_physics_interpolation()
+	p.start_move(p.HEAVY)
+	await frames(60)
+	check(lab.is_walkable(p.position) and p.position.x<2137,"Tuned attack steps cannot pass through the arena wall")
+	setup(false,75)
+	await frames(2)
+	p = lab.player
+	var target: Node2D = lab.dogs[0]
+	p.try_attack()
+	for i in 110:
+		await physics_frame
+		if p.swing>0 and p.move.next_combo>0 and not p.queued and p.attack_duration-p.swing>p.move.contact+.02:
+			p.try_attack()
+	check(p.moves_started.size()==3 and target.health==target.maximum_health-7,"Tuned combo keeps one hit per swing and the original 2/2/3 damage")
+	# Both input paths reset the same duel and keep practice mode. No pending
+	# charge / guard / queued input should leak across the comparison switch.
+	lab.reset_encounter("spearman")
+	lab.passive = true
+	lab.player.health = 1
+	lab.player.begin_heavy()
+	key(KEY_F2,true)
+	key(KEY_F2,false)
+	await frames(3)
+	check(not lab.tuned and lab.encounter=="spearman" and lab.passive,"F2 compares Current with the same encounter and practice setting")
+	check(lab.player.health==6 and not lab.player.charging and not lab.player.queued,"Comparison reset restores health and clears pending actions")
+	key(KEY_F2,true)
+	key(KEY_F2,false)
+	await frames(3)
+	check(lab.tuned and lab.ui.comparison.text.contains("Tuned"),"F2 restores Tuned with its visible comparison prompt")
+	lab.tuned = false
 
 func extended_checks() -> void:
 	setup(false,300)
@@ -575,7 +704,9 @@ func controller_checks() -> void:
 	tap(JOY_BUTTON_TOUCHPAD)
 	check(lab.passive!=was_passive,"Touchpad toggles the practice target mode")
 	tap(JOY_BUTTON_BACK)
-	check(lab.passive==was_passive,"Create provides a second practice toggle")
+	await frames(3)
+	check(lab.tuned and lab.passive!=was_passive,"Create switches combat feel and preserves practice mode")
+	lab.tuned = false
 	tap(JOY_BUTTON_DPAD_RIGHT)
 	await frames(3)
 	check(lab.encounter=="shieldbearer","D-pad right selects the shieldbearer duel")

@@ -1,10 +1,24 @@
-SWORDPLAY STUDY II — READ THE OPENING
+SWORDPLAY STUDY III — PLANTED SWORDPLAY
 
 Open arena.tscn with Open Scene (or double-click it) in Godot's FileSystem.
 Once arena is the active scene tab, click Run Current Scene in the upper-right
 or press F6 / Fn+F6 on a Mac. Selecting the file alone does not open it.
 You can also double-click Play Swordplay Study.command in Finder.
 F5 still launches the regular game.
+
+CURRENT / TUNED COMPARISON
+The arena starts in Tuned. Press F2 (Fn+F2 on some Mac keyboards), click the
+Compare button, or press Create on a controller to compare with Current.
+Each switch restarts the selected encounter with full health and resources;
+the enemy type and passive-practice setting stay the same.
+Current preserves the preceding study's motion and pose timing.
+Tuned plants the windup, puts a short eased step around contact, and stops
+forward travel during recovery. Contact poses follow the actual hit window.
+Attack head size matches the incoming eight-direction locomotion view and
+the boots keep their ground anchor. Shield contact arrests the step and
+produces a small physical recoil. Landed hits add a brief contact spark,
+hit pause and basic rumble; misses produce none of these contact effects.
+The underlying damage, stamina rules and enemy patterns stay the same.
 
 Start with 1: Swordsman. Watch its two swings, sidestep the locked attack,
 and punish the recovery. The OPEN marker identifies that recovery window.
@@ -67,7 +81,7 @@ Hold L2: block. L1: parry. Circle: dodge.
 Cross: Moon dart. Square: wind burst. Triangle: Moonfire throwable.
 Options: pause / resume. L3: reset the encounter.
 D-pad up: swordsman; right: shieldbearer; down: spearman; left: skirmish.
-Touchpad click or Create: passive practice toggle.
+Touchpad click: passive practice toggle. Create: Current / Tuned comparison.
 
 Basic rumble is requested for blocks, parries, guard breaks and damage when
 supported by the controller and operating system. Adaptive triggers, detailed
@@ -86,5 +100,11 @@ are no new downloaded assets or newly painted frame sets in this iteration.
 This is TUNIC-inspired tuning, not its source code or exact timings.
 
 moves/*.tres holds the editable move timing, damage, reach and stamina rules.
+step_distance controls the Tuned step; advance preserves the Current push.
+feel.gd contains the Tuned travel curve, pose timing and view registration.
 Test with Godot --headless --fixed-fps 60 --path PROJECT --script
 res://experiments/combat_lab_v01/test_lab.gd
+
+Optional native rendered comparison capture (writes only under /tmp):
+Godot --fixed-fps 60 --path PROJECT --script
+res://experiments/combat_lab_v01/capture_feel.gd

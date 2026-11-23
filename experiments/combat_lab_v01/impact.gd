@@ -17,6 +17,7 @@ func _draw() -> void:
 		for i in 8:
 			var axis := Vector2.from_angle(float(i)*TAU/8)
 			draw_line(center+axis*(5+elapsed*60),center+axis*(16+elapsed*95),Color(ink,alpha),2,true)
+	if words.is_empty(): return
 	var at := Vector2(-110,-115-elapsed*22)
 	draw_string_outline(ThemeDB.fallback_font,at,words,HORIZONTAL_ALIGNMENT_CENTER,220,15,4,Color("22362f",alpha))
 	draw_string(ThemeDB.fallback_font,at,words,HORIZONTAL_ALIGNMENT_CENTER,220,15,Color(ink,alpha))
