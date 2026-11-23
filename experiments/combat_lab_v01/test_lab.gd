@@ -194,6 +194,7 @@ func run() -> void:
 	key(KEY_ESCAPE,false)
 	check(not lab.paused,"Escape resumes through the real input handler")
 	await extended_checks()
+	await controller_checks()
 	lab.reset_round(true)
 	lab.passive = true
 	lab.player.read_input = false
@@ -474,3 +475,153 @@ func extended_checks() -> void:
 	lab.spawn_projectile(p,p.position,Vector2.RIGHT,false)
 	await frames(30)
 	check(enemy.health==enemy.maximum_health,"A close-wall cast cannot spawn a projectile on the other side of the boundary")
+
+func pad_axis(axis: JoyAxis, value: float) -> void:
+	var event := InputEventJoypadMotion.new()
+	event.device = 77
+	event.axis = axis
+	event.axis_value = value
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func pad_button(button: JoyButton, pressed: bool) -> void:
+	var event := InputEventJoypadButton.new()
+	event.device = 77
+	event.button_index = button
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func tap(button: JoyButton) -> void:
+	pad_button(button,true)
+	pad_button(button,false)
+
+func controller_checks() -> void:
+	setup(false,300)
+	await frames(3)
+	var p: Node2D = lab.player
+	var pad: Node = lab.controller
+	pad.clear_state()
+	pad.device = -1
+	p.read_input = true
+	pad_axis(JOY_AXIS_LEFT_X,.1)
+	await frames(2)
+	check(pad.movement()==Vector2.ZERO,"Stick drift inside the deadzone does not move the player")
+	var origin: Vector2 = p.position
+	pad_axis(JOY_AXIS_LEFT_X,.6)
+	await frames(10)
+	check(pad.using_pad and p.position.x>origin.x+5 and p.position.x<origin.x+30,"Partial left-stick tilt produces proportional analog movement")
+	pad_axis(JOY_AXIS_LEFT_X,0)
+	pad_axis(JOY_AXIS_RIGHT_Y,-1)
+	await frames(3)
+	check(p.facing.y<-.99,"The right stick aims the character while unlocked")
+	pad_axis(JOY_AXIS_RIGHT_Y,0)
+	tap(JOY_BUTTON_RIGHT_STICK)
+	await frames(2)
+	check(p.locked_target==lab.dogs[0],"R3 locks onto the enemy through real joypad input")
+	pad_axis(JOY_AXIS_LEFT_Y,1)
+	await frames(8)
+	check(p.facing.dot(p.ground_vector(lab.dogs[0].position-p.position).normalized())>.99,"Controller movement strafes around a locked target")
+	pad_axis(JOY_AXIS_LEFT_Y,0)
+	pad_button(JOY_BUTTON_RIGHT_SHOULDER,true)
+	await frames(2)
+	check(p.swing>0,"R1 begins a light cut")
+	pad_button(JOY_BUTTON_RIGHT_SHOULDER,true)
+	check(p.moves_started.size()==1,"A held controller button cannot repeatedly enqueue attacks")
+	pad_button(JOY_BUTTON_RIGHT_SHOULDER,false)
+	await frames(40)
+	pad_axis(JOY_AXIS_TRIGGER_RIGHT,.6)
+	await frames(39)
+	check(p.charging and p.charge_time>=p.CHARGE_TIME,"R2 holds the heavy charge across physics frames")
+	pad_axis(JOY_AXIS_TRIGGER_RIGHT,.45)
+	check(p.charging,"Trigger hysteresis prevents a noisy held R2 from releasing the charge")
+	pad_axis(JOY_AXIS_TRIGGER_RIGHT,.2)
+	check(p.move==p.HEAVY and p.swing>0 and not p.charging,"Releasing R2 launches the charged heavy exactly once")
+	await frames(65)
+	pad_axis(JOY_AXIS_TRIGGER_LEFT,.7)
+	await frames(2)
+	check(p.guarding,"L2 raises and holds directional guard")
+	pad_axis(JOY_AXIS_TRIGGER_LEFT,.45)
+	await frames(2)
+	check(p.guarding,"L2 hysteresis keeps a slightly noisy trigger held")
+	pad_axis(JOY_AXIS_TRIGGER_LEFT,.1)
+	await frames(2)
+	check(not p.guarding,"Releasing L2 lowers the shield")
+	tap(JOY_BUTTON_LEFT_SHOULDER)
+	await frames(2)
+	check(p.parry_left>0,"L1 starts the deliberate parry swipe")
+	await frames(40)
+	tap(JOY_BUTTON_B)
+	await frames(2)
+	check(p.roll_left>0,"Circle starts a dodge")
+	await frames(45)
+	tap(JOY_BUTTON_A)
+	await frames(2)
+	check(p.projectile_cooldown>0,"Cross casts the Moon dart")
+	await frames(25)
+	tap(JOY_BUTTON_X)
+	await frames(2)
+	check(p.wind_cooldown>0,"Square casts the wind burst")
+	await frames(25)
+	tap(JOY_BUTTON_Y)
+	await frames(2)
+	check(p.bombs==2,"Triangle throws a Moonfire charge")
+	tap(JOY_BUTTON_START)
+	await frames(2)
+	check(lab.paused,"Options pauses the arena")
+	tap(JOY_BUTTON_START)
+	check(not lab.paused,"Options also resumes the arena")
+	var was_passive: bool = lab.passive
+	tap(JOY_BUTTON_TOUCHPAD)
+	check(lab.passive!=was_passive,"Touchpad toggles the practice target mode")
+	tap(JOY_BUTTON_BACK)
+	check(lab.passive==was_passive,"Create provides a second practice toggle")
+	tap(JOY_BUTTON_DPAD_RIGHT)
+	await frames(3)
+	check(lab.encounter=="shieldbearer","D-pad right selects the shieldbearer duel")
+	tap(JOY_BUTTON_DPAD_DOWN)
+	await frames(3)
+	check(lab.encounter=="spearman","D-pad down selects the spear duel")
+	tap(JOY_BUTTON_DPAD_LEFT)
+	await frames(3)
+	check(lab.encounter=="skirmish","D-pad left selects the skirmish")
+	lab.player.toggle_lock()
+	var first: Node2D = lab.player.locked_target
+	pad_axis(JOY_AXIS_RIGHT_X,.85)
+	await frames(2)
+	var second: Node2D = lab.player.locked_target
+	check(second!=first,"A right-stick flick switches the locked target")
+	pad_axis(JOY_AXIS_RIGHT_X,.9)
+	check(lab.player.locked_target==second,"Holding the right stick does not cycle through every enemy")
+	pad_axis(JOY_AXIS_RIGHT_X,0)
+	pad_axis(JOY_AXIS_RIGHT_X,.9)
+	check(lab.player.locked_target!=second,"Returning to neutral rearms target switching")
+	pad_axis(JOY_AXIS_RIGHT_X,0)
+	tap(JOY_BUTTON_DPAD_UP)
+	await frames(3)
+	check(lab.encounter=="swordsman","D-pad up returns to the first duel")
+	lab.player.bombs = 0
+	tap(JOY_BUTTON_LEFT_STICK)
+	await frames(3)
+	check(lab.player.bombs==3 and lab.player.health==6,"L3 resets the encounter and restores its resources")
+	check(lab.ui.controls.text.contains("R1 cut") and lab.ui.pause_label.text.contains("Options"),"HUD hints switch to PlayStation controls")
+	if "--capture-controller" in OS.get_cmdline_user_args():
+		for i in 3: await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("/tmp/kingdom_lab_controller.png")
+	pad_axis(JOY_AXIS_TRIGGER_RIGHT,.8)
+	await frames(3)
+	pad_axis(JOY_AXIS_LEFT_X,1)
+	pad.connection_changed(77,false)
+	check(lab.paused and not lab.player.charging and pad.movement()==Vector2.ZERO and not pad.guard_held,"Disconnect clears held inputs and pauses without releasing a phantom attack")
+	key(KEY_ESCAPE,true)
+	key(KEY_ESCAPE,false)
+	await frames(2)
+	check(not lab.paused and not pad.using_pad and lab.ui.controls.text.contains("WASD"),"The keyboard resumes play and restores keyboard prompts after disconnect")
+	pad.connection_changed(77,true)
+	check(pad.device==77,"A reconnect can acquire the controller again")
+	pad.clear_state()
+	pad.device = -1
+	pad.using_pad = false
+	print("PHYSICAL_CONTROLLER_COUNT ",Input.get_connected_joypads().size())
+	for id in Input.get_connected_joypads(): print("PHYSICAL_CONTROLLER ",Input.get_joy_name(id))

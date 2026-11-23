@@ -6,6 +6,7 @@ const Sound := preload("res://experiments/anime_hub_demo_v07/tools/soundscape.gd
 const Player := preload("res://experiments/combat_lab_v01/player.gd")
 const Opponent := preload("res://experiments/combat_lab_v01/opponent.gd")
 const Impact := preload("res://experiments/combat_lab_v01/impact.gd")
+const Pad := preload("res://experiments/combat_lab_v01/controller.gd")
 const HUD := preload("res://experiments/combat_lab_v01/hud.gd")
 const Shot := preload("res://experiments/combat_lab_v01/projectile.gd")
 const Field := preload("res://experiments/combat_lab_v01/field_effect.gd")
@@ -21,6 +22,7 @@ var state: Node
 var audio: Node2D
 var camera: Camera2D
 var ui: Control
+var controller: Node
 var paused := false
 var transitioning := false
 var shopping := false
@@ -81,6 +83,9 @@ func _ready() -> void:
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	add_child(camera)
 	camera.make_current()
+	controller = Pad.new()
+	controller.lab = self
+	add_child(controller)
 	var layer := CanvasLayer.new()
 	layer.layer = 20
 	layer.scale = Vector2.ONE*Render.SCALE
@@ -136,7 +141,7 @@ func reset_encounter(kind: String) -> void:
 		opponent.facing = Vector2(-1,.5).normalized()
 		world.add_child(opponent)
 		dogs.append(opponent)
-	announce("Tab to lock on. Observe the windup; punish the recovery.")
+	announce("Observe the windup; sidestep the strike; punish the recovery.")
 
 func can_begin_attack(actor: Node2D) -> bool:
 	var melee_busy := 0
@@ -209,6 +214,7 @@ func set_paused(value: bool) -> void:
 	paused = value
 	audio.set_paused(value)
 	if value:
+		controller.stop_rumble()
 		player.parry_left = 0
 		player.charging = false
 		player.queued = false
@@ -229,12 +235,17 @@ func impact(at: Vector2, words: String, ink: Color, pause_time: float) -> void:
 	world.add_child(mark)
 	hit_stop = maxf(hit_stop,pause_time)
 	shake = maxf(shake,2.4 if words=="GUARD BROKEN" else 1.0)
+	if words=="PERFECT PARRY": controller.rumble(.25,.4,.12)
+	elif words=="GUARD BROKEN": controller.rumble(.15,.5,.15)
+	elif words=="BLOCK": controller.rumble(.16,.1,.07)
+	elif words.begins_with("−"): controller.rumble(.1,.4,.12)
 
 func actor_yielded(actor: Node2D) -> void:
+	var restart := "L3" if controller.using_pad else "R"
 	if actor==player:
-		announce("Downed — R to try again.",Color("f0c890"))
+		announce("Downed — "+restart+" to try again.",Color("f0c890"))
 	elif dogs.all(func(target): return not target.active):
-		announce("Round complete — R to spar again.",Color("f0c890"))
+		announce("Round complete — "+restart+" to spar again.",Color("f0c890"))
 	else: announce("One down — keep your spacing.")
 
 func is_walkable(at: Vector2) -> bool:
@@ -254,6 +265,10 @@ func _physics_process(delta: float) -> void:
 	shake = maxf(0,shake-delta*12)
 	camera.offset = Vector2(sin(elapsed*83),cos(elapsed*69))*shake
 	queue_redraw()
+
+func _input(event: InputEvent) -> void:
+	controller.keyboard_used(event)
+	if controller.handle(event): get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:

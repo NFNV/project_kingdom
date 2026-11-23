@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bswxjds43r01i"]
 
-[ext_resource type="Script" path="res://experiments/combat_lab_v01/lab.gd" id="1"]
+[ext_resource type="Script" uid="uid://c61o28embkv5b" path="res://experiments/combat_lab_v01/lab.gd" id="1"]
 
-[node name="SwordplayStudy" type="Node2D"]
+[node name="SwordplayStudy" type="Node2D" unique_id=873389496]
 script = ExtResource("1")

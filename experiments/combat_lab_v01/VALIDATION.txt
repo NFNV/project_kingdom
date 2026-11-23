@@ -27,3 +27,19 @@ are not counted as assertion failures.
 
 Changes are confined to experiments/combat_lab_v01. No campaign code,
 journey saves, branches, commits, or remote state were changed.
+
+DualSense / standard controller extension, 2026-11-23
+
+127 total gameplay checks passed headless and with the native Metal renderer.
+34 controller checks inject actual InputEventJoypadButton / Motion events
+through Godot's input pipeline. These cover analog movement and deadzones,
+unlocked aiming, lock-on strafing, target flick latch, attack button edges,
+trigger hysteresis and heavy release, all combat and field-tool bindings,
+pause, encounter selection, resets, keyboard / PlayStation prompt switching,
+and safe disconnect / reconnect handling. The rendered PlayStation HUD was
+also inspected at 2560 x 1440.
+
+Native Godot detected zero physical controllers during validation. Therefore
+physical DualSense connectivity, real button feel, and vibration remain
+unverified. Basic rumble uses Godot's standard vibration API. Adaptive
+triggers and advanced DualSense-specific haptics are not implemented.

@@ -240,7 +240,8 @@ func _physics_process(delta: float) -> void:
 	_update_defence(delta)
 	if read_input:
 		intent = Input.get_vector("hub_left","hub_right","hub_up","hub_down")
-		set_guard(Input.is_action_pressed("hub_guard"))
+		if hub.controller.movement().length()>intent.length(): intent = hub.controller.movement()
+		set_guard(Input.is_action_pressed("hub_guard") or hub.controller.guard_held)
 	if is_instance_valid(locked_target):
 		if not locked_target.active or ground_vector(locked_target.position-position).length()>700:
 			locked_target = null
@@ -250,6 +251,7 @@ func _physics_process(delta: float) -> void:
 		combo_memory = maxf(0,combo_memory-delta)
 		if combo_memory<=0: next_combo = 0
 		if intent.length()>.1 and not guarding and roll_left<=0 and not is_instance_valid(locked_target): facing = intent.normalized()
+	if read_input and not is_instance_valid(locked_target): hub.controller.aim_player()
 	if charging:
 		charge_time = minf(1.5,charge_time+delta)
 		stamina_delay = maxf(stamina_delay,.2)

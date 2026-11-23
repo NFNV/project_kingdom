@@ -10,6 +10,8 @@ var lock_label: Label
 var defence_label: Label
 var lesson: Label
 var tools_label: Label
+var controls: Label
+var encounter_buttons: Array[Button] = []
 
 func _ready() -> void:
 	size = Vector2(1920,1080)
@@ -30,6 +32,7 @@ func _ready() -> void:
 	var roles := ["swordsman","shieldbearer","spearman","skirmish"]
 	for i in 4:
 		var button := UI.button(self,names[i],Vector2(1480+(i%2)*208,190+(i/2)*52),Vector2(200,43))
+		encounter_buttons.append(button)
 		var role: String = roles[i]
 		button.pressed.connect(func(): lab.reset_encounter(role))
 	mode = UI.button(self,"",Vector2(1480,300),Vector2(408,40))
@@ -43,7 +46,7 @@ func _ready() -> void:
 	event_label = UI.text(self,"",Vector2(400,926),1120,24,Color.WHITE,true)
 	event_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UI.panel(self,Vector2(125,984),Vector2(1670,75),true)
-	var controls := UI.text(self,"WASD move  ·  Tab lock  ·  E / wheel switch  ·  Space / click cut  ·  Hold Q / right click heavy\nF hold shield  ·  G parry  ·  V dodge  ·  Z dart  ·  X wind  ·  C throw  ·  T passive  ·  R reset  ·  Esc pause",Vector2(145,997),1630,17,Color("efdfb7"))
+	controls = UI.text(self,"WASD move  ·  Tab lock  ·  E / wheel switch  ·  Space / click cut  ·  Hold Q / right click heavy\nF hold shield  ·  G parry  ·  V dodge  ·  Z dart  ·  X wind  ·  C throw  ·  T passive  ·  R reset  ·  Esc pause",Vector2(145,997),1630,17,Color("efdfb7"))
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pause_label = UI.text(self,"PAUSED\nEsc to continue",Vector2(660,460),600,40,Color("fff0c6"),true)
 	pause_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -74,6 +77,21 @@ func _process(_delta: float) -> void:
 	defence_label.modulate = Color("efae8a") if player.exhausted else Color.WHITE
 	lesson.text = {"swordsman":"Two swings, then an opening.\nSidestep the committed strike.\nOne hit is often enough.\nLower guard to recover.","shieldbearer":"Bait the shield bash.\nStrike during its recovery.\nFlank or charge to break guard.\nG parry needs a short windup.","spearman":"Watch the narrow thrust lane.\nCircle as the attack commits.\nPunish the long recovery.\nWind can interrupt the thrust.","skirmish":"Swordsman, shield, and archer.\nUse E to change targets.\nKeep room to dodge sideways.\nWind creates breathing space."}[lab.encounter]
 	tools_label.text = "Z   Moon dart  ·  "+cooldown_text(player.projectile_cooldown)+"\nX   Wind burst  ·  "+cooldown_text(player.wind_cooldown)+"\nC   Moonfire  ·  "+str(player.bombs)+" throws left"
+	if lab.controller.using_pad:
+		controls.text = "Left stick move  ·  Right stick aim / flick to switch target  ·  R3 lock  ·  R1 cut  ·  Hold R2 heavy\nL2 shield  ·  L1 parry  ·  Circle dodge  ·  Cross dart  ·  Square wind  ·  Triangle throw  ·  L3 reset  ·  Options pause"
+		lock_label.text = "LOCKED  ·  "+target.enemy_name+"     Right stick to switch" if is_instance_valid(player.locked_target) else "R3 to lock onto a target"
+		defence_label.text = "EXHAUSTED  ·  extra damage" if player.exhausted else "L1 parry  ·  L2 hold shield"
+		pause_label.text = "PAUSED\nOptions to continue"
+		mode.text = "Touchpad / Create · "+("Resume attacks" if lab.passive else "Passive target")
+		tools_label.text = "Cross   Dart · "+cooldown_text(player.projectile_cooldown)+"\nSquare   Wind · "+cooldown_text(player.wind_cooldown)+"\nTriangle   Moonfire · "+str(player.bombs)+" left"
+		lesson.text = lesson.text.replace("Use E","Flick the right stick").replace("G parry","L1 parry")
+		var names := ["↑   Swordsman","→   Shieldbearer","↓   Spearman","←   Skirmish"]
+		for i in 4: encounter_buttons[i].text = names[i]
+	else:
+		controls.text = "WASD move  ·  Tab lock  ·  E / wheel switch  ·  Space / click cut  ·  Hold Q / right click heavy\nF hold shield  ·  G parry  ·  V dodge  ·  Z dart  ·  X wind  ·  C throw  ·  T passive  ·  R reset  ·  Esc pause"
+		pause_label.text = "PAUSED\nEsc to continue"
+		var names := ["1   Swordsman","2   Shieldbearer","3   Spearman","4   Skirmish"]
+		for i in 4: encounter_buttons[i].text = names[i]
 	queue_redraw()
 
 func gauge(rect: Rect2, value: float, ink: Color) -> void:

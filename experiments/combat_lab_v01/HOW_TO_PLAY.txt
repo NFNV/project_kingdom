@@ -54,6 +54,28 @@ starts an attack at a time; an archer can overlap with a clearly telegraphed sho
 T: passive practice on/off. R: restart the selected encounter with full tools,
 health and enemies. Esc: pause/resume, including tools, projectiles and effects.
 
+DUALSENSE / STANDARD GAMEPAD
+Connect the controller to the computer with USB or pair it over Bluetooth,
+then run the testing arena. Godot provides the standard controller mapping.
+Keyboard and mouse continue to work; prompts follow the last input used.
+
+Left stick: analog movement / strafing, with a circular deadzone.
+Right stick: aim when unlocked; flick left / right to switch locked targets.
+Return the right stick to neutral before switching again.
+R3: lock on / release. R1: light cut. Hold and release R2: charged heavy.
+Hold L2: block. L1: parry. Circle: dodge.
+Cross: Moon dart. Square: wind burst. Triangle: Moonfire throwable.
+Options: pause / resume. L3: reset the encounter.
+D-pad up: swordsman; right: shieldbearer; down: spearman; left: skirmish.
+Touchpad click or Create: passive practice toggle.
+
+Basic rumble is requested for blocks, parries, guard breaks and damage when
+supported by the controller and operating system. Adaptive triggers, detailed
+DualSense haptics, gyro aiming, speaker audio and touchpad gestures are not
+implemented. Physical controller / rumble testing is still needed.
+Disconnecting an active controller clears held inputs and pauses the arena.
+Reconnect and press Options, or use Escape to resume with the keyboard.
+
 IMPLEMENTATION AND LIMITS
 This is an isolated experiment. It creates temporary actors and state and never
 loads or writes journey saves. The main game's controls and combat are unchanged.
