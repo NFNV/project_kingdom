@@ -1,0 +1,29 @@
+Swordplay Study II — validation, 2026-11-23
+
+93 gameplay checks passed in Godot 4.7.2 headless. The preceding 92-check
+suite also passed using the native Metal renderer. The last added check
+covers close-wall projectile spawning; it passes with the boundary fix.
+
+Covered: combo damage and queueing, committed attacks and late dodge cancels,
+lock-on strafing and switching, defeated-target release, normal blocks,
+parry startup / active / recovery phases, counters, defensive stamina,
+exhausted dodges and damage, stamina recovery, swordsman double swings,
+shield-bash openings, locked spear lanes, live skirmish attack coordination,
+projectile contact and reflection, wind interrupts, bomb fuses and guard
+breaks, keyboard bindings, pause and reset, and arena boundaries.
+
+The rendered capture performed a real parry-counter and recorded all four
+encounter layouts plus the field tools at 2560 x 1440. Preview media is kept
+outside the game repository, under the session's visualizations directory.
+
+Repeat:
+Godot --headless --fixed-fps 60 --path PROJECT --script
+res://experiments/combat_lab_v01/test_lab.gd
+
+Godot continues to print the pre-existing shutdown resource / ObjectDB
+warnings seen before this iteration. The macOS headless run also prints its
+system-certificate warning. Gameplay assertions pass; these engine messages
+are not counted as assertion failures.
+
+Changes are confined to experiments/combat_lab_v01. No campaign code,
+journey saves, branches, commits, or remote state were changed.

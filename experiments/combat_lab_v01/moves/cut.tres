@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/combat_lab_v01/move.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Opening cut"
+duration = 0.48
+contact = 0.16
+contact_end = 0.25
+chain_after = 0.34
+dodge_after = 0.27
+stamina_cost = 0.0
+damage = 2
+guard_damage = 18.0
+poise_damage = 14.0
+reach = 112.0
+cosine = 0.2
+advance = 85.0
+art = "cut"
+ink = Color(0.75, 0.94, 0.87, 1)
+next_combo = 1

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/combat_lab_v01/move.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Parry counter"
+duration = 0.65
+contact = 0.14
+contact_end = 0.24
+chain_after = 0.65
+dodge_after = 0.36
+stamina_cost = 0.0
+damage = 6
+guard_damage = 80.0
+poise_damage = 90.0
+reach = 145.0
+cosine = 0.82
+advance = 165.0
+art = "thrust"
+ink = Color(0.74, 1, 0.89, 1)
+next_combo = 0

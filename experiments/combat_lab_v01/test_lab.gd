@@ -1,0 +1,476 @@
+extends SceneTree
+var lab: Node2D
+var checks := 0
+var failures: Array[String] = []
+var capture_frames := false
+
+func _initialize() -> void: run.call_deferred()
+
+func check(ok: bool, words: String) -> void:
+	checks += 1
+	if not ok:
+		failures.append(words)
+		push_error(words)
+
+func frames(count: int) -> void:
+	for i in count: await physics_frame
+
+func setup(shielded := false, distance := 85.0) -> void:
+	lab.reset_round(shielded)
+	lab.passive = true
+	lab.player.read_input = false
+	lab.player.position = Vector2(1450,1100)
+	lab.player.facing = Vector2.RIGHT
+	lab.dogs[0].position = Vector2(1450+distance,1100)
+	lab.dogs[0].home = lab.dogs[0].position
+	lab.dogs[0].facing = Vector2.LEFT
+	lab.player.reset_physics_interpolation()
+	lab.dogs[0].reset_physics_interpolation()
+
+func photo(name: String) -> void:
+	if not capture_frames: return
+	for i in 3: await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("/tmp/kingdom_lab_"+name+".png")
+
+func key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func run() -> void:
+	capture_frames = "--capture-combat-lab" in OS.get_cmdline_user_args()
+	lab = load("res://experiments/combat_lab_v01/arena.tscn").instantiate()
+	root.add_child(lab)
+	await frames(2)
+	setup(false)
+	await frames(2)
+	check(lab.state.health==6 and lab.state.maximum_health==6,"The study uses three hearts and half-heart health units")
+	check(not lab.has_method("save_game") and not lab.has_method("load_game"),"The study cannot overwrite a campaign save")
+	var player: Node2D = lab.player
+	var target: Node2D = lab.dogs[0]
+	check(player.try_attack(),"A light press begins the opening cut")
+	await frames(14)
+	check(target.health==target.maximum_health-2,"The first contact deals exactly one two-damage hit")
+	check(player.try_attack(),"A second press queues inside the combo window")
+	for i in 30:
+		await physics_frame
+		if player.move==player.MOVES[1]: break
+	check(player.move==player.MOVES[1],"The queued press transitions to a distinct return cut")
+	await photo("return_cut")
+	await frames(15)
+	check(player.try_attack(),"A third press queues the finisher")
+	for i in 30:
+		await physics_frame
+		if player.move==player.MOVES[2]: break
+	check(player.move==player.MOVES[2],"The chain reaches its final committed attack")
+	await frames(21)
+	await photo("finisher")
+	await frames(35)
+	check(target.health==target.maximum_health-7,"The full combo applies 2 + 2 + 3 damage, once per move")
+	await frames(50)
+	check(player.next_combo==0,"Waiting resets the combo to its opener")
+	setup(true)
+	await frames(2)
+	player = lab.player
+	target = lab.dogs[0]
+	check(player.try_attack(),"A light attack can test the shield")
+	await frames(22)
+	check(target.health==target.maximum_health and target.guard_meter==42,"A frontal light is blocked and consumes guard rather than health")
+	await photo("blocked")
+	await frames(25)
+	setup(true)
+	await frames(2)
+	player = lab.player
+	target = lab.dogs[0]
+	check(player.begin_heavy(),"Holding heavy begins a charge")
+	await frames(39)
+	check(player.charge_time>=player.CHARGE_TIME,"The charge completes using the real physics clock")
+	await photo("charged")
+	check(player.release_heavy() and player.move==player.HEAVY,"Releasing a completed charge starts the heavy move")
+	await frames(22)
+	check(target.guard_breaks==1 and target.guard_broken>0 and target.stagger>0,"A charged frontal heavy breaks the shield and creates an opening")
+	check(target.health==target.maximum_health-1,"Breaking guard applies only the designed chip hit")
+	await photo("guard_break")
+	await frames(35)
+	check(player.try_attack(),"The player can follow up after the heavy recovery")
+	await frames(20)
+	check(target.health<target.maximum_health-1,"The broken shield leaves the enemy vulnerable to a real follow-up")
+	setup(true,65)
+	await frames(2)
+	player = lab.player
+	target = lab.dogs[0]
+	target.cooldown = 0
+	check(target.try_attack(),"The opponent starts its actual sword attack")
+	player.try_parry()
+	await frames(9)
+	target.swing = target.attack_duration-.18
+	target.resolve_hits()
+	check(player.health==6 and player.parries==1 and target.vulnerable>0,"A fresh directional guard parries and staggers the attacker")
+	check(player.try_attack() and player.move==player.COUNTER,"The next light becomes a distinct parry counter")
+	await frames(17)
+	check(target.countered==1 and target.health==target.maximum_health-6,"The counter damages the exposed attacker once")
+	await photo("counter")
+	setup(false,250)
+	await frames(2)
+	player = lab.player
+	player.stamina = 2
+	player.stamina = 0
+	player.exhausted = true
+	check(player.try_attack() and not player.begin_heavy(),"Ordinary sword attacks remain available at zero stamina")
+	await frames(35)
+	player.stamina = 100
+	player.exhausted = false
+	check(player.try_attack(),"A fresh move starts after stamina is restored")
+	check(not player.try_roll(),"Dodge cannot cancel an attack before its commitment window")
+	await frames(19)
+	check(player.try_roll() and player.swing==0 and not player.queued,"A late dodge cancels recovery and clears the queued attack")
+	await frames(44)
+	check(player.begin_heavy(),"Heavy charge can begin after a dodge")
+	check(player.try_roll() and not player.charging and not player.release_heavy(),"Dodging out of a charge cannot release a phantom attack")
+	setup(false,85)
+	await frames(2)
+	player = lab.player
+	target = lab.dogs[0]
+	player.try_attack()
+	var swing: float = player.swing
+	lab.set_paused(true)
+	await frames(15)
+	check(is_equal_approx(player.swing,swing) and not player.try_attack(),"Pause freezes attack timing and rejects new attacks")
+	lab.set_paused(false)
+	await frames(20)
+	check(target.health<target.maximum_health,"Resuming continues the original attack")
+	setup(true,85)
+	await frames(2)
+	player = lab.player
+	target = lab.dogs[0]
+	target.facing = Vector2.RIGHT
+	player.try_attack()
+	await frames(20)
+	check(target.health==target.maximum_health-2 and target.guarded_hits==0,"Attacking behind the shield bypasses frontal guard")
+	setup(false,85)
+	await frames(2)
+	lab.passive = false
+	player = lab.player
+	target = lab.dogs[0]
+	player.grace = 0
+	for i in 160:
+		await physics_frame
+		if player.health<6: break
+	check(target.attacks_started>0 and player.health==5,"The live opponent telegraphs, swings and removes half a heart")
+	lab.set_paused(false)
+	lab.reset_round(true)
+	lab.passive = true
+	lab.player.read_input = false
+	await frames(3)
+	check(lab.player.health==6 and lab.dogs[0].health==28 and lab.dogs[0].guard_meter==60,"Reset creates fresh actors and restores health and guard")
+	lab.player.read_input = true
+	key(KEY_Q,true)
+	await frames(3)
+	check(lab.player.charging,"The actual Q binding starts a heavy charge")
+	key(KEY_Q,false)
+	await frames(3)
+	check(not lab.player.charging and lab.player.swing>0,"Releasing the physical key reaches the move controller")
+	await frames(45)
+	key(KEY_F,true)
+	await frames(3)
+	check(lab.player.guarding,"The actual F binding raises directional guard")
+	key(KEY_F,false)
+	await frames(3)
+	check(not lab.player.guarding,"Releasing F lowers the guard")
+	var previous: int = lab.player.get_instance_id()
+	key(KEY_1,true)
+	await frames(3)
+	key(KEY_1,false)
+	check(not lab.selected_shield and lab.player.get_instance_id()!=previous,"The opponent hotkey resets into a fresh raider round")
+	key(KEY_ESCAPE,true)
+	await frames(3)
+	key(KEY_ESCAPE,false)
+	check(lab.paused,"Escape pauses through the real input handler")
+	key(KEY_ESCAPE,true)
+	await frames(3)
+	key(KEY_ESCAPE,false)
+	check(not lab.paused,"Escape resumes through the real input handler")
+	await extended_checks()
+	lab.reset_round(true)
+	lab.passive = true
+	lab.player.read_input = false
+	await frames(3)
+	await photo("overview")
+	lab.queue_free()
+	await process_frame
+	print("COMBAT LAB CHECKS ",checks," FAILURES ",failures)
+	quit(0 if failures.is_empty() else 1)
+
+func extended_checks() -> void:
+	setup(false,300)
+	await frames(3)
+	var p: Node2D = lab.player
+	var enemy: Node2D = lab.dogs[0]
+	p.toggle_lock()
+	check(p.locked_target==enemy,"Lock acquires a visible nearby opponent")
+	p.intent = Vector2.DOWN
+	await frames(20)
+	check(p.facing.dot(p.ground_vector(enemy.position-p.position).normalized())>.99,"Strafing retains the target-facing direction")
+	check(p.position.y>1100,"Strafing still moves the player across the floor")
+	var locked_facing: Vector2 = p.facing
+	p.try_attack(Vector2.LEFT*200)
+	check(p.facing.dot(locked_facing)>.99,"Mouse attacks respect the locked target rather than the pointer")
+	await frames(40)
+	enemy.active = false
+	await frames(2)
+	check(not is_instance_valid(p.locked_target),"Defeated targets release lock automatically")
+	setup(false,85)
+	await frames(3)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.set_guard(true)
+	check(not p.receive_hit(Vector2.LEFT,1,0,enemy) and p.blocks==1 and p.parries==0,"Raising the shield blocks without granting a free parry")
+	check(p.stamina==76 and p.health==6,"A shield block drains defensive stamina and preserves hearts")
+	var held: float = p.stamina
+	await frames(100)
+	check(p.stamina==held,"Holding the shield prevents stamina recovery")
+	p.set_guard(false)
+	await frames(25)
+	check(p.stamina>held,"Lowering the shield allows stamina recovery")
+	setup(false,85)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.try_parry()
+	check(not p.parry_active() and p.receive_hit(Vector2.LEFT,1,0,enemy),"Parry startup leaves a real vulnerability before the active window")
+	setup(false,85)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.try_parry()
+	await frames(20)
+	check(not p.parry_active() and p.receive_hit(Vector2.LEFT,1,0,enemy),"A late parry during recovery does not protect the player")
+	setup(false,250)
+	await frames(2)
+	p = lab.player
+	p.stamina = 0
+	p.exhausted = true
+	check(p.try_roll() and p.weak_roll,"A zero-stamina dodge is allowed but marked weak")
+	p.roll_left = p.ROLL_DURATION-.20
+	check(not p.roll_invulnerable(),"An exhausted dodge has a shorter protected window")
+	await frames(50)
+	p.intent = Vector2.ZERO
+	p.stamina = 0
+	p.exhausted = true
+	p.roll_left = 0
+	p.grace = 0
+	check(p.receive_hit(Vector2.LEFT,1,0,lab.dogs[0]) and p.health==4,"Exhaustion makes a normal hit cost one extra half-heart")
+	p.stamina_delay = 0
+	await frames(55)
+	check(not p.exhausted and p.stamina>=25,"Exhaustion clears after a visible quarter-bar recovery")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.stamina = 37
+	p.try_attack()
+	await frames(10)
+	check(p.stamina==37,"Ordinary attacks delay recovery without consuming stamina")
+	check(not p.try_roll(),"The player cannot dodge out of the early attack contact phase")
+	await frames(10)
+	check(p.try_roll(),"The player can dodge after contact has committed")
+	# Pattern checks use real AI timing, but a distant player avoids incidental hits.
+	setup(false,85)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	lab.passive = false
+	enemy.cooldown = 0
+	for i in 30:
+		await physics_frame
+		if enemy.windup>0: break
+	p.position = Vector2(1300,1250)
+	for i in 150:
+		await physics_frame
+		if enemy.opening_left>0: break
+	check(enemy.attacks_started==2 and enemy.opening_left>0,"The swordsman commits two swings followed by an explicit opening")
+	setup(true,85)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	lab.passive = false
+	enemy.cooldown = 0
+	await frames(3)
+	p.position = Vector2(1300,1250)
+	for i in 120:
+		await physics_frame
+		if enemy.opening_left>0: break
+	check(enemy.last_attack=="bash" and enemy.opening_left>0 and not enemy.shield_is_up(),"The shield bash creates a punishable unguarded recovery")
+	lab.reset_encounter("spearman")
+	lab.passive = false
+	lab.player.read_input = false
+	lab.player.position = Vector2(1450,1100)
+	enemy = lab.dogs[0]
+	enemy.position = Vector2(1600,1100)
+	enemy.cooldown = 0
+	await frames(5)
+	check(enemy.attack_kind=="thrust" and enemy.windup>0,"The spear guard telegraphs its distinct thrust")
+	var facing_before: Vector2 = enemy.facing
+	enemy.windup = .18
+	lab.player.position = Vector2(1700,1200)
+	await frames(5)
+	check(enemy.facing.dot(facing_before)>.999,"The final anticipation window locks the enemy attack direction")
+	check(not enemy.attack_contains(enemy.position+Vector2(0,80)),"A side position lies outside the narrow spear lane")
+	# Tools must travel / detonate and use the same guard and damage rules.
+	setup(false,160)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	check(p.use_tool("projectile") and not p.use_tool("projectile"),"Moon dart launches once and respects its cooldown")
+	await frames(35)
+	check(enemy.health==enemy.maximum_health-2,"The swept projectile contacts the enemy and deals damage once")
+	setup(false,110)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	enemy.windup = .5
+	check(p.use_tool("wind"),"Wind is available as a separate field tool")
+	check(enemy.windup==0 and enemy.stagger>0 and enemy.knockback.length()>200,"Wind interrupts a vulnerable attack and creates physical space")
+	check(not p.use_tool("wind"),"Wind cannot be spammed during its cooldown")
+	setup(true,160)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.locked_target = enemy
+	check(p.use_tool("bomb") and p.bombs==2,"A thrown Moonfire consumes one of three round-limited charges")
+	await frames(35)
+	check(enemy.health==enemy.maximum_health,"The thrown bomb has a visible fuse before damage")
+	await frames(45)
+	check(enemy.guard_breaks==1,"The delayed explosion can break a shield's guard")
+	setup(false,160)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.set_guard(true)
+	lab.spawn_projectile(enemy,enemy.position,Vector2.LEFT,true)
+	await frames(35)
+	check(p.health==6 and p.blocks==1,"Enemy projectiles use the same directional shield defence")
+	setup(false,160)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	lab.spawn_projectile(enemy,enemy.position,Vector2.LEFT,true)
+	await frames(10)
+	p.try_parry()
+	await frames(65)
+	check(p.parries==1 and enemy.health==enemy.maximum_health-2,"A timed projectile parry reflects the dart back into the attacker")
+	# Multi-enemy lock switching, attack coordination, pause, and resets.
+	lab.reset_encounter("skirmish")
+	lab.passive = true
+	lab.player.read_input = false
+	await frames(3)
+	p = lab.player
+	check(lab.dogs.size()==3,"Skirmish places a swordsman, shieldbearer and archer together")
+	p.toggle_lock()
+	var first: Node2D = p.locked_target
+	p.cycle_lock()
+	check(is_instance_valid(p.locked_target) and p.locked_target!=first,"Target cycling selects another living enemy")
+	lab.dogs[0].begin_pattern()
+	check(not lab.can_begin_attack(lab.dogs[1]) and lab.can_begin_attack(lab.dogs[2]),"Attack coordination allows a ranged threat while preventing simultaneous melee windups")
+	p.projectile_cooldown = 1
+	lab.set_paused(true)
+	await frames(10)
+	check(is_equal_approx(p.projectile_cooldown,1),"Pausing also freezes field-tool cooldowns")
+	lab.set_paused(false)
+	lab.reset_encounter("skirmish")
+	await frames(3)
+	check(lab.dogs.size()==3 and lab.player.bombs==3 and lab.player.health==6 and not is_instance_valid(lab.player.locked_target),"Round reset restores tools, hearts and enemies and clears stale targeting")
+	lab.player.read_input = true
+	key(KEY_TAB,true)
+	key(KEY_TAB,false)
+	await frames(2)
+	check(is_instance_valid(lab.player.locked_target),"The real Tab binding acquires lock without UI focus swallowing it")
+	var old: Node2D = lab.player.locked_target
+	key(KEY_E,true)
+	key(KEY_E,false)
+	await frames(2)
+	check(lab.player.locked_target!=old,"The real E binding changes the locked target")
+	key(KEY_G,true)
+	key(KEY_G,false)
+	await frames(2)
+	check(lab.player.parry_left>0,"The separate G binding begins the deliberate shield swipe")
+
+	await frames(35)
+	key(KEY_Z,true)
+	key(KEY_Z,false)
+	await frames(3)
+	check(lab.player.projectile_cooldown>0,"Z launches the ranged tool through the real input handler")
+	await frames(25)
+	key(KEY_X,true)
+	key(KEY_X,false)
+	await frames(3)
+	check(lab.player.wind_cooldown>0,"X casts wind through the real input handler")
+	await frames(25)
+	key(KEY_C,true)
+	key(KEY_C,false)
+	await frames(3)
+	check(lab.player.bombs==2,"C throws a bomb through the real input handler")
+	key(KEY_3,true)
+	key(KEY_3,false)
+	await frames(3)
+	check(lab.encounter=="spearman" and lab.dogs[0].role=="spearman","The 3 hotkey opens the spear duel")
+	key(KEY_4,true)
+	key(KEY_4,false)
+	await frames(3)
+	check(lab.encounter=="skirmish" and lab.dogs.size()==3,"The 4 hotkey opens the full skirmish")
+	lab.player.read_input = false
+	lab.player.grace = 100
+	lab.passive = false
+	var obeyed_budget := true
+	var live_attacks := 0
+	for i in 220:
+		await physics_frame
+		var melee_count := 0
+		var all_count := 0
+		for target in lab.dogs:
+			if target.windup>0 or target.swing>0:
+				all_count += 1
+				if target.role!="archer": melee_count += 1
+		if melee_count>1 or all_count>2: obeyed_budget = false
+	for target in lab.dogs: live_attacks += target.attacks_started
+	check(obeyed_budget and live_attacks>=2,"The live three-enemy encounter obeys its attack budget over multiple patterns")
+	setup(false,160)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.facing = Vector2.LEFT
+	p.set_guard(true)
+	lab.spawn_projectile(enemy,enemy.position,Vector2.LEFT,true)
+	await frames(35)
+	check(p.health==5 and p.blocks==0,"A shield facing away cannot block an incoming dart")
+	setup(false,160)
+	await frames(2)
+	p = lab.player
+	var shot: Node2D = lab.spawn_projectile(p,p.position,Vector2.RIGHT,false)
+	var at: Vector2 = shot.position
+	lab.set_paused(true)
+	await frames(12)
+	check(shot.position==at,"Pause freezes travelling projectiles as well as actors")
+	lab.set_paused(false)
+	var bomb: Node2D = lab.throw_bomb(p)
+	lab.set_paused(true)
+	await frames(12)
+	check(bomb.elapsed==0 and not bomb.detonated,"Pause freezes a thrown bomb and its fuse")
+	lab.set_paused(false)
+	p.position = Vector2(2130,1350)
+	p.facing = Vector2.RIGHT
+	var edge_bomb: Node2D = lab.throw_bomb(p)
+	check(lab.is_walkable(edge_bomb.goal),"Bomb landing positions remain inside the arena boundary")
+	setup(false,160)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.position = Vector2(2140,1100)
+	p.facing = Vector2.RIGHT
+	enemy.position = Vector2(2250,1100)
+	await frames(2)
+	lab.spawn_projectile(p,p.position,Vector2.RIGHT,false)
+	await frames(30)
+	check(enemy.health==enemy.maximum_health,"A close-wall cast cannot spawn a projectile on the other side of the boundary")

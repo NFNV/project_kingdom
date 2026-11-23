@@ -1,0 +1,68 @@
+SWORDPLAY STUDY II — READ THE OPENING
+
+Open arena.tscn with Open Scene (or double-click it) in Godot's FileSystem.
+Once arena is the active scene tab, click Run Current Scene in the upper-right
+or press F6 / Fn+F6 on a Mac. Selecting the file alone does not open it.
+You can also double-click Play Swordplay Study.command in Finder.
+F5 still launches the regular game.
+
+Start with 1: Swordsman. Watch its two swings, sidestep the locked attack,
+and punish the recovery. The OPEN marker identifies that recovery window.
+
+MOVEMENT AND TARGETING
+WASD / arrows: move. Tab / middle mouse: toggle target lock.
+E / mouse wheel: switch between living visible targets; Shift+E switches back.
+With lock enabled, movement strafes and ordinary attacks face the target.
+During a committed swing your facing is fixed. A defeated / distant target
+releases lock. With lock off, moving faces your direction and clicks aim.
+
+SWORD AND DEFENCE
+Space / left click: light cut. Press during contact to queue one return cut,
+then again for a finisher. Ordinary cuts and the parry counter cost no stamina,
+but attacking delays stamina recovery. The finisher has longer recovery.
+Hold Q / right click, then release: charged heavy. Heavy attacks cost stamina
+and can break a shield. Early release produces an ordinary cut.
+F held: directional block. A frontal hit drains stamina. Lower guard to recover.
+G pressed: deliberate shield swipe. It has a .10-second startup, a brief
+parry window, and recovery. Holding F alone does not parry.
+A successful parry exposes the attacker: press light for a strong counter.
+Parrying an archer's dart reflects it back toward the archer.
+V / Ctrl: dodge. Dodge recovery cannot cancel an early committed sword swing.
+Dodge remains available when exhausted, with a shorter protection window.
+
+STAMINA
+Rolls and blocks spend stamina. At empty stamina the HUD turns amber and the
+hero shows an exhausted posture. Ordinary sword cuts remain available.
+Hits while exhausted remove one extra half-heart. Recover to 25% stamina to
+clear exhaustion. Holding the shield prevents regeneration.
+Three hearts still use half-heart health units.
+
+FIELD TOOLS
+Z: Moon dart, a swept ranged projectile; 2.5-second cooldown. Shields block it.
+X: Wind burst, a short frontal interrupt and push; 6-second cooldown. Shielded
+enemies can block the burst, losing guard. Use it to make space.
+C: Moonfire, a thrown bomb with a visible landing marker and 1.1-second fuse.
+Three throws per round. Its blast can break guard; it cannot pass through walls.
+The tools have short cast recovery and are available from the start for testing.
+
+ENCOUNTERS
+1: swordsman — two swings, a fixed direction near contact, then an opening.
+2: shieldbearer — frontal guard, a close shield bash, then an unguarded opening.
+3: spearman — a long narrow thrust; circle and punish its recovery.
+4: skirmish — swordsman, shieldbearer and archer together. Only one melee enemy
+starts an attack at a time; an archer can overlap with a clearly telegraphed shot.
+T: passive practice on/off. R: restart the selected encounter with full tools,
+health and enemies. Esc: pause/resume, including tools, projectiles and effects.
+
+IMPLEMENTATION AND LIMITS
+This is an isolated experiment. It creates temporary actors and state and never
+loads or writes journey saves. The main game's controls and combat are unchanged.
+The character, enemy and chapel drawings come from the existing project. New
+motion, anticipation, recoil, shield-swipe, exhausted posture, targeting and spell
+effects use those drawings plus Godot's native drawing and physics tools. There
+are no new downloaded assets or newly painted frame sets in this iteration.
+This is TUNIC-inspired tuning, not its source code or exact timings.
+
+moves/*.tres holds the editable move timing, damage, reach and stamina rules.
+Test with Godot --headless --fixed-fps 60 --path PROJECT --script
+res://experiments/combat_lab_v01/test_lab.gd

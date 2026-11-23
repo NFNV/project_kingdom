@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/combat_lab_v01/move.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Crescent finisher"
+duration = 0.84
+contact = 0.29
+contact_end = 0.4
+chain_after = 0.84
+dodge_after = 0.60
+stamina_cost = 0.0
+damage = 3
+guard_damage = 32.0
+poise_damage = 38.0
+reach = 133.0
+cosine = -0.1
+advance = 100.0
+art = "overhead"
+ink = Color(1, 0.87, 0.58, 1)
+next_combo = 0

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/combat_lab_v01/move.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Return cut"
+duration = 0.5
+contact = 0.17
+contact_end = 0.27
+chain_after = 0.36
+dodge_after = 0.29
+stamina_cost = 0.0
+damage = 2
+guard_damage = 23.0
+poise_damage = 20.0
+reach = 118.0
+cosine = 0.05
+advance = 75.0
+art = "backhand"
+ink = Color(0.83, 0.91, 1, 1)
+next_combo = 2

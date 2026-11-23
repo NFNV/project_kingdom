@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/combat_lab_v01/move.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Charged cleave"
+duration = 0.8
+contact = 0.28
+contact_end = 0.4
+chain_after = 0.8
+dodge_after = 0.5
+stamina_cost = 27.0
+damage = 5
+guard_damage = 68.0
+poise_damage = 80.0
+reach = 140.0
+cosine = 0.32
+advance = 130.0
+art = "overhead"
+ink = Color(1, 0.76, 0.4, 1)
+next_combo = 0
