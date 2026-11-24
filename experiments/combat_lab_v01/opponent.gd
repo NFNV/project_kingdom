@@ -1,5 +1,10 @@
 extends "res://experiments/anime_hub_demo_v07/tools/dungeon_guard.gd"
 const RaiderArt := preload("res://experiments/anime_hub_demo_v07/tools/bandit_sprite.gd")
+const StaggerReadout := preload("res://experiments/combat_lab_v01/stagger_readout.gd")
+const POISE_RECOVERY_DELAY := 1.4
+const POISE_RECOVERY_RATE := 30.0
+const POISE_BREAK_DURATION := 1.15
+@export_range(1,300,1) var poise_max := 70.0
 @export var shielded := false
 @export_enum("swordsman","shieldbearer","spearman","archer") var role := "swordsman"
 var guard_meter := 60.0
@@ -9,6 +14,8 @@ var guard_delay := 0.0
 var block_flash := 0.0
 var poise_meter := 0.0
 var poise_delay := 0.0
+var poise_break_left := 0.0
+var poise_breaks := 0
 var guarded_hits := 0
 var guard_breaks := 0
 var countered := 0
@@ -73,8 +80,7 @@ func _physics_process(delta: float) -> void:
 	defence_flash = maxf(0,defence_flash-delta)
 	poise_reset = maxf(0,poise_reset-delta)
 	if poise_reset<=0: poise_hits = 0
-	poise_delay = maxf(0,poise_delay-delta)
-	if poise_delay<=0: poise_meter = maxf(0,poise_meter-30*delta)
+	_tick_poise(delta)
 	if guard_delay<=0 and guard_broken<=0: guard_meter = minf(guard_max,guard_meter+12*delta)
 	knockback = knockback.move_toward(Vector2.ZERO,1000*delta)
 	intent = Vector2.ZERO
@@ -175,6 +181,49 @@ func resolve_hits() -> void:
 func shield_is_up() -> bool:
 	return shielded and active and guard_broken<=0 and stagger<=0 and windup<=0 and swing<=0 and vulnerable<=0 and opening_left<=0
 
+func _tick_poise(delta: float) -> void:
+	if poise_break_left>0:
+		poise_break_left = maxf(0,poise_break_left-delta)
+		if poise_break_left<=0:
+			poise_meter = 0
+			poise_delay = 0
+		else:
+			stagger = maxf(stagger,poise_break_left)
+		return
+	# Only the part of this tick after the delay expires may recover pressure.
+	var recovery_time := maxf(0,delta-poise_delay)
+	poise_delay = maxf(0,poise_delay-delta)
+	poise_meter = maxf(0,poise_meter-POISE_RECOVERY_RATE*recovery_time)
+
+func _begin_poise_break(duration: float) -> bool:
+	if not active or poise_break_left>0: return false
+	poise_breaks += 1
+	poise_break_left = duration
+	poise_meter = poise_max
+	poise_delay = POISE_RECOVERY_DELAY
+	stagger = maxf(stagger,duration)
+	vulnerable = maxf(vulnerable,duration)
+	cooldown = maxf(cooldown,duration+.15)
+	windup = 0
+	swing = 0
+	chain_index = 2
+	intent = Vector2.ZERO
+	state = "hurt"
+	_update_animation(0,0)
+	queue_redraw()
+	return true
+
+func add_poise_pressure(amount: float) -> bool:
+	if not active or hub.paused or hub.transitioning or amount<=0 or poise_break_left>0: return false
+	poise_meter = minf(poise_max,poise_meter+amount)
+	poise_delay = POISE_RECOVERY_DELAY
+	if poise_meter<poise_max: return false
+	var broken := _begin_poise_break(POISE_BREAK_DURATION)
+	if broken:
+		hub.impact(position,"",Color("f2ebd7"),.075,position+Vector2(0,-sprite.display_height-7.5))
+		hub.announce("Staggered — punish the opening",Color("f2ebd7"))
+	return broken
+
 func receive_strike(source: Node2D, move: Resource) -> bool:
 	if not active or hub.paused or hub.transitioning: return false
 	var incoming := ground_vector(source.position-position).normalized()
@@ -198,7 +247,11 @@ func receive_strike(source: Node2D, move: Resource) -> bool:
 		guard_meter = guard_max
 		grace = 0
 		super.receive_hit(source.facing,1,100.0,source)
-		stagger = 2.0
+		if active: _begin_poise_break(2.0)
+		else:
+			poise_meter = 0
+			poise_delay = 0
+			poise_break_left = 0
 		hub.impact(position,"GUARD BROKEN",Color("ffd58a"),.09)
 		hub.announce("Guard broken — move in",Color("ffd58a"))
 		return true
@@ -207,21 +260,24 @@ func receive_strike(source: Node2D, move: Resource) -> bool:
 	var accepted := super.receive_hit(source.facing,damage,130.0,source)
 	if accepted:
 		if stagger>0: chain_index = 2
-		poise_meter += move.poise_damage
-		poise_delay = 1.4
-		if poise_meter>=70 and active:
-			stagger = 1.15
-			vulnerable = 1.15
+		if not active:
 			poise_meter = 0
-			hub.impact(position,"STAGGER",Color("f7cd8b"),.075)
-		else: hub.hit_stop = maxf(hub.hit_stop,.045)
+			poise_delay = 0
+			poise_break_left = 0
+		elif poise_break_left>0:
+			# Normal hit recoil must not shorten or renew a full stagger opening.
+			stagger = poise_break_left
+		elif add_poise_pressure(move.poise_damage): return true
+		hub.hit_stop = maxf(hub.hit_stop,.045)
 	return accepted
 
 func receive_parry() -> void:
+	if not active or hub.paused or hub.transitioning or poise_break_left>0: return
 	chain_index = 2
 	super.receive_parry()
 	vulnerable = 1.6
 	guard_broken = 1.6
+	_begin_poise_break(stagger)
 
 func _draw() -> void:
 	super._draw()
@@ -230,8 +286,9 @@ func _draw() -> void:
 		draw_string_outline(ThemeDB.fallback_font,Vector2(-50,-sprite.display_height-37),"OPEN",HORIZONTAL_ALIGNMENT_CENTER,100,11,3,Color("25382f"))
 		draw_string(ThemeDB.fallback_font,Vector2(-50,-sprite.display_height-37),"OPEN",HORIZONTAL_ALIGNMENT_CENTER,100,11,Color("dfc991"))
 	if not active: return
+	StaggerReadout.draw_on(self,Rect2(-29,-sprite.display_height-9,58,3),poise_meter,poise_max,poise_break_left>0)
 	if shielded:
-		var at := Vector2(-29,-sprite.display_height-7)
+		var at := Vector2(-29,-sprite.display_height-3)
 		draw_rect(Rect2(at,Vector2(58,4)),Color("393b39"))
 		draw_rect(Rect2(at,Vector2(58*(guard_meter/guard_max if guard_broken<=0 else 0),4)),Color("ddb978"))
 	if block_flash>0:

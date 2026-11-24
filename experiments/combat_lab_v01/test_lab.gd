@@ -51,6 +51,10 @@ func run() -> void:
 		await equipment_carry_checks()
 		await finish("EQUIPMENT")
 		return
+	if "--check-stagger" in OS.get_cmdline_user_args():
+		await stagger_checks()
+		await finish("STAGGER")
+		return
 	setup(false)
 	await frames(2)
 	check(lab.state.health==6 and lab.state.maximum_health==6,"The study uses three hearts and half-heart health units")
@@ -200,6 +204,7 @@ func run() -> void:
 	key(KEY_ESCAPE,false)
 	check(not lab.paused,"Escape resumes through the real input handler")
 	await extended_checks()
+	await stagger_checks()
 	await controller_checks()
 	await feel_checks()
 	await skill_art_checks()
@@ -220,6 +225,143 @@ func finish(label: String) -> void:
 	await process_frame
 	print(label," CHECKS ",checks," FAILURES ",failures)
 	quit(0 if failures.is_empty() else 1)
+
+func stagger_checks() -> void:
+	var Readout := preload("res://experiments/combat_lab_v01/stagger_readout.gd")
+	check(Readout.fraction(35,70)==.5 and Readout.fraction(-1,70)==0 and Readout.fraction(90,70)==1,"Stagger readouts clamp partial, empty and full buildup")
+	for role in ["swordsman","shieldbearer","spearman","archer"]:
+		lab.reset_encounter(role)
+		lab.passive = true
+		lab.player.read_input = false
+		await frames(2)
+		check(lab.dogs[0].poise_meter==0 and lab.dogs[0].poise_break_left==0 and lab.dogs[0].poise_max==70,"The "+role+" starts with a fresh stagger track")
+	setup(false,75)
+	await frames(2)
+	var p: Node2D = lab.player
+	var enemy: Node2D = lab.dogs[0]
+	p.try_attack()
+	for i in 100:
+		await physics_frame
+		if enemy.poise_breaks>0: break
+		if p.swing>0 and p.move!=null and p.move.next_combo>0 and not p.queued and p.attack_duration-p.swing>p.move.contact+.03: p.try_attack()
+	check(p.moves_started.size()==3 and enemy.health==enemy.maximum_health-7,"The real three-hit combo preserves its 2/2/3 damage")
+	check(enemy.poise_breaks==1 and enemy.poise_meter==enemy.poise_max and enemy.poise_break_left>1,"The real 14/20/38-pressure combo fills the meter and staggers once")
+	check(enemy.windup==0 and enemy.swing==0 and enemy.vulnerable>0 and enemy.state=="hurt","Full stagger cancels attacks and exposes an existing hurt-pose opening")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	check(enemy.receive_strike(p,p.MOVES[0]) and enemy.poise_meter==14,"An accepted light hit builds a small amount of pressure")
+	check(not enemy.receive_strike(p,p.MOVES[0]) and enemy.poise_meter==14,"A rejected duplicate hit cannot add stagger pressure")
+	await frames(60)
+	check(enemy.poise_meter==14,"Stagger buildup persists during its recovery delay")
+	enemy.grace = 0
+	enemy.receive_strike(p,p.MOVES[0])
+	check(enemy.poise_meter==28 and enemy.poise_delay>1,"Another hit adds pressure and refreshes the recovery delay")
+	await frames(60)
+	check(enemy.poise_meter==28,"Sustained pressure prevents early recovery")
+	await frames(45)
+	check(enemy.poise_meter>0 and enemy.poise_meter<28,"Backing away lets the partially filled track drain")
+	await frames(90)
+	check(enemy.poise_meter==0,"An untouched enemy eventually recovers all stagger buildup")
+	# Recovery integrates the fraction of a tick after the delay expires.
+	for rate in [30,60,120]:
+		enemy.poise_meter = 60
+		enemy.poise_delay = enemy.POISE_RECOVERY_DELAY
+		for i in rate*3: enemy._tick_poise(1.0/rate)
+		check(absf(enemy.poise_meter-12)<.001,"Stagger recovery is consistent at "+str(rate)+" physics ticks per second")
+	setup(true,400)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	enemy.receive_strike(p,p.MOVES[0])
+	check(enemy.guarded_hits==1 and enemy.poise_meter==0 and enemy.guard_meter<enemy.guard_max,"A blocked hit drains gold guard without filling the ivory stagger track")
+	enemy.facing = Vector2.RIGHT
+	enemy.receive_strike(p,p.MOVES[0])
+	check(enemy.poise_meter==14,"A hit around the shield builds stagger normally")
+	enemy.grace = 0
+	enemy.poise_meter = 60
+	enemy.poise_hits = 0
+	enemy.stagger = 0
+	enemy.windup = .5
+	check(enemy.receive_strike(p,p.MOVES[0]) and enemy.windup==0 and enemy.poise_breaks==1,"Filling stagger interrupts even a committed armored windup")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	enemy.receive_strike(p,p.HEAVY)
+	check(enemy.poise_breaks==1 and enemy.poise_meter==enemy.poise_max,"A charged heavy can fill an unarmored enemy's stagger track")
+	await frames(24)
+	lab.hit_stop = 0
+	enemy.grace = 0
+	var opening: float = enemy.poise_break_left
+	var health: int = enemy.health
+	enemy.receive_strike(p,p.MOVES[0])
+	check(enemy.health==health-2 and is_equal_approx(enemy.stagger,opening),"A follow-up deals damage without shortening or extending the stagger opening")
+	check(enemy.poise_breaks==1 and enemy.poise_meter==enemy.poise_max,"Follow-up hits cannot restart stagger while its track is held full")
+	lab.hit_stop = 0
+	lab.set_paused(true)
+	await frames(20)
+	check(is_equal_approx(enemy.poise_break_left,opening) and enemy.poise_meter==enemy.poise_max,"Pause freezes the full meter and stagger opening")
+	lab.set_paused(false)
+	lab.hit_stop = .3
+	await frames(8)
+	check(is_equal_approx(enemy.poise_break_left,opening),"Hit pause freezes stagger recovery with the actors")
+	await frames(95)
+	check(enemy.poise_break_left==0 and enemy.poise_meter==0,"The stagger window ends with a fresh empty track")
+	enemy.grace = 0
+	enemy.receive_strike(p,p.MOVES[0])
+	check(enemy.poise_meter==14 and enemy.poise_breaks==1,"New pressure can build after the opening ends")
+	enemy.grace = 0
+	enemy.receive_strike(p,p.HEAVY)
+	await frames(70)
+	opening = enemy.poise_break_left
+	enemy.grace = 0
+	enemy.receive_strike(p,p.MOVES[0])
+	check(opening>0 and opening<.27 and is_equal_approx(enemy.stagger,opening),"Even a late follow-up cannot prolong the stagger opening with normal hit recoil")
+	setup(true,400)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	enemy.receive_strike(p,p.HEAVY)
+	check(enemy.guard_breaks==1 and enemy.health==enemy.maximum_health-1 and enemy.poise_meter==enemy.poise_max,"A shield break keeps its existing damage and shows a full stagger track")
+	check(enemy.poise_break_left==2 and enemy.stagger==2,"A shield break retains its existing two-second opening")
+	setup(false,85)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	p.try_parry()
+	await frames(8)
+	p.receive_hit(Vector2.LEFT,1,0,enemy)
+	check(p.parries==1 and enemy.poise_meter==enemy.poise_max and enemy.poise_break_left==1.25,"A real parry shows full stagger without changing its existing stun duration")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	lab.tool_hit(p,enemy,"projectile")
+	check(enemy.poise_meter==12,"Moon Dart adds a small amount of stagger pressure")
+	enemy.grace = 0
+	lab.tool_hit(p,enemy,"wind")
+	check(enemy.poise_breaks==1 and enemy.poise_meter==enemy.poise_max,"Wind retains its strong stagger role")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	enemy = lab.dogs[0]
+	enemy.health = 1
+	enemy.poise_meter = 69
+	enemy.receive_strike(p,p.MOVES[0])
+	check(not enemy.active and enemy.poise_meter==0 and enemy.poise_break_left==0 and enemy.poise_breaks==0,"A lethal hit clears the track without staggering a defeated enemy")
+	lab.reset_encounter("skirmish")
+	lab.passive = true
+	lab.player.read_input = false
+	await frames(2)
+	lab.tool_hit(lab.player,lab.dogs[0],"projectile")
+	check(lab.dogs[0].poise_meter==12 and lab.dogs[1].poise_meter==0 and lab.dogs[2].poise_meter==0,"Each enemy owns an independent stagger track")
+	lab.reset_round(false)
+	lab.passive = true
+	lab.player.read_input = false
+	await frames(2)
+	check(lab.dogs[0].poise_meter==0 and lab.dogs[0].poise_breaks==0,"Restarting the arena clears all stagger state")
 
 func equipment_carry_checks() -> void:
 	var saved: Dictionary = lab.state.appearance.duplicate()

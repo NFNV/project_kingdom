@@ -1,5 +1,39 @@
 Swordplay Study III — validation, 2026-11-23
 
+Visible enemy stagger — 2026-11-24
+
+The arena's hidden poise buildup now has an ivory track directly below enemy
+health and a matching track in the focused enemy panel. A full track turns
+gold during the stagger opening. Shield guard remains a separate gold track.
+The original character and enemy animation resources are unchanged.
+
+The existing move values are retained: light combo pressure 14 / 20 / 38,
+heavy 80, counter 90, Dart 12, Wind 80, Moonfire 90, threshold 70. Partial
+buildup drains at 30 per second after a 1.4-second delay without accepted
+hits. A full track interrupts the pattern and opens a 1.15-second stagger,
+then clears. Follow-up hits deal their usual damage but neither shorten nor
+renew that opening. Parries and shield breaks show full stagger for their
+existing 1.25-second and 2-second stun durations. Frontal blocked hits drain
+guard without adding poise. Death and encounter reset clear the track.
+
+685 full checks and 37 focused stagger checks passed headless. New coverage
+includes real combo damage / buildup, refresh and recovery, 30 / 60 / 120 Hz
+recovery equivalence, blocked and flank hits, interrupting an armored windup,
+heavy / tool / parry / guard-break interactions, follow-up hits including the
+last part of the window, pause and hit pause, death, independent enemies and
+reset. The all-role test also exposed a missing archer lesson in the HUD;
+that case now has a valid lesson. No script errors remain in the final runs.
+
+capture_stagger.gd records native 2560 x 1440 evidence from actual attacks,
+not forced gauge values: empty 0/70, first cut 14/70, combo stagger 70/70 with
+15 HP left, recovering 21.5/70, and a shield block with 42/60 guard and 0/70
+stagger. The duplicate floating stagger label was removed to keep Lv clear.
+Existing macOS certificate and engine shutdown resource warnings persist.
+
+Repeat the focused checks:
+Godot --headless --fixed-fps 60 --path PROJECT --script
+res://experiments/combat_lab_v01/test_lab.gd -- --check-stagger
+
 Restored original character animation — 2026-11-24
 
 The replacement whole-character sheets reduced movement to a few poses,

@@ -54,6 +54,19 @@ the character steps backward while facing the threat. Lock-on keeps the
 character facing the enemy during a side or backward evade. Both Current and
 Tuned use this quickstep. Its six poses stay upright and recover on the ground.
 
+ENEMY STAGGER
+A thin ivory bar beneath enemy health shows stagger buildup. Light hits build
+a little; finishers, charged attacks and Wind build much more. Keep pressure
+on to fill it. After a pause in attacks, partial buildup drains away.
+When full, the bar turns gold and the enemy is briefly staggered: its attack
+stops and you have an opening. Follow-up hits deal damage but do not restart
+that opening. The bar clears when the enemy recovers. Parries and shield
+breaks also show full stagger for their existing opening durations.
+The shieldbearer's separate gold GUARD bar measures its shield protection.
+A frontal blocked hit drains guard; a hit around the shield builds stagger.
+The focused enemy panel also shows stagger. Restart the duel to reset it.
+This system is currently in the testing arena.
+
 STAMINA
 Quicksteps and blocks spend stamina. At empty stamina the HUD turns amber and the
 hero shows an exhausted posture. Ordinary sword cuts remain available.

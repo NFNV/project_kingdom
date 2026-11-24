@@ -3,6 +3,7 @@ const UI := preload("res://experiments/anime_hub_demo_v07/tools/rpg_ui.gd")
 const Hearts := preload("res://experiments/anime_hub_demo_v07/tools/heart_meter.gd")
 const SkillSlot := preload("res://experiments/combat_lab_v01/skill_slot.gd")
 const SkillArt := preload("res://experiments/combat_lab_v01/skill_art.gd")
+const StaggerReadout := preload("res://experiments/combat_lab_v01/stagger_readout.gd")
 var lab: Node2D
 var enemy_label: Label
 var event_label: Label
@@ -91,7 +92,8 @@ func _process(_delta: float) -> void:
 	lock_label.text = "LOCKED  ·  "+target.enemy_name+"     E / wheel to switch" if is_instance_valid(player.locked_target) else "Tab / middle click to lock onto a target"
 	defence_label.text = "EXHAUSTED  ·  extra damage" if player.exhausted else "G parry  ·  F hold shield"
 	defence_label.modulate = Color("efae8a") if player.exhausted else Color.WHITE
-	lesson.text = {"swordsman":"Two swings, then an opening.\nSidestep the committed strike.\nOne hit is often enough.\nLower guard to recover.","shieldbearer":"Bait the shield bash.\nStrike during its recovery.\nFlank or charge to break guard.\nG parry needs a short windup.","spearman":"Watch the narrow thrust lane.\nCircle as the attack commits.\nPunish the long recovery.\nWind can interrupt the thrust.","skirmish":"Swordsman, shield, and archer.\nUse E to change targets.\nKeep room to dodge sideways.\nWind creates breathing space."}[lab.encounter]
+	lesson.text = {"swordsman":"Two swings, then an opening.\nSidestep the committed strike.\nOne hit is often enough.\nLower guard to recover.","shieldbearer":"Bait the shield bash.\nStrike during its recovery.\nFlank or charge to break guard.\nG parry needs a short windup.","spearman":"Watch the narrow thrust lane.\nCircle as the attack commits.\nPunish the long recovery.\nWind can interrupt the thrust.","archer":"Watch the bolt's warning.\nUse cover or circle closer.\nG parry reflects the shot.\nWind can stop the windup.","skirmish":"Swordsman, shield, and archer.\nUse E to change targets.\nKeep room to dodge sideways.\nWind creates breathing space."}[lab.encounter]
+	lesson.text += "\nWhite bar: stagger buildup.\nFull bar: punish the opening."
 	var usable: bool = not player.busy() and player.swing<=0 and not player.charging and not player.guarding
 	skill_slots.projectile.set_state(player.projectile_cooldown,-1,usable,lab.controller.using_pad)
 	skill_slots.wind.set_state(player.wind_cooldown,-1,usable,lab.controller.using_pad)
@@ -126,9 +128,11 @@ func _draw() -> void:
 	var enemy := focus_target()
 	if is_instance_valid(enemy):
 		gauge(Rect2(1504,103,360,12),float(enemy.health)/enemy.maximum_health,Color("bf7770"))
+		draw_string(ThemeDB.fallback_font,Vector2(1504,131),"STAGGERED" if enemy.poise_break_left>0 else "STAGGER",HORIZONTAL_ALIGNMENT_LEFT,-1,10,StaggerReadout.GOLD if enemy.poise_break_left>0 else StaggerReadout.IVORY)
+		StaggerReadout.draw_on(self,Rect2(1504,137,360,5),enemy.poise_meter,enemy.poise_max,enemy.poise_break_left>0)
 		if enemy.shielded:
-			gauge(Rect2(1504,139,360,7),enemy.guard_meter/enemy.guard_max if enemy.guard_broken<=0 else 0,Color("dbb978"))
-			draw_string(ThemeDB.fallback_font,Vector2(1504,133),"GUARD" if enemy.guard_broken<=0 else "GUARD BROKEN",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("edd8a6"))
+			gauge(Rect2(1504,161,360,5),enemy.guard_meter/enemy.guard_max if enemy.guard_broken<=0 else 0,Color("dbb978"))
+			draw_string(ThemeDB.fallback_font,Vector2(1504,156),"GUARD" if enemy.guard_broken<=0 else "GUARD BROKEN",HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("edd8a6"))
 	for i in 3:
 		var center := Vector2(924+i*36,892)
 		var active: bool = player.move!=null and player.move==player.MOVES[i] and player.swing>0
