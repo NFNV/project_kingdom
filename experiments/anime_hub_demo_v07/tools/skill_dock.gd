@@ -1,6 +1,7 @@
 extends Panel
 ## Compact equipment-cross layout; only implemented skills are interactive.
-const ICON := "res://experiments/anime_hub_demo_v07/assets/hud/wind_slash_v1.png"
+const ICON := "res://experiments/combat_lab_v01/assets/skills/wind_burst.png"
+var tools := {}
 var hub: Node2D
 var button: Button
 var status: Label
@@ -19,7 +20,7 @@ func _ready() -> void:
 	button.size = Vector2(84,84)
 	button.text = ""
 	button.focus_mode = Control.FOCUS_NONE
-	button.tooltip_text = "Wind Slash · Q or click\nA piercing wind blade. Can be queued during a sword attack."
+	button.tooltip_text = "Wind burst · Q / X or click\nA frontal gust that builds stagger and creates space."
 	for state in ["normal","hover","pressed","disabled"]:
 		var frame := StyleBoxFlat.new()
 		frame.bg_color = Color("2b322e")
@@ -54,22 +55,32 @@ func _ready() -> void:
 	badge.add_theme_stylebox_override("panel",badge_style)
 	add_child(badge)
 	make_label("Q",Vector2(0,2),Vector2(26,24),15,badge)
-	for at in [Vector2(11,78),Vector2(153,78),Vector2(82,137)]:
-		var empty := Panel.new()
-		empty.position = at
+	for spec in [{"kind":"projectile","key":"Z","title":"Moon dart","art":"moon_dart.png","at":Vector2(11,78)},{"kind":"bomb","key":"C","title":"Moonfire","art":"moonfire.png","at":Vector2(153,78)}]:
+		var empty := Button.new()
+		empty.focus_mode = Control.FOCUS_NONE
+		empty.position = spec.at
 		empty.size = Vector2(52,52)
 		empty.mouse_filter = Control.MOUSE_FILTER_STOP
-		empty.tooltip_text = "No skill equipped"
+		empty.tooltip_text = spec.title+" · "+spec.key+" or click"
 		var frame := StyleBoxFlat.new()
 		frame.bg_color = Color(.075,.105,.09,.70)
 		frame.border_color = Color(.64,.56,.39,.45)
 		frame.set_border_width_all(1)
 		frame.set_corner_radius_all(4)
-		empty.add_theme_stylebox_override("panel",frame)
+		for state in ["normal","hover","pressed","disabled"]: empty.add_theme_stylebox_override(state,frame)
 		add_child(empty)
-		var mark := make_label("·",Vector2(0,9),Vector2(52,30),23,empty)
-		mark.modulate.a = .35
-	make_label("Wind Slash",Vector2(0,191),Vector2(216,24),18,self)
+		var art := TextureRect.new()
+		art.texture = load("res://experiments/combat_lab_v01/assets/skills/"+spec.art)
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.position = Vector2(3,3)
+		art.size = Vector2(46,46)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		empty.add_child(art)
+		var mark := make_label(spec.key,Vector2(0,54),Vector2(52,24),15,empty)
+		empty.pressed.connect(func(): hub.player.use_tool(spec.kind))
+		tools[spec.kind] = {"button":empty,"label":mark,"key":spec.key}
+	make_label("Wind burst",Vector2(0,191),Vector2(216,24),18,self)
 	status = make_label("Ready",Vector2(0,215),Vector2(216,19),12,self)
 	status.add_theme_color_override("font_color",Color("c3c9b4"))
 	recharge = ProgressBar.new()
@@ -106,10 +117,18 @@ func make_label(words: String, at: Vector2, dimensions: Vector2, font_size: int,
 func _process(_delta: float) -> void:
 	if not is_instance_valid(hub.player): return
 	var remaining: float = hub.player.skill_cooldown
+	button.disabled = not hub.player.can_fight() or remaining>0
+	recharge.max_value = float(hub.state.stats().recharge)
+	status.text = "Recharging %.1f s" % remaining if remaining>0 else ("Ready" if hub.player.can_fight() else "Combat areas")
 	countdown.visible = remaining>.05
 	countdown.text = "%.1f" % remaining
 	icon.modulate = Color("69857d") if remaining>0 or button.disabled else Color.WHITE
 	recharge.value = recharge.max_value-remaining
+	for kind in tools:
+		var slot: Dictionary = tools[kind]
+		var left: float = hub.player.projectile_cooldown if kind=="projectile" else hub.player.throw_cooldown
+		slot.button.disabled = not hub.player.can_fight() or left>0 or (kind=="bomb" and hub.player.bombs<=0)
+		slot.label.text = "%.1f" % left if left>0 else ("C · %d" % hub.player.bombs if kind=="bomb" else "Z")
 	queue_redraw()
 
 func _draw() -> void:

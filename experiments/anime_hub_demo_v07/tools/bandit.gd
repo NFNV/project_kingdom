@@ -20,6 +20,8 @@ var peak_navigation_ms := 0.0
 var poise_hits := 0
 var poise_reset := 0.0
 var combo_step := 0
+var guarded_hits := 0
+var journey_stagger: RefCounted
 
 func _ready() -> void:
 	if level==1: level = 8 if captain else (6 if variant=="mauler" else 4)
@@ -31,6 +33,10 @@ func _ready() -> void:
 	sprite.configure(variant,(118.0 if variant=="mauler" else 108.0)*ANIMAL_SCALE)
 	attack_kind = "sweep" if variant=="mauler" else "slash"
 	patrol_wait = .5
+	if hub.has_method("uses_journey_combat"):
+		journey_stagger = preload("res://experiments/anime_hub_demo_v07/tools/enemy_stagger.gd").new()
+		journey_stagger.actor = self
+		journey_stagger.maximum = 140.0 if captain or (has_method("is_boss") and call("is_boss")) else 70.0
 
 func profile() -> Dictionary:
 	if captain:
@@ -44,9 +50,12 @@ func profile() -> Dictionary:
 func _physics_process(delta: float) -> void:
 	if hub.paused or hub.transitioning or not active:
 		return
+	if journey_stagger!=null:
+		if hub.hit_stop>0: return
 	grace = maxf(0,grace-delta)
 	cooldown = maxf(0,cooldown-delta)
 	stagger = maxf(0,stagger-delta)
+	if journey_stagger!=null: journey_stagger.tick(delta)
 	poise_reset = maxf(0,poise_reset-delta)
 	if poise_reset<=0: poise_hits = 0
 	flash = maxf(0,flash-delta*4)
@@ -147,7 +156,7 @@ func _enemy_intent(delta: float) -> Vector2:
 		return _toward(goal,.65)
 	state = "chase"
 	var attack_range := 200.0 if variant=="raider" else 122.0
-	if distance<attack_range and cooldown<=0 and hub.clear_line(position,hub.player.position):
+	if distance<attack_range and cooldown<=0 and hub.clear_line(position,hub.player.position) and (journey_stagger==null or hub.can_begin_attack(self)):
 		combo_step = 0
 		attack_kind = "sweep" if variant=="mauler" else ("lunge" if distance>108 else "slash")
 		facing = offset.normalized()
@@ -261,6 +270,13 @@ func receive_parry() -> void:
 	route.clear()
 	state = "hurt"
 	_update_animation(0,0)
+	if journey_stagger!=null: journey_stagger.break_for(1.25)
+
+func receive_strike(source: Node2D, move: Resource) -> bool:
+	if not active or hub.paused or hub.transitioning: return false
+	var accepted := receive_hit(source.facing,move.damage,130.0,source)
+	if accepted and journey_stagger!=null: journey_stagger.pressure(move.poise_damage)
+	return accepted
 
 func _update_animation(delta: float, distance: float) -> void:
 	var heading: String = sprite.direction_for(facing)
@@ -305,6 +321,7 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font,Vector2(-45,-sprite.display_height-49),"ARMORED",HORIZONTAL_ALIGNMENT_CENTER,90,11,Color("f2c67b"))
 	if not captain:
 		EnemyHealth.mob(self,Vector2(0,-sprite.display_height-12),level,health,maximum_health)
+		if journey_stagger!=null: journey_stagger.draw_on(self,Rect2(-29,-sprite.display_height-4,58,3))
 	if windup>0 and defence_flash<=0:
 		draw_string_outline(ThemeDB.fallback_font,Vector2(-26,-sprite.display_height-39),attack_kind.to_upper(),HORIZONTAL_ALIGNMENT_LEFT,-1,11,3,Color("353d3a"))
 		draw_string(ThemeDB.fallback_font,Vector2(-26,-sprite.display_height-39),attack_kind.to_upper(),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("fce5ae"))

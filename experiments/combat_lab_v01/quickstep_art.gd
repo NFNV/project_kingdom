@@ -50,8 +50,10 @@ func present(look: Dictionary, height: float, view: String, time: float) -> void
 	var pose: Dictionary = data.poses[frame_index]
 	# South/east/west share one painted view. Their differently shaped idle
 	# silhouettes must not resize that same drawing; register it once to SE.
-	# Keep the already-correct north/rear registration as authored.
 	var reference_view := view if view in ["n","ne","nw"] else "se"
+	# The dog rear sheet is one three-quarter painting for N/NE/NW. Its fully
+	# rear idle has wider ears; using that width enlarges the entire dodge.
+	if species=="dog" and view in ["n","ne","nw"]: reference_view = "ne"
 	var target_width: float = registration.idle_head_ratio[species][reference_view]*height
 	drawing.texture = frames[sheet_key][frame_index]
 	drawing.scale = Vector2.ONE*target_width/float(pose.head_width)

@@ -4,26 +4,22 @@
 proportions stay the same; the default output window remains 1280 × 720.
 [Rendering details and native captures](RENDERING.md).
 
-The HUD now has a painted four-phase clock, a bottom-left Wind Slash equipment
-cross, and smaller location, quest, health and map components. **Q** or click the
-skill icon; its countdown shows the remaining cooldown.
-[HUD details and previews](HUD.md).
+**The arena combat is now integrated into the main game.** Three-hit combos,
+charged heavies, target lock and strafing, deliberate parry, whole-body quickstep,
+painted skills, and visible enemy stagger run in the combat areas and both bosses.
+Original character movement resources and journey scale are retained. Existing
+saves, equipment upgrades, quest rewards and room respawns remain supported.
+[Current combat controls and rules](COMBAT.md).
 
-The character draws sword and shield for **10 seconds** after attacking or being
-attacked. Each new attack refreshes the timer; exploration and held guard alone
-do not. Both items hide again when the timer expires.
-
-**Shield, parry and dodge roll are playable.** Hold **F** to guard; raise it just
-before impact to parry, then counter for +2 damage. **V / Ctrl** rolls. Watch
-the turquoise stamina bar. Every journey receives a Trailwarden buckler; Tomas
-sells the stronger Ironleaf shield. Briarwood has faster, tougher enemies, heavy
-poise and a two-hit captain combo. [Combat controls and details](DEFENCE.md).
+The bottom-left skill dock has clickable Wind burst, Moon dart and Moonfire
+paintings. Hearts and stamina stay at upper left; the minimap and journal stay
+at the right. [HUD details](HUD.md).
 
 Walk as the cat adventurer through a painted anime town, a woodland trail, and
 a riverside glade, enterable bakery and blacksmith, and the large Briarwood combat forest. A 1.5× camera follows the cat
 through the original areas and stops at painted scene edges; Windsong Mill uses
 wider garden framing and a complete-room interior view. The three dog wardens are peaceful residents. Talking to Bram
-no longer starts sparring. Combat is enabled only in Briarwood Wilds.
+no longer starts sparring. Combat is enabled in Briarwood, Moonlight Forest and its dungeons, and Ivykeep.
 
 **Windsong Mill is now enterable from the Greenshire overworld.** Near the mill
 at Windsong Ridge, press **F** for its flower garden and backyard, then **E** at
@@ -48,11 +44,12 @@ New Journey / Continue. F6 still runs the currently edited scene, which may be a
 |---|---|
 | WASD / arrows | Walk |
 | Shift | Run |
-| Right click | Walk to a point using obstacle navigation |
-| Space / left click | Sword attack; left click aims the strike |
-| F | Hold directional shield guard; raise just before impact to parry |
-| V / Ctrl | Dodge roll in the movement direction, or current facing when still |
-| Q | Wind Slash: piercing ranged blade; 6s recharge, 4.5s with Windfeather charm |
+| Right click | Hold/release charged heavy in combat; navigate in peaceful areas |
+| Space / left click | Sword combo; left click aims the strike |
+| F / G | Hold directional guard / deliberate parry |
+| V / Ctrl | Quickstep along movement, or backward when still |
+| Q / X; Z; C | Wind burst; Moon dart; Moonfire flask |
+| Tab / middle click; wheel | Target lock; switch targets |
 | E | Speak, deliver, enter a building, browse the shop, or use an exit |
 | 1 / 2 / 3, or shop buttons | Buy bread / tea / honey while shopping |
 | J | Open / close the full quest journal and select a tracked quest |
@@ -60,7 +57,7 @@ New Journey / Continue. F6 still runs the currently edited scene, which may be a
 | H | Eat one loaf to restore two hearts |
 | F5 / F9 | Save journey / continue saved journey |
 | T | Preview the next lighting phase with a short transition |
-| M | Mute / unmute all sound |
+| M / N | Area map / mute sound |
 | Esc | Close the shop, or pause / resume |
 | R | Save and return to the title menu |
 | F11 | Toggle full screen |

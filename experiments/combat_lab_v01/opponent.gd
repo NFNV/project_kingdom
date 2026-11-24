@@ -16,7 +16,6 @@ var poise_meter := 0.0
 var poise_delay := 0.0
 var poise_break_left := 0.0
 var poise_breaks := 0
-var guarded_hits := 0
 var guard_breaks := 0
 var countered := 0
 var vulnerable := 0.0

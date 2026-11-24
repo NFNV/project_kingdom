@@ -65,7 +65,9 @@ breaks also show full stagger for their existing opening durations.
 The shieldbearer's separate gold GUARD bar measures its shield protection.
 A frontal blocked hit drains guard; a hit around the shield builds stagger.
 The focused enemy panel also shows stagger. Restart the duel to reset it.
-This system is currently in the testing arena.
+This system is also integrated into the regular journey. The journey keeps Q
+for Wind and E for interaction; hold right click for a heavy attack there.
+See experiments/anime_hub_demo_v07/COMBAT.md for journey controls.
 
 STAMINA
 Quicksteps and blocks spend stamina. At empty stamina the HUD turns amber and the

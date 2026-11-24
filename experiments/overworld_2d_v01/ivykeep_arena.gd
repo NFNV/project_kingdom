@@ -6,7 +6,14 @@ signal loot_claimed
 const Boss := preload("res://experiments/overworld_2d_v01/stoneback.gd")
 const Hearts := preload("res://experiments/anime_hub_demo_v07/tools/heart_meter.gd")
 const EnemyHealth := preload("res://experiments/anime_hub_demo_v07/tools/enemy_health.gd")
-const Fighter := preload("res://experiments/anime_hub_demo_v07/tools/actor.gd")
+const Fighter := preload("res://experiments/anime_hub_demo_v07/tools/journey_player.gd")
+const JourneyCombat := preload("res://experiments/anime_hub_demo_v07/tools/journey_combat.gd")
+const JourneyController := preload("res://experiments/anime_hub_demo_v07/tools/journey_controller.gd")
+var combat: Node2D
+var controller: Node
+var hit_stop := 0.0
+var elapsed := 0.0
+var tuned := true
 const RenderSettings := preload("res://experiments/anime_hub_demo_v07/tools/render_settings.gd")
 const TreasureChest := preload("res://experiments/anime_hub_demo_v07/assets/loot/treasure_chest.tscn")
 const BACKDROP := "res://experiments/overworld_2d_v01/art/boss/ivykeep_courtyard.png"
@@ -31,6 +38,8 @@ class DuelState extends RefCounted:
 		return attributes
 
 class QuietAudio extends RefCounted:
+	func set_paused(_value: bool) -> void:
+		pass
 	func footsteps(_actor: Node2D, _distance: float, _running: bool) -> void:
 		pass
 
@@ -39,18 +48,45 @@ class QuietAudio extends RefCounted:
 
 class Guardian extends Node2D:
 	var boss: Boss
+	var enemy := true
+	var guarded_hits := 0
+	var pressure := 0.0
+	var pressure_delay := 0.0
+	var opening := 0.0
 	var hit_feedback := ""
 	var feedback_left := 0.0
 	var active: bool:
 		get: return boss.fighting()
 
-	func receive_hit(_heading: Vector2, damage: int, _force := 170.0) -> bool:
+	func receive_hit(_heading: Vector2, damage: int, _force := 170.0, _source: Node2D = null) -> bool:
 		var landed := boss.take_damage(damage)
 		hit_feedback = "−%d HP" % damage if landed else "Shielded · Strike during the windup or recovery"
 		feedback_left = 0.85
 		return landed
 
+	func receive_strike(source: Node2D, move: Resource) -> bool:
+		var accepted := receive_hit(source.facing,move.damage,130.0,source)
+		if accepted and active and opening<=0:
+			pressure = minf(140,pressure+move.poise_damage)
+			pressure_delay = 1.4
+			if pressure>=140:
+				opening = .9
+				boss.set_phase("recover",.9)
+		elif not accepted: guarded_hits += 1
+		if not active: pressure = 0
+		return accepted
+
+	func tick_pressure(delta: float) -> void:
+		if opening>0:
+			opening = maxf(0,opening-delta)
+			if opening<=0: pressure = 0
+		else:
+			pressure = maxf(0,pressure-30*maxf(0,delta-pressure_delay))
+			pressure_delay = maxf(0,pressure_delay-delta)
+
 	func receive_parry() -> void:
+		pressure = 140
+		opening = Boss.RECOVERY
 		boss.set_phase("recover", Boss.RECOVERY)
 
 var boss: Boss
@@ -64,6 +100,7 @@ var chest: Node2D
 var loot_message := ""
 var journey_state: Node
 var hud: Node2D
+var skill_panel: Panel
 var backdrop: Texture2D
 var state := DuelState.new()
 var audio = QuietAudio.new()
@@ -81,6 +118,18 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	backdrop = load(BACKDROP)
 	world = self
+	controller = JourneyController.new()
+	controller.lab = self
+	add_child(controller)
+	combat = JourneyCombat.new()
+	combat.game = self
+	add_child(combat)
+	for action in ["left","right","up","down","guard"]:
+		if InputMap.has_action("hub_"+action): continue
+		InputMap.add_action("hub_"+action)
+		var event := InputEventKey.new()
+		event.physical_keycode = {"left":KEY_A,"right":KEY_D,"up":KEY_W,"down":KEY_S,"guard":KEY_F}[action]
+		InputMap.action_add_event("hub_"+action,event)
 	if not InputMap.has_action("hub_run"):
 		InputMap.add_action("hub_run")
 		var shift := InputEventKey.new()
@@ -102,8 +151,14 @@ func _ready() -> void:
 	hud.draw.connect(draw_hud)
 	add_child(hud)
 	retry()
+	skill_panel = preload("res://experiments/anime_hub_demo_v07/tools/skill_dock.gd").new()
+	skill_panel.hub = self
+	skill_panel.serif = EnemyHealth.UI.heading_font()
+	skill_panel.position = Vector2(24,740)
+	hud.add_child(skill_panel)
 
 func retry() -> void:
+	if is_instance_valid(player): combat.reset_transients()
 	for wave in get_tree().get_nodes_in_group("wind_slashes"):
 		if wave.get_parent() == self:
 			remove_child(wave)
@@ -120,10 +175,13 @@ func retry() -> void:
 	state.health = state.maximum_health
 	damage_flash = 0.0
 	guardian.feedback_left = 0
+	guardian.pressure = 0
+	guardian.pressure_delay = 0
+	guardian.opening = 0
 	player = Fighter.new()
 	player.hub = self
 	player.controlled = true
-	player.automated = true
+	player.automated = false
 	player.position = START
 	player.facing = Vector2.UP
 	add_child(player)
@@ -171,10 +229,10 @@ func input_direction() -> Vector2:
 	).limit_length()
 
 func _physics_process(delta: float) -> void:
-	if transitioning:
+	if transitioning or paused or hit_stop>0:
 		return
-	player.intent = input_direction() if boss.phase != "idle" else Vector2.ZERO
-	player.set_guard(boss.fighting() and Input.is_physical_key_pressed(KEY_F))
+	elapsed += delta
+	guardian.tick_pressure(delta)
 	if boss.fighting():
 		if player.combat_left <= delta:
 			player.enter_combat()
@@ -262,19 +320,23 @@ func draw_hud() -> void:
 		if not chest.opened and near_chest() and loot_message.is_empty():
 			cue = "Victory · E Open chest"
 	EnemyHealth.boss(hud,Rect2(580,18,760,104),"Stoneback",Boss.LEVEL,boss.health,Boss.HEALTH)
+	preload("res://experiments/combat_lab_v01/stagger_readout.gd").draw_on(hud,Rect2(656,108,608,4),guardian.pressure,140,guardian.opening>0)
 	if boss.fighting() and boss.enraged(): cue = "Enraged  ·  "+cue
 	EnemyHealth.text(hud,cue,Vector2(580,148),760,19)
 	if boss.fighting() and guardian.feedback_left > 0:
-		hud.draw_string(font, Vector2(625, 153), guardian.hit_feedback, HORIZONTAL_ALIGNMENT_CENTER, 670, 19, Color("fff1c6"))
+		hud.draw_string(font, Vector2(625, 178), guardian.hit_feedback, HORIZONTAL_ALIGNMENT_CENTER, 670, 19, Color("fff1c6"))
 	hud.draw_rect(Rect2(395, 992, 1130, 65), Color("203e36"))
 	var wind := "ready" if player.skill_cooldown <= 0 else "%.1fs" % player.skill_cooldown
 	Hearts.draw_on(hud,Vector2(416,997),player.health,player.maximum_health,25)
-	hud.draw_string(font, Vector2(521, 1017), "Stamina %d    ·    Wind Slash %s" % [int(player.stamina), wind], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("f6edcf"))
-	var controls := "WASD Move   ·   Space Strike   ·   F Guard / Parry   ·   V Roll   ·   Q Wind Slash   ·   Esc Leave"
+	hud.draw_string(font, Vector2(521, 1017), "Stamina %d    ·    Wind burst %s" % [int(player.stamina), wind], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("f6edcf"))
+	var controls := "Space combo · Hold RMB heavy · F guard · G parry · V quickstep · Tab lock · Q wind · Z dart · C flask"
 	if boss.phase == "defeated":
 		controls = "WASD Move" + ("" if chest.opened else "   ·   E Open chest")
 		controls += "   ·   R Rematch   ·   F or Esc Return to the Greenshire"
 	hud.draw_string(font, Vector2(419, 1042), controls, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("f6edcf"))
+	if paused:
+		hud.draw_rect(Rect2(0,0,1920,1080),Color(.03,.07,.06,.65))
+		hud.draw_string(font,Vector2(560,510),"Paused · Options to resume · Esc to leave",HORIZONTAL_ALIGNMENT_CENTER,800,28,Color("f6edcf"))
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if transitioning or not event is InputEventKey or not event.pressed or event.echo:
@@ -306,3 +368,51 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not transitioning and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if player.try_attack(get_local_mouse_position() - player.position):
 			get_viewport().set_input_as_handled()
+
+func uses_journey_combat() -> bool:
+	return true
+
+func can_begin_attack(actor: Node2D) -> bool:
+	return combat.can_begin_attack(actor)
+
+func spawn_projectile(source: Node2D, at: Vector2, heading: Vector2, hostile: bool) -> Node2D:
+	return combat.spawn_projectile(source,at,heading,hostile)
+
+func wind_burst(source: Node2D) -> void:
+	combat.wind_burst(source)
+
+func throw_bomb(source: Node2D) -> Node2D:
+	return combat.throw_bomb(source)
+
+func tool_hit(source: Node2D, target: Node2D, kind: String) -> bool:
+	return combat.tool_hit(source,target,kind)
+
+func announce(words: String, ink := Color("e7d5a4")) -> void:
+	combat.announce(words,ink)
+
+func impact(at: Vector2, words: String, ink: Color, pause_time: float, contact := Vector2.INF) -> void:
+	combat.impact(at,words,ink,pause_time,contact)
+
+func strike_contact(source: Node2D, target: Node2D, move: Resource) -> void:
+	combat.strike_contact(source,target,move)
+
+
+func is_walkable(at: Vector2) -> bool:
+	return ((at-FLOOR_CENTER)/FLOOR_RADIUS).length_squared()<.96
+
+func set_paused(value: bool) -> void:
+	paused = value
+	audio.set_paused(value)
+	if value:
+		controller.clear_state()
+		player.charging = false
+		player.parry_left = 0
+		player.queued = false
+
+func _input(event: InputEvent) -> void:
+	if transitioning: return
+	if event is InputEventKey and event.pressed and event.physical_keycode==KEY_ESCAPE:
+		transitioning = true
+		return_requested.emit()
+		get_viewport().set_input_as_handled()
+	elif combat.handle_input(event): get_viewport().set_input_as_handled()

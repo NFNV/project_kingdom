@@ -24,6 +24,9 @@ func update_visual() -> void:
 	visual.present(elapsed if kind=="wind" else maxf(0,elapsed-1.1),heading)
 
 func _physics_process(delta: float) -> void:
+	if lab.transitioning or not is_instance_valid(source) or not source.active or not lab.player.active:
+		queue_free()
+		return
 	if lab.paused or lab.hit_stop>0: return
 	elapsed += delta
 	if kind=="bomb":

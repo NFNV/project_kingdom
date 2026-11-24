@@ -184,14 +184,14 @@ func refresh_details() -> void:
 		var after: Dictionary = state.stats(replacements)
 		comparison.text = "After %s:\nHearts %d (%+d)   •   Sword %d (%+d)\nSkill %.1f s (%+.1f)   •   Movement %d%%" % ["removing" if source=="equipped" else "equipping",after.hearts,int(after.hearts)-int(now.hearts),after.attack,int(after.attack)-int(now.attack),after.recharge,float(after.recharge)-float(now.recharge),roundi(after.speed*100)]
 		if item.slot=="shield":
-			comparison.text = "Guard: %s → %s\nF: guard / timed parry   •   V / Ctrl: roll" % ["%d%% stamina cost" % roundi(100/now.guard) if now.guard>0 else "unavailable","%d%% stamina cost" % roundi(100/after.guard) if after.guard>0 else "unavailable"]
+			comparison.text = "Guard: %s → %s\nF: guard · G: parry · V / Ctrl: quickstep" % ["%d%% stamina cost" % roundi(100/now.guard) if now.guard>0 else "unavailable","%d%% stamina cost" % roundi(100/after.guard) if after.guard>0 else "unavailable"]
 		primary_button.text = "Unequip to backpack" if source=="equipped" else "Equip in "+state.SLOT_NAMES[item.slot]
 		primary_button.disabled = hub.player.swing>0 or (source=="bag" and state.count(selected)==0)
 	elif item.kind=="food":
 		category.text = "PROVISION  ·  %d IN BACKPACK" % state.count(selected)
 		comparison.text = "Restores %d hearts." % int(item.heal)
 		if item.get("refresh_skill",false):
-			comparison.text += "\nAlso refreshes Wind Slash."
+			comparison.text += "\nAlso refreshes Wind burst."
 		primary_button.text = "Use provision"
 		primary_button.disabled = state.count(selected)==0 or hub.player.swing>0 or (hub.player.health>=hub.player.maximum_health and not (item.get("refresh_skill",false) and hub.player.skill_cooldown>0))
 	else:

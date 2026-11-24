@@ -67,7 +67,7 @@ func _enemy_intent(delta: float) -> Vector2:
 	if archetype=="briar_spearman": reach = 175.0
 	elif archetype=="gloam_arbalist": reach = 490.0
 	elif is_boss(): reach = 210.0
-	if distance<reach and cooldown<=0 and sight:
+	if distance<reach and cooldown<=0 and sight and (journey_stagger==null or hub.can_begin_attack(self)):
 		attack_kind = "slash"
 		if archetype=="briar_spearman": attack_kind = "thrust"
 		elif archetype=="gloam_arbalist": attack_kind = "bolt"
@@ -91,6 +91,28 @@ func try_attack(aim := Vector2.ZERO) -> bool:
 	var accepted := super.try_attack(aim)
 	if accepted: bolt_released = false
 	return accepted
+
+func shield_is_up() -> bool:
+	return journey_stagger!=null and archetype=="ashen_vanguard" and active and stagger<=0 and journey_stagger.guard_broken<=0 and windup<=0 and swing<=0 and cooldown<=0
+
+func receive_strike(source: Node2D, move: Resource) -> bool:
+	if not active or hub.paused or hub.transitioning: return false
+	var incoming := ground_vector(source.position-position).normalized()
+	if shield_is_up() and facing.dot(incoming)>.15:
+		guarded_hits += 1
+		journey_stagger.guard = maxf(0,journey_stagger.guard-move.guard_damage)
+		journey_stagger.guard_delay = 2.2
+		if journey_stagger.guard>0:
+			hub.impact(position,"BLOCK",Color("cbd4dc"),.035)
+			return false
+		journey_stagger.guard_broken = 2
+		journey_stagger.guard = 60
+		grace = 0
+		super.receive_hit(source.facing,1,100,source)
+		journey_stagger.break_for(2)
+		hub.impact(position,"GUARD BROKEN",Color("ffd58a"),.09)
+		return true
+	return super.receive_strike(source,move)
 
 func attack_contains(point: Vector2) -> bool:
 	if attack_kind=="thrust":
@@ -134,4 +156,8 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	if not is_boss():
 		EnemyHealth.mob(self,Vector2(0,-sprite.display_height-17),level,health,maximum_health)
+		if journey_stagger!=null: journey_stagger.draw_on(self,Rect2(-29,-sprite.display_height-9,58,3))
+		if journey_stagger!=null and archetype=="ashen_vanguard":
+			draw_rect(Rect2(-29,-sprite.display_height-3,58,3),Color("393b39"))
+			draw_rect(Rect2(-29,-sprite.display_height-3,58*(journey_stagger.guard/60 if journey_stagger.guard_broken<=0 else 0),3),Color("ddb978"))
 

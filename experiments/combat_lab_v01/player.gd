@@ -1,5 +1,5 @@
 extends "res://experiments/anime_hub_demo_v07/tools/actor.gd"
-## Opt-in swordplay controller: the main game's actor is untouched.
+## Shared swordplay controller. Journey-specific equipment and travel live in journey_player.gd.
 const MOVES := [preload("res://experiments/combat_lab_v01/moves/cut.tres"),preload("res://experiments/combat_lab_v01/moves/return_cut.tres"),preload("res://experiments/combat_lab_v01/moves/finisher.tres")]
 const HEAVY := preload("res://experiments/combat_lab_v01/moves/heavy.tres")
 const COUNTER := preload("res://experiments/combat_lab_v01/moves/counter.tres")
@@ -293,7 +293,7 @@ func _physics_process(delta: float) -> void:
 		queue_time -= delta
 		if queue_time<=0: queued = false
 	var forward := Vector2(facing.x,facing.y*GROUND_Y)
-	var speed := 210.0*(.38 if guarding else 1.0)
+	var speed := movement_speed()*(.38 if guarding else 1.0)
 	if charging: speed *= .22
 	if exhausted: speed *= .85
 	if parry_left>0: speed *= .3
@@ -401,7 +401,7 @@ func resolve_hits() -> void:
 		if not hub.clear_line(position,target.position): continue
 		swing_hits.append(target)
 		var guards_before: int = target.guarded_hits
-		var accepted: bool = target.receive_strike(self,move)
+		var accepted: bool = target.receive_strike(self,strike_for(target))
 		if hub.tuned:
 			if target.guarded_hits>guards_before:
 				step_stopped = true
@@ -428,7 +428,7 @@ func receive_hit(from: Vector2, damage := 1, force := 170.0, source: Node2D = nu
 			hub.announce("Parried — light attack to counter",Color("c0efe0"))
 			return false
 		if guarding and not exhausted:
-			var cost := 24.0*damage
+			var cost := blocking_cost(damage)
 			if stamina>=cost:
 				spend_stamina(cost)
 				blocks += 1
@@ -464,6 +464,15 @@ func receive_hit(from: Vector2, damage := 1, force := 170.0, source: Node2D = nu
 		velocity = Vector2.ZERO
 		hub.actor_yielded(self)
 	return true
+
+func movement_speed() -> float:
+	return 210.0
+
+func blocking_cost(damage: int) -> float:
+	return 24.0*damage
+
+func strike_for(_target: Node2D) -> Resource:
+	return move
 
 func _draw() -> void:
 	if not active: return

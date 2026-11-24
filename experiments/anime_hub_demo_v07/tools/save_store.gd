@@ -54,6 +54,10 @@ func validate(doc: Variant) -> bool:
 	var player: Variant = doc.get("player")
 	if not data is Dictionary or not player is Dictionary:
 		return false
+	if player.has("combat"):
+		var combat: Variant = player.combat
+		if not combat is Dictionary or combat.size()!=3: return false
+		if not number(combat.get("dart"),0,2.5) or not number(combat.get("moonfire"),0,.8) or not whole(combat.get("throws"),0,3): return false
 	if data.has("moonlight") and not Moonlight.progress_valid(data.moonlight):
 		return false
 	if data.has("appearance") and not State.HeroLook.valid(data.appearance):

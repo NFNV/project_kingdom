@@ -1,5 +1,19 @@
 Swordplay Study III — validation, 2026-11-23
 
+Dog north quickstep scale — 2026-11-24
+
+The dog shares one three-quarter rear quickstep sheet across N / NE / NW.
+Using the wider fully rear idle reference for N enlarged that same drawing
+by 19.1% relative to NE / NW. All three dog rear directions now use the NE
+reference. Cat registrations and the dog's front quickstep are unchanged.
+The measured per-frame head correction and boot anchors are preserved.
+
+30 focused quickstep scale checks passed, including a body-height bound that
+rejects the old oversized N poses and equal scale across rear directions for
+all six frames. Native 2560 x 1440 main-game before/after captures confirmed
+the correction against dog idle; temporary captures are outside the project.
+Run test_lab.gd with -- --check-quickstep-scale to repeat the focused checks.
+
 Visible enemy stagger — 2026-11-24
 
 The arena's hidden poise buildup now has an ivory track directly below enemy

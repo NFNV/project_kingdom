@@ -1,3 +1,9 @@
+# Historical shield and roll study
+
+This document records the earlier controller. It has been superseded by
+[Journey combat](COMBAT.md): **G** now parries, **F** only guards, and **V / Ctrl**
+quicksteps. Use the current controls and validation there.
+
 # Shield, parry and dodge roll
 
 Space / left click and Q retain their sword and Wind Slash bindings.

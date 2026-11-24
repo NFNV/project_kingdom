@@ -82,7 +82,7 @@ func run() -> void:
 	await travel("river","river")
 	await travel("wilds","wilds")
 	check(game.player.health==game.player.maximum_health and game.state.accepted,"Health and accepted quest survive normal exploration")
-	# Exercise actual action timing and projectile collision, with fixed target
+	# Exercise the integrated frontal Wind burst, with fixed target
 	# placements so the acceptance test is deterministic rather than an AI duel.
 	for dog in game.dogs:
 		dog.set_physics_process(false)
@@ -94,11 +94,11 @@ func run() -> void:
 	game.player.grace = 100
 	game.player.health = 2
 	for i in 3:
-		game.dogs[i].health = 3 # Fixed quest projectile fixture; combat difficulty has its own suite.
-		game.dogs[i].position = center+Vector2(120+i*125,0)
+		game.dogs[i].health = 3 # Fixed quest skill fixture; combat difficulty has its own suite.
+		game.dogs[i].position = center+Vector2(120+i*20,0)
 	await key(KEY_Q)
 	await ticks(85)
-	check(game.forest_defeated.size()==3 and game.coins==18,"A real Q projectile defeats three bandits and grants their unique coin drops")
+	check(game.forest_defeated.size()==3 and game.coins==18,"A real Q burst defeats three bandits and grants their unique coin drops")
 	check(game.state.pending_loot.size()==3 and game.state.count("bandit_badge")==0,"Badges exist as world pickups, not automatic inventory rewards")
 	check(game.state.quest.get_active_objectives()[0].id=="briarwood.collect","Questify advances to collecting the badges")
 	var first_id := "wild_dog_0_2"

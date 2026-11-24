@@ -113,6 +113,7 @@ func run() -> void:
 	check(boss.stagger>=1.25 and boss.swing==0 and boss.windup==0,"Parrying interrupts and staggers Blackthorn")
 	# Exercise continuous incoming damage through the actual physics loop.
 	boss.stagger = 0
+	boss.journey_stagger.clear()
 	boss.cooldown = 0
 	boss.alerted = true
 	game.player.position = boss.position+Vector2(75,0)

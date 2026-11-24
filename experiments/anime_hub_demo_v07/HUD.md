@@ -7,24 +7,21 @@ four runtime texture regions; the drawings dissolve near the next time phase.
 The twenty-minute cycle and exact HH:MM display are unchanged. Both the main
 RPG and the chibi overworld use this clock.
 
-Wind Slash lives in a compact equipment-cross layout at the bottom left.
-Its painted icon accepts **Q** or a mouse click, with an on-tile countdown,
-dimming and a thin recharge meter. The existing buffered-attack behavior,
-equipped-weapon requirement and equipment-dependent cooldown still apply.
-The three quiet empty tiles reserve room for future abilities; they do not
-advertise additional implemented skills. The dock is hidden inside shops and
-the mill, and disabled with an explanation in peaceful outdoor areas.
+The bottom-left dock displays clickable Wind burst (Q / X), Moon dart (Z),
+and Moonfire (C) paintings from the combat arena. Recharge dims each skill;
+Moonfire shows remaining throws. Equipment-dependent Wind recharge is preserved.
+The dock hides inside shops and the mill and disables offensive skills in
+peaceful areas. [Current combat controls](COMBAT.md).
 
 The location card, journal, health meter, minimap, interaction prompts, travel
 labels, dialogue panel, notices and bottom control hints use less screen space.
-The minimap sits under the journal at the right, leaving the left side open for
+The journal sits under the minimap at the right, leaving the left side open for
 the skill dock. Inventory, journal, merchant and pause screens keep their usable
 modal layouts. In the overworld the miniature map, location card and footer are
 also smaller; curvature implementation controls appear with diagnostics.
 
-In Briarwood, a compact turquoise stamina bar sits beneath health. Its caption
-shows guard/parry and roll bindings, guard breaks, and the brief bonus-damage
-counter window after a parry. The equipment screen includes the shield offhand.
+In Briarwood, a compact turquoise stamina bar sits beneath health. The meter turns amber when exhausted. The bottom hint lists guard, deliberate
+parry, quickstep, lock, heavy and skill controls. The equipment screen includes the shield offhand.
 
 Assets are saved in `assets/hud/`. They were produced with **built-in imagegen**;
 [generation.json](assets/hud/generation.json) records full prompts, original

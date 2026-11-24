@@ -305,7 +305,7 @@ func refresh() -> void:
 	skill_label.text = "Combat areas" if hub.peaceful_mode else ("Queued" if hub.player.skill_buffer>0 else ("Ready" if hub.player.skill_cooldown<=0 else "Recharging  %.1f s" % hub.player.skill_cooldown))
 	if int(hub.state.stats().attack)<=0:
 		skill_label.text = "Equip a weapon"
-	controls_label.text = "WASD · Space / Click sword · Q wind · F guard / parry · V / Ctrl roll" if not hub.peaceful_mode else "WASD walk · Shift run · V roll · E interact · Right click walk"
+	controls_label.text = "Space combo · Hold RMB heavy · F guard · G parry · V quickstep · Tab lock · Q wind · Z dart · C flask" if not hub.peaceful_mode else "WASD walk · Shift run · V quickstep · E interact · Right click walk"
 	if hub.zone=="town":
 		objective.text = hub.OBJECTIVES[hub.quest_stage]
 		status_label.text = "%d / 5 deliveries  ·  The wardens are friendly" % mini(hub.quest_stage,5)
@@ -389,6 +389,7 @@ func _process(delta: float) -> void:
 			stamina_bar.size.x = combat_panel.size.x-16
 			heart_icons.queue_redraw()
 		stamina_bar.value = hub.player.stamina
+		stamina_bar.modulate = Color("e5af68") if hub.player.exhausted else Color.WHITE
 	notice_left = maxf(0,notice_left-delta)
 	if is_instance_valid(notice):
 		notice.visible = notice_left>0

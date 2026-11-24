@@ -46,6 +46,10 @@ func run() -> void:
 	root.add_child(lab)
 	lab.tuned = false # Preserve the original 127-check regression baseline.
 	await frames(2)
+	if "--check-quickstep-scale" in OS.get_cmdline_user_args():
+		await quickstep_scale_checks()
+		await finish("QUICKSTEP SCALE")
+		return
 	if "--check-equipment" in OS.get_cmdline_user_args():
 		await painted_shield_checks()
 		await equipment_carry_checks()
@@ -505,12 +509,19 @@ func quickstep_scale_checks() -> void:
 				consistent = consistent and art.drawing.scale.is_equal_approx(reference)
 			check(consistent,"The "+species+" dodge keeps the same size toward south, east and west at time "+str(time))
 			var preserved := true
+			var rear_scale := Vector2.ZERO
+			var body_consistent := true
 			for view in ["n","ne","nw"]:
 				art.present(p.sprite.appearance,p.sprite.display_height,view,time)
 				var pose: Dictionary = art.registration.sheets[art.sheet_key].poses[art.frame_index]
-				var old_scale: float = art.registration.idle_head_ratio[species][view]*p.sprite.display_height/float(pose.head_width)
+				var reference_view: String = "ne" if species=="dog" else view
+				var old_scale: float = art.registration.idle_head_ratio[species][reference_view]*p.sprite.display_height/float(pose.head_width)
 				preserved = preserved and is_equal_approx(art.drawing.scale.x,old_scale)
-			check(preserved,"The already-correct "+species+" north dodge size is preserved at time "+str(time))
+				if rear_scale==Vector2.ZERO: rear_scale = art.drawing.scale
+				body_consistent = body_consistent and art.drawing.scale.is_equal_approx(rear_scale) and float(pose.bounds[3])*art.drawing.scale.y<=p.sprite.display_height*1.1
+			check(preserved,"The "+species+" rear dodge uses its painted view's registration at time "+str(time))
+			if species=="dog":
+				check(body_consistent,"The dog rear dodge has no directional size jump or oversized body at time "+str(time))
 	lab.state.appearance = saved
 	lab.reset_round(false)
 	await frames(2)

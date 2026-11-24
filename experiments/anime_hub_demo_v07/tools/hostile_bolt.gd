@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 	if hub.transitioning or not is_instance_valid(source) or not source.active or not hub.player.active:
 		queue_free()
 		return
-	if hub.paused: return
+	if hub.paused or (hub.has_method("uses_journey_combat") and hub.hit_stop>0): return
 	var step := minf(SPEED*delta,REACH-travelled)
 	var next := position+Vector2(heading.x,heading.y*.65)*step
 	var ray := PhysicsRayQueryParameters2D.create(get_parent().to_global(position),get_parent().to_global(next),1)
@@ -25,7 +25,10 @@ func _physics_process(delta: float) -> void:
 	var segment := Vector2(next.x-position.x,(next.y-position.y)/.65)
 	var relative := Vector2(hub.player.position.x-position.x,(hub.player.position.y-position.y)/.65)
 	if relative.distance_to(Geometry2D.get_closest_point_to_segment(relative,Vector2.ZERO,segment))<=18 and hub.clear_line(position,hub.player.position):
+		var parries: int = hub.player.parries
 		hub.player.receive_hit(heading,damage,100.0,source)
+		if hub.player.parries>parries and hub.has_method("spawn_projectile"):
+			hub.spawn_projectile(hub.player,hub.player.position,-heading,false)
 		queue_free()
 	position = next
 	travelled += step

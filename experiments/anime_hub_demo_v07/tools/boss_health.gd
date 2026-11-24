@@ -28,3 +28,5 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if is_instance_valid(target) and target.active:
 		EnemyHealth.boss(self,Rect2(Vector2.ZERO,size),target.enemy_name,target.level,target.health,target.maximum_health)
+		if target.get("journey_stagger")!=null:
+			target.journey_stagger.draw_on(self,Rect2(76,90,608,4))

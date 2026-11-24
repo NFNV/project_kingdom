@@ -22,6 +22,9 @@ func _ready() -> void:
 	visual.present(0,heading)
 
 func _physics_process(delta: float) -> void:
+	if lab.transitioning:
+		queue_free()
+		return
 	if lab.paused or lab.hit_stop>0: return
 	if not is_instance_valid(source) or not source.active or not lab.player.active:
 		queue_free()
@@ -30,9 +33,9 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(visual): visual.present(elapsed,heading)
 	var step := minf(SPEED*delta,REACH-travelled)
 	var next := position+Vector2(heading.x,heading.y*.65)*step
-	var ray := PhysicsRayQueryParameters2D.create(position,next,1)
+	var ray := PhysicsRayQueryParameters2D.create(get_parent().to_global(position),get_parent().to_global(next),1)
 	var wall := get_world_2d().direct_space_state.intersect_ray(ray)
-	if not wall.is_empty(): next = wall.position
+	if not wall.is_empty(): next = get_parent().to_local(wall.position)
 	var segment := Vector2(next.x-position.x,(next.y-position.y)/.65)
 	var hit: Node2D
 	var first := INF

@@ -3,6 +3,13 @@ extends Node2D
 const ART := "res://experiments/anime_hub_assets_v06/"
 const ROOT := "res://experiments/anime_hub_demo_v07/"
 const Actor := preload("res://experiments/anime_hub_demo_v07/tools/actor.gd")
+const JourneyPlayer := preload("res://experiments/anime_hub_demo_v07/tools/journey_player.gd")
+const JourneyCombat := preload("res://experiments/anime_hub_demo_v07/tools/journey_combat.gd")
+const JourneyController := preload("res://experiments/anime_hub_demo_v07/tools/journey_controller.gd")
+var combat: Node2D
+var controller: Node
+var hit_stop := 0.0
+var tuned := true
 const Bandit := preload("res://experiments/anime_hub_demo_v07/tools/bandit.gd")
 const Map := preload("res://experiments/anime_hub_demo_v07/tools/woodland_map.gd")
 const Resident := preload("res://experiments/anime_hub_demo_v07/tools/resident_motion.gd")
@@ -146,14 +153,14 @@ var inventory: Dictionary:
 	get: return state.item_counts()
 const GOODS := [
 	{"id":"bread","name":"Warm sourdough","description":"Restore 2 hearts. H to eat a loaf on the trail.","price":2},
-	{"id":"tea","name":"Meadow tea","description":"Restore 2 hearts and refresh Wind Slash.","price":3},
+	{"id":"tea","name":"Meadow tea","description":"Restore 2 hearts and refresh Wind burst.","price":3},
 	{"id":"honey","name":"Valley honey","description":"Restore 3 hearts. Wildflowers from Mosswood.","price":4}
 ]
 
 
 const POTIONS := [
 	{"id":"healing_draught","name":"Rosehip Draught","description":"Restores 4 hearts. Use it from your satchel.","price":6},
-	{"id":"wind_tonic","name":"Windmint Tonic","description":"Restores 1 heart and refreshes Wind Slash.","price":5}
+	{"id":"wind_tonic","name":"Windmint Tonic","description":"Restores 1 heart and refreshes Wind burst.","price":5}
 ]
 
 
@@ -177,6 +184,12 @@ func _ready() -> void:
 	audio = Soundscape.new()
 	audio.hub = self
 	add_child(audio)
+	controller = JourneyController.new()
+	controller.lab = self
+	add_child(controller)
+	combat = JourneyCombat.new()
+	combat.game = self
+	add_child(combat)
 	_install_input()
 	catalog = JSON.parse_string(FileAccess.get_file_as_string(ART+"catalog.json"))["assets"]
 	human_catalog = JSON.parse_string(FileAccess.get_file_as_string(HUMAN_ART+"catalog.json"))["assets"]
@@ -204,7 +217,7 @@ func _ready() -> void:
 		_say("Welcome to Northgate", "The northern town opens into streets, wide sidewalks, Sunstone Plaza and Linden Park. E to chat; the southern avenue returns to Garden Square.")
 	elif "--wilds" in OS.get_cmdline_user_args():
 		_load_zone("wilds","river")
-		_say("Briarwood Wilds", "Sword raiders slash and lunge; club maulers sweep wide. Sidestep red lanes or move behind amber warnings. Space / click to strike; Q fires Wind Slash. The west trail leads to safety.")
+		_say("Briarwood Wilds", "Sword raiders slash and lunge; club maulers sweep wide. Sidestep red lanes or move behind amber warnings. Space / click to strike; Q casts Wind burst. The west trail leads to safety.")
 	elif "--river" in OS.get_cmdline_user_args():
 		_load_zone("river","trail")
 	if "--capture" in OS.get_cmdline_user_args():
@@ -245,6 +258,7 @@ func zone_title() -> String:
 
 
 func _load_zone(destination: String, entry: String) -> void:
+	if is_instance_valid(combat) and is_instance_valid(player): combat.reset_transients()
 	if is_instance_valid(player):
 		player.get_parent().remove_child(player)
 	if is_instance_valid(zone_root):
@@ -392,6 +406,7 @@ func _load_zone(destination: String, entry: String) -> void:
 	player.velocity = Vector2.ZERO
 	player.route.clear()
 	player.stop_motion()
+	if peaceful_mode: player.bombs = 3
 	if zone==Moonlight.PASSAGE:
 		player.facing = Vector2.DOWN if entry==Moonlight.CISTERN else Vector2.UP
 		player.sprite.tick(0,0,player.facing)
@@ -538,7 +553,7 @@ func _travel(destination: String, entry: String) -> void:
 	dialogue_left = 0
 	talk_panel.hide()
 	if destination=="wilds":
-		_say("Briarwood Wilds", "Dog bandits guard four woodland clearings. Space or left click to attack; Q fires Wind Slash. Dodge the red warning circles. Follow the western trail to retreat.")
+		_say("Briarwood Wilds", "Dog bandits guard four woodland clearings. Space or left click to attack; Q casts Wind burst. Dodge the red warning circles. Follow the western trail to retreat.")
 	if destination in Moonlight.ZONES and entry=="checkpoint":
 		player.grace = 3.0
 		_say("Safe by the lantern", "You return to your checkpoint. Your progress and coins are safe.")
@@ -569,7 +584,7 @@ func _piece(id: String, at: Vector2, height: float) -> Node2D:
 
 func _actor(controlled: bool, at: Vector2, bandit_role := ""):
 	var actor := CharacterBody2D.new()
-	actor.set_script(Bandit if not bandit_role.is_empty() else Actor)
+	actor.set_script(JourneyPlayer if controlled else (Bandit if not bandit_role.is_empty() else Actor))
 	if not bandit_role.is_empty():
 		actor.variant = bandit_role
 	actor.hub = self
@@ -1056,14 +1071,14 @@ func toggle_charm() -> void:
 func make_save_document() -> Dictionary:
 	var document := {"format":"project_kingdom","version":SaveStore.VERSION,"state":state.snapshot(),
 		"player":{"zone":zone,"position":[player.position.x,player.position.y],"health":player.health,
-		"facing":[player.facing.x,player.facing.y],"skill_cooldown":player.skill_cooldown}}
+		"facing":[player.facing.x,player.facing.y],"skill_cooldown":player.skill_cooldown,"combat":player.combat_snapshot()}}
 	if zone=="mill_garden": document.player.mill_garden_layout = Mill.GARDEN_LAYOUT
 	if zone=="mill_room": document.player.mill_room_layout = Mill.ROOM_LAYOUT
 	return document
 
 
 func save_game(automatic := false) -> bool:
-	if transitioning or not player.active or player.swing>0 or player.windup>0 or player.roll_left>0 or player.guarding or player.guard_break>0:
+	if transitioning or not player.active or player.swing>0 or player.windup>0 or player.roll_left>0 or player.guarding or player.guard_break>0 or player.charging or player.parry_left>0 or player.cast_left>0:
 		ui.show_notice("Finish your action before saving.")
 		return false
 	var result := saves.write_document(make_save_document(),save_path+".auto" if automatic else save_path)
@@ -1107,6 +1122,7 @@ func load_game() -> bool:
 	player.facing = Vector2(document.player.facing[0],document.player.facing[1]).normalized()
 	player.sprite.tick(0,0,player.facing)
 	player.skill_cooldown = float(document.player.skill_cooldown)
+	player.restore_combat(document.player.get("combat",{}))
 	player.grace = .75
 	player.reset_physics_interpolation()
 	camera.reset_smoothing()
@@ -1499,7 +1515,7 @@ func _process(delta: float) -> void:
 	if autosave_queued and not title_active:
 		autosave_delay -= delta
 		var safe := peaceful_mode or not dogs.any(func(dog): return dog.active and dog.alerted and dog.position.distance_to(player.position)<500)
-		if autosave_delay<=0 and safe and not transitioning and player.active and player.swing<=0:
+		if autosave_delay<=0 and safe and not transitioning and player.active and player.swing<=0 and not player.charging and player.parry_left<=0 and player.cast_left<=0 and player.roll_left<=0 and not player.guarding and player.guard_break<=0:
 			autosave_queued = false
 			save_game(true)
 	if not paused and not resting:
@@ -1663,6 +1679,10 @@ func set_paused(value: bool) -> void:
 	audio.set_paused(value)
 	pause_overlay.visible = value
 	if value:
+		controller.clear_state()
+		player.charging = false
+		player.queued = false
+		player.parry_left = 0
 		player.set_guard(false)
 		player.parry_rearm = maxf(player.parry_rearm,.55)
 		prompt.hide()
@@ -1692,6 +1712,10 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if event.is_echo() or title_active:
+		return
+	# Preserve all menu and interaction keys; only consume actual combat bindings.
+	if combat.handle_input(event):
+		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("hub_map") or (map_open and event.is_action_pressed("hub_pause")):
 		toggle_map()
@@ -1776,6 +1800,33 @@ func _unhandled_input(event: InputEvent) -> void:
 					player.route = find_path(player.position,goal)
 					dialogue_left = 0
 
+
+func uses_journey_combat() -> bool:
+	return true
+
+func can_begin_attack(actor: Node2D) -> bool:
+	return combat.can_begin_attack(actor)
+
+func spawn_projectile(source: Node2D, at: Vector2, heading: Vector2, hostile: bool) -> Node2D:
+	return combat.spawn_projectile(source,at,heading,hostile)
+
+func wind_burst(source: Node2D) -> void:
+	combat.wind_burst(source)
+
+func throw_bomb(source: Node2D) -> Node2D:
+	return combat.throw_bomb(source)
+
+func tool_hit(source: Node2D, target: Node2D, kind: String) -> bool:
+	return combat.tool_hit(source,target,kind)
+
+func announce(words: String, ink := Color("e7d5a4")) -> void:
+	combat.announce(words,ink)
+
+func impact(at: Vector2, words: String, ink: Color, pause_time: float, contact := Vector2.INF) -> void:
+	combat.impact(at,words,ink,pause_time,contact)
+
+func strike_contact(source: Node2D, target: Node2D, move: Resource) -> void:
+	combat.strike_contact(source,target,move)
 
 func _capture() -> void:
 	await get_tree().create_timer(3.0).timeout
