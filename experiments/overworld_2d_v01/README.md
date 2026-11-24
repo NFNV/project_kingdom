@@ -100,6 +100,19 @@ longer rotate it. The painting and star field remain stable; individual stars
 twinkle, birds fly and chimney smoke moves gently. Pausing or opening the map
 freezes the cycle.
 
+Fireflies occupy deterministic map-space habitats and use the same curved-ground
+projection as scenery. They drift locally, change apparent size with distance,
+and fade before the horizon. Camera motion never moves their habitat or reseeds
+the swarm. Nearby cells feed a batch capped at 256 visible insects; daylight,
+the regional map and boss duels hide it. This replaces the old screen overlay.
+
+`test_projected_fireflies.gd` passes 18 native rendering checks for camera
+parallax, perspective, stable anchors, revisits, culling and day/night visibility.
+Run without `--headless` to include six GPU transform/custom-data checks; the
+headless renderer runs the other 12 checks. `-- --capture-fireflies` writes native
+2560×1440 meadow, sideways/forward camera movement and Palestone captures to
+`/tmp`. The atmosphere (64) and Moonlight lighting (45) regression checks pass.
+
 When connected through Garden Square’s southwest gate, the overworld inherits
 the journey’s time, advances it while roaming, saves it through the existing
 checkpoint format and carries it back into town. Inventory, equipment and quest

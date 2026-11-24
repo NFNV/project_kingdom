@@ -24,7 +24,7 @@ const FieldMap := preload("res://experiments/anime_hub_demo_v07/tools/field_map.
 const Dressing := preload("res://experiments/overworld_2d_v01/region_dressing.gd")
 const GreenshireScene := preload("res://experiments/overworld_2d_v01/greenshire_layout.tscn")
 const ClockDial := preload("res://experiments/anime_hub_demo_v07/tools/celestial_clock.gd")
-const NightFireflies := preload("res://experiments/anime_hub_demo_v07/assets/moonlight_guard/fireflies.tscn")
+const NightFireflies := preload("res://experiments/overworld_2d_v01/projected_fireflies.gd")
 var night_fireflies: Node2D
 const CYCLE_SECONDS := Atmosphere.CYCLE_SECONDS
 var day_phase := 1.0
@@ -157,9 +157,10 @@ func _ready() -> void:
 	scenery = Node2D.new()
 	scenery.draw.connect(draw_scene)
 	add_child(scenery)
-	night_fireflies = NightFireflies.instantiate()
-	night_fireflies.area = Rect2(45,560,1830,430)
-	night_fireflies.amount = 65
+	night_fireflies = NightFireflies.new()
+	night_fireflies.world = self
+	night_fireflies.area = Map.BOUNDS
+	night_fireflies.amount = 256
 	night_fireflies.insect_size = Vector2(6,11)
 	add_child(night_fireflies)
 	hud = Node2D.new()
