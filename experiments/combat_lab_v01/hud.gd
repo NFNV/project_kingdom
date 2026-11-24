@@ -1,6 +1,8 @@
 extends Control
 const UI := preload("res://experiments/anime_hub_demo_v07/tools/rpg_ui.gd")
 const Hearts := preload("res://experiments/anime_hub_demo_v07/tools/heart_meter.gd")
+const SkillSlot := preload("res://experiments/combat_lab_v01/skill_slot.gd")
+const SkillArt := preload("res://experiments/combat_lab_v01/skill_art.gd")
 var lab: Node2D
 var enemy_label: Label
 var event_label: Label
@@ -9,7 +11,7 @@ var pause_label: Label
 var lock_label: Label
 var defence_label: Label
 var lesson: Label
-var tools_label: Label
+var skill_slots: Dictionary = {}
 var controls: Label
 var comparison: Button
 var feel_hint: Label
@@ -46,9 +48,17 @@ func _ready() -> void:
 	UI.panel(self,Vector2(32,226),Vector2(310,225),true)
 	UI.text(self,"Read the duel",Vector2(50,239),272,25,Color("f6e6c0"),true)
 	lesson = UI.text(self,"",Vector2(50,282),272,17,Color("d6d9c8"))
-	UI.panel(self,Vector2(32,760),Vector2(310,153),true)
-	UI.text(self,"FIELD TOOLS",Vector2(50,774),270,13,Color("d2bb86"))
-	tools_label = UI.text(self,"",Vector2(50,806),270,17,Color("d6d9c8"))
+	UI.panel(self,Vector2(32,614),Vector2(310,340),true)
+	UI.text(self,"SKILLS",Vector2(50,630),270,14,Color("d2bb86"))
+	for i in SkillArt.SKILLS.size():
+		var spec: Dictionary = SkillArt.SKILLS[i]
+		var slot := SkillSlot.new()
+		slot.setup(spec)
+		slot.position = Vector2(48,666+i*92)
+		add_child(slot)
+		skill_slots[spec.id] = slot
+		var skill_id: String = spec.id
+		slot.pressed.connect(func(): lab.player.use_tool(skill_id))
 	event_label = UI.text(self,"",Vector2(400,926),1120,24,Color.WHITE,true)
 	event_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UI.panel(self,Vector2(125,984),Vector2(1670,75),true)
@@ -66,9 +76,6 @@ func focus_target() -> Node2D:
 		if target.active: return target
 	return null
 
-func cooldown_text(value: float) -> String:
-	return "ready" if value<=0 else "%.1fs" % value
-
 func _process(_delta: float) -> void:
 	if not is_instance_valid(lab.player): return
 	var player: Node2D = lab.player
@@ -85,7 +92,10 @@ func _process(_delta: float) -> void:
 	defence_label.text = "EXHAUSTED  ·  extra damage" if player.exhausted else "G parry  ·  F hold shield"
 	defence_label.modulate = Color("efae8a") if player.exhausted else Color.WHITE
 	lesson.text = {"swordsman":"Two swings, then an opening.\nSidestep the committed strike.\nOne hit is often enough.\nLower guard to recover.","shieldbearer":"Bait the shield bash.\nStrike during its recovery.\nFlank or charge to break guard.\nG parry needs a short windup.","spearman":"Watch the narrow thrust lane.\nCircle as the attack commits.\nPunish the long recovery.\nWind can interrupt the thrust.","skirmish":"Swordsman, shield, and archer.\nUse E to change targets.\nKeep room to dodge sideways.\nWind creates breathing space."}[lab.encounter]
-	tools_label.text = "Z   Moon dart  ·  "+cooldown_text(player.projectile_cooldown)+"\nX   Wind burst  ·  "+cooldown_text(player.wind_cooldown)+"\nC   Moonfire  ·  "+str(player.bombs)+" throws left"
+	var usable: bool = not player.busy() and player.swing<=0 and not player.charging and not player.guarding
+	skill_slots.projectile.set_state(player.projectile_cooldown,-1,usable,lab.controller.using_pad)
+	skill_slots.wind.set_state(player.wind_cooldown,-1,usable,lab.controller.using_pad)
+	skill_slots.bomb.set_state(player.throw_cooldown,player.bombs,usable,lab.controller.using_pad)
 	if lab.controller.using_pad:
 		controls.text = "Left stick move  ·  Right stick aim / flick to switch target  ·  R3 lock  ·  R1 cut  ·  Hold R2 heavy\nL2 shield  ·  L1 parry  ·  Circle dodge  ·  Cross dart  ·  Square wind  ·  Triangle throw  ·  L3 reset  ·  Options pause"
 		lock_label.text = "LOCKED  ·  "+target.enemy_name+"     Right stick to switch" if is_instance_valid(player.locked_target) else "R3 to lock onto a target"
@@ -93,7 +103,6 @@ func _process(_delta: float) -> void:
 		pause_label.text = "PAUSED\nOptions to continue"
 		mode.text = "Touchpad · "+("Resume attacks" if lab.passive else "Passive target")
 		comparison.text = "Create   Compare: "+("Tuned → Current" if lab.tuned else "Current → Tuned")
-		tools_label.text = "Cross   Dart · "+cooldown_text(player.projectile_cooldown)+"\nSquare   Wind · "+cooldown_text(player.wind_cooldown)+"\nTriangle   Moonfire · "+str(player.bombs)+" left"
 		lesson.text = lesson.text.replace("Use E","Flick the right stick").replace("G parry","L1 parry")
 		var names := ["↑   Swordsman","→   Shieldbearer","↓   Spearman","←   Skirmish"]
 		for i in 4: encounter_buttons[i].text = names[i]

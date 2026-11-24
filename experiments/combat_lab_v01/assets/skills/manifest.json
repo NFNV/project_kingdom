@@ -1,0 +1,36 @@
+{
+  "generator": "Built-in image_gen tool",
+  "prompt_set": "PROMPTS.txt",
+  "assets": [
+    {
+      "file": "moon_dart.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "7f7b0b041213428e8ac8c6ebb3bb6afe52cdf90e3a97f6447fe816c46b5f4af4",
+      "transparent": true
+    },
+    {
+      "file": "moonfire.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "0324265701c892ef90928c865f8715c3c8c6982ec7c77c47dba21144b2170250",
+      "transparent": true
+    },
+    {
+      "file": "wind_burst.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "cf74a6007fc07ddf46928e450f103b5056c489bc96bdbb2079e0222c8a9ca48d",
+      "transparent": true
+    }
+  ]
+}

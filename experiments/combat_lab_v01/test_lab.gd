@@ -197,6 +197,8 @@ func run() -> void:
 	await extended_checks()
 	await controller_checks()
 	await feel_checks()
+	await skill_art_checks()
+	await spell_vfx_checks()
 	lab.reset_round(true)
 	lab.passive = true
 	lab.player.read_input = false
@@ -206,6 +208,150 @@ func run() -> void:
 	await process_frame
 	print("COMBAT LAB CHECKS ",checks," FAILURES ",failures)
 	quit(0 if failures.is_empty() else 1)
+
+func spell_vfx_checks() -> void:
+	setup(false,400)
+	await frames(3)
+	var p: Node2D = lab.player
+	var dart: Node2D = lab.spawn_projectile(p,p.position,Vector2.RIGHT,false)
+	check(is_instance_valid(dart.visual) and dart.visual.drawing.texture is AtlasTexture,"Friendly Moon Dart uses its painted animation sheet")
+	var old_frame: int = dart.visual.frame_index
+	await frames(7)
+	check(dart.visual.frame_index!=old_frame,"Moon Dart's painted tail advances while flying")
+	lab.set_paused(true)
+	var at: Vector2 = dart.position
+	var time: float = dart.visual.elapsed
+	await frames(10)
+	check(dart.position==at and is_equal_approx(time,dart.visual.elapsed),"Pausing freezes the projectile and its painted animation together")
+	lab.set_paused(false)
+	lab.hit_stop = .2
+	await frames(7)
+	check(is_equal_approx(time,dart.visual.elapsed),"Hit pause also freezes painted projectile time")
+	setup(false,400)
+	await frames(3)
+	p = lab.player
+	dart = lab.spawn_projectile(p,p.position,Vector2.UP,false)
+	check(dart.visual.transform.x.normalized().dot(Vector2.UP)>.99,"The Moon Dart painting points along a northward cast")
+	var enemy_dart: Node2D = lab.spawn_projectile(lab.dogs[0],lab.dogs[0].position,Vector2.LEFT,true)
+	check(not is_instance_valid(enemy_dart.visual),"Enemy bolts keep their distinct hostile appearance")
+	for kind in ["dart","wind","blast"]:
+		var effect := preload("res://experiments/combat_lab_v01/spell_vfx.gd").new()
+		effect.kind = kind
+		lab.world.add_child(effect)
+		var sheet: Texture2D = effect.SHEETS[kind]
+		var image: Image = sheet.get_image()
+		var isolated := true
+		for index in 4:
+			effect.present((float(index)+.1)/14 if kind=="dart" else (float(index)+.1)/8,Vector2.RIGHT)
+			var texture := effect.drawing.texture as AtlasTexture
+			isolated = isolated and effect.frame_index==index and texture.filter_clip and texture.region.end.x<=sheet.get_width() and texture.region.end.y<=sheet.get_height()
+			for edge in [Vector2(0,.5),Vector2(1,.5),Vector2(.5,0),Vector2(.5,1)]:
+				var pixel: Vector2 = texture.region.position+edge*(texture.region.size-Vector2.ONE)
+				isolated = isolated and image.get_pixel(int(pixel.x),int(pixel.y)).a<.05
+		check(isolated,"All four "+kind+" cells are distinct, filtered and separated by transparent gutters")
+		effect.queue_free()
+	setup(false,400)
+	await frames(3)
+	p = lab.player
+	p.use_tool("wind")
+	var gust: Node2D
+	for child in lab.world.get_children():
+		if child.get_script()==lab.Field and child.kind=="wind": gust = child
+	await frames(10)
+	check(is_instance_valid(gust) and gust.visual.frame_index>0,"Casting Wind Burst plays its painted release frames")
+	p.facing = Vector2.LEFT
+	check(gust.visual.transform.x.normalized().dot(Vector2.RIGHT)>.99,"An already-cast gust keeps its committed direction")
+	lab.set_paused(true)
+	time = gust.elapsed
+	await frames(12)
+	check(is_equal_approx(gust.elapsed,time),"Pausing cannot consume the wind animation's lifetime")
+	lab.set_paused(false)
+	await frames(40)
+	check(not is_instance_valid(gust),"A finished painted gust removes itself")
+	setup(false,75)
+	await frames(3)
+	p = lab.player
+	var target: Node2D = lab.dogs[0]
+	var health_before: int = target.health
+	p.locked_target = target
+	p.use_tool("bomb")
+	var bomb: Node2D
+	for child in lab.world.get_children():
+		if child.get_script()==lab.Field and child.kind=="bomb": bomb = child
+	check(is_instance_valid(bomb) and not bomb.visual.visible,"Moonfire shows its flask and fuse before the explosion art")
+	for i in 85:
+		await physics_frame
+		if bomb.detonated: break
+	check(bomb.detonated and bomb.visual.visible and target.health==health_before-5,"Moonfire reveals its painted explosion on the existing single damage event")
+	await frames(16)
+	check(bomb.visual.frame_index>0 and target.health==health_before-5,"Explosion frames advance without dealing repeated blast damage")
+	await frames(45)
+	check(not is_instance_valid(bomb),"The painted blast is cleaned up after its final embers")
+	setup(false,400)
+	await frames(3)
+	lab.player.use_tool("wind")
+	lab.reset_encounter("spearman")
+	await frames(3)
+	check(lab.world.get_children().all(func(child): return child.get_script()!=lab.Field and child.get_script()!=lab.Shot),"An encounter reset removes active spell artwork with its gameplay objects")
+
+func click_skill(id: String) -> void:
+	var slot: Button = lab.ui.skill_slots[id]
+	var at: Vector2 = slot.get_global_transform_with_canvas()*(slot.size*.5)
+	var motion := InputEventMouseMotion.new()
+	motion.position = at
+	root.push_input(motion,true)
+	for pressed in [true,false]:
+		var event := InputEventMouseButton.new()
+		event.position = at
+		event.global_position = at
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		event.pressed = pressed
+		root.push_input(event,true)
+	await frames(3)
+
+func skill_art_checks() -> void:
+	setup(false,400)
+	lab.controller.using_pad = false
+	await frames(3)
+	check(lab.ui.skill_slots.size()==3,"The arena shows one painted slot for each existing skill")
+	for id in ["projectile","wind","bomb"]:
+		var slot: Button = lab.ui.skill_slots[id]
+		var image: Image = slot.painting.texture.get_image()
+		check(image.get_width()>=1024 and image.get_height()>=1024 and image.get_pixel(0,0).a==0,"Skill art is high-resolution with genuine transparency: "+id)
+		check(not slot.disabled and slot.binding.text.contains("Ready"),"A ready skill can be activated from its painted slot: "+id)
+	await click_skill("projectile")
+	check(lab.player.projectile_cooldown>0 and lab.player.moves_started.is_empty(),"Clicking Moon Dart casts the skill without also swinging the sword")
+	check(lab.ui.skill_slots.projectile.disabled and not lab.ui.skill_slots.projectile.binding.text.contains("Ready"),"The dart painting shows its live cooldown and rejects repeat clicks")
+	var remaining: float = lab.player.projectile_cooldown
+	await click_skill("projectile")
+	check(lab.player.projectile_cooldown<remaining,"A disabled cooldown slot cannot restart the cast")
+	lab.set_paused(true)
+	await frames(3)
+	remaining = lab.player.projectile_cooldown
+	await frames(8)
+	check(lab.ui.skill_slots.wind.disabled and is_equal_approx(remaining,lab.player.projectile_cooldown),"Pause disables skill clicks and freezes displayed cooldowns")
+	lab.set_paused(false)
+	setup(false,400)
+	await frames(3)
+	await click_skill("wind")
+	check(lab.player.wind_cooldown>0 and lab.player.moves_started.is_empty(),"The Wind Burst drawing activates its own skill")
+	setup(false,400)
+	await frames(3)
+	await click_skill("bomb")
+	check(lab.player.bombs==2 and lab.ui.skill_slots.bomb.detail.text.contains("2 throws"),"Moonfire activation updates the remaining-throw count")
+	lab.player.bombs = 0
+	await frames(3)
+	check(lab.ui.skill_slots.bomb.disabled and lab.ui.skill_slots.bomb.binding.text.contains("Empty"),"An empty Moonfire slot is visibly unavailable")
+	lab.controller.using_pad = true
+	await frames(3)
+	check(lab.ui.skill_slots.projectile.binding.text.begins_with("Cross") and lab.ui.skill_slots.wind.binding.text.begins_with("Square") and lab.ui.skill_slots.bomb.binding.text.begins_with("Triangle"),"The illustrated slots follow PlayStation button prompts")
+	var previous_id: int = lab.player.get_instance_id()
+	setup(false,400)
+	await frames(3)
+	await click_skill("projectile")
+	check(lab.player.get_instance_id()!=previous_id and lab.player.projectile_cooldown>0,"Skill clicks target the fresh actor after an encounter reset")
+	lab.controller.using_pad = false
 
 func painted_head_width(sprite: AnimatedSprite2D, view: String) -> float:
 	# Independent pixel check: do not validate registration constants against

@@ -52,6 +52,18 @@ clear exhaustion. Holding the shield prevents regeneration.
 Three hearts still use half-heart health units.
 
 FIELD TOOLS
+The SKILLS panel now uses reusable transparent paintings for all three tools.
+Click a skill painting to cast it, or use its keyboard / controller binding.
+Its slot dims during cooldown / recovery and shows the remaining cooldown.
+Moonfire also displays remaining throws and an Empty state at zero.
+The artwork is under assets/skills; skill_slot.gd can be reused by another HUD.
+
+The spells also use matching four-frame paintings in the world: a flying
+silver-blue dart, a directional mint gust, and a golden Moonfire explosion.
+Moonfire throws the painted flask before its existing fuse detonates.
+Reusable sheets are in assets/spells; spell_vfx.gd displays their animation.
+Their clocks freeze with pause / hit pause, and reset removes active effects.
+
 Z: Moon dart, a swept ranged projectile; 2.5-second cooldown. Shields block it.
 X: Wind burst, a short frontal interrupt and push; 6-second cooldown. Shielded
 enemies can block the burst, losing guard. Use it to make space.

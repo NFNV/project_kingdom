@@ -1,0 +1,18 @@
+Painted skill artwork — built-in image_gen tool, 2026-11-23
+
+Each painting was generated separately with transparent_background=true.
+The original RGBA output was copied without pixel edits or resizing.
+Godot generates mipmaps for sharp, stable display at small HUD sizes.
+No downloaded artwork or reference images were used.
+
+Shared prompt (prepended verbatim to each asset prompt):
+Use case: stylized-concept. Asset type: a single finished inventory/ability icon for a hand-painted storybook fantasy action RPG. Rich illustrated brushwork, warm dark-brown ink contours, soft gouache shading, handmade animation-background aesthetic, natural shapes, clean strong silhouette readable at 64 pixels. One centered object filling 78% of a square canvas with generous clean padding. Genuine transparent background. No tile background, no border, no frame, no text, no letters, no numbers, no UI mockup, no watermark, no photorealism, no 3D plastic. This is a polished reusable game icon, not a scene.
+
+moon_dart.png:
+Moon Dart: a luminous silver-blue crescent-shaped magical dart flying diagonally toward the upper right. A small sharp moon-silver spear point nested in a pale ivory crescent, with two graceful cyan-blue streaming wisps following behind it. Clear cool blue identity, subtle magical glow confined around the painted object, a few tiny silver sparks. Elegant, friendly adventure fantasy, consistent warm ink contours. Absolutely no bow, no character, no hand.
+
+wind_burst.png:
+Wind Burst: three curling mint-green and pale ivory wind ribbons sweeping clockwise around a small fresh green leaf. The main ribbon forms a clear airy spiral with lively tapered ends, and the leaf gives the swirl a readable center. A few tiny leaf fragments only. Clear jade/mint identity, airy and organic. Consistent warm ink contours, soft textured brush shading, no harsh neon.
+
+moonfire.png:
+Moonfire: a small round amber glass throwing flask with an aged brass collar and short burning cloth fuse, tilted slightly toward the upper right. A beautifully painted golden-orange magical flame swirls inside the bottle, one bright ember at the fuse, small warm red-orange sparks close to the flask. Dark brown leather thong at the neck, one tiny crescent brass charm. Strong compact readable silhouette. Warm golden-orange identity; not a realistic grenade, no military styling.

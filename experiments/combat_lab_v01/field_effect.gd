@@ -1,5 +1,7 @@
 extends Node2D
-## Reusable native wind / blast presentation, with a single timed detonation.
+## Painted wind / blast presentation, with a single timed detonation.
+const SpellVFX := preload("res://experiments/combat_lab_v01/spell_vfx.gd")
+const Flask := preload("res://experiments/combat_lab_v01/assets/skills/moonfire.png")
 var lab: Node2D
 var source: Node2D
 var kind := "wind"
@@ -9,6 +11,17 @@ var goal := Vector2.ZERO
 var heading := Vector2.RIGHT
 var detonated := false
 var hits := 0
+var visual: Node2D
+
+func _ready() -> void:
+	visual = SpellVFX.new()
+	visual.kind = "blast" if kind=="bomb" else "wind"
+	add_child(visual)
+	update_visual()
+
+func update_visual() -> void:
+	visual.visible = kind=="wind" or detonated
+	visual.present(elapsed if kind=="wind" else maxf(0,elapsed-1.1),heading)
 
 func _physics_process(delta: float) -> void:
 	if lab.paused or lab.hit_stop>0: return
@@ -24,6 +37,7 @@ func _physics_process(delta: float) -> void:
 			lab.impact(position,"MOONFIRE",Color("edc785"),.065)
 		if elapsed>1.6: queue_free()
 	elif elapsed>.5: queue_free()
+	update_visual()
 	queue_redraw()
 
 func _draw() -> void:
@@ -32,22 +46,5 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO,0,Vector2(1,.65))
 		draw_circle(Vector2.ZERO,95,Color("d0a565",.06+elapsed*.05))
 		draw_arc(Vector2.ZERO,95,-PI/2,-PI/2+TAU*clampf(elapsed/1.1,0,1),48,Color("dbbf80",.65),1.5,true)
-		draw_set_transform(Vector2(0,-12-height))
-		draw_circle(Vector2.ZERO,9,Color("253e39"))
-		draw_circle(Vector2.ZERO,9,Color("bd9e61"),false,2,true)
-		draw_line(Vector2(2,-7),Vector2(5,-15),Color("ecd597"),2,true)
-		draw_circle(Vector2(5,-15),2.5,Color("fff0ab"))
-	else:
-		var t := elapsed if kind=="wind" else elapsed-1.1
-		var ink := Color("b3f3d8") if kind=="wind" else Color("f3cd89")
-		var radius := (180.0 if kind=="wind" else 95.0)*clampf(t/.3,0,1)
-		var alpha := 1.0-clampf(t/.5,0,1)
-		draw_set_transform(Vector2(0,-12),0,Vector2(1,.65))
-		for i in 3:
-			var begin := heading.angle()-1.30 if kind=="wind" else float(i)
-			var end := heading.angle()+1.30 if kind=="wind" else float(i)+TAU*.8
-			draw_arc(Vector2.ZERO,maxf(1,radius-i*9),begin,end,48,Color(ink,alpha*.55),2,true)
-		for i in 12:
-			var angle := heading.angle()-1.25+float(i)*2.5/11 if kind=="wind" else float(i)*TAU/12+t*2
-			var axis := Vector2.from_angle(angle)
-			draw_line(axis*radius*.7,axis*(radius+12),Color(ink,alpha),2,true)
+		draw_set_transform(Vector2(0,-12-height),elapsed*TAU*.7)
+		draw_texture_rect(Flask,Rect2(-14,-19,28,28),false)

@@ -1,0 +1,50 @@
+{
+  "generator": "Built-in image_gen tool",
+  "prompts": "PROMPTS.json",
+  "layout": {
+    "columns": 2,
+    "rows": 2,
+    "order": "row-major"
+  },
+  "assets": [
+    {
+      "file": "moon_dart_sheet.png",
+      "size": [
+        1774,
+        887
+      ],
+      "cell_size": [
+        887.0,
+        443.5
+      ],
+      "mode": "RGBA",
+      "sha256": "dcac0f0342da834f063c51160be38a967f0d353a35ed967a6e0e544a2186216d"
+    },
+    {
+      "file": "moonfire_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "25edde830e2dc3acbefa8cca5df740a7cd1caec0904691aaf8ab63b8deb76b54"
+    },
+    {
+      "file": "wind_burst_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "c591d16acc347d8e8ca7212c6fb662c11a2e946fd61491be6e5e80d3a0135807"
+    }
+  ]
+}

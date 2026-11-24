@@ -8,14 +8,26 @@ var facing: Vector2:
 var hostile := false
 var travelled := 0.0
 var contacts := 0
+var elapsed := 0.0
+var visual: Node2D
+const SpellVFX := preload("res://experiments/combat_lab_v01/spell_vfx.gd")
 const SPEED := 380.0
 const REACH := 600.0
+
+func _ready() -> void:
+	if hostile: return
+	visual = SpellVFX.new()
+	visual.kind = "dart"
+	add_child(visual)
+	visual.present(0,heading)
 
 func _physics_process(delta: float) -> void:
 	if lab.paused or lab.hit_stop>0: return
 	if not is_instance_valid(source) or not source.active or not lab.player.active:
 		queue_free()
 		return
+	elapsed += delta
+	if is_instance_valid(visual): visual.present(elapsed,heading)
 	var step := minf(SPEED*delta,REACH-travelled)
 	var next := position+Vector2(heading.x,heading.y*.65)*step
 	var ray := PhysicsRayQueryParameters2D.create(position,next,1)
@@ -46,6 +58,7 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	if not hostile: return
 	draw_set_transform(Vector2(0,-32),atan2(heading.y*.65,heading.x))
 	var ink := Color("e5b79b") if hostile else Color("b7f5dc")
 	draw_line(Vector2(-25,0),Vector2(2,0),Color(ink,.28),8,true)

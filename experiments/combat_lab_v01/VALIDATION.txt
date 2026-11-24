@@ -1,5 +1,38 @@
 Swordplay Study III — validation, 2026-11-23
 
+Painted spell casts
+
+250 total checks passed headless and with the native Metal renderer. The 18
+added checks cover visible atlas animation during flight, northward aiming,
+pause / hit-pause synchronization, distinct enemy projectiles, four isolated
+frames per sheet, committed wind direction and lifetime, hidden explosion
+before detonation, single blast damage through all explosion frames, effect
+cleanup and encounter reset.
+
+The three reusable effect sheets were produced with built-in image_gen using
+the skill paintings as references. Wind and fire were refined for clean frame
+separation and tighter glow. Original PNGs, prompts, dimensions and hashes are
+saved under assets/spells. Atlas textures use clipping and mipmapped filtering.
+The native cast capture recorded 83 actual rendered frames at 2560 x 1440,
+cropped for review; the dart, wind, thrown flask and fire bloom were inspected.
+The preview GIF is stored outside the repository in the session visualizations.
+
+Painted skill artwork and HUD
+
+232 total checks passed headless and with the native Metal renderer. The 16
+added checks cover transparent high-resolution artwork, skill readiness,
+actual GUI clicks without an accidental sword swing, cooldown lockout,
+paused cooldowns and buttons, Wind Burst activation, Moonfire throw counts,
+empty charges, PlayStation prompts, and skill clicks after an actor reset.
+
+The three separate 1254 x 1254 RGBA paintings were created with the built-in
+image_gen tool and copied unmodified into assets/skills. Source prompts and
+file hashes are recorded in PROMPTS.txt and manifest.json there. Mipmaps are
+enabled for small HUD rendering. Six native 2560 x 1440 captures were checked
+for ready, cooldown, throw-count, controller and empty states. Preview media
+stays outside the repository. The painted slots use the existing skills and
+do not change their damage, cooldown durations or effects in the world.
+
 Current / Tuned combat feel comparison
 
 216 gameplay checks passed headless and with the native Metal renderer in
