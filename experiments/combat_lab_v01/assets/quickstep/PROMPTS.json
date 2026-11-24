@@ -1,0 +1,26 @@
+{
+  "generator": "Built-in image_gen",
+  "common": "Use case: stylized-concept. Transform the provided full-body character reference into a finished 2D GAME ANIMATION SPRITE SHEET of exactly SIX hand-painted whole-body QUICKSTEP EVASION poses. Preserve the reference's exact individual character design, head size, face, fur markings, body proportions, clothing, scarf, satchel, boots, and painterly storybook style. A quick low standing sidestep / backstep, like a nimble fighter slipping an attack: NOT a roll, NOT a somersault, no turning upside down, no tumbling, no acrobatics. Body remains upright, knees bent, head steady and alert, both legs and both arms clearly present in every drawing. Six distinct consecutive poses: 1 brace and lower the hips slightly, 2 weight drops onto the planted pushing boot with a small whole-body lean, 3 fast low sideways evasion with feet parted and shoulders guarded, 4 a long lateral catching step with the opposite boot reaching, 5 catch balance with bent knees and the other foot drawing in, 6 return toward the initial ready stance. Hands empty, held close to the torso for balance, no weapons or shield. Not a running cycle. Cloth, ears and tail react subtly to the quick weight shift. All SIX cells use the SAME head scale. Layout is exactly THREE columns and TWO rows of equal SQUARE cells on a wide 3:2 canvas. Row-major animation order. One COMPLETE character per cell with at least 14% transparent padding on every cell edge, no body part crossing a cell edge, boots aligned on the same ground baseline at 85% of cell height. Characters fill at most 72% of cell height. Genuine transparent background. NO shadows, no ground, no dust, no effects, no captions, no numbers, no grid, no frames, no extra objects, no scene. Clear detailed brushwork and warm brown ink contours, final production art, not a sketch.",
+  "assets": [
+    [
+      "cat_front",
+      "cat_se",
+      "Orange tabby CAT, front three-quarter view facing toward screen-right as in this reference. Keep the cream muzzle, triangular ears, striped orange tail, red scarf, cream rolled sleeves, brown leather vest with crossed straps, olive trousers and brown boots. Keep that front three-quarter viewing angle throughout all six frames; the face stays aimed toward the same unseen opponent on the right."
+    ],
+    [
+      "cat_back",
+      "cat_ne",
+      "Orange tabby CAT, rear three-quarter view facing toward screen-right as in this reference. Back of the orange head and one cheek are visible, with the red scarf knot and brown satchel across the back. Keep the rear viewing angle throughout all six frames, never turn to show a frontal face. Keep the original cream sleeves, olive trousers, brown boots, orange striped tail."
+    ],
+    [
+      "dog_front",
+      "dog_se",
+      "Chestnut spaniel DOG, front three-quarter view facing toward screen-right as in this reference. Keep the dog's OWN dog body, floppy long ears, white forehead blaze and cream muzzle, amber eyes, olive jacket with cream cuffs, red neckerchief, cream trousers, brown boots, brown shoulder bag and short bushy brown tail. Keep that front three-quarter viewing angle throughout all six frames; the face stays aimed at the same unseen opponent on the right. No cat features."
+    ],
+    [
+      "dog_back",
+      "dog_ne",
+      "Chestnut spaniel DOG, rear three-quarter view facing toward screen-right as in this reference. Back of the shaggy brown head and floppy ears visible with only a small side of the muzzle. Brown shoulder satchel across olive jacket, cream trousers, brown boots, short bushy brown tail. Keep the dog's OWN body and this rear view in all six frames; never turn to show a frontal face. No cat features."
+    ]
+  ]
+}

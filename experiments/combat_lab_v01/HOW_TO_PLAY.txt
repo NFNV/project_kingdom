@@ -11,7 +11,7 @@ The arena starts in Tuned. Press F2 (Fn+F2 on some Mac keyboards), click the
 Compare button, or press Create on a controller to compare with Current.
 Each switch restarts the selected encounter with full health and resources;
 the enemy type and passive-practice setting stay the same.
-Current preserves the preceding study's motion and pose timing.
+Current preserves the preceding study's sword movement and pose timing.
 Tuned plants the windup, puts a short eased step around contact, and stops
 forward travel during recovery. Contact poses follow the actual hit window.
 Attack head size matches the incoming eight-direction locomotion view and
@@ -43,9 +43,14 @@ A successful parry exposes the attacker: press light for a strong counter.
 Parrying an archer's dart reflects it back toward the archer.
 V / Ctrl: dodge. Dodge recovery cannot cancel an early committed sword swing.
 Dodge remains available when exhausted, with a shorter protection window.
+The dodge is now a painted whole-body quickstep for both cat and dog.
+Hold movement when pressing dodge to evade that way. With no movement input,
+the character steps backward while facing the threat. Lock-on keeps the
+character facing the enemy during a side or backward evade. Both Current and
+Tuned use this quickstep. Its six poses stay upright and recover on the ground.
 
 STAMINA
-Rolls and blocks spend stamina. At empty stamina the HUD turns amber and the
+Quicksteps and blocks spend stamina. At empty stamina the HUD turns amber and the
 hero shows an exhausted posture. Ordinary sword cuts remain available.
 Hits while exhausted remove one extra half-heart. Recover to 25% stamina to
 clear exhaustion. Holding the shield prevents regeneration.

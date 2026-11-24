@@ -5,6 +5,10 @@ const HEAVY := preload("res://experiments/combat_lab_v01/moves/heavy.tres")
 const COUNTER := preload("res://experiments/combat_lab_v01/moves/counter.tres")
 const CHARGE_TIME := .60
 const Feel := preload("res://experiments/combat_lab_v01/feel.gd")
+const QuickstepArt := preload("res://experiments/combat_lab_v01/quickstep_art.gd")
+var dodge_art: Node2D
+var dodge_view := "se"
+var dodge_facing := Vector2.RIGHT
 var step_stopped := false
 var read_input := true
 var move: Resource
@@ -106,7 +110,12 @@ func _ready() -> void:
 	super._ready()
 	sprite.configure("cat",102.0,0)
 	combat_art.configure_reference(sprite.metadata,102.0)
+	# Reconfiguration replaces the inherited frame resource. Refresh the look
+	# even if the base actor already applied it, especially for dog motion art.
+	sprite.appearance = {}
 	set_appearance(hub.state.appearance)
+	dodge_art = QuickstepArt.new()
+	add_child(dodge_art)
 	collision_mask = 3
 
 func busy() -> bool:
@@ -191,10 +200,17 @@ func release_heavy() -> bool:
 func try_roll() -> bool:
 	if not can_defend() or roll_left>0 or roll_cooldown>0 or guard_break>0 or parry_left>0 or hurt_left>0 or cast_left>0: return false
 	if swing>0 and move!=null and attack_duration-swing<move.dodge_after: return false
+	if read_input:
+		# Direction and dodge can arrive within the same physics frame.
+		intent = Input.get_vector("hub_left","hub_right","hub_up","hub_down")
+		if hub.controller.movement().length()>intent.length(): intent = hub.controller.movement()
 	weak_roll = exhausted or stamina<ROLL_COST
 	spend_stamina(ROLL_COST)
-	roll_heading = intent.normalized() if intent.length()>.1 else facing.normalized()
-	if not is_instance_valid(locked_target): facing = roll_heading
+	var directional := intent.length()>.1
+	roll_heading = intent.normalized() if directional else -facing.normalized()
+	if not is_instance_valid(locked_target) and directional: facing = roll_heading
+	dodge_facing = facing.normalized()
+	dodge_view = sprite.direction_for(dodge_facing)
 	roll_left = ROLL_DURATION
 	roll_cooldown = .64
 	guarding = false
@@ -234,6 +250,8 @@ func _update_defence(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if hub.paused or hub.transitioning or not active or hub.hit_stop>0: return
+	var dodging := roll_left>0
+	var dodge_time := ROLL_DURATION-roll_left
 	grace = maxf(0,grace-delta)
 	cooldown = maxf(0,cooldown-delta)
 	flash = maxf(0,flash-delta*4)
@@ -277,7 +295,9 @@ func _physics_process(delta: float) -> void:
 				velocity += forward*(Feel.travel(move,time+delta)-Feel.travel(move,time))/delta
 		elif time<move.contact_end:
 			velocity += forward*move.advance
-	if roll_left>0: velocity = Vector2(roll_heading.x,roll_heading.y*GROUND_Y)*390.0
+	if dodging:
+		var step := QuickstepArt.travel(minf(ROLL_DURATION,dodge_time+delta))-QuickstepArt.travel(dodge_time)
+		velocity = Vector2(roll_heading.x,roll_heading.y*GROUND_Y)*step/delta
 	move_and_slide()
 	moved_distance = ground_vector(position-before).length()
 	if moved_distance>.1 and swing<=0: hub.audio.footsteps(self,moved_distance,false)
@@ -308,8 +328,27 @@ func _physics_process(delta: float) -> void:
 	if guarding: sprite.rotation += -.055*facing.x
 	queue_redraw()
 
+func _update_animation(delta: float, distance: float) -> void:
+	if roll_left>0:
+		sprite.set_pose("idle",dodge_view,0)
+		sprite.heading_angle = dodge_facing.angle()
+		sprite.position = Vector2.ZERO
+		sprite.rotation = 0
+		direction = dodge_view
+		dodge_art.present(sprite.appearance,sprite.display_height,dodge_view,ROLL_DURATION-roll_left)
+		return
+	dodge_art.hide()
+	super._update_animation(delta,distance)
+
 func _update_combat_art() -> void:
 	if not is_instance_valid(combat_art): return
+	if roll_left>0:
+		sprite.hide()
+		combat_art.hide()
+		dodge_art.modulate = sprite.modulate
+		weapon.hide()
+		shield.hide()
+		return
 	if hub.tuned:
 		var reference := Feel.view_reference(sprite,facing)
 		for view in ["se","sw","ne","nw"]: combat_art.references[view] = reference

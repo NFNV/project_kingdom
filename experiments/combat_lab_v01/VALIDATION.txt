@@ -1,5 +1,43 @@
 Swordplay Study III — validation, 2026-11-23
 
+Quickstep direction-size correction
+
+328 checks passed headless, including 24 new checks across all six poses for
+both species. The shared front drawing now uses its SE size reference for
+south / east / west, instead of inheriting each idle view's silhouette width.
+All north / rear reference sizes are preserved.
+
+A native Metal before / after chart was inspected for both species in all four
+cardinal directions. Pixel comparisons confirm that north is unchanged and
+corrected south / east render at identical size. The chart is saved outside
+the project under the session's quickstep-scale-fix visualization directory.
+The previous 304-check native gameplay run remains documented below.
+
+Painted whole-body quickstep
+
+304 total checks passed headless and with the native Metal renderer. The 54
+added checks exercise all six painted poses for cat and dog in four facings,
+upright rendering and return to idle, the dog's own ready-stance resource,
+132-unit movement at 30 / 60 / 120 physics ticks per second, planted recovery,
+fixed facing during evasion and resumed target tracking, neutral backstep,
+stamina cost and cooldown, pause synchronization, protected movement and
+vulnerable landing, arena collision, simultaneous direction / dodge input,
+both Current / Tuned modes, and encounter reset.
+
+Four six-pose RGBA sheets were generated with built-in image_gen from native
+renders of the existing characters. Front and rear right-facing views have
+mirrored left-facing counterparts. Their original pixels are preserved under
+assets/quickstep with exact prompts, source hashes and measured boot / head
+registration. register_quickstep.py regenerates metadata without editing PNGs.
+Registration uses connected head fur so moving scarf cloth cannot change the
+head scale. Native 2560 x 1440 captures recorded 110 frames of side evasion,
+neutral backsteps, rear views and both species; the preview is outside the repo.
+
+The arena now uses painted upright evasion in both comparison modes. Movement
+is a short impulse followed by a planted catch, with the existing stamina and
+damage-protection windows. A dog initialization fix also ensures its ready
+stance uses dog motion frames after the arena's display-height configuration.
+
 Painted spell casts
 
 250 total checks passed headless and with the native Metal renderer. The 18

@@ -199,6 +199,8 @@ func run() -> void:
 	await feel_checks()
 	await skill_art_checks()
 	await spell_vfx_checks()
+	await quickstep_checks()
+	await quickstep_scale_checks()
 	lab.reset_round(true)
 	lab.passive = true
 	lab.player.read_input = false
@@ -208,6 +210,135 @@ func run() -> void:
 	await process_frame
 	print("COMBAT LAB CHECKS ",checks," FAILURES ",failures)
 	quit(0 if failures.is_empty() else 1)
+
+func quickstep_scale_checks() -> void:
+	var saved: Dictionary = lab.state.appearance.duplicate()
+	for species in ["cat","dog"]:
+		lab.state.appearance.species = species
+		setup(false,400)
+		await frames(2)
+		var p: Node2D = lab.player
+		var art: Node2D = p.dodge_art
+		for time in [.02,.06,.12,.20,.30,.40]:
+			art.present(p.sprite.appearance,p.sprite.display_height,"se",time)
+			var reference: Vector2 = art.drawing.scale
+			var consistent := true
+			for view in ["s","e","w","sw"]:
+				art.present(p.sprite.appearance,p.sprite.display_height,view,time)
+				consistent = consistent and art.drawing.scale.is_equal_approx(reference)
+			check(consistent,"The "+species+" dodge keeps the same size toward south, east and west at time "+str(time))
+			var preserved := true
+			for view in ["n","ne","nw"]:
+				art.present(p.sprite.appearance,p.sprite.display_height,view,time)
+				var pose: Dictionary = art.registration.sheets[art.sheet_key].poses[art.frame_index]
+				var old_scale: float = art.registration.idle_head_ratio[species][view]*p.sprite.display_height/float(pose.head_width)
+				preserved = preserved and is_equal_approx(art.drawing.scale.x,old_scale)
+			check(preserved,"The already-correct "+species+" north dodge size is preserved at time "+str(time))
+	lab.state.appearance = saved
+	lab.reset_round(false)
+	await frames(2)
+
+func quickstep_checks() -> void:
+	var look: Dictionary = lab.state.appearance.duplicate()
+	for species in ["cat","dog"]:
+		lab.state.appearance.species = species
+		for face in [Vector2(1,1),Vector2(-1,1),Vector2(1,-1),Vector2(-1,-1)]:
+			setup(false,400)
+			await frames(2)
+			var p: Node2D = lab.player
+			if species=="dog":
+				check(p.sprite.sprite_frames==p.sprite.DogArt.motion_frames(),"The dog's ready stance uses its own body frames before quickstepping")
+			p.facing = face.normalized()
+			p.intent = Vector2.ZERO
+			p.try_roll()
+			var poses := {}
+			var upright := true
+			for i in 28:
+				await physics_frame
+				if p.roll_left<=0: continue
+				poses[p.dodge_art.frame_index] = true
+				upright = upright and p.dodge_art.visible and not p.sprite.visible and not p.combat_art.visible and p.sprite.rotation==0 and p.dodge_art.rotation==0 and p.dodge_art.sheet_key.begins_with(species)
+			check(poses.size()==6 and upright,"All six "+species+" poses play upright in facing "+str(face))
+			check(not p.dodge_art.visible and p.sprite.visible,"The "+species+" quickstep returns cleanly to normal animation")
+	lab.state.appearance = look
+	for rate in [30,60,120]:
+		Engine.physics_ticks_per_second = rate
+		for heading in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:
+			setup(false,400)
+			await frames(2)
+			var p: Node2D = lab.player
+			var start: Vector2 = p.position
+			p.locked_target = lab.dogs[0]
+			p.intent = heading
+			p.try_roll()
+			p.intent = Vector2.ZERO
+			await frames(ceili(.34*rate))
+			var landing: Vector2 = p.position
+			var faced_during: bool = p.facing.dot(Vector2.RIGHT)>.99
+			await frames(ceili(.14*rate)+2)
+			var actual: Vector2 = p.ground_vector(p.position-start)
+			var toward_target: Vector2 = p.ground_vector(lab.dogs[0].position-p.position).normalized()
+			check(actual.distance_to(heading*132)<.1,"Quickstep distance and direction remain consistent at %s Hz: %s" % [rate,heading])
+			check(p.position.distance_to(landing)<.05 and faced_during and p.facing.dot(toward_target)>.99,"Recovery is planted, facing stays fixed during evasion, and lock tracking resumes at %s Hz" % rate)
+	Engine.physics_ticks_per_second = 60
+	setup(false,400)
+	await frames(2)
+	var p: Node2D = lab.player
+	p.facing = Vector2.RIGHT
+	p.intent = Vector2.ZERO
+	var stamina_before: float = p.stamina
+	key(KEY_V,true)
+	key(KEY_V,false)
+	await frames(2)
+	check(p.roll_heading.dot(Vector2.LEFT)>.99 and p.facing.dot(Vector2.RIGHT)>.99,"Neutral dodge input performs a backward step without turning around")
+	check(is_equal_approx(p.stamina,stamina_before-28) and not p.try_roll(),"Quickstep keeps its stamina cost and cannot chain immediately")
+	lab.set_paused(true)
+	var time: float = p.roll_left
+	var phase: int = p.dodge_art.frame_index
+	var at: Vector2 = p.position
+	await frames(10)
+	check(is_equal_approx(time,p.roll_left) and p.position==at and p.dodge_art.frame_index==phase,"Pause freezes painted evasion and its movement together")
+	lab.set_paused(false)
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.intent = Vector2.DOWN
+	p.try_roll()
+	await frames(8)
+	check(p.roll_invulnerable() and not p.receive_hit(Vector2.LEFT,1,0,lab.dogs[0]) and p.health==6,"Quickstep retains protection during its committed evasive movement")
+	await frames(14)
+	check(not p.roll_invulnerable() and p.receive_hit(Vector2.LEFT,1,0,lab.dogs[0]),"The landing recovery remains vulnerable")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.position = Vector2(2125,1100)
+	p.intent = Vector2.RIGHT
+	p.reset_physics_interpolation()
+	p.try_roll()
+	p.intent = Vector2.ZERO
+	await frames(32)
+	check(lab.is_walkable(p.position) and p.position.x<2137,"The fast quickstep cannot pass through the arena boundary")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.read_input = true
+	key(KEY_D,true)
+	key(KEY_V,true)
+	key(KEY_V,false)
+	key(KEY_D,false)
+	check(p.roll_left>0 and p.roll_heading.dot(Vector2.RIGHT)>.99,"Direction and dodge pressed in the same input frame produce the intended quickstep")
+	for tuned in [false,true]:
+		lab.tuned = tuned
+		setup(false,400)
+		await frames(2)
+		p = lab.player
+		p.try_roll()
+		await frames(8)
+		check(p.sprite.rotation==0 and p.dodge_art.visible,"Both Current and Tuned use painted evasion rather than a spinning sprite")
+	lab.reset_encounter("swordsman")
+	await frames(2)
+	check(not lab.player.dodge_art.visible and lab.player.roll_left==0,"Reset clears the evasion pose and movement")
+	lab.tuned = false
 
 func spell_vfx_checks() -> void:
 	setup(false,400)
