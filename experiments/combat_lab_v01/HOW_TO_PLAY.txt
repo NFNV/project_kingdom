@@ -39,6 +39,11 @@ and can break a shield. Early release produces an ordinary cut.
 F held: directional block. A frontal hit drains stamina. Lower guard to recover.
 G pressed: deliberate shield swipe. It has a .10-second startup, a brief
 parry window, and recovery. Holding F alone does not parry.
+Movement uses the original cat and dog animation resources and full cycles.
+The sword and shield remain separate equipment, attached to their original
+hand slots. Guard raise, block recoil and the parry sweep animate the shield.
+Attack, spell and quickstep artwork is retained. Shield placement still
+needs further art work; the replacement whole-character experiment is removed.
 A successful parry exposes the attacker: press light for a strong counter.
 Parrying an archer's dart reflects it back toward the archer.
 V / Ctrl: dodge. Dodge recovery cannot cancel an early committed sword swing.

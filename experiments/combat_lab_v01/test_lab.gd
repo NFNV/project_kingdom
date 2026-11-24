@@ -46,6 +46,11 @@ func run() -> void:
 	root.add_child(lab)
 	lab.tuned = false # Preserve the original 127-check regression baseline.
 	await frames(2)
+	if "--check-equipment" in OS.get_cmdline_user_args():
+		await painted_shield_checks()
+		await equipment_carry_checks()
+		await finish("EQUIPMENT")
+		return
 	setup(false)
 	await frames(2)
 	check(lab.state.health==6 and lab.state.maximum_health==6,"The study uses three hearts and half-heart health units")
@@ -201,15 +206,145 @@ func run() -> void:
 	await spell_vfx_checks()
 	await quickstep_checks()
 	await quickstep_scale_checks()
+	await painted_shield_checks()
+	await equipment_carry_checks()
 	lab.reset_round(true)
 	lab.passive = true
 	lab.player.read_input = false
 	await frames(3)
 	await photo("overview")
+	await finish("COMBAT LAB")
+
+func finish(label: String) -> void:
 	lab.queue_free()
 	await process_frame
-	print("COMBAT LAB CHECKS ",checks," FAILURES ",failures)
+	print(label," CHECKS ",checks," FAILURES ",failures)
 	quit(0 if failures.is_empty() else 1)
+
+func equipment_carry_checks() -> void:
+	var saved: Dictionary = lab.state.appearance.duplicate()
+	for species in ["cat","dog"]:
+		lab.state.appearance.species = species
+		setup(false,400)
+		await frames(2)
+		var p: Node2D = lab.player
+		p.set_physics_process(false)
+		var baseline: AnimatedSprite2D = load("res://experiments/anime_hub_demo_v07/tools/motion_sprite.gd").new()
+		lab.add_child(baseline)
+		baseline.hide()
+		baseline.configure("cat",102.0,0)
+		baseline.set_appearance(p.sprite.appearance)
+		for view in ["e","se","s","sw","w","nw","n","ne"]:
+			for gait in ["idle","walk","run"]:
+				var body_visible := true
+				var original_frames := true
+				var original_geometry := true
+				var grips := true
+				for cel in p.sprite.sprite_frames.get_frame_count(gait+"_"+view):
+					p.sprite.set_pose(gait,view,cel)
+					baseline.set_pose(gait,view,cel)
+					p.weapon.sync_pose()
+					p.shield.sync_pose()
+					body_visible = body_visible and p.sprite.visible and p.weapon.visible and p.shield.image.visible and not p.combat_art.visible
+					original_frames = original_frames and p.sprite.sprite_frames==baseline.sprite_frames and p.sprite.sprite_frames.get_frame_texture(p.sprite.animation,cel)==baseline.sprite_frames.get_frame_texture(baseline.animation,cel)
+					original_geometry = original_geometry and p.sprite.transform.is_equal_approx(baseline.transform) and p.sprite.offset.is_equal_approx(baseline.offset) and p.sprite.flip_h==baseline.flip_h
+					grips = grips and p.weapon.hand_anchor.distance_to(p.weapon.Pose.hand(p,"weapon"))<.001 and p.shield.hand_anchor.distance_to(p.shield.Pose.hand(p,"shield"))<.001
+				check(body_visible,"The original "+species+" body stays visible throughout "+gait+" in "+view)
+				check(original_frames,"Every original "+species+" "+gait+" frame is preserved in "+view)
+				check(original_geometry,"Original "+species+" scale, registration and mirroring are preserved throughout "+gait+" in "+view)
+				check(grips,"Sword and shield keep their original "+species+" hand slots throughout "+gait+" in "+view)
+				check(p.sprite.sprite_frames.get_frame_count(gait+"_"+view)==(8 if gait!="idle" else baseline.sprite_frames.get_frame_count(gait+"_"+view)),"The complete original "+species+" "+gait+" cycle remains available in "+view)
+		baseline.queue_free()
+	lab.state.appearance = saved
+
+func painted_shield_checks() -> void:
+	var saved: Dictionary = lab.state.appearance.duplicate()
+	for species in ["cat","dog"]:
+		lab.state.appearance.species = species
+		for view in ["e","se","s","sw","w","nw","n","ne"]:
+			setup(false,400)
+			await frames(2)
+			var p: Node2D = lab.player
+			var index: int = p.sprite.DIRECTIONS.find(view)
+			p.facing = Vector2.from_angle(index*PI/4)
+			p.sprite.heading_angle = p.facing.angle()
+			p.sprite.set_pose("idle",view,0)
+			p.set_guard(true)
+			await frames(10)
+			var shield: Node2D = p.shield
+			var image: Sprite2D = shield.image
+			check(shield.visible and shield.guard_blend>.99 and image.visible and p.sprite.visible,"The shield raises with the original "+species+" body in view "+view)
+			var region: Rect2 = image.texture.region
+			check(is_equal_approx(region.size.y*image.scale.y,p.sprite.display_height*.30),"Shield proportions remain fixed in view "+view)
+			var view_data: Dictionary = shield.views[shield.view_index]
+			var handle := Vector2(region.size.x-view_data.grip[0] if image.flip_h else view_data.grip[0],view_data.grip[1])
+			var actual: Vector2 = shield.transform*((handle+image.offset)*image.scale)
+			check(actual.distance_to(shield.Pose.hand(p,"shield"))<.001,"The shield keeps the original "+species+" hand in view "+view)
+			check((shield.view_index==3)==(view in ["n","ne","nw"]),"Shield front and back follow the original "+species+" facing in "+view)
+	lab.state.appearance = saved
+	setup(false,400)
+	await frames(2)
+	var p: Node2D = lab.player
+	p.set_guard(true)
+	await frames(3)
+	check(p.shield.guard_blend>0 and p.shield.guard_blend<1,"Guard raise has a short controlled transition")
+	await frames(9)
+	var angle: float = p.shield.rotation
+	p.receive_hit(Vector2.LEFT,1,150)
+	var contact: Vector2 = p.shield.contact_point()
+	await frames(6)
+	check(p.blocks==1 and p.health==6 and p.shield.phase=="block_recoil" and absf(p.shield.rotation-angle)>.01,"A real block recoils the shield while retaining the original body")
+	var mark: Node2D = lab.world.get_child(lab.world.get_child_count()-1)
+	check(mark.words=="BLOCK" and (mark.position+mark.contact_offset).distance_to(contact)<.01,"Block sparks originate on the painted shield surface at impact")
+	lab.set_paused(true)
+	var remaining: float = p.shield.reaction_left
+	angle = p.shield.rotation
+	await frames(12)
+	check(is_equal_approx(remaining,p.shield.reaction_left) and is_equal_approx(angle,p.shield.rotation),"Pause freezes shield recoil with the character")
+	lab.set_paused(false)
+	await frames(22)
+	p.set_guard(false)
+	await frames(14)
+	check(p.shield.guard_blend==0 and p.shield.phase=="carry","Releasing guard settles the shield into its carry pose")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.try_parry()
+	await frames(3)
+	check(p.shield.phase=="parry_windup" and not p.parry_active(),"Parry windup has its own visible shield preparation")
+	await frames(5)
+	check(p.shield.phase=="parry_active" and p.parry_active(),"The shield sweep and active parry window agree")
+	p.receive_hit(Vector2.LEFT,1,0)
+	check(p.parries==1 and p.shield.phase=="parry_success" and p.shield.reaction_left>0,"A successful parry shows the registered shield catch and glint")
+	mark = lab.world.get_child(lab.world.get_child_count()-1)
+	check(mark.words=="PERFECT PARRY" and (mark.position+mark.contact_offset).distance_to(p.shield.contact_point())<.01,"Perfect-parry sparks originate on the shield rather than the face")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.stamina = 1
+	p.set_guard(true)
+	p.receive_hit(Vector2.LEFT,1,0)
+	check(p.guard_break>0 and p.shield.reaction_kind=="break","A broken guard produces a separate shield reaction")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.try_roll()
+	await frames(3)
+	check(not p.shield.visible,"The painted shield does not float over a quickstep drawing")
+	setup(false,400)
+	await frames(2)
+	p = lab.player
+	p.use_tool("projectile")
+	await frames(3)
+	check(not p.shield.visible,"The shield does not follow the hidden idle hand during a spell cast")
+	setup(false,400)
+	await frames(2)
+	check(lab.state.unequip_item("shield"),"The shield can still be unequipped normally")
+	await frames(3)
+	check(not lab.player.shield.visible,"Unequipping hides the painted shield")
+	check(lab.state.equip_item("trail_shield"),"The original shield item remains equippable")
+	await frames(3)
+	check(lab.player.shield.visible,"Re-equipping restores the painted shield")
 
 func quickstep_scale_checks() -> void:
 	var saved: Dictionary = lab.state.appearance.duplicate()
@@ -259,7 +394,7 @@ func quickstep_checks() -> void:
 				poses[p.dodge_art.frame_index] = true
 				upright = upright and p.dodge_art.visible and not p.sprite.visible and not p.combat_art.visible and p.sprite.rotation==0 and p.dodge_art.rotation==0 and p.dodge_art.sheet_key.begins_with(species)
 			check(poses.size()==6 and upright,"All six "+species+" poses play upright in facing "+str(face))
-			check(not p.dodge_art.visible and p.sprite.visible,"The "+species+" quickstep returns cleanly to normal animation")
+			check(not p.dodge_art.visible and p.sprite.visible,"The "+species+" quickstep returns cleanly to its original movement animation")
 	lab.state.appearance = look
 	for rate in [30,60,120]:
 		Engine.physics_ticks_per_second = rate

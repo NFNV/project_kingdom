@@ -1,5 +1,59 @@
 Swordplay Study III — validation, 2026-11-23
 
+Restored original character animation — 2026-11-24
+
+The replacement whole-character sheets reduced movement to a few poses,
+introduced visible size variation and mirrored the painted weapon hands.
+Their renderer and all runtime links have been removed. Rejected source art,
+scripts and generation metadata are archived outside the game project.
+
+The arena again displays the original motion_sprite.gd resources for cat
+and dog, with the complete original walk / run sequences, per-frame body
+registration and separate weapon / shield hand slots. Existing attack,
+spell and quickstep animation is retained. The shield's art problem remains
+unresolved; this restoration does not claim to solve it.
+
+648 full checks and 320 focused equipment checks passed headless. The restoration checks compare
+every idle, walk and run cel in eight directions for both species against
+an independently configured original MotionSprite: exact frame resources,
+full cycle counts, transforms, offsets, mirroring and hand assignments.
+They also cover guard, recoil, pause, parry, impact contacts, unequip / equip
+and action visibility. Prior registration-only checks did not establish
+animation fidelity or correct painted handedness.
+
+Restored native 2560 x 1440 sheets for both species (idle, walk, run and
+guard in all eight directions) are pixel-identical to the saved render from
+before the rejected replacement: zero changed pixels in either sheet.
+
+Repeat the focused checks:
+Godot --headless --fixed-fps 60 --path PROJECT --script
+res://experiments/combat_lab_v01/test_lab.gd -- --check-equipment
+
+Painted shield and defensive animation — 2026-11-24
+
+408 checks passed headless and with the native Metal renderer. The 80 added
+checks cover raised guard, constant shield height, muzzle clearance and the
+correct front/back view across all eight facings for cat and dog; short guard
+transitions; actual block recoil; pause synchronization; carry recovery;
+parry preparation and active timing; perfect-parry response; guard-break
+reaction; hidden equipment during quickstep and cast poses; normal unequip /
+re-equip; and impact sparks anchored to the shield surface.
+
+A four-view oak-and-brass shield painting was generated with built-in image_gen
+and copied unchanged to assets/shields/leaf_shield_views.png. PROMPT.txt and
+registration.json record the prompt, source hash, view bounds and grip points.
+The arena uses wrist-centered animation, consistent per-view height, body
+occlusion and muzzle clearance. The player's final body lean is applied before
+the hand is measured. Parry preparation, sweep and recovery track the existing
+gameplay window; block/parry/break events drive separate spring reactions.
+
+140 native rendered frames were inspected for both species: guard raise,
+blocked impact, lowering, parry sweep, perfect parry and leather-backed view.
+The synchronized 70-frame cat/dog preview is outside the repository under the
+session's painted-shield visualizations. Stamina, protection and damage rules
+remain covered by the preceding gameplay checks. Existing shutdown warnings
+are unchanged from the previous native runs.
+
 Quickstep direction-size correction
 
 328 checks passed headless, including 24 new checks across all six poses for

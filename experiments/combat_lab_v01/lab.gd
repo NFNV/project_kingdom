@@ -233,10 +233,11 @@ func announce(words: String, ink := Color("e7d5a4")) -> void:
 	status = words
 	status_ink = ink
 
-func impact(at: Vector2, words: String, ink: Color, pause_time: float) -> void:
+func impact(at: Vector2, words: String, ink: Color, pause_time: float, contact := Vector2.INF) -> void:
 	var mark := Impact.new()
 	mark.lab = self
 	mark.position = at
+	if contact!=Vector2.INF: mark.contact_offset = contact-at
 	mark.words = words
 	mark.ink = ink
 	world.add_child(mark)

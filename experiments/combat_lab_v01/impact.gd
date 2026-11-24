@@ -2,6 +2,7 @@ extends Node2D
 var words := "BLOCK"
 var ink := Color("efd29b")
 var elapsed := 0.0
+var contact_offset := Vector2.INF
 var lab: Node2D
 
 func _process(delta: float) -> void:
@@ -12,7 +13,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var alpha := 1.0-smoothstep(.25,.70,elapsed)
-	var center := Vector2(0,-48)
+	var center := Vector2(0,-48) if contact_offset==Vector2.INF else contact_offset
 	if elapsed<.2:
 		for i in 8:
 			var axis := Vector2.from_angle(float(i)*TAU/8)

@@ -6,6 +6,8 @@ const COUNTER := preload("res://experiments/combat_lab_v01/moves/counter.tres")
 const CHARGE_TIME := .60
 const Feel := preload("res://experiments/combat_lab_v01/feel.gd")
 const QuickstepArt := preload("res://experiments/combat_lab_v01/quickstep_art.gd")
+const PaintedShield := preload("res://experiments/combat_lab_v01/painted_shield.gd")
+const CarrySword := preload("res://experiments/combat_lab_v01/carry_sword.gd")
 var dodge_art: Node2D
 var dodge_view := "se"
 var dodge_facing := Vector2.RIGHT
@@ -114,6 +116,17 @@ func _ready() -> void:
 	# even if the base actor already applied it, especially for dog motion art.
 	sprite.appearance = {}
 	set_appearance(hub.state.appearance)
+	remove_child(weapon)
+	weapon.queue_free()
+	weapon = CarrySword.new()
+	weapon.actor = self
+	add_child(weapon)
+	weapon.sync_pose()
+	remove_child(shield)
+	shield.queue_free()
+	shield = PaintedShield.new()
+	shield.actor = self
+	add_child(shield)
 	dodge_art = QuickstepArt.new()
 	add_child(dodge_art)
 	collision_mask = 3
@@ -314,18 +327,14 @@ func _physics_process(delta: float) -> void:
 	if hurt_left>0:
 		sprite.rotation = (-.065 if hub.tuned else -.12)*sin(hurt_left/.28*PI)
 		if not hub.tuned: sprite.position = Vector2(-4*sin(hurt_left/.28*PI),0)
-	sprite.modulate = hub.actor_tint.lerp(Color("ffd0ad"),flash*.75)
-	_update_combat_art()
-	shield.sync_pose()
-	if parry_left>0:
-		var phase := 1.0-parry_left/PARRY_DURATION
-		shield.rotation = sin(phase*PI)*(-.9 if facing.x>0 else .9)
-		shield.position += Vector2(facing.x*12,-8)*sin(phase*PI)
-	else: shield.rotation = 0
 	if exhausted and swing<=0 and roll_left<=0:
 		sprite.rotation += .045*sin(hub.elapsed*4)
 		if not hub.tuned: sprite.position.y += 3
 	if guarding: sprite.rotation += -.055*facing.x
+	if parry_left>0: sprite.rotation -= .035*signf(facing.x)*sin((1.0-parry_left/PARRY_DURATION)*PI)
+	sprite.modulate = hub.actor_tint.lerp(Color("ffd0ad"),flash*.75)
+	_update_combat_art()
+	shield.tick(delta)
 	queue_redraw()
 
 func _update_animation(delta: float, distance: float) -> void:
@@ -411,10 +420,11 @@ func receive_hit(from: Vector2, damage := 1, force := 170.0, source: Node2D = nu
 		if parry_active():
 			parries += 1
 			parry_left = 0
+			shield.react("parry")
 			riposte_left = 1.6
 			stamina = minf(MAX_STAMINA,stamina+14)
 			if is_instance_valid(source) and source.has_method("receive_parry"): source.receive_parry()
-			hub.impact(position,"PERFECT PARRY",Color("c0efe0"),.08)
+			hub.impact(position,"PERFECT PARRY",Color("c0efe0"),.08,shield.contact_point())
 			hub.announce("Parried — light attack to counter",Color("c0efe0"))
 			return false
 		if guarding and not exhausted:
@@ -422,12 +432,14 @@ func receive_hit(from: Vector2, damage := 1, force := 170.0, source: Node2D = nu
 			if stamina>=cost:
 				spend_stamina(cost)
 				blocks += 1
+				shield.react("block")
 				knockback = Vector2(from.x,from.y*GROUND_Y)*force*.2
-				hub.impact(position,"BLOCK",Color("cbd4db"),.035)
+				hub.impact(position,"BLOCK",Color("cbd4db"),.035,shield.contact_point())
 				return false
 			spend_stamina(stamina)
 			guard_break = .8
-			hub.impact(position,"GUARD BROKEN",Color("f0c890"),.06)
+			shield.react("break")
+			hub.impact(position,"GUARD BROKEN",Color("f0c890"),.06,shield.contact_point())
 	var actual_damage := damage+1 if exhausted else damage
 	health = maxi(0,health-actual_damage)
 	grace = .65
@@ -458,17 +470,6 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0,-2),0,Vector2(1,.36))
 	draw_circle(Vector2.ZERO,19,Color(.05,.08,.09,.26))
 	draw_set_transform(Vector2.ZERO)
-	if guarding:
-		var angle := atan2(facing.y*GROUND_Y,facing.x)
-		draw_set_transform(Vector2(0,-35),angle)
-		draw_arc(Vector2.ZERO,30,-.85,.85,24,Color("bad7cd"),3,true)
-		draw_set_transform(Vector2.ZERO)
-	if parry_left>0:
-		var phase := 1.0-parry_left/PARRY_DURATION
-		var ink := Color("c0fff0") if parry_active() else Color("8bada5")
-		draw_set_transform(Vector2(0,-35),facing.angle(),Vector2(1,.7))
-		draw_arc(Vector2.ZERO,38,lerpf(-1.6,.6,phase),lerpf(-.6,1.6,phase),24,ink,4 if parry_active() else 2,true)
-		draw_set_transform(Vector2.ZERO)
 	if exhausted:
 		draw_arc(Vector2(0,-sprite.display_height-12),9,0,TAU,24,Color("e4a482",.7),2,true)
 	if charging:
