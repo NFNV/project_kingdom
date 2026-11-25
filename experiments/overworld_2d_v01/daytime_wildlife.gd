@@ -2,6 +2,9 @@ extends Node2D
 ## Persistent habitat populations. Culling affects drawing, never simulation.
 const Bunny := preload("res://experiments/overworld_2d_v01/wildlife_bunny.tscn")
 const Bird := preload("res://experiments/overworld_2d_v01/wildlife_bird.tscn")
+const Gull := preload("res://experiments/overworld_2d_v01/wildlife_gull.tscn")
+const Crab := preload("res://experiments/overworld_2d_v01/wildlife_crab.tscn")
+const SPECIES := {"bunny":Bunny,"bird":Bird,"gull":Gull,"crab":Crab}
 var world: Node2D
 var animals: Array[Node2D] = []
 var placement_errors: Array[String] = []
@@ -13,18 +16,24 @@ func setup(owner_world: Node2D) -> void:
 		var center := Vector2(local.x,-local.y)
 		local = world.region_layout.to_local(habitat.to_global(habitat.shelter_offset))
 		var home := Vector2(local.x,-local.y)
-		if not world.can_stand(home):
-			placement_errors.append(str(habitat.name)+": blocked shelter")
+		if not SPECIES.has(habitat.species):
+			placement_errors.append(str(habitat.name)+": unknown species")
 			continue
 		for index in habitat.amount:
-			var animal: Node2D = (Bunny if habitat.species=="bunny" else Bird).instantiate()
+			var animal: Node2D = SPECIES[habitat.species].instantiate()
 			add_child(animal)
+			if animal.species=="gull": animal.perch_height = habitat.perch_height
 			animal.configure(world,home,home,center,habitat.radius,habitat.pattern_seed+index*7919)
-			var found := false
+			if not animal.ground_valid(home):
+				placement_errors.append(str(habitat.name)+": blocked or unsuitable shelter")
+				animal.queue_free()
+				continue
+			var found: bool = animal.ground_height(home)>0
 			for attempt in 40:
+				if found: break
 				var candidate: Vector2 = center+Vector2.from_angle(animal.random.randf()*TAU)*animal.random.randf_range(.5,habitat.radius*.85)
-				if not world.can_stand(candidate): continue
-				if animal.species=="bunny" and not animal.safe_path(home,candidate): continue
+				if not animal.ground_valid(candidate): continue
+				if not animal.is_bird() and not animal.safe_path(home,candidate): continue
 				animal.ground = candidate if animal.state!="sleep" else home
 				found = true
 				break

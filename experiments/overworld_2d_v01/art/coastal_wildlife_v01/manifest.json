@@ -1,0 +1,36 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-25",
+  "assets": [
+    {
+      "file": "seagull_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-9837cf83-e2e0-40a9-9e7f-a56d27011130.png",
+      "sha256": "d0ee98312a50d88d1fe5e6247b9fb1487fbafa77640508402bfe22c2644359d4",
+      "size": [
+        1536,
+        1024
+      ],
+      "cell_size": [
+        512,
+        512
+      ],
+      "columns": 3,
+      "rows": 2
+    },
+    {
+      "file": "crab_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-90c6ddbf-4956-4427-8f73-5b8573adc41b.png",
+      "sha256": "5e870987a2a08e231499fc1312a4216a3d2e0ff0f6873e0dab538770d5a91ce2",
+      "size": [
+        1536,
+        1024
+      ],
+      "cell_size": [
+        512,
+        512
+      ],
+      "columns": 3,
+      "rows": 2
+    }
+  ]
+}

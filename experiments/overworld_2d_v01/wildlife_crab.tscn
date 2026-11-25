@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/wildlife_crab.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/coastal_wildlife_v01/crab_sheet.png" id="2"]
+
+[node name="ShoreCrab" type="Node2D"]
+script = ExtResource("1")
+species = "crab"
+sheet = ExtResource("2")
+cell_height = 1.5
+alert_radius = 4.5

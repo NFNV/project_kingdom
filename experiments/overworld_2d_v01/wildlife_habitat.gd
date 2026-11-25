@@ -1,7 +1,7 @@
 @tool
 extends Marker2D
 ## Saved map coordinates: east = x, north = -y. Drag these in GreenshireLayout.
-@export_enum("bunny", "bird") var species := "bunny":
+@export_enum("bunny", "bird", "gull", "crab") var species := "bunny":
 	set(value):
 		species = value
 		queue_redraw()
@@ -11,6 +11,8 @@ extends Marker2D
 		radius = value
 		queue_redraw()
 @export var pattern_seed := 71
+## Gulls only: height above the explicitly placed rock at the shelter dot.
+@export_range(0.0,3.0,.05) var perch_height := 0.0
 ## Editor-space offset to the burrow / roost; put it beside shelter.
 @export var shelter_offset := Vector2.ZERO:
 	set(value):

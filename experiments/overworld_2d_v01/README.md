@@ -47,8 +47,10 @@ cozy inn rooms; E beside a bed opens a complimentary overnight stay until 7 AM.
 
 ## The Greenshire
 
-Daytime rabbits and finches now live in six editable habitats, including the
-watermill garden and wheat-field verge. Approach to see hopping and takeoff;
+Daytime rabbits, finches, coastal gulls and shore crabs now live in eleven editable
+habitats, including the watermill garden, wheat-field verge and Palestone beach.
+Gulls perch on rocks and take flight; crabs scuttle along the dry sand.
+Approach to see hopping, scuttling and takeoff;
 they retire at dusk as the nighttime fireflies appear. Open **Wildlife** inside
 `greenshire_layout.tscn` to move or duplicate a population.
 [Wildlife editing and reusable assets](DAYTIME_WILDLIFE.md).

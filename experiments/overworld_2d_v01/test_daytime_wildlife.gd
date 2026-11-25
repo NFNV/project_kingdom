@@ -23,11 +23,11 @@ func run() -> void:
 	world.set_process(false)
 	var wildlife: Node2D = world.daytime_wildlife
 	check(wildlife.placement_errors.is_empty(),"All authored habitats have clear shelter and feeding ground: "+str(wildlife.placement_errors))
-	check(wildlife.animals.size()==15,"Six saved habitats contain six rabbits and nine finches")
+	check(wildlife.animals.size()==24,"Eleven saved habitats contain six rabbits, nine finches, four gulls and five crabs")
 	check(wildlife.animals.filter(func(a: Node2D): return a.name.begins_with("MillGardenRabbits")).size()==2,"Two rabbits live beside the mill garden")
 	check(wildlife.animals.filter(func(a: Node2D): return a.name.begins_with("WheatFieldFinches")).size()==3,"Three birds feed beside the wheat field")
 	for animal in wildlife.animals:
-		check(world.can_stand(animal.ground) and world.can_stand(animal.home),"Safe starting point and shelter: "+animal.name)
+		check(animal.ground_valid(animal.ground) and animal.ground_valid(animal.home),"Safe species-appropriate starting point and shelter: "+animal.name)
 		check(animal.frames.size()==6 and animal.sheet.get_size()==Vector2(1536,1024),"Six full-resolution, fixed-size atlas frames: "+animal.name)
 		check(animal.activity(3.0)==0 and animal.activity(1.0)==1,"Clock uses full daylight / no night activity: "+animal.name)
 	# Run real ground collision queries at every step, including fence edges.
@@ -37,22 +37,51 @@ func run() -> void:
 	for i in 1200:
 		wildlife.tick(.05)
 		for animal in wildlife.animals:
-			if animal.state!="flight": safe = safe and world.can_stand(animal.ground)
+			if animal.state!="flight": safe = safe and animal.ground_valid(animal.ground)
 			inside = inside and animal.ground.distance_to(animal.center)<=animal.radius+.01
-	check(safe,"One minute of roaming never crosses water, fences, houses or trees")
+	check(safe,"One minute of roaming respects ground obstacles, elevated perches and the crab sand strip")
 	check(inside,"Undisturbed wildlife stays in its own habitat")
-	for species in ["bunny","bird"]:
+	for species in ["bunny","bird","gull","crab"]:
 		var animal: Node2D = wildlife.animals.filter(func(a: Node2D): return a.species==species)[0]
 		animal.ground = animal.home
 		animal.rest()
 		world.player = animal.ground+Vector2(1,0)
 		animal.tick(.01,1.0)
-		check(animal.state==("flee" if species=="bunny" else "flight"),species+" reacts to the approaching player")
+		check(animal.state==("flight" if animal.is_bird() else "flee"),species+" reacts to the approaching player")
 		check(animal.target.distance_to(world.player)>animal.ground.distance_to(world.player),species+" chooses an escape away from the player")
-		if species=="bunny": check(animal.safe_path(animal.ground,animal.target),"Rabbit escape is swept against the actual navigation geometry")
+		if not animal.is_bird(): check(animal.safe_path(animal.ground,animal.target),species+" escape is swept against the actual navigation geometry")
 		else:
 			animal.tick(animal.travel_duration*.4,1.0)
 			check(animal.elevation>1 and animal.frame_index()>=3,"Startled bird rises and uses wingbeat poses")
+	var gulls: Array = wildlife.animals.filter(func(a: Node2D): return a.species=="gull")
+	var crabs: Array = wildlife.animals.filter(func(a: Node2D): return a.species=="crab")
+	check(gulls.size()==4 and crabs.size()==5,"Palestone has a modest coastal population")
+	world.player = Vector2.ZERO
+	for gull in gulls:
+		if gull.perch_height<=0: continue
+		gull.ground = gull.home
+		gull.rest()
+		check(not world.can_stand(gull.home) and gull.ground_valid(gull.home),"Painted gull perch stays solid for the rider: "+gull.name)
+		check(is_equal_approx(gull.elevation,gull.perch_height),"Gull feet rest above the rock rather than at ground level: "+gull.name)
+		var landing: Vector2 = gull.goal_around(gull.ground)
+		check(landing!=gull.home and gull.ground_valid(landing),"Perched gull can choose a safe feeding spot: "+gull.name)
+		gull.begin_move(landing,"step")
+		check(gull.state=="flight","Leaving a rock uses flight rather than walking through it")
+		gull.tick(gull.travel_duration+0.01,1.0)
+		check(gull.state=="rest" and is_zero_approx(gull.elevation),"Gull lands cleanly at sand level")
+		gull.begin_move(gull.home,"step")
+		gull.tick(gull.travel_duration+0.01,1.0)
+		check(gull.state=="rest" and is_equal_approx(gull.elevation,gull.perch_height),"Gull can return to its elevated perch")
+	for crab in crabs:
+		var coast: float = world.Map.coast_x(crab.home.y)
+		check(not crab.ground_valid(Vector2(coast+.5,crab.home.y)) and not crab.ground_valid(Vector2(coast-15,crab.home.y)),"Crab cannot leave the dry sand for sea or inland grass: "+crab.name)
+		check(not crab.ground_valid(world.Map.COAST),"Crab stays off the village promenade")
+		crab.ground = crab.home
+		crab.rest()
+		var destination: Vector2 = crab.goal_around(crab.ground)
+		crab.begin_move(destination,"scuttle")
+		crab.tick(.1,1.0)
+		check(is_zero_approx(crab.elevation) and crab.frame_index() in [2,3,4],"Crab scuttles with leg poses and no rabbit hop")
 	# A camera move cannot teleport or respawn a population.
 	var animal: Node2D = wildlife.animals[0]
 	var before: Vector2 = animal.ground

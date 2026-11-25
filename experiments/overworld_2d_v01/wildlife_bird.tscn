@@ -8,3 +8,4 @@ script = ExtResource("1")
 species = "bird"
 sheet = ExtResource("2")
 cell_height = 1.15
+alert_radius = 8.5

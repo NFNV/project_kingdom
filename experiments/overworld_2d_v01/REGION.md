@@ -57,7 +57,7 @@ junction blends are generated from these curves. Move a branch or change its wid
 run again; no individual road drawings or intersection assets are needed.
 The curved terrain renderer keeps material detail fixed in world coordinates.
 
-The six main Greenshire routes, Willowmere Road and Market Lane use the original
+The six main Greenshire routes, Willowmere Road and the lighthouse approach use the original
 painted stone kit in [art/stone_road_kit_v01](art/stone_road_kit_v01). Two matching
 cobblestone paintings blend weathering without changing their stone layout. A
 curb strip repeats by distance along each curve and a transparent four-cell
@@ -68,10 +68,22 @@ two-channel floating-point field for signed lateral position and continuous
 distance along the nearest route. This keeps curb blocks aligned around bends.
 Overlapping roads fade borders and wheel marks at junctions. Gravel and
 forest-dirt paths retain distinct appearances, and packed earth remains an
-available preset. Curve points and destinations stay in place. All four source
+available preset. All four source
 PNGs are preserved unchanged, with mipmaps enabled in their Godot imports.
 See the kit's [prompts](art/stone_road_kit_v01/PROMPTS.txt) and
 [manifest](art/stone_road_kit_v01/manifest.json) for generation records.
+
+Palestone has one stone arrival lane feeding its village square and a stone
+approach to the lighthouse steps. A separate narrow shell-gravel promenade
+branches from the square to the coastal lookout. The former parallel Market
+Lane and Square-to-Lighthouse shortcut were removed to avoid thin grass wedges
+between overlapping surfaces. Cottage, bakehouse and stall aprons join the square;
+the two benches and their planters sit on the square and lookout landing.
+Edit these under **Palestone / Roads**, **Squares**, **Grounds** and **Scenery**.
+**AccessPoints** marks the clear door approaches and seating spaces. The existing
+coast return point and destination shortcut lie on the promenade. Run
+`preview_palestone.gd` for native arrival, square, lighthouse, lookout and night
+captures in `/tmp/kingdom_palestone_after_*.png`.
 
 Validation (2026-11-25): 22 generated-road checks, 130 overworld checks and 64
 atmosphere checks passed. Native 2560×1440 before/after captures cover meadow,

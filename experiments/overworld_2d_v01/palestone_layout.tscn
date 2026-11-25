@@ -5,11 +5,11 @@
 [ext_resource type="Script" uid="uid://c2nop3fjvblfn" path="res://experiments/overworld_2d_v01/palestone_prop.gd" id="3"]
 
 [sub_resource type="Curve2D" id="Curve2D_WillowmereRoad"]
-bake_interval = 2.0
+bake_interval = 1.0
 _data = {
-"points": PackedVector2Array(0.667, 5, -0.667, -5, 105, -197, 0.833, 10.5, -0.833, -10.5, 101, -227, -1.833, 10.333, 1.833, -10.333, 100, -260, -5, 10, 5, -10, 112, -289, -5.833, 8.333, 5.833, -8.333, 130, -320, -5.833, 5, 5.833, -5, 147, -339, -3, 1.833, 3, -1.833, 165, -350)
+"points": PackedVector2Array(0.667, 5, -0.667, -5, 105, -197, 0.833, 10.5, -0.833, -10.5, 101, -227, -1.833, 10.333, 1.833, -10.333, 100, -260, -5, 10, 5, -10, 112, -289, -5.833, 8.333, 5.833, -8.333, 130, -320, -4, 4, 1.8, -3, 147, -339, -1.5, 3, 0.8, -2, 151, -347, -0.5, 2, 0, 0, 152, -354)
 }
-point_count = 7
+point_count = 8
 
 [sub_resource type="Curve2D" id="Curve2D_WillowmereShorePath"]
 bake_interval = 2.0
@@ -18,33 +18,19 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="Curve2D" id="Curve2D_MarketLane"]
-bake_interval = 2.0
-_data = {
-"points": PackedVector2Array(0.333, 1.5, -0.333, -1.5, 146, -338, -0.333, 2.833, 0.333, -2.833, 144, -347, -0.667, 1.333, 0.667, -1.333, 148, -355)
-}
-point_count = 3
-
 [sub_resource type="Curve2D" id="Curve2D_LighthousePath"]
-bake_interval = 2.0
+bake_interval = 1.0
 _data = {
-"points": PackedVector2Array(-2.0003333, 0.8098572, 2.0003333, -0.8098572, 165, -350, -2.743607, 1.9551843, 2.743607, -1.9551843, 169, -357, -0.833, 1.167, 0.833, -1.167, 173, -361, -0.167, 0.5, 0.167, -0.5, 174, -364)
+"points": PackedVector2Array(0, 0, 2, -0.2, 160, -360, -2, 0.6, 2, -0.6, 166, -361, -1.5, 1, 1, -0.5, 171, -363, -1, 0.5, 0, 0, 174, -364.5)
 }
 point_count = 4
 
-[sub_resource type="Curve2D" id="Curve2D_SquareToLighthouse"]
-bake_interval = 2.0
-_data = {
-"points": PackedVector2Array(-1, 0, 1, 0, 158, -358, -1.833, -0.167, 1.833, 0.167, 164, -358, -0.833, -0.167, 0.833, 0.167, 169, -357)
-}
-point_count = 3
-
 [sub_resource type="Curve2D" id="Curve2D_LookoutPath"]
-bake_interval = 2.0
+bake_interval = 1.0
 _data = {
-"points": PackedVector2Array(-2.167, -0.333, 2.167, 0.333, 157, -346, -4.167, 0.167, 4.167, -0.167, 170, -344, -2, 0.5, 2, -0.5, 182, -347)
+"points": PackedVector2Array(0, 0, 2, 1.2, 156, -354.5, -3, -0.6, 3, 0.6, 164.5, -350.2, -3, -0.3, 3, 0.3, 174, -350.2, -2, -0.7, 0, 0, 183, -348)
 }
-point_count = 3
+point_count = 4
 
 [node name="PalestoneLayout" type="Node2D" unique_id=889737334]
 script = ExtResource("1")
@@ -62,35 +48,44 @@ script = ExtResource("2")
 surface = 1
 width = 3.0
 
-[node name="MarketLane" type="Path2D" parent="Roads" unique_id=562535457]
-curve = SubResource("Curve2D_MarketLane")
-script = ExtResource("2")
-surface = 2
-width = 4.5
-
 [node name="LighthousePath" type="Path2D" parent="Roads" unique_id=705320600]
 curve = SubResource("Curve2D_LighthousePath")
 script = ExtResource("2")
-surface = 1
-width = 4.2
-
-[node name="SquareToLighthouse" type="Path2D" parent="Roads" unique_id=1320822441]
-curve = SubResource("Curve2D_SquareToLighthouse")
-script = ExtResource("2")
-surface = 1
-width = 3.5
+surface = 2
+width = 3.6
+width_variation = 0.02
 
 [node name="LookoutPath" type="Path2D" parent="Roads" unique_id=1092890496]
 curve = SubResource("Curve2D_LookoutPath")
 script = ExtResource("2")
 surface = 1
-width = 3.3
+width = 2.6
+width_variation = 0.03
 
 [node name="Squares" type="Node2D" parent="." unique_id=1418984920]
 
 [node name="PalestoneSquare" type="Polygon2D" parent="Squares" unique_id=1332567557]
 color = Color(0.79, 0.72, 0.55, 1)
-polygon = PackedVector2Array(139, -354, 143, -351, 153, -351, 161, -355, 163, -361, 165, -364, 165, -367, 161.5, -367, 161.5, -364.6, 157.6, -366, 155.7, -369, 155.7, -372, 152.5, -372, 152.5, -368, 149, -367, 146.4, -366, 145.5, -368, 143, -368, 142.5, -368, 142.5, -365.2, 140, -365, 139, -364, 137, -359)
+polygon = PackedVector2Array(139, -358, 140.5, -355, 145, -353.2, 151, -353, 157, -354, 161.5, -356.5, 163.5, -360, 162.5, -364, 159, -365.3, 157.6, -365.3, 157.6, -372, 152.4, -372, 152.4, -365.3, 147.6, -365.3, 147.6, -368, 142.4, -368, 142.4, -364, 139.5, -362.8)
+
+[node name="BakehouseApron" type="Polygon2D" parent="Squares"]
+color = Color(0.79, 0.72, 0.55, 1)
+polygon = PackedVector2Array(159, -361.5, 166, -361.5, 166, -367, 159, -367)
+
+[node name="LighthouseThreshold" type="Polygon2D" parent="Squares"]
+color = Color(0.79, 0.72, 0.55, 1)
+polygon = PackedVector2Array(172.6, -364, 175.4, -364, 175.4, -369, 172.6, -369)
+
+[node name="MarketStallApron" type="Polygon2D" parent="Squares"]
+color = Color(0.79, 0.72, 0.55, 1)
+polygon = PackedVector2Array(137.4, -354.2, 141.5, -354.2, 142, -357.2, 137.4, -357.2)
+
+[node name="Grounds" type="Node2D" parent="."]
+
+[node name="LookoutTerrace" type="Polygon2D" parent="Grounds"]
+color = Color(0.85, 0.78, 0.60, 1)
+polygon = PackedVector2Array(178.8, -348, 179.4, -345.9, 181, -344.7, 183.2, -344.4, 185.6, -345.1, 187, -346.8, 187, -349, 185.8, -350.6, 183.5, -351.5, 181.1, -351, 179.4, -349.8)
+metadata/surface = 1
 
 [node name="Clearings" type="Node2D" parent="." unique_id=645744380]
 visible = false
@@ -136,7 +131,7 @@ height = 2.3
 radius = 1.1
 
 [node name="SquareBench" type="Marker2D" parent="Scenery" unique_id=500168042]
-position = Vector2(140, -364)
+position = Vector2(142, -361.5)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "bench"
@@ -144,7 +139,7 @@ height = 1.3
 radius = 0.6
 
 [node name="LookoutBench" type="Marker2D" parent="Scenery" unique_id=1343073375]
-position = Vector2(184, -349)
+position = Vector2(184.5, -350)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "bench"
@@ -152,7 +147,7 @@ height = 1.4
 radius = 0.7
 
 [node name="CottageFlowers" type="Marker2D" parent="Scenery" unique_id=1080314477]
-position = Vector2(141, -365)
+position = Vector2(140.2, -361.5)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "flowers"
@@ -160,7 +155,7 @@ height = 1.0
 radius = 0.35
 
 [node name="BakehouseFlowers" type="Marker2D" parent="Scenery" unique_id=321075685]
-position = Vector2(139, -363)
+position = Vector2(166.8, -365.1)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "flowers"
@@ -168,7 +163,7 @@ height = 1.0
 radius = 0.35
 
 [node name="SquareFlowers" type="Marker2D" parent="Scenery" unique_id=879752882]
-position = Vector2(154, -361)
+position = Vector2(143.8, -361.5)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "flowers"
@@ -176,7 +171,7 @@ height = 1.15
 radius = 0.35
 
 [node name="RoadForkLantern" type="Marker2D" parent="Scenery" unique_id=144460783]
-position = Vector2(143, -338)
+position = Vector2(141.5, -339)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "coastal_lantern"
@@ -184,7 +179,7 @@ height = 2.5
 radius = 0.35
 
 [node name="SquareEntryLantern" type="Marker2D" parent="Scenery" unique_id=939998752]
-position = Vector2(141, -349)
+position = Vector2(146, -350)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "coastal_lantern"
@@ -192,7 +187,7 @@ height = 2.5
 radius = 0.35
 
 [node name="SquareEastLantern" type="Marker2D" parent="Scenery" unique_id=1090449663]
-position = Vector2(158, -366)
+position = Vector2(160.3, -365.2)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "coastal_lantern"
@@ -200,7 +195,7 @@ height = 2.5
 radius = 0.35
 
 [node name="LighthousePathLantern" type="Marker2D" parent="Scenery" unique_id=1150855982]
-position = Vector2(175.8, -358)
+position = Vector2(171, -359)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "coastal_lantern"
@@ -208,7 +203,7 @@ height = 2.5
 radius = 0.35
 
 [node name="LookoutLantern" type="Marker2D" parent="Scenery" unique_id=1115208837]
-position = Vector2(185, -345)
+position = Vector2(179.2, -351.7)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "coastal_lantern"
@@ -294,3 +289,62 @@ script = ExtResource("3")
 kind = "coastal_pine"
 height = 4.7
 radius = 1.2
+
+[node name="LookoutFlowersWest" type="Marker2D" parent="Scenery"]
+position = Vector2(182.6, -350)
+gizmo_extents = 1.0
+script = ExtResource("3")
+kind = "flowers"
+height = 0.9
+radius = 0.35
+
+[node name="LookoutFlowersEast" type="Marker2D" parent="Scenery"]
+position = Vector2(186.2, -349.2)
+gizmo_extents = 1.0
+script = ExtResource("3")
+kind = "flowers"
+height = 0.9
+radius = 0.35
+
+[node name="GullPerchSouth" type="Marker2D" parent="Scenery"]
+position = Vector2(190.5, -359)
+script = ExtResource("3")
+kind = "rock"
+height = 1.4
+radius = 0.65
+
+[node name="GullPerchNorth" type="Marker2D" parent="Scenery"]
+position = Vector2(193.2, -373)
+script = ExtResource("3")
+kind = "rock"
+height = 1.2
+radius = 0.6
+
+[node name="AccessPoints" type="Node2D" parent="."]
+
+[node name="CoastArrival" type="Marker2D" parent="AccessPoints"]
+position = Vector2(152, -348)
+
+[node name="VillageSquare" type="Marker2D" parent="AccessPoints"]
+position = Vector2(151, -359)
+
+[node name="FishingCottageDoor" type="Marker2D" parent="AccessPoints"]
+position = Vector2(145, -365.1)
+
+[node name="BlueShutterDoor" type="Marker2D" parent="AccessPoints"]
+position = Vector2(155, -369.1)
+
+[node name="BakehouseDoor" type="Marker2D" parent="AccessPoints"]
+position = Vector2(164, -364.2)
+
+[node name="LighthouseSteps" type="Marker2D" parent="AccessPoints"]
+position = Vector2(174, -364.5)
+
+[node name="LookoutLanding" type="Marker2D" parent="AccessPoints"]
+position = Vector2(183, -348)
+
+[node name="SquareSeating" type="Marker2D" parent="AccessPoints"]
+position = Vector2(142, -359.8)
+
+[node name="LookoutSeating" type="Marker2D" parent="AccessPoints"]
+position = Vector2(184.5, -348.2)
