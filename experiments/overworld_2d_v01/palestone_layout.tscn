@@ -54,6 +54,7 @@ script = ExtResource("1")
 [node name="WillowmereRoad" type="Path2D" parent="Roads" unique_id=2000993222]
 curve = SubResource("Curve2D_WillowmereRoad")
 script = ExtResource("2")
+surface = 2
 
 [node name="WillowmereShorePath" type="Path2D" parent="Roads" unique_id=759135748]
 curve = SubResource("Curve2D_WillowmereShorePath")
@@ -64,7 +65,7 @@ width = 3.0
 [node name="MarketLane" type="Path2D" parent="Roads" unique_id=562535457]
 curve = SubResource("Curve2D_MarketLane")
 script = ExtResource("2")
-surface = 1
+surface = 2
 width = 4.5
 
 [node name="LighthousePath" type="Path2D" parent="Roads" unique_id=705320600]

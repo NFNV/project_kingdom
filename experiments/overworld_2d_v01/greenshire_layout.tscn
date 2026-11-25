@@ -63,37 +63,37 @@ metadata/_edit_lock_ = true
 [node name="NorthRoad" type="Path2D" parent="Roads" unique_id=716567355]
 curve = SubResource("Curve_NorthRoad")
 script = ExtResource("2")
-surface = 3
+surface = 2
 width = 6.8
 
 [node name="WindsongRoad" type="Path2D" parent="Roads" unique_id=2051295491]
 curve = SubResource("Curve_WindsongRoad")
 script = ExtResource("2")
-surface = 3
+surface = 2
 width = 6.8
 
 [node name="BriarwoodToWillowmere" type="Path2D" parent="Roads" unique_id=113217051]
 curve = SubResource("Curve_BriarwoodToWillowmere")
 script = ExtResource("2")
-surface = 3
+surface = 2
 width = 6.8
 
 [node name="IvykeepRoad" type="Path2D" parent="Roads" unique_id=170638001]
 curve = SubResource("Curve_IvykeepRoad")
 script = ExtResource("2")
-surface = 3
+surface = 2
 width = 6.8
 
 [node name="MosswoodGateRoad" type="Path2D" parent="Roads" unique_id=161922900]
 curve = SubResource("Curve_MosswoodGateRoad")
 script = ExtResource("2")
-surface = 3
+surface = 2
 width = 6.8
 
 [node name="WatermillLane" type="Path2D" parent="Roads" unique_id=1479934422]
 curve = SubResource("Curve_WatermillLane")
 script = ExtResource("2")
-surface = 3
+surface = 2
 width = 6.8
 
 [node name="Squares" type="Node2D" parent="." unique_id=991337773]

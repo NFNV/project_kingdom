@@ -44,6 +44,8 @@ const City := preload("res://experiments/overworld_2d_v01/city.gd")
 const Rider := preload("res://experiments/overworld_2d_v01/mounted_rider.gd")
 const Map := preload("res://experiments/overworld_2d_v01/layout.gd")
 const RiverbendBridge := preload("res://experiments/overworld_2d_v01/riverbend_bridge.gd")
+const STONE_ROAD_ART := "res://experiments/overworld_2d_v01/art/stone_road_kit_v01/"
+const STONE_ROAD_TEXTURES := {"limestone":"cobblestone_base.png","worn_stone":"cobblestone_worn.png","curb_stone":"curb_strip.png","stone_decals":"weathering_decals.png"}
 const ROOT := "res://experiments/overworld_2d_v01/"
 const FOCAL := 900.0
 const CAMERA_HEIGHT := 14.0
@@ -134,7 +136,8 @@ func _ready() -> void:
 	add_child(region_layout)
 	shader.set_shader_parameter("packed_earth",load(Dressing.PALESTONE_ART+"road_packed_earth.png"))
 	shader.set_shader_parameter("shell_gravel",load(Dressing.PALESTONE_ART+"path_shell_gravel.png"))
-	shader.set_shader_parameter("limestone",load(Dressing.PALESTONE_ART+"plaza_limestone_paving.png"))
+	for slot in STONE_ROAD_TEXTURES:
+		shader.set_shader_parameter(slot,load(STONE_ROAD_ART+STONE_ROAD_TEXTURES[slot]))
 	shader.set_shader_parameter("bridge_half",Map.BRIDGE_HALF)
 	shader.set_shader_parameter("bridge_half_length",Map.BRIDGE_HALF_LENGTH)
 	for id in ["bush","house","clocktower"]:
@@ -268,6 +271,9 @@ func build_region() -> void:
 	shader.set_shader_parameter("layout_bounds",Vector4(bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y))
 	region_layout.mask.generate_mipmaps()
 	shader.set_shader_parameter("layout_mask",ImageTexture.create_from_image(region_layout.mask))
+	region_layout.road_detail.generate_mipmaps()
+	shader.set_shader_parameter("road_detail",ImageTexture.create_from_image(region_layout.road_detail))
+	shader.set_shader_parameter("stone_layout",ImageTexture.create_from_image(region_layout.stone_layout))
 	shader.set_shader_parameter("bridge_center",bridge_center)
 	props.clear()
 	prop_grid.clear()

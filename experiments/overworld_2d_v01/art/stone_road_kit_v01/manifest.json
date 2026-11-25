@@ -1,0 +1,52 @@
+{
+  "tool": "image_gen.imagegen",
+  "created": "2026-11-25",
+  "prompts": "PROMPTS.txt",
+  "atlas_layout": "weathering_decals: 2 x 2, moss, cracks, chips, moss/leaves; row-major order",
+  "assets": [
+    {
+      "file": "cobblestone_base.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-84755312-220f-4cfc-ba93-59214ad097b1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "60afd3d1e772fd99c0fe0b01b6997e39422df213706a1cb7ad0cb106fc07cbd7"
+    },
+    {
+      "file": "cobblestone_worn.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-b4b1802e-bb7a-4bb8-bb11-3f3a4ea45d32.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "sha256": "1e9dd733a81cf477d33bb5d955c6ff19e52db31a1b762f2b821358bb35ba80da"
+    },
+    {
+      "file": "curb_strip.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-1b27b9cd-3abc-486e-99ff-d01f3e330b08.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGB",
+      "sha256": "db58a637abb6fdb7b8f6a4578e9b9cec632f026ff774769f26faaae95f23b745"
+    },
+    {
+      "file": "weathering_decals.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-500ca69e-4af1-4ccc-8b87-37c391a2c8fe.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "7b2fa06e85ee57c22246053aef504e6b00b70d2a14b9a6fc228ff7ca25a56e03",
+      "alpha_range": [
+        0,
+        255
+      ]
+    }
+  ]
+}

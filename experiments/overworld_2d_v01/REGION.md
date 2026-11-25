@@ -28,7 +28,10 @@ these are development shortcuts, not unlocked fast travel.
    Select **FrameEntireMap** in the Scene tree, move the pointer over the
    viewport, and press **Shift+F** to fit the whole region.
 2. Select a **Roads** path to edit its points. The Inspector controls road
-   width and surface. Use a unique curve resource when duplicating a path.
+   **Width** and **Surface**: packed earth, shell gravel, stone paving or forest
+   dirt. **Wear** controls stone weathering or earth wheel-track strength;
+   narrow earth footpaths omit cart tracks automatically. **Width Variation** adds gentle organic variation
+   (0 gives a uniform width). Use a unique curve resource when duplicating a path.
 3. Move houses, lamps, and props under **Scenery**. Duplicate a marker and
    change its **Kind**, **Height**, and **Radius** to add a prop. **Woodland**
    groups the original trees and rocks by area. Its eye icon hides the group
@@ -49,6 +52,34 @@ these are development shortcuts, not unlocked fast travel.
 Save the layout and run the project normally. For a quick overworld-only
 preview, open [world.tscn](world.tscn) and use **Run Current Scene**. The game
 loads the saved placement scene and bakes the road and plaza surfaces from it.
+Road texture, curved stone borders, weathering, earth shoulders, wheel wear and
+junction blends are generated from these curves. Move a branch or change its width, save and
+run again; no individual road drawings or intersection assets are needed.
+The curved terrain renderer keeps material detail fixed in world coordinates.
+
+The six main Greenshire routes, Willowmere Road and Market Lane use the original
+painted stone kit in [art/stone_road_kit_v01](art/stone_road_kit_v01). Two matching
+cobblestone paintings blend weathering without changing their stone layout. A
+curb strip repeats by distance along each curve and a transparent four-cell
+atlas adds sparse moss, cracks and chips. The same kit covers plazas.
+
+Coverage is baked at four pixels per map unit, with a separate wear field and a
+two-channel floating-point field for signed lateral position and continuous
+distance along the nearest route. This keeps curb blocks aligned around bends.
+Overlapping roads fade borders and wheel marks at junctions. Gravel and
+forest-dirt paths retain distinct appearances, and packed earth remains an
+available preset. Curve points and destinations stay in place. All four source
+PNGs are preserved unchanged, with mipmaps enabled in their Godot imports.
+See the kit's [prompts](art/stone_road_kit_v01/PROMPTS.txt) and
+[manifest](art/stone_road_kit_v01/manifest.json) for generation records.
+
+Validation (2026-11-25): 22 generated-road checks, 130 overworld checks and 64
+atmosphere checks passed. Native 2560×1440 before/after captures cover meadow,
+junction, bend, forest, coast and night. `preview_roads.gd` writes those captures
+to `/tmp`; use `-- --stone` for the stone-road captures. The focused
+`test_roads.gd` checks edits, widths, material presets, wheel lanes, continuous
+profiles, junctions, deterministic baking, plaza transitions and curb direction/
+distance continuity across bends and curve subdivision changes.
 
 ## Artwork
 

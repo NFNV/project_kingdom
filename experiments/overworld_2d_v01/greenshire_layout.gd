@@ -11,7 +11,7 @@ func bake() -> void:
 	collect_layout($MoonlightApproach)
 	collect_props($Woodland,woodland)
 	collect_props($LandmarkArt,props)
-	bake_surfaces(Map.BOUNDS,2)
+	bake_surfaces(Map.BOUNDS,4)
 
 func bridge_site() -> Vector2:
 	var marker := $Crossings/RiverbendBridge as Marker2D

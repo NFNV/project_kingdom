@@ -59,6 +59,14 @@ Ivykeep Ruins, or east to Willowmere Lake and Palestone Coast. The branches form
 an interconnected route network. Roads stay clear of random scenery, and water
 blocks walking except at the bridge.
 
+The main road network uses a reusable painted cobblestone kit, with curved
+limestone borders, worn stones, moss and chipped details. Small coastal paths
+retain gravel and the Moonlight approach retains forest dirt. Bends and junctions
+generate from the editable curves; junctions blend without separate artwork.
+Earth presets also support wheel wear and grassy shoulders. Open `greenshire_layout.tscn`,
+select a path under **Roads**, and adjust **Surface**, **Width**, **Wear** and
+**Width Variation**. Save and run to rebuild. [Editing details](REGION.md).
+
 There are **1,593 scenery objects**, including **136 placed buildings, stalls,
 flowers, benches and lamps**. The windmill hamlet, roadside cottages, lakeside
 shops, river watermill and coastal lighthouse use painted cutouts. Three matching

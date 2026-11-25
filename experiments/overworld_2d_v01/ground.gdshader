@@ -20,9 +20,14 @@ uniform float bridge_half = 5.5;
 uniform float bridge_half_length = 7.6;
 uniform vec4 layout_bounds;
 uniform sampler2D layout_mask : filter_linear_mipmap, repeat_disable;
+uniform sampler2D road_detail : filter_linear_mipmap, repeat_disable;
 uniform sampler2D packed_earth : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D shell_gravel : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D limestone : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D worn_stone : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D curb_stone : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D stone_decals : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D stone_layout : filter_linear, repeat_disable;
 uniform vec4 terrain_tint = vec4(1.0);
 uniform vec4 haze_color = vec4(.66,.79,.67,1.0);
 uniform float night_weight = 0.0;
@@ -31,6 +36,30 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){
  vec2 i=floor(p); vec2 f=fract(p); f=f*f*(3.0-2.0*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+}
+vec3 painted_stone(vec2 p, vec2 layout_uv, float depth){
+ vec4 wear=texture(road_detail,layout_uv);
+ vec2 field=texture(stone_layout,layout_uv).rg;
+ vec3 regular=texture(limestone,p/6.0).rgb;
+ vec3 worn=texture(worn_stone,p/6.0).rgb;
+ // The two paintings share the same stone layout, so weathering blends cleanly.
+ vec3 stone=mix(regular,worn,smoothstep(.28,.75,noise(p*.14))*wear.g);
+ float side=abs(field.r);
+ float junction=1.0-smoothstep(.15,.80,wear.a);
+ // Arc length repeats the hand-painted curb along the route, not screen axes.
+ vec3 curb=texture(curb_stone,vec2(field.g/6.0,clamp((side-.77)/.23,0.0,1.0))).rgb;
+ float border=smoothstep(.77,.86,side)*junction;
+ stone=mix(stone,curb,border);
+ // Sparse handmade cracks/chips/moss from the transparent four-cell atlas.
+ vec2 cell=floor(p/5.0);
+ vec2 local=(fract(p/5.0)-.5)*3.0+.5;
+ if(side<.72 && depth<100.0 && hash(cell+vec2(13.4,8.7))>.58 && all(greaterThanEqual(local,vec2(0.0))) && all(lessThanEqual(local,vec2(1.0)))){
+  float variant=floor(hash(cell+vec2(5.6,71.2))*4.0);
+  vec2 atlas_uv=(local+vec2(mod(variant,2.0),floor(variant/2.0)))*.5;
+  vec4 detail=texture(stone_decals,atlas_uv);
+  stone=mix(stone,detail.rgb,detail.a*wear.g*.65*(1.0-smoothstep(55.0,100.0,depth)));
+ }
+ return stone*(.92+noise(p*.3)*.10);
 }
 void fragment(){
  vec2 pixel=UV*vec2(1920,1080);
@@ -59,16 +88,26 @@ void fragment(){
    vec4 surfaces=vec4(0.0);
    if(all(greaterThanEqual(layout_uv,vec2(0.0))) && all(lessThan(layout_uv,vec2(1.0)))){
     surfaces=texture(layout_mask,layout_uv);
-    col=mix(col,soil,surfaces.a);
-    // Irregular shoulders follow the authored curves in ground space.
-    float grain=noise(p*2.3)-.5;
-    vec2 tracks=smoothstep(vec2(.02),vec2(.98),surfaces.rg+grain*.28*surfaces.rg*(1.0-surfaces.rg));
-    if(tracks.r>.002){
-     vec3 packed_color=mix(soil,texture(packed_earth,p/12.0).rgb*(.78+n*.22),.84);
-     col=mix(col,packed_color,tracks.r);
+    // Sharper coverage with small ground-space edge breaks, never screen noise.
+    float grain=noise(p*4.6)-.5;
+    vec4 coverage=smoothstep(vec4(.18),vec4(.82),surfaces+grain*1.1*surfaces*(1.0-surfaces));
+    float earth_coverage=max(coverage.r,coverage.a);
+    if(earth_coverage>.002){
+     vec4 wear=texture(road_detail,layout_uv);
+     float junction=1.0-smoothstep(.15,.85,wear.a);
+     vec3 earth=texture(packed_earth,p/9.0).rgb;
+     // Reuse the painted kit, with broad color changes to hide repeated tiles.
+     earth=mix(earth,soil,.18)*(.91+noise(p*.34)*.13);
+     earth=mix(earth,earth*vec3(.81,.84,.79),coverage.a*.65);
+     float rut=wear.r*junction*(.6+.4*noise(p*1.3));
+     earth*=1.0-rut*.24;
+     float grass_center=wear.g*junction*smoothstep(.49,.73,noise(p*1.55))*.42;
+     float grass_shoulders=wear.b*junction*smoothstep(.36,.68,noise(p*4.1))*.48;
+     earth=mix(earth,grass*.96,max(grass_center,grass_shoulders));
+     col=mix(col,earth,earth_coverage);
     }
-    if(tracks.g>.002){col=mix(col,texture(shell_gravel,p/8.0).rgb*(.8+n*.2),tracks.g);}
-    if(surfaces.b>.002){col=mix(col,texture(limestone,p/11.0).rgb*(.87+n*.13),surfaces.b);}
+    if(coverage.g>.002){col=mix(col,texture(shell_gravel,p/8.0).rgb*(.8+n*.2),coverage.g);}
+    if(coverage.b>.002){col=mix(col,painted_stone(p,layout_uv,depth),coverage.b);}
    }
    // The city painting already contains its plaza. A second projected circle
    // appeared outside the cutout as the player moved past the town.

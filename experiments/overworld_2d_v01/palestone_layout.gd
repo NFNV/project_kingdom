@@ -11,6 +11,14 @@ var squares: Array[PackedVector2Array] = []
 var clearings: Array[PackedVector2Array] = []
 var props: Array[Dictionary] = []
 var mask: Image
+var road_detail: Image
+var stone_layout: Image
+var _road_owners := PackedInt32Array()
+var _road_profile_distance := PackedFloat32Array()
+var _road_id := 0
+var _road_wear := .7
+var _width_variation := .06
+var _road_offset := 0.0
 var mask_bounds := MASK_BOUNDS
 var pixels_per_unit := PIXELS_PER_UNIT
 
@@ -38,7 +46,7 @@ func collect_layout(district: Node2D) -> void:
 		if points.size()>1:
 			var width: float = route.width if "width" in route else 8.0
 			var surface: int = route.surface if "surface" in route else 0
-			routes.append({"name":route.name,"points":points,"width":width,"surface":surface})
+			routes.append({"name":route.name,"points":points,"width":width,"surface":surface,"wear":route.wear if "wear" in route else .7,"variation":route.width_variation if "width_variation" in route else .06})
 	for square in district.get_node("Squares").get_children():
 		if square is Polygon2D:
 			squares.append(world_polygon(square))
@@ -60,11 +68,30 @@ func bake_surfaces(bounds: Rect2, resolution: int) -> void:
 	var size := Vector2i(bounds.size*resolution)
 	mask = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
 	mask.fill(Color(0,0,0,0))
+	# R: wheel wear, G: grassy center / stone weathering, B: shoulders, A: junction blend.
+	road_detail = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
+	road_detail.fill(Color(0,0,0,0))
+	# Signed lateral ratio and continuous arc length for the painted curb strip.
+	# Float channels keep long routes precise without a repeating phase seam.
+	stone_layout = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGF)
+	stone_layout.fill(Color(0,0,0,0))
+	_road_owners.resize(size.x*size.y)
+	_road_owners.fill(0)
+	_road_profile_distance.resize(size.x*size.y)
+	_road_profile_distance.fill(INF)
+	_road_id = 0
 	for route in routes:
+		_road_id += 1
+		_road_wear = float(route.get("wear",.7))
+		_width_variation = float(route.get("variation",.06))
+		_road_offset = 0
 		for i in range(1,route.points.size()):
 			stamp_segment(route.points[i-1],route.points[i],route.width*.5,route.surface)
+			_road_offset += route.points[i-1].distance_to(route.points[i])
 	for square in squares:
 		stamp_square(square)
+	_road_owners.clear()
+	_road_profile_distance.clear()
 
 func world_polygon(node: Polygon2D) -> PackedVector2Array:
 	var points := PackedVector2Array()
@@ -81,16 +108,45 @@ func stamp_segment(a: Vector2, b: Vector2, radius: float, channel: int) -> void:
 	if a.is_equal_approx(b):
 		return
 	var area := mask_area(Rect2(a,Vector2.ZERO).expand(b).grow(radius+1))
-	var inner_edge := radius-(.8 if channel==3 else .55)
-	var outer_edge := radius+(.8 if channel==3 else .75)
+	var segment := b-a
+	var inverse_length := 1.0/segment.length_squared()
+	var segment_length := segment.length()
 	for y in range(area.position.y,area.end.y):
 		for x in range(area.position.x,area.end.x):
 			var at := mask_bounds.position+(Vector2(x,y)+Vector2(.5,.5))/pixels_per_unit
-			var weight := 1.0-smoothstep(inner_edge,outer_edge,Map.segment_distance(at,a,b))
+			var projected_along := (at-a).dot(segment)*inverse_length
+			var along := clampf(projected_along,0,1)
+			var center := a+segment*along
+			# Width changes in world space, continuously across baked segments.
+			var local_radius := radius*(1.0+_width_variation*sin(center.x*.43+center.y*.29))
+			var distance := at.distance_to(center)
+			var weight := 1.0-smoothstep(local_radius-.20,local_radius+.28,distance)
 			if weight>0:
 				var color := mask.get_pixel(x,y)
+				var old_coverage := maxf(maxf(color.r,color.g),maxf(color.b,color.a))
 				color[channel] = maxf(color[channel],weight)
 				mask.set_pixel(x,y,color)
+				var detail := road_detail.get_pixel(x,y)
+				var pixel := y*mask.get_width()+x
+				if _road_owners[pixel]!=0 and _road_owners[pixel]!=_road_id:
+					detail.a = maxf(detail.a,minf(old_coverage,weight))
+				elif weight>.5: _road_owners[pixel] = _road_id
+				# The closest centerline owns the profile. Max-blending each short
+				# segment's wear would leave circular cap marks along the road.
+				var profile_distance := distance/local_radius
+				if profile_distance<_road_profile_distance[pixel]:
+					_road_profile_distance[pixel] = profile_distance
+					var lateral := (at-center).cross(segment)/(segment_length*local_radius)
+					stone_layout.set_pixel(x,y,Color(lateral,_road_offset+along*segment_length,0,0))
+					var earth := channel in [0,3]
+					var rut_width := clampf(radius*.065,.14,.24)
+					var rut := 1.0-smoothstep(rut_width*.4,rut_width*1.8,absf(distance-local_radius*.46))
+					var cart_width := smoothstep(1.8,2.6,radius) if earth and projected_along>=0 and projected_along<=1 else 0.0
+					detail.r = rut*_road_wear*cart_width*weight
+					detail.g = (1.0-smoothstep(.12,.24,profile_distance))*cart_width*weight
+					if channel==2: detail.g = _road_wear
+					detail.b = smoothstep(.67,.97,profile_distance)*weight
+				road_detail.set_pixel(x,y,detail)
 
 func stamp_square(square: PackedVector2Array) -> void:
 	if square.size()<3:
@@ -106,6 +162,9 @@ func stamp_square(square: PackedVector2Array) -> void:
 				var color := mask.get_pixel(x,y)
 				color.b = 1
 				mask.set_pixel(x,y,color)
+				var detail := road_detail.get_pixel(x,y)
+				detail.a = 1.0 # Paving plazas suppress inherited wheel tracks.
+				road_detail.set_pixel(x,y,detail)
 
 func surface_at(at: Vector2) -> Color:
 	if not mask_bounds.has_point(at):
