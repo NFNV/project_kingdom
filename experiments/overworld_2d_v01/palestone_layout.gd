@@ -8,6 +8,7 @@ const PIXELS_PER_UNIT := 3
 @export var show_district_background := true
 var routes: Array[Dictionary] = []
 var squares: Array[PackedVector2Array] = []
+var ground_areas: Array[Dictionary] = []
 var clearings: Array[PackedVector2Array] = []
 var props: Array[Dictionary] = []
 var mask: Image
@@ -33,6 +34,7 @@ func bake() -> void:
 func clear_layout() -> void:
 	routes.clear()
 	squares.clear()
+	ground_areas.clear()
 	clearings.clear()
 	props.clear()
 
@@ -53,12 +55,20 @@ func collect_layout(district: Node2D) -> void:
 	for clearing in district.get_node("Clearings").get_children():
 		if clearing is Polygon2D:
 			clearings.append(world_polygon(clearing))
+	if district.has_node("Grounds"):
+		for area in district.get_node("Grounds").get_children():
+			if area is Polygon2D:
+				ground_areas.append({"points":world_polygon(area),"surface":int(area.get_meta("surface",0))})
 	collect_props(district.get_node("Scenery"),props)
 
 func collect_props(folder: Node, into: Array[Dictionary]) -> void:
 	for node in folder.get_children():
 		if node is Marker2D and "kind" in node:
-			into.append({"kind":node.kind,"at":world_point(to_local(node.global_position)),"height":node.height,"radius":node.radius,"tint":node.modulate})
+			var item := {"kind":node.kind,"at":world_point(to_local(node.global_position)),"height":node.height,"radius":node.radius,"tint":node.modulate,"placement_name":String(node.name)}
+			if "footprint" in node and node.footprint!=Vector2.ZERO:
+				item.footprint = node.footprint
+				item.footprint_offset = node.footprint_offset
+			into.append(item)
 		else:
 			collect_props(node,into)
 
@@ -90,6 +100,8 @@ func bake_surfaces(bounds: Rect2, resolution: int) -> void:
 			_road_offset += route.points[i-1].distance_to(route.points[i])
 	for square in squares:
 		stamp_square(square)
+	for area in ground_areas:
+		stamp_square(area.points,area.surface)
 	_road_owners.clear()
 	_road_profile_distance.clear()
 
@@ -148,7 +160,7 @@ func stamp_segment(a: Vector2, b: Vector2, radius: float, channel: int) -> void:
 					detail.b = smoothstep(.67,.97,profile_distance)*weight
 				road_detail.set_pixel(x,y,detail)
 
-func stamp_square(square: PackedVector2Array) -> void:
+func stamp_square(square: PackedVector2Array, channel := 2) -> void:
 	if square.size()<3:
 		return
 	var bounds := Rect2(square[0],Vector2.ZERO)
@@ -160,7 +172,7 @@ func stamp_square(square: PackedVector2Array) -> void:
 			var at := mask_bounds.position+(Vector2(x,y)+Vector2(.5,.5))/pixels_per_unit
 			if Geometry2D.is_point_in_polygon(at,square):
 				var color := mask.get_pixel(x,y)
-				color.b = 1
+				color[channel] = 1
 				mask.set_pixel(x,y,color)
 				var detail := road_detail.get_pixel(x,y)
 				detail.a = 1.0 # Paving plazas suppress inherited wheel tracks.

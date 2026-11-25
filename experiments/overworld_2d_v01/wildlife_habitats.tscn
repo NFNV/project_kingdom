@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/wildlife_habitat.gd" id="1"]
+
+[node name="Wildlife" type="Node2D"]
+
+[node name="MillGardenRabbits" type="Marker2D" parent="."]
+position = Vector2(-130, -42)
+script = ExtResource("1")
+species = "bunny"
+amount = 2
+radius = 3.5
+pattern_seed = 71
+shelter_offset = Vector2(-1.5, -1)
+
+[node name="WheatFieldFinches" type="Marker2D" parent="."]
+position = Vector2(-121, -66.3)
+script = ExtResource("1")
+species = "bird"
+amount = 3
+radius = 2.0
+pattern_seed = 216
+shelter_offset = Vector2(-1, 0)
+
+[node name="MeadowRabbits" type="Marker2D" parent="."]
+position = Vector2(-28, -8)
+script = ExtResource("1")
+species = "bunny"
+amount = 2
+radius = 5.0
+pattern_seed = 439
+shelter_offset = Vector2(-2, -1)
+
+[node name="MeadowFinches" type="Marker2D" parent="."]
+position = Vector2(14, -14)
+script = ExtResource("1")
+species = "bird"
+amount = 3
+radius = 5.0
+pattern_seed = 538
+shelter_offset = Vector2(2, -2)
+
+[node name="BriarwoodRabbits" type="Marker2D" parent="."]
+position = Vector2(-16, -156)
+script = ExtResource("1")
+species = "bunny"
+amount = 2
+radius = 5.0
+pattern_seed = 682
+shelter_offset = Vector2(-1, 1)
+
+[node name="WillowmereFinches" type="Marker2D" parent="."]
+position = Vector2(106, -179)
+script = ExtResource("1")
+species = "bird"
+amount = 3
+radius = 5.0
+pattern_seed = 713
+shelter_offset = Vector2(-1, -1)

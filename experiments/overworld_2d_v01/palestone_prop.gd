@@ -6,7 +6,7 @@ const CONTACTS := "res://experiments/overworld_2d_v01/art/ground_contacts.json"
 static var previews: Dictionary
 static var contacts: Dictionary
 
-@export_enum("palestone_cottage","ivy_cottage","balcony_cottage","bakery","grocer_shop","bookshop","country_hall","lamp","coastal_lantern","oak","willow","pine","coastal_pine","lakeside_alder","bush","rock","produce_stall","bakery_stall","bench","flowers","watermill","windmill","lighthouse","ruins","city_illustration","moonlight_entrance") var kind := "palestone_cottage":
+@export_enum("palestone_cottage","ivy_cottage","balcony_cottage","bakery","grocer_shop","bookshop","country_hall","lamp","coastal_lantern","oak","willow","pine","coastal_pine","lakeside_alder","bush","rock","produce_stall","bakery_stall","bench","flowers","watermill","windmill","lighthouse","ruins","city_illustration","moonlight_entrance","mill_well","grain_cart","grain_sacks","firewood","vegetable_bed","wheat_patch","apple_tree","garden_fountain") var kind := "palestone_cottage":
 	set(value):
 		kind = value
 		queue_redraw()
@@ -18,6 +18,16 @@ static var contacts: Dictionary
 	set(value):
 		radius = value
 		queue_redraw()
+## Optional rectangular ground footprint, full width and depth in map units.
+## Zero retains the original circular collider. Offset uses (east, north).
+@export var footprint := Vector2.ZERO:
+	set(value):
+		footprint = value
+		queue_redraw()
+@export var footprint_offset := Vector2.ZERO:
+	set(value):
+		footprint_offset = value
+		queue_redraw()
 
 func _draw() -> void:
 	if not Engine.is_editor_hint():
@@ -27,8 +37,8 @@ func _draw() -> void:
 		var texture: Texture2D = load(file)
 		if contacts.is_empty():
 			contacts = JSON.parse_string(FileAccess.get_file_as_string(CONTACTS)).assets
-		var source := Rect2(Vector2.ZERO,texture.get_size())
-		var foot := source.size*Vector2(.5,.95)
+		var source := Rect2(Dressing.ATLAS_REGIONS.get(kind,Rect2i(Vector2i.ZERO,Vector2i(texture.get_size()))))
+		var foot: Vector2 = source.position+source.size*Dressing.PROP_ANCHORS.get(kind,Vector2(.5,.95))
 		if contacts.has(file):
 			var data: Dictionary = contacts[file]
 			var bounds: Array = data.solid_bounds
@@ -40,5 +50,8 @@ func _draw() -> void:
 	var factor := height/source.size.y
 	var foot: Vector2 = art[2]
 	draw_texture_rect_region(art[0],Rect2((source.position-foot)*factor,source.size*factor),source)
-	if radius>0:
+	if footprint!=Vector2.ZERO:
+		var center := Vector2(footprint_offset.x,-footprint_offset.y)
+		draw_rect(Rect2(center-footprint*.5,footprint),Color("f5cf88"),false,.15)
+	elif radius>0:
 		draw_arc(Vector2.ZERO,radius,0,TAU,24,Color("f5cf88"),.22,true)

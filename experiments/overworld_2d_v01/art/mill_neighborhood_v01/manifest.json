@@ -1,0 +1,99 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-25",
+  "reference": "art/region/watermill_v1.png (style only)",
+  "assets": [
+    {
+      "file": "props_atlas.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-df7f85da-fead-4f33-9556-7a2bca7d5616.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "113515d0dad383cf9605af60e318ea2aa11089cc0f4a1e60db8ef7ac8a62fb9e"
+    },
+    {
+      "file": "apple_tree.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-4f57b0f5-e671-46e5-862b-ca92525d5ea4.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "29e6f064738c267082745165afdfa4a844c3899f4570e330dc74edba30f75bc5"
+    },
+    {
+      "file": "boundaries_atlas.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-cb1437ab-b026-4b2e-b54b-ef5e26de74ea.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "ad48ce3b581cdd507f1c2c988389ff22555eea6eb7d86b6d2f6a4d9713065445"
+    }
+  ],
+  "props_atlas_rects": {
+    "mill_well": [
+      76,
+      26,
+      361,
+      467
+    ],
+    "grain_cart": [
+      533,
+      129,
+      448,
+      324
+    ],
+    "grain_sacks": [
+      1071,
+      94,
+      418,
+      381
+    ],
+    "firewood": [
+      52,
+      626,
+      404,
+      291
+    ],
+    "vegetable_bed": [
+      544,
+      636,
+      445,
+      268
+    ],
+    "wheat_patch": [
+      1059,
+      598,
+      439,
+      324
+    ]
+  },
+  "boundaries_atlas_rects": {
+    "fence_panel": [
+      72,
+      179,
+      709,
+      347
+    ],
+    "fence_post": [
+      974,
+      97,
+      106,
+      451
+    ],
+    "stone_wall": [
+      62,
+      810,
+      717,
+      309
+    ],
+    "stone_pier": [
+      925,
+      750,
+      208,
+      403
+    ]
+  },
+  "crop_note": "Pixel regions are applied by Godot at runtime/editor drawing. PNG sources remain unchanged."
+}

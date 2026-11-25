@@ -1,0 +1,502 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/mill_neighborhood.gd" id="1"]
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/palestone_route.gd" id="2"]
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/palestone_prop.gd" id="3"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/timber_fence.tscn" id="wood"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/garden_wall.tscn" id="stone"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/mill_well.tscn" id="mill_well"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/grain_cart.tscn" id="grain_cart"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/grain_sacks.tscn" id="grain_sacks"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/firewood.tscn" id="firewood"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/vegetable_bed.tscn" id="vegetable_bed"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/wheat_patch.tscn" id="wheat_patch"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/apple_tree.tscn" id="apple_tree"]
+
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/props/garden_fountain.tscn" id="fountain"]
+
+[sub_resource type="Curve2D" id="CourtyardLoop"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 14.76, 3.28, 0, 0, 0, 0, 5.74, 4.1, 0, 0, 0, 0, 2.46, 4.1, 0, 0, 0, 0, 1.94, -4.06, 0, 0, 0, 0, 4.14, -6.76, 0, 0, 0, 0, 15.58, -8.2)
+}
+point_count = 6
+
+[sub_resource type="Curve2D" id="WestCottagePath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 2.46, 4.1, 0, 0, 0, 0, -4.36, 2.24, 0, 0, 0, 0, -11.234, -0.26, 0, 0, 0, 0, -11.234, -2.05)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="NorthCottagePath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1.14, -4.16, 0, 0, 0, 0, -1.394, -6.56, 0, 0, 0, 0, -1.394, -9.43)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="GardenCottagePath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -2.46, 4.92, 0, 0, 0, 0, -4.26, 9.54, 0, 0, 0, 0, -8.774, 9.54, 0, 0, 0, 0, -8.774, 8.61)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="GardenGatePath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -8.774, 8.61, 0, 0, 0, 0, -9.02, 10.824, 0, 0, 0, 0, -9.02, 16.4)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="MillDoorPath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 15.58, -8.2, 0, 0, 0, 0, 18.04, -11.07, 0, 0, 0, 0, 20.5, -12.546)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="YardGatePath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 18.04, -11.07, 0, 0, 0, 0, 16.4, -13.12, 0, 0, 0, 0, 13.12, -15.17, 0, 0, 0, 0, 8.2, -16.4, 0, 0, 0, 0, -3.28, -16.4)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="OrchardPath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 6.56, 4.51, 0, 0, 0, 0, 9.84, 4.51, 0, 0, 0, 0, 9.84, 6.56, 0, 0, 0, 0, 9.84, 13.12)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="UtilityWellPath"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -11.234, -0.26, 0, 0, 0, 0, -15.21, -0.26, 0, 0, 0, 0, -15.21, -3.96)
+}
+point_count = 3
+
+[node name="MillNeighborhood" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Roads" type="Node2D" parent="."]
+
+[node name="CourtyardLoop" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("CourtyardLoop")
+width = 2.8
+surface = 2
+width_variation = 0.025
+
+[node name="WestCottagePath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("WestCottagePath")
+width = 2
+surface = 2
+width_variation = 0.025
+
+[node name="NorthCottagePath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("NorthCottagePath")
+width = 2
+surface = 2
+width_variation = 0.025
+
+[node name="GardenCottagePath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("GardenCottagePath")
+width = 2
+surface = 2
+width_variation = 0.025
+
+[node name="GardenGatePath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("GardenGatePath")
+width = 1.5
+surface = 0
+width_variation = 0.025
+
+[node name="MillDoorPath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("MillDoorPath")
+width = 2.8
+surface = 2
+width_variation = 0.025
+
+[node name="YardGatePath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("YardGatePath")
+width = 2.1
+surface = 0
+width_variation = 0.025
+
+[node name="OrchardPath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("OrchardPath")
+width = 1.5
+surface = 0
+width_variation = 0.025
+
+[node name="UtilityWellPath" type="Path2D" parent="Roads"]
+script = ExtResource("2")
+curve = SubResource("UtilityWellPath")
+width = 1.6
+surface = 2
+width_variation = 0.025
+
+[node name="Squares" type="Node2D" parent="."]
+
+[node name="SharedCourtyard" type="Polygon2D" parent="Squares"]
+color = Color(0.77, 0.74, 0.60, 1)
+polygon = PackedVector2Array(-4.92, 6.56, 2.46, 8.2, 8.2, 4.1, 9.02, -1.64, 4.1, -6.56, -2.46, -5.74, -5.74, 0)
+
+[node name="MillLaneInfill" type="Polygon2D" parent="Squares"]
+color = Color(0.77, 0.74, 0.60, 1)
+polygon = PackedVector2Array(0, -5, 9.8, 4.5, 18, -9, 0, -9)
+
+[node name="Grounds" type="Node2D" parent="."]
+
+[node name="WorkingYard" type="Polygon2D" parent="Grounds"]
+color = Color(0.57, 0.43, 0.27, 1)
+metadata/surface = 0
+polygon = PackedVector2Array(9.84, -9.84, 27.06, -9.84, 27.06, -18.04, 9.84, -18.04)
+
+[node name="GardenSoil" type="Polygon2D" parent="Grounds"]
+color = Color(0.57, 0.43, 0.27, 1)
+metadata/surface = 0
+polygon = PackedVector2Array(-15.58, 17.22, -3.28, 17.22, -3.28, 10.66, -15.58, 10.66)
+
+[node name="WheatFieldSoil" type="Polygon2D" parent="Grounds"]
+color = Color(0.57, 0.43, 0.27, 1)
+metadata/surface = 0
+polygon = PackedVector2Array(-16.4, -13.94, -4.1, -13.94, -4.1, -20.5, -16.4, -20.5)
+
+[node name="Clearings" type="Node2D" parent="."]
+
+[node name="NeighborhoodClearing" type="Polygon2D" parent="Clearings"]
+visible = false
+polygon = PackedVector2Array(-25.86, 26.24, 36.14, 26.24, 36.14, -22.76, -25.86, -22.76)
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="Cottages" type="Node2D" parent="Scenery"]
+
+[node name="Courtyard" type="Node2D" parent="Scenery"]
+
+[node name="WorkingYard" type="Node2D" parent="Scenery"]
+
+[node name="Gardens" type="Node2D" parent="Scenery"]
+
+[node name="Orchard" type="Node2D" parent="Scenery"]
+
+[node name="WheatField" type="Node2D" parent="Scenery"]
+
+[node name="Flowers" type="Node2D" parent="Scenery"]
+
+[node name="WestCottage" type="Marker2D" parent="Scenery/Cottages"]
+script = ExtResource("3")
+position = Vector2(-10.66, -4.1)
+kind = "ivy_cottage"
+height = 4.6
+radius = 2
+footprint = Vector2(5.2, 3.4)
+footprint_offset = Vector2(0, 1.4)
+
+[node name="NorthCottage" type="Marker2D" parent="Scenery/Cottages"]
+script = ExtResource("3")
+position = Vector2(-0.82, -11.48)
+kind = "balcony_cottage"
+height = 4.6
+radius = 2
+footprint = Vector2(5.5, 3.4)
+footprint_offset = Vector2(0, 1.4)
+
+[node name="GardenCottage" type="Marker2D" parent="Scenery/Cottages"]
+script = ExtResource("3")
+position = Vector2(-8.2, 6.56)
+kind = "palestone_cottage"
+height = 4.6
+radius = 2
+footprint = Vector2(4.5, 3.2)
+footprint_offset = Vector2(0, 1.2)
+
+[node name="Watermill" type="Marker2D" parent="Scenery/WorkingYard"]
+script = ExtResource("3")
+position = Vector2(22.14, -14.76)
+kind = "watermill"
+height = 8.8
+radius = 3.5
+footprint = Vector2(7, 4)
+footprint_offset = Vector2(0, 1.5)
+
+[node name="CourtyardWell" parent="Scenery/Courtyard" instance=ExtResource("mill_well")]
+position = Vector2(-15.21, -6.26)
+
+[node name="CourtyardFountain" parent="Scenery/Courtyard" instance=ExtResource("fountain")]
+position = Vector2(4.64, -0.36)
+
+[node name="CourtyardBench" type="Marker2D" parent="Scenery/Courtyard"]
+script = ExtResource("3")
+position = Vector2(8.34, -4.76)
+kind = "bench"
+height = 1.1
+radius = 0.45
+footprint = Vector2(1.8, 0.6)
+footprint_offset = Vector2(0, 0.1)
+
+[node name="CourtyardLantern" type="Marker2D" parent="Scenery/Courtyard"]
+script = ExtResource("3")
+position = Vector2(4.92, 7.38)
+kind = "lamp"
+height = 3.1
+radius = 0.25
+
+[node name="YardLantern" type="Marker2D" parent="Scenery/WorkingYard"]
+script = ExtResource("3")
+position = Vector2(19.68, -7.38)
+kind = "lamp"
+height = 3.1
+radius = 0.25
+
+[node name="DeliveryCart" parent="Scenery/WorkingYard" instance=ExtResource("grain_cart")]
+position = Vector2(11.99, -11.86)
+
+[node name="GrainSacks" parent="Scenery/WorkingYard" instance=ExtResource("grain_sacks")]
+position = Vector2(25.42, -11.316)
+
+[node name="StackedFirewood" parent="Scenery/WorkingYard" instance=ExtResource("firewood")]
+position = Vector2(12.3, -17.22)
+
+
+[node name="VegetableBed01" parent="Scenery/Gardens" instance=ExtResource("vegetable_bed")]
+position = Vector2(-13.12, 15.58)
+
+[node name="VegetableBed02" parent="Scenery/Gardens" instance=ExtResource("vegetable_bed")]
+position = Vector2(-13.12, 12.628)
+
+[node name="VegetableBed03" parent="Scenery/Gardens" instance=ExtResource("vegetable_bed")]
+position = Vector2(-5.33, 15.58)
+
+[node name="VegetableBed04" parent="Scenery/Gardens" instance=ExtResource("vegetable_bed")]
+position = Vector2(-5.33, 12.628)
+
+[node name="AppleTree01" parent="Scenery/Orchard" instance=ExtResource("apple_tree")]
+position = Vector2(6.56, 13.12)
+
+[node name="AppleTree02" parent="Scenery/Orchard" instance=ExtResource("apple_tree")]
+position = Vector2(11.07, 11.48)
+
+[node name="AppleTree03" parent="Scenery/Orchard" instance=ExtResource("apple_tree")]
+position = Vector2(11.34, 8.74)
+
+[node name="Wheat11" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-15.252, -15.088)
+
+[node name="Wheat12" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-13.366, -15.088)
+
+[node name="Wheat13" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-11.48, -15.088)
+
+[node name="Wheat14" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-9.594, -15.088)
+
+[node name="Wheat15" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-7.708, -15.088)
+
+[node name="Wheat16" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-5.822, -15.088)
+
+[node name="Wheat21" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-15.252, -17.138)
+
+[node name="Wheat22" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-13.366, -17.138)
+
+[node name="Wheat23" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-11.48, -17.138)
+
+[node name="Wheat24" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-9.594, -17.138)
+
+[node name="Wheat25" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-7.708, -17.138)
+
+[node name="Wheat26" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-5.822, -17.138)
+
+[node name="Wheat31" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-15.252, -19.106)
+
+[node name="Wheat32" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-13.366, -19.106)
+
+[node name="Wheat33" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-11.48, -19.106)
+
+[node name="Wheat34" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-9.594, -19.106)
+
+[node name="Wheat35" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-7.708, -19.106)
+
+[node name="Wheat36" parent="Scenery/WheatField" instance=ExtResource("wheat_patch")]
+position = Vector2(-5.822, -19.106)
+
+[node name="FlowerPlanter01" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(-13.66, -2.26)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter02" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(-8.16, -2.26)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter03" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(-4.06, -9.26)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter04" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(2.34, -9.26)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter05" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(-11.46, 8.24)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter06" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(-5.16, 8.24)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter07" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(5.94, -4.76)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter08" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(10.74, -4.76)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter09" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(5.34, 7.14)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+[node name="FlowerPlanter10" type="Marker2D" parent="Scenery/Flowers"]
+script = ExtResource("3")
+position = Vector2(25.42, -12.71)
+kind = "flowers"
+height = 1.0
+radius = 0.22
+
+
+[node name="Watercourses" type="Node2D" parent="."]
+
+[node name="WaterwheelRace" type="Line2D" parent="Watercourses"]
+points = PackedVector2Array(25.64, -14.56, 25.64, -25.26)
+width = 1.1
+default_color = Color(0.31, 0.60, 0.64, 1)
+
+[node name="Boundaries" type="Node2D" parent="."]
+
+[node name="GardenWest" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(-15.58, 17.22, -15.58, 10.66, -10.332, 10.66)
+
+[node name="GardenEast" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(-7.708, 10.66, -3.28, 10.66, -3.28, 17.22, -15.58, 17.22)
+
+[node name="OrchardSouth" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(4.1, 14.76, 12.3, 14.76, 12.3, 6.56, 11.152, 6.56)
+
+[node name="OrchardWest" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(8.528, 6.56, 4.1, 6.56, 4.1, 14.76)
+
+[node name="YardWest" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(13.12, -9.84, 9.84, -9.84, 9.84, -15.088)
+
+[node name="YardNorth" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(9.84, -17.712, 9.84, -18.04, 24.14, -18.04)
+
+[node name="YardEast" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(27.06, -18.04, 27.06, -9.84, 19.68, -9.84)
+
+[node name="WheatFieldWest" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(-16.4, -13.94, -16.4, -20.5, -4.1, -20.5, -4.1, -17.712)
+
+[node name="WheatFieldSouth" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(-4.1, -15.088, -4.1, -13.94, -16.4, -13.94)
+
+[node name="CottageGardenEdge" parent="Boundaries" instance=ExtResource("stone")]
+points = PackedVector2Array(-17.22, 7.38, -17.22, -8.2, -5.74, -8.2)
+
+[node name="NorthernHedgeWall" parent="Boundaries" instance=ExtResource("stone")]
+points = PackedVector2Array(4.92, -11.48, 7.38, -11.48, 7.38, -14.432)
+
+[node name="GardenOpenGate" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(-10.332, 10.66, -10.8, 12.6)
+
+[node name="OrchardOpenGate" parent="Boundaries" instance=ExtResource("wood")]
+points = PackedVector2Array(8.528, 6.56, 8.1, 8.5)
+
+[node name="AccessPoints" type="Node2D" parent="."]
+
+[node name="Arrival" type="Marker2D" parent="AccessPoints"]
+position = Vector2(14.76, 3.28)
+
+[node name="WestDoor" type="Marker2D" parent="AccessPoints"]
+position = Vector2(-11.234, -2.05)
+
+[node name="NorthDoor" type="Marker2D" parent="AccessPoints"]
+position = Vector2(-1.394, -9.43)
+
+[node name="GardenDoor" type="Marker2D" parent="AccessPoints"]
+position = Vector2(-8.774, 8.61)
+
+[node name="MillDoor" type="Marker2D" parent="AccessPoints"]
+position = Vector2(20.5, -12.546)
+
+[node name="GardenGate" type="Marker2D" parent="AccessPoints"]
+position = Vector2(-9.02, 10.66)
+
+[node name="OrchardGate" type="Marker2D" parent="AccessPoints"]
+position = Vector2(9.84, 6.56)
+
+[node name="YardGate" type="Marker2D" parent="AccessPoints"]
+position = Vector2(16.4, -9.84)
+
+[node name="FieldGate" type="Marker2D" parent="AccessPoints"]
+position = Vector2(-4.1, -16.4)
+
+[node name="WellApproach" type="Marker2D" parent="AccessPoints"]
+position = Vector2(-15.21, -3.96)
+
+[node name="FrameNeighborhood" type="Polygon2D" parent="."]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-30, -34, 40, -34, 40, 26.24, -30, 26.24)
+metadata/_edit_lock_ = true

@@ -18,6 +18,9 @@ uniform float river_half = 4.8;
 uniform vec2 bridge_center;
 uniform float bridge_half = 5.5;
 uniform float bridge_half_length = 7.6;
+uniform vec2 millrace_start;
+uniform vec2 millrace_end;
+uniform float millrace_half = 0.0;
 uniform vec4 layout_bounds;
 uniform sampler2D layout_mask : filter_linear_mipmap, repeat_disable;
 uniform sampler2D road_detail : filter_linear_mipmap, repeat_disable;
@@ -114,6 +117,14 @@ void fragment(){
    float waterline=abs(p.y-(river_z+sin(p.x*river_rate)*river_wave));
    col=mix(col,vec3(.76,.73,.48),1.0-smoothstep(river_half,river_half+1.3,waterline));
    float water=1.0-smoothstep(river_half-.45,river_half,waterline);
+   if(millrace_half>0.0){
+    vec2 axis=millrace_end-millrace_start;
+    float along=clamp(dot(p-millrace_start,axis)/max(dot(axis,axis),.001),0.0,1.0);
+    float race_distance=length(p-(millrace_start+axis*along));
+    float bank=1.0-smoothstep(millrace_half+.20,millrace_half+.55,race_distance);
+    col=mix(col,texture(limestone,p/4.0).rgb*.82,bank*(1.0-water));
+    water=max(water,1.0-smoothstep(millrace_half-.08,millrace_half+.08,race_distance));
+   }
    vec3 blue=mix(vec3(.18,.48,.54),vec3(.38,.72,.72),n);
    float ripple=pow(max(0.0,sin(p.y*2.7+sin(p.x*.85)*1.8+noise(p*.5)*2.0-world_time*1.7)),22.0);
    blue+=ripple*.075;

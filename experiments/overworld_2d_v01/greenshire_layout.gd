@@ -9,6 +9,7 @@ func bake() -> void:
 	collect_layout(self)
 	collect_layout($Palestone)
 	collect_layout($MoonlightApproach)
+	collect_layout($MillNeighborhood)
 	collect_props($Woodland,woodland)
 	collect_props($LandmarkArt,props)
 	bake_surfaces(Map.BOUNDS,4)

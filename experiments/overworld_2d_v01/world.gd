@@ -22,9 +22,12 @@ const Atmosphere := preload("res://experiments/overworld_2d_v01/atmosphere.gd")
 const RenderSettings := preload("res://experiments/anime_hub_demo_v07/tools/render_settings.gd")
 const FieldMap := preload("res://experiments/anime_hub_demo_v07/tools/field_map.gd")
 const Dressing := preload("res://experiments/overworld_2d_v01/region_dressing.gd")
+const CourtyardFountain := preload("res://experiments/overworld_2d_v01/courtyard_fountain.gd")
 const GreenshireScene := preload("res://experiments/overworld_2d_v01/greenshire_layout.tscn")
 const ClockDial := preload("res://experiments/anime_hub_demo_v07/tools/celestial_clock.gd")
 const NightFireflies := preload("res://experiments/overworld_2d_v01/projected_fireflies.gd")
+const DaytimeWildlife := preload("res://experiments/overworld_2d_v01/daytime_wildlife.gd")
+var daytime_wildlife: Node2D
 var night_fireflies: Node2D
 const CYCLE_SECONDS := Atmosphere.CYCLE_SECONDS
 var day_phase := 1.0
@@ -75,6 +78,7 @@ var region_map := false
 var prop_grid: Dictionary = {}
 var region_layout: Node2D
 var fortifications: Node2D
+var mill_neighborhood: Node2D
 var bridge_center := Map.bridge_center()
 var near_landmark := ""
 var notice := "Explore Mosswood and the northern routes. M opens your region map."
@@ -145,7 +149,9 @@ func _ready() -> void:
 	# Cache modest gameplay textures with mipmaps; keep original PNGs untouched.
 	for id in Dressing.CATALOG:
 		if not textures.has(id):
-			textures[id] = cache_texture(Dressing.CATALOG[id])
+			textures[id] = cache_texture(Dressing.CATALOG[id],Dressing.ATLAS_REGIONS.get(id,Rect2i()))
+		if id in Dressing.MILL_KINDS:
+			texture_feet[textures[id].get_instance_id()] = Dressing.PROP_ANCHORS.get(id,Vector2(.5,.95))
 	if linked_journey:
 		var crop: Rect2i = texture_crops[textures.lighthouse.get_instance_id()]
 		textures["lighthouse_unlit"] = cache_texture(ROOT+"art/region/lighthouse_unlit.png",crop)
@@ -157,6 +163,10 @@ func _ready() -> void:
 			points.append((pixel-Vector2(crop.position))/Vector2(crop.size))
 		light_emitters[kind] = points
 	build_region()
+	daytime_wildlife = DaytimeWildlife.new()
+	daytime_wildlife.name = "DaytimeWildlife"
+	add_child(daytime_wildlife)
+	daytime_wildlife.setup(self)
 	scenery = Node2D.new()
 	scenery.draw.connect(draw_scene)
 	add_child(scenery)
@@ -180,7 +190,8 @@ func _ready() -> void:
 		visit(3)
 
 func cache_texture(path: String, source_rect := Rect2i()) -> Texture2D:
-	if texture_cache.has(path): return texture_cache[path]
+	var key := path+("#"+str(source_rect) if source_rect.has_area() else "")
+	if texture_cache.has(key): return texture_cache[key]
 	var source: Texture2D = load(path)
 	var image := source.get_image()
 	var crop := source_rect if source_rect.has_area() else image.get_used_rect()
@@ -189,7 +200,7 @@ func cache_texture(path: String, source_rect := Rect2i()) -> Texture2D:
 		image.resize(roundi(image.get_width()*768.0/image.get_height()),768,Image.INTERPOLATE_LANCZOS)
 	image.generate_mipmaps()
 	var texture := ImageTexture.create_from_image(image)
-	texture_cache[path] = texture
+	texture_cache[key] = texture
 	texture_crops[texture.get_instance_id()] = crop
 	if ground_contacts.has(path):
 		var point: Array = ground_contacts[path].contact_pixel
@@ -264,6 +275,8 @@ func build_region() -> void:
 	region_layout.bake()
 	fortifications = region_layout.get_node("Fortifications")
 	fortifications.bake(region_layout)
+	mill_neighborhood = region_layout.get_node("MillNeighborhood")
+	mill_neighborhood.bake(region_layout)
 	bridge_center = region_layout.bridge_site()
 	bridge_pieces = RiverbendBridge.pieces(bridge_center)
 	var shader := terrain.material as ShaderMaterial
@@ -275,6 +288,10 @@ func build_region() -> void:
 	shader.set_shader_parameter("road_detail",ImageTexture.create_from_image(region_layout.road_detail))
 	shader.set_shader_parameter("stone_layout",ImageTexture.create_from_image(region_layout.stone_layout))
 	shader.set_shader_parameter("bridge_center",bridge_center)
+	var millrace: Dictionary = mill_neighborhood.water_runs[0]
+	shader.set_shader_parameter("millrace_start",millrace.a)
+	shader.set_shader_parameter("millrace_end",millrace.b)
+	shader.set_shader_parameter("millrace_half",millrace.half_width)
 	props.clear()
 	prop_grid.clear()
 	dressed_props.clear()
@@ -283,7 +300,12 @@ func build_region() -> void:
 			props.append(Dressing.make_prop(item.kind,item.at,item.height,item.radius,item.tint))
 	for item in region_layout.props:
 		if item.kind!="city_illustration" and Map.safe_ground(item.at,bridge_center.x):
-			dressed_props.append(Dressing.make_prop(item.kind,item.at,item.height,item.radius,item.tint))
+			var prop := Dressing.make_prop(item.kind,item.at,item.height,item.radius,item.tint)
+			prop.placement_name = item.placement_name
+			if item.has("footprint"):
+				prop.footprint = item.footprint
+				prop.footprint_offset = item.footprint_offset
+			dressed_props.append(prop)
 	props.append_array(dressed_props)
 	props.append_array(City.props())
 	for item in props:
@@ -298,6 +320,7 @@ func grid_cell(p: Vector2) -> Vector2i:
 func can_stand(p: Vector2) -> bool:
 	if not Map.safe_ground(p,bridge_center.x) or Map.bridge_rail_blocks(p,bridge_center.x): return false
 	if fortifications.blocks(p): return false
+	if mill_neighborhood.blocks(p): return false
 	if p.distance_to(Stoneback.SITE)<2.7: return false
 	var cell := grid_cell(p)
 	for x in range(cell.x-1,cell.x+2):
@@ -305,6 +328,9 @@ func can_stand(p: Vector2) -> bool:
 			for item in prop_grid.get(Vector2i(x,y),[]):
 				if item.kind=="city_building":
 					if City.blocks(item,p): return false
+				elif item.has("footprint"):
+					var offset: Vector2 = (p-item.p-item.footprint_offset).abs()
+					if offset.x<item.footprint.x*.5+.65 and offset.y<item.footprint.y*.5+.65: return false
 				elif p.distance_squared_to(item.p)<pow(item.radius+.65,2):
 					return false
 	return true
@@ -474,6 +500,7 @@ func _process(_delta: float) -> void:
 		return
 	update_lighting()
 	celestial_layer.queue_redraw()
+	daytime_wildlife.tick(_delta)
 	update_shader()
 	update_visible()
 	scenery.queue_redraw()
@@ -559,6 +586,8 @@ func update_visible() -> void:
 	for item in props: include_visible(item,limit)
 	for item in bridge_pieces: include_visible(item,limit)
 	fortifications.append_visible(self,visible_props,limit)
+	mill_neighborhood.append_visible(self,visible_props,limit)
+	if is_instance_valid(daytime_wildlife): daytime_wildlife.append_visible(visible_props,limit)
 	include_visible(City.illustration_prop(),limit)
 	if view_point(Stoneback.SITE).y > 1 and camera_ground.distance_to(Stoneback.SITE) < limit - 4:
 		visible_props.append({"p":Stoneback.SITE,"kind":"stoneback"})
@@ -578,6 +607,9 @@ func draw_scene() -> void:
 		var p: Vector2 = item.p
 		var at := project(p)
 		var depth := view_point(p).y
+		if item.kind=="wildlife":
+			item.animal.draw_projected(scenery)
+			continue
 		if item.kind=="stoneback":
 			boss.draw_sprite(scenery, at, depth, light_tint)
 			continue
@@ -590,6 +622,9 @@ func draw_scene() -> void:
 			continue
 		if item.kind=="fortification":
 			fortifications.draw_piece(self,scenery,item,limit)
+			continue
+		if item.kind=="property_boundary":
+			mill_neighborhood.draw_piece(self,scenery,item)
 			continue
 		var size: float = sprite_height(item,depth)
 		var sway := sin(clock*1.35+item.phase)*.004 if item.kind in Dressing.TREE_KINDS else 0.0
@@ -679,6 +714,8 @@ func draw_city_grounding(at: Vector2, screen_size: Vector2, rotation: float, opa
 				scenery.draw_line(point,tip,grass,clampf(size*.004,1.0,1.5),true)
 
 func draw_prop_details(item: Dictionary, art_transform: Transform2D, size: float, dimensions: Vector2, foot: Vector2, opacity: float) -> void:
+	if item.kind=="garden_fountain":
+		CourtyardFountain.draw(scenery,art_transform,dimensions,foot,clock,light_tint,opacity)
 	if lamp_weight>.005 and light_emitters.has(item.kind):
 		for uv in light_emitters[item.kind]:
 			if item.kind=="lighthouse" and uv.y<.4 and not beacon_restored():

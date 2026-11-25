@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/greenshire_fortifications.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/moonlight_approach.tscn" id="7_moonlight"]
 
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/mill_neighborhood.tscn" id="8_mill"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/wildlife_habitats.tscn" id="9_wildlife"]
+
 [sub_resource type="Curve2D" id="Curve_NorthRoad"]
 bake_interval = 2.0
 _data = {
@@ -46,7 +49,7 @@ point_count = 3
 [sub_resource type="Curve2D" id="Curve_WatermillLane"]
 bake_interval = 2.0
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -47, -15, 0, 0, 0, 0, -92, -30, 0, 0, 0, 0, -98, -56, 0, 0, 0, 0, -88, -62)
+"points": PackedVector2Array(0, 0, 0, 0, -47, -15, 0, 0, 0, 0, -92, -30, 0, 0, 0, 0, -98, -56, 0, 0, 0, 0, -95, -62)
 }
 point_count = 4
 
@@ -104,27 +107,11 @@ width = 6.8
 
 [node name="Buildings" type="Node2D" parent="Scenery" unique_id=1866710656]
 
-[node name="IvyCottage01" type="Marker2D" parent="Scenery/Buildings" unique_id=554028260]
-position = Vector2(-80, -52)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "ivy_cottage"
-height = 4.6
-radius = 2.0
-
 [node name="BalconyCottage01" type="Marker2D" parent="Scenery/Buildings" unique_id=1738689496]
 position = Vector2(-15, -55)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "balcony_cottage"
-height = 4.6
-radius = 2.0
-
-[node name="Bakery01" type="Marker2D" parent="Scenery/Buildings" unique_id=1202004379]
-position = Vector2(-86, -38)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "bakery"
 height = 4.6
 radius = 2.0
 
@@ -248,34 +235,10 @@ kind = "bookshop"
 height = 4.6
 radius = 2.0
 
-[node name="Watermill01" type="Marker2D" parent="Scenery/Buildings" unique_id=855089789]
-position = Vector2(-88, -70)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "watermill"
-height = 8.8
-radius = 3.5
-
 [node name="Lanterns" type="Node2D" parent="Scenery" unique_id=1057420832]
-
-[node name="Lamp01" type="Marker2D" parent="Scenery/Lanterns" unique_id=650778839]
-position = Vector2(-75.3, -49)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "lamp"
-height = 3.1
-radius = 0.25
 
 [node name="Lamp02" type="Marker2D" parent="Scenery/Lanterns" unique_id=890786659]
 position = Vector2(-10.3, -52)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "lamp"
-height = 3.1
-radius = 0.25
-
-[node name="Lamp03" type="Marker2D" parent="Scenery/Lanterns" unique_id=1591915468]
-position = Vector2(-81.3, -35)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "lamp"
@@ -666,22 +629,6 @@ kind = "lamp"
 height = 3.1
 radius = 0.25
 
-[node name="Lamp52" type="Marker2D" parent="Scenery/Lanterns" unique_id=1881088709]
-position = Vector2(-88.66646, -44.461586)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "lamp"
-height = 3.1
-radius = 0.25
-
-[node name="Lamp53" type="Marker2D" parent="Scenery/Lanterns" unique_id=956146909]
-position = Vector2(-89.65578, -53.426296)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "lamp"
-height = 3.1
-radius = 0.25
-
 [node name="Lamp54" type="Marker2D" parent="Scenery/Lanterns" unique_id=800267030]
 position = Vector2(-51, -23)
 gizmo_extents = 1.2
@@ -700,22 +647,6 @@ radius = 0.25
 
 [node name="StreetFurniture" type="Node2D" parent="Scenery" unique_id=79592087]
 
-[node name="Flowers01" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=868759801]
-position = Vector2(-83.8, -51)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "flowers"
-height = 0.95
-radius = 0.35
-
-[node name="Flowers02" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=493824177]
-position = Vector2(-76.2, -51)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "flowers"
-height = 0.95
-radius = 0.35
-
 [node name="Flowers03" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=1473895328]
 position = Vector2(-18.8, -54)
 gizmo_extents = 1.2
@@ -726,22 +657,6 @@ radius = 0.35
 
 [node name="Flowers04" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=178393860]
 position = Vector2(-11.2, -54)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "flowers"
-height = 0.95
-radius = 0.35
-
-[node name="Flowers05" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=39540495]
-position = Vector2(-89.8, -37)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "flowers"
-height = 0.95
-radius = 0.35
-
-[node name="Flowers06" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=561020937]
-position = Vector2(-82.2, -37)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "flowers"
@@ -987,14 +902,6 @@ script = ExtResource("3")
 kind = "flowers"
 height = 0.95
 radius = 0.35
-
-[node name="BakeryStall01" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=396876775]
-position = Vector2(-79, -38)
-gizmo_extents = 1.2
-script = ExtResource("3")
-kind = "bakery_stall"
-height = 2.3
-radius = 1.1
 
 [node name="ProduceStall01" type="Marker2D" parent="Scenery/StreetFurniture" unique_id=608905039]
 position = Vector2(-146, -150)
@@ -13744,5 +13651,13 @@ show_district_background = false
 
 [node name="MoonlightApproach" parent="." unique_id=1826860239 instance=ExtResource("7_moonlight")]
 
+
+[node name="MillNeighborhood" parent="." instance=ExtResource("8_mill")]
+position = Vector2(-110.14, -55.24)
+
+[node name="Wildlife" parent="." instance=ExtResource("9_wildlife")]
+
+[editable path="Wildlife"]
 [editable path="Palestone"]
 [editable path="Fortifications"]
+[editable path="MillNeighborhood"]

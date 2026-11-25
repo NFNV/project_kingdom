@@ -2,11 +2,25 @@ extends RefCounted
 const ART := "res://experiments/anime_hub_assets_v06/"
 const PAINTED := "res://experiments/overworld_2d_v01/art/architecture/"
 const PALESTONE_ART := "res://experiments/overworld_2d_v01/art/palestone_kit/"
+const MILL_ART := "res://experiments/overworld_2d_v01/art/mill_neighborhood_v01/"
+const ATLAS_REGIONS := {
+ "garden_fountain":Rect2i(242,62,1051,886),
+ "mill_well":Rect2i(76,26,361,467),"grain_cart":Rect2i(533,129,448,324),
+ "grain_sacks":Rect2i(1071,94,418,381),"firewood":Rect2i(52,626,404,291),
+ "vegetable_bed":Rect2i(544,636,445,268),"wheat_patch":Rect2i(1059,598,439,324)
+}
+const PROP_ANCHORS := {"garden_fountain":Vector2(.5,1.0)}
+const MILL_KINDS := ["mill_well","grain_cart","grain_sacks","firewood","vegetable_bed","wheat_patch","apple_tree","garden_fountain"]
 const HOUSE_KINDS := ["ivy_cottage","balcony_cottage","bakery","grocer_shop","bookshop","country_hall","palestone_cottage"]
 const BUILDING_KINDS := HOUSE_KINDS+["city_illustration","windmill","watermill","lighthouse","ruins","moonlight_entrance"]
-const TREE_KINDS := ["oak","pine","willow","coastal_pine","lakeside_alder"]
+const TREE_KINDS := ["oak","pine","willow","coastal_pine","lakeside_alder","apple_tree"]
 const LAMP_KINDS := ["lamp","coastal_lantern"]
 const CATALOG := {
+ "garden_fountain":ART+"scenery/fountain.png",
+ "mill_well":MILL_ART+"props_atlas.png","grain_cart":MILL_ART+"props_atlas.png",
+ "grain_sacks":MILL_ART+"props_atlas.png","firewood":MILL_ART+"props_atlas.png",
+ "vegetable_bed":MILL_ART+"props_atlas.png","wheat_patch":MILL_ART+"props_atlas.png",
+ "apple_tree":MILL_ART+"apple_tree.png",
  "moonlight_entrance":"res://experiments/anime_hub_demo_v07/assets/moonlight/forest_entrance.png",
  "oak":ART+"scenery/elm_tree.png", "willow":ART+"scenery/willow_tree.png",
  "pine":"res://experiments/overworld_2d_v01/art/region/pine_grove.png",

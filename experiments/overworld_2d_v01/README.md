@@ -47,6 +47,12 @@ cozy inn rooms; E beside a bed opens a complimentary overnight stay until 7 AM.
 
 ## The Greenshire
 
+Daytime rabbits and finches now live in six editable habitats, including the
+watermill garden and wheat-field verge. Approach to see hopping and takeoff;
+they retire at dusk as the nighttime fireflies appear. Open **Wildlife** inside
+`greenshire_layout.tscn` to move or duplicate a population.
+[Wildlife editing and reusable assets](DAYTIME_WILDLIFE.md).
+
 Mosswood is now a compact walled city: the whole skyline is visible together,
 including Clock Hall, the market awnings, cottages, gardens and fountain. Its
 whole silhouette uses one hand-painted map illustration, anchored at the south gate.
@@ -67,8 +73,8 @@ Earth presets also support wheel wear and grassy shoulders. Open `greenshire_lay
 select a path under **Roads**, and adjust **Surface**, **Width**, **Wear** and
 **Width Variation**. Save and run to rebuild. [Editing details](REGION.md).
 
-There are **1,593 scenery objects**, including **136 placed buildings, stalls,
-flowers, benches and lamps**. The windmill hamlet, roadside cottages, lakeside
+The region combines woodland with deliberately placed buildings, stalls,
+flowers, benches and lamps. The windmill hamlet, roadside cottages, lakeside
 shops, river watermill and coastal lighthouse use painted cutouts. Three matching
 new house drawings replace the six earlier house appearances. Houses have smaller
 footprints and screen-size limits to preserve the miniature scale. Two stalls,
@@ -76,6 +82,16 @@ flowers, benches and lamps reuse the main game’s artwork.
 Elms and willows also reuse its painted art. The runtime caches cropped, mipmapped textures without
 altering original PNGs. Small bushes retain native drawings.
 [Region details and artwork manifest](REGION.md).
+
+The **watermill neighborhood west of Mosswood** is now an editable, furnished
+cluster: three cottages, a fountain courtyard with arranged flowerbeds and a
+bench, a cottage-side well, garden beds, a three-tree apple
+orchard, wheat rows and a working yard with a delivery cart, sacks and firewood.
+Door paths connect to Watermill Lane; actual gaps and open gate leaves provide
+garden/field access. Property fences and low stone walls project onto the ground
+and use the same saved lines for collision. Open `mill_neighborhood.tscn` to edit
+the block, or expand **MillNeighborhood** in `greenshire_layout.tscn`.
+[Neighborhood editing and kit](MILL_NEIGHBORHOOD.md).
 
 The north-up regional map shows roads, water, vegetation areas, eight places and
 a player/view marker. The world pauses and stops rendering behind the opaque

@@ -1,0 +1,36 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-25",
+  "assets": [
+    {
+      "file": "bunny_sheet.png",
+      "sha256": "75a8ad1c2ecbe7bdc6ca875f9c908c31d938f78aa5f8a0e6d8f8f6e01c758167",
+      "size": [
+        1536,
+        1024
+      ],
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-563e5442-d01b-4216-a89b-84a455938bbe.png",
+      "cell_size": [
+        512,
+        512
+      ],
+      "columns": 3,
+      "rows": 2
+    },
+    {
+      "file": "finch_sheet.png",
+      "sha256": "76ad747f64426dccfd3cbfa84a0555e73e49c713a1e6e5d0d8c41c4a7fe854ca",
+      "size": [
+        1536,
+        1024
+      ],
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-ad2bab36-21a5-4b68-808d-52df6ac09ce0.png",
+      "cell_size": [
+        512,
+        512
+      ],
+      "columns": 3,
+      "rows": 2
+    }
+  ]
+}
