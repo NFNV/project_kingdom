@@ -21,6 +21,10 @@ hero's menu.
 and **Blackthorn Captain**. **Speed ×1/×2** adjusts presentation speed. Sound can
 be toggled without changing the game's saved audio settings.
 
+The upper-right **≡** button opens **Arena options** for scenery, encounter,
+speed, restart and sound. Esc/Circle closes options before changing a battle
+menu. Opening options preserves the current unconfirmed target selection.
+
 ## Battle environments
 
 Use the first dropdown in the arena header to select **Moonlight Forest**,
@@ -39,7 +43,7 @@ Each composition has a reusable scene in `environments/`:
 | `corridor.tscn` | `castle_passage_v02.png` + nine `passage_panels_v02/` drawings | Lower floor between the two stair flights, with warm lantern light. |
 | `chapel.tscn` | `chapel.png` + nine `chapel_panels/` drawings | Root-framed chapel floor, retaining the original arena's composition. |
 
-All originals remain untouched. There are no new generated images or textures.
+All environment originals remain untouched; the scenery uses existing paintings.
 `environment.gd` clips the painted panels to the full 1920 × 1080 battlefield,
 continuing the scenery behind the floating HUD. At native QHD, the greatest texture
 magnification is approximately **1.063× forest, 0.991× corridor, 0.574× chapel**.
@@ -71,10 +75,30 @@ turn. There is no positioning damage, movement input or attack timing.
 
 The enemy formation faces the camera and the allies stand nearer it, facing
 into the encounter. Portrait cards stack along the right side, displaying live
-HP, MP, level and action status. The lower-left command panel uses serif labels,
-subtle brass framing and a gold selection arrow. Mouse hover and keyboard/
+HP, MP, level and action status. The parchment HUD uses warm paper, walnut ink,
+brass clasps, botanical pen details and circular portraits. The lower-left command
+panel resembles a bound journal page, with drawn command icons, dark green
+selection and a gold pointer. Mouse hover and keyboard/
 controller focus share the same arrow and help text. Active heroes and selected
 allies have distinct card highlights.
+
+HP, MP and enemy HP now use painted brass/leather tracks and textured colored
+fills through `resource_bar.gd`, which extends Godot's ProgressBar. Actual Range
+values and numbers update at impact; the visible fill eases to them over 0.22
+seconds, respecting arena playback speed. New battles reset the fill immediately.
+The frame stays fixed at partial and empty values. Painted cap pieces preserve
+the rounded tips without squeezing the whole texture as the amount falls.
+
+`hud_theme.gd` owns this arena-local treatment. The illustrated skin is in
+`assets/hud/parchment_painted_v01/`: actual painted paper, leather bindings,
+brass frames, medallions and command icons. The original character portraits
+remain in use. Labels, bars, target buttons and state transitions are native
+controls; the concept screenshot is not used as a flat interface texture.
+Painted textures retain native detail, with independent source/destination
+patch margins on banners and buttons. The kit README records the generation
+prompts, and `regions.json` records lossless atlas packaging. The wide testing toolbar is replaced by compact
+location and turn panels plus the options menu. Enemy plates retain their
+combat intent text.
 
 - **Aster:** Attack, Wind arc (4 MP, all enemies), Moon dart (3 MP, one enemy).
 - **Bramble:** Attack, Moonfire (5 MP, one enemy), Mend (4 MP, restore 28 HP).
@@ -117,6 +141,26 @@ Keeping commands explicit leaves a useful foundation for a later co-op trial,
 but networking, world encounters, progression and journey saves remain future
 integration work.
 
+## Action presentation
+
+`presentation.gd` supplies a shared clock for approach, anticipation, release,
+projectile travel, impact, recovery and return. The controller resolves damage
+and resource costs at visual contact. The turn remains locked through recovery.
+
+Both heroes' sword attacks approach the selected enemy using the existing run
+cycle, play the painted sword poses, then return to their original formation
+slot. Enemy nameplates briefly clear the close attack. Casting adapts the
+existing charged poses, with skill paintings gathering near the hand. Aster's
+Moon Dart travels along its committed target direction using the original dart
+sheet. Bramble throws the painted Moonfire bottle along an arc before the
+original explosion sheet plays. Wind and healing share the casting timing.
+
+Small contact sparks, grounded recoil, a brief local impact pause, matching
+sound cues and live HP/MP updates reinforce the hit. Body scale stays fixed;
+foot registration also applies during movement and casting. Enemy attacks use
+their existing walk, anticipation, strike and recovery drawings. This pass
+reuses existing art; it does not introduce a new character rig or sprite sheet.
+
 ## Verify
 
 Run the scripts with Godot's `--headless --fixed-fps 60 --script` options:
@@ -134,6 +178,13 @@ Run the scripts with Godot's `--headless --fixed-fps 60 --script` options:
   preservation during scenery changes.
 - `test_grounding.gd`: foot registration through idle, attacks, guard, casting
   and hit reactions across all backgrounds.
+- `test_resource_bars.gd`: actual numeric values versus animated fill; full,
+  partial, low and empty states; healing, rapid changes, maximum changes,
+  clamping, zero ranges, restart, playback speed and real spell/item actions.
+- `test_presentation.gd`: real attacks and spells by both heroes, ground contact,
+  approach distance, projectile aim, no damage before impact, synchronized MP,
+  recoil and resource bars, clean return and restart during projectile flight.
+  A native run also captures the poses under `/tmp/kingdom_turn_polish_*.png`.
 
 Run `capture.gd` in native Godot for QHD previews under
 `/tmp/kingdom_turn_arena_*.png`, including the immediate spell, next ally's menu
@@ -161,3 +212,26 @@ Validation of sequential combat on 2026-11-26: **287 combat-flow checks** pass
 headlessly and in native Metal. **55 targeting checks** also pass both ways;
 **118 environment checks** pass headlessly. These cover actual menu input and animated turn handoffs,
 not just rule-model calls. Physical DualSense hardware was not available.
+
+The action-presentation pass adds **65 checks**, passing headlessly and natively
+with QHD screenshots of both heroes' anticipation, projectile travel and impact.
+The updated grounding suite passes **820 pose checks**, with no body scaling
+and a largest measured sole correction of about 2.2% of character height.
+The **287 combat**, **55 targeting** and **118 environment** regressions also
+pass with the longer animation sequences.
+
+Parchment HUD validation: **287 combat checks** and **63 targeting/options checks**
+pass headlessly. The 63 checks also run in native Metal and cover actual portrait
+clicks, command navigation, opening options, speed/sound controls, Escape, focus
+restoration and preserving a target choice. Native QHD previews cover all three
+backgrounds, attack/magic menus, ally and enemy targeting, and animated actions.
+
+Painted HUD correction: the flat colour fills and procedural ornaments have
+been replaced by eleven reusable painted PNG components. **287 combat checks**
+and **63 targeting/options checks** pass headlessly. Native previews verify
+paper texture, leather and brass depth, command icons, portrait frames, target
+highlights and unblocked text; the 63 interaction checks also run natively.
+
+The painted resource-bar pass adds **27 checks**, passing headlessly and in
+native Metal with screenshots of full, partial, critical, empty and healed
+states. The **287 combat** and **63 targeting/options** regressions also pass.

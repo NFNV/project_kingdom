@@ -44,7 +44,8 @@ func run() -> void:
     planted(figure,label+" idle "+str(time))
    for action in ["attack","defend","fire"]:
     figure.begin(action)
-    for time in [.08,.24,.38,.55]:
+    var p: Dictionary = figure.choreography
+    for time in [p.approach*.5,p.approach+p.windup*.5,p.impact,p.impact+p.recovery*.5,p.duration]:
      figure.action_time = time
      figure._process(0)
      planted(figure,label+" "+action+" "+str(time))

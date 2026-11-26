@@ -6,6 +6,7 @@ const EnemyArt := preload("res://experiments/anime_hub_demo_v07/assets/moonlight
 const DogArt := preload("res://experiments/anime_hub_demo_v07/tools/dog_art.gd")
 const Look := preload("res://experiments/anime_hub_demo_v07/tools/hero_look.gd")
 const Grounding := preload("res://experiments/turn_based_lab_v01/grounding.gd")
+const Presentation := preload("res://experiments/turn_based_lab_v01/presentation.gd")
 const Sword := preload("res://experiments/anime_hub_demo_v07/tools/cat_sword.gd")
 var member: Dictionary
 var body: Node2D
@@ -26,6 +27,12 @@ var is_target := false
 var reacting := 0.0
 var ground_contacts: Array = []
 var ground_center := Vector2.ZERO
+var choreography := {}
+var idle_heading := Vector2.ZERO
+var strike_at := Vector2.ZERO
+var freeze_left := 0.0
+var recoil := Vector2.ZERO
+var stage := "idle"
 
 func _ready() -> void:
  texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -72,52 +79,111 @@ static func portrait(species: String) -> Texture2D:
  texture.filter_clip = true
  return texture
 
-func begin(action: String) -> void:
+func begin(action: String, target_at := Vector2.INF) -> void:
+ idle_heading = heading
  current_action = action
+ choreography = Presentation.for_action(action,member.side=="party")
+ action_duration = choreography.duration
  action_time = 0
+ freeze_left = 0
  acting = true
- if member.side=="enemy":
-  var art: Node2D = body.get_meta("enemy_art")
-  art.play_action("windup")
+ strike_at = home
+ if target_at.is_finite() and target_at.distance_to(home)>1:
+  heading = (target_at-home).normalized()
+  if choreography.approach>0:
+   strike_at = target_at-heading*120 if member.side=="party" else home+heading*22
+ if member.side=="party": motion.heading_angle = heading.angle()
+ _process(0)
 
 func rest() -> void:
  acting = false
  current_action = "idle"
+ stage = "idle"
+ position = home
+ freeze_left = 0
+ if idle_heading!=Vector2.ZERO: heading = idle_heading
+ if member.side=="party": motion.heading_angle = heading.angle()
  if member.side=="enemy": body.get_meta("enemy_art").play_action("idle")
+ _process(0)
 
-func hurt() -> void:
- reacting = .4
+func contact() -> void:
+ action_time = choreography.impact
+ _process(0)
+
+func hold(seconds: float) -> void:
+ freeze_left = maxf(freeze_left,seconds)
+
+func cast_origin() -> Vector2:
+ return position+Vector2(heading.x*height*.18,-height*.57)
+
+func hurt(from := Vector2.INF) -> void:
+ reacting = .32
+ recoil = (home-from).normalized()*12 if from.is_finite() and home.distance_to(from)>1 else Vector2(0,6)
  if member.side=="enemy": body.get_meta("enemy_art").play_action("hurt")
 
 func _process(delta: float) -> void:
  delta*=playback_speed
+ if freeze_left>0:
+  var frozen := minf(delta,freeze_left)
+  freeze_left-=frozen
+  delta-=frozen
  elapsed+=delta
  if acting: action_time+=delta
  reacting = maxf(0,reacting-delta)
  var fallen: bool = member.hp<=0
- position = home+heading*sin(minf(1.0,action_time/action_duration)*PI)*20 if acting else home
- if member.side=="enemy": body.get_meta("enemy_art").art.speed_scale = playback_speed
- body.modulate = Color("828a99") if fallen else (Color("ffc9ad") if reacting>0 else Color.WHITE)
+ var previous := position
+ position = home
+ var pose_time := 0.0
+ stage = "idle"
+ if acting:
+  if action_time<choreography.approach:
+   stage = "approach"
+   position = home.lerp(strike_at,smoothstep(0,choreography.approach,action_time))
+  elif action_time<choreography.release:
+   stage = "windup"
+   position = strike_at
+   pose_time = lerpf(.02,.27,smoothstep(choreography.approach,choreography.release,action_time))
+  elif action_time<choreography.impact:
+   stage = "release"
+   position = strike_at
+   pose_time = .29
+  elif action_time<choreography.impact+choreography.recovery:
+   stage = "recover"
+   position = strike_at
+   pose_time = lerpf(.27,.60,clampf((action_time-choreography.impact)/choreography.recovery,0,1))
+  else:
+   stage = "return"
+   position = strike_at.lerp(home,smoothstep(choreography.impact+choreography.recovery,action_duration,action_time))
+ if reacting>0: position+=recoil*sin(PI*(1-reacting/.32))
+ if member.side=="enemy": body.get_meta("enemy_art").art.speed_scale = 0 if freeze_left>0 else playback_speed
+ body.modulate = Color("828a99") if fallen else (Color("ffdebb") if reacting>0 else Color.WHITE)
  body.modulate.a = .22 if fallen else 1.0
- body.position.x = sin(reacting*75)*reacting*11 if reacting>0 else 0.0
+ body.position.x = sin(reacting*75)*reacting*4 if reacting>0 else 0.0
  body.position.y = 0.0
  body.rotation = -.14 if fallen else 0.0
  if member.side=="party":
-  var attacking := acting and current_action=="attack"
-  motion.visible = not attacking
-  combat.visible = attacking
-  blade.visible = attacking and member.art=="dog"
-  if attacking:
-   combat.pose(heading,clampf(action_time/action_duration,0,1),false)
+  var posing: bool = acting and stage in ["windup","release","recover"] and (current_action=="attack" or choreography.cast)
+  motion.visible = not posing
+  combat.visible = posing
+  blade.visible = posing and current_action=="attack" and member.art=="dog"
+  if posing:
+   if choreography.cast:
+    var charge := .12+.12*clampf((action_time-choreography.approach)/choreography.windup,0,1)
+    if action_time>=choreography.release: charge = lerpf(.30,.72,clampf((action_time-choreography.release)/(choreography.travel+choreography.recovery),0,1))
+    combat.pose(heading,charge/.72,true)
+   else: combat.pose(heading,pose_time/.60,false)
    if member.art=="dog":
     blade.position = combat.dog_grip
     blade.rotation = combat.dog_blade_angle
+    blade.z_index = 1 if combat.dog_weapon_in_front else -1
     blade.scale = Vector2.ONE*height/73.0*.82
-  else: motion.tick(delta,0,heading)
- elif acting and action_time>.25:
-  body.get_meta("enemy_art").play_action("strike" if current_action not in ["defend","charge"] else "idle")
- elif reacting<=0 and not acting:
-  body.get_meta("enemy_art").play_action("idle")
+  else: motion.tick(delta,position.distance_to(previous) if stage in ["approach","return"] else 0.0,heading,true)
+ elif reacting<=0:
+  var action := "idle"
+  if acting:
+   action = {"approach":"walk","windup":"windup","release":"strike","recover":"recover","return":"walk"}.get(stage,"idle")
+   if current_action in ["defend","charge"]: action = "windup" if stage=="windup" else "idle"
+  body.get_meta("enemy_art").play_action(action)
  plant_feet()
  queue_redraw()
 

@@ -1,0 +1,67 @@
+{
+  "resource_track": {
+    "source": "exec-535843f7-250c-4a42-b5a4-8f3af779efd9.png",
+    "region": [
+      48,
+      83,
+      1488,
+      221
+    ],
+    "size": [
+      1440,
+      138
+    ]
+  },
+  "resource_frame": {
+    "source": "exec-535843f7-250c-4a42-b5a4-8f3af779efd9.png",
+    "region": [
+      59,
+      301,
+      1476,
+      420
+    ],
+    "size": [
+      1417,
+      119
+    ]
+  },
+  "resource_hp": {
+    "source": "exec-535843f7-250c-4a42-b5a4-8f3af779efd9.png",
+    "region": [
+      62,
+      517,
+      1472,
+      602
+    ],
+    "size": [
+      1410,
+      85
+    ]
+  },
+  "resource_mp": {
+    "source": "exec-535843f7-250c-4a42-b5a4-8f3af779efd9.png",
+    "region": [
+      61,
+      688,
+      1473,
+      774
+    ],
+    "size": [
+      1412,
+      86
+    ]
+  },
+  "resource_enemy": {
+    "source": "exec-535843f7-250c-4a42-b5a4-8f3af779efd9.png",
+    "region": [
+      61,
+      860,
+      1474,
+      946
+    ],
+    "size": [
+      1413,
+      86
+    ]
+  }
+}

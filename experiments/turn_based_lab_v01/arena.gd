@@ -231,6 +231,9 @@ func commit(target_id: String) -> void:
  resolve_actions.call_deferred(battle_token)
 
 func back() -> void:
+ if ui.options.visible:
+  ui.toggle_options()
+  return
  if input_locked or model.phase!="planning": return
  if menu_mode=="target":
   menu_mode = "magic" if pending_action in ["wind","dart","fire","mend"] else ("items" if Battle.ACTIONS[pending_action].get("item",false) else "command")
@@ -246,7 +249,7 @@ func wait(seconds: float, token: int) -> bool:
   elapsed+=get_process_delta_time()*speed
  return token==battle_token
 
-func effect(at: Vector2, kind: String, words := "", ink := Color("fff0c5")) -> void:
+func effect(at: Vector2, kind: String, words := "", ink := Color("fff0c5")) -> Node2D:
  var flash := Effect.new()
  flash.position = at
  flash.kind = kind
@@ -254,6 +257,7 @@ func effect(at: Vector2, kind: String, words := "", ink := Color("fff0c5")) -> v
  flash.ink = ink
  flash.playback_speed = speed
  effects.add_child(flash)
+ return flash
 
 func resolve_actions(token: int) -> void:
  while token==battle_token and model.phase=="resolving":
@@ -261,26 +265,52 @@ func resolve_actions(token: int) -> void:
   acting_id = command.actor
   var figure: Node2D = figures[command.actor]
   var actor: Dictionary = model.unit(command.actor)
+  var target_unit: Dictionary = model.unit(command.target)
+  if target_unit.is_empty():
+   var candidates := model.valid_targets(command.actor,command.action)
+   if not candidates.is_empty(): target_unit = candidates[0]
+  var target_at: Vector2 = figures[target_unit.id].position if not target_unit.is_empty() else figure.home
+  var timing: Dictionary = figure.Presentation.for_action(command.action,actor.side=="party")
   if actor.hp>0:
-   figure.begin(command.action)
+   figure.begin(command.action,target_at)
    ui.message.text = actor.name+" · "+Battle.ACTIONS[command.action].name
    ui.render()
-   if not await wait(.30,token): return
+   if timing.cast:
+    var gathering := effect(figure.cast_origin(),timing.projectile if not timing.projectile.is_empty() else "wind")
+    gathering.mode = "gather"
+    gathering.duration = timing.release
+   if not await wait(timing.release,token): return
+   if not timing.projectile.is_empty() and timing.travel>0:
+    var projectile := effect(figure.cast_origin(),timing.projectile)
+    projectile.mode = "travel"
+    projectile.duration = timing.travel
+    var target_height: float = figures[target_unit.id].height if not target_unit.is_empty() else 185.0
+    projectile.destination = target_at-Vector2(0,target_height*.52)-projectile.position
+    sound("wind_release")
+   if timing.travel>0 and not await wait(timing.travel,token): return
+   figure.contact()
   var event: Dictionary = model.resolve_next()
   if not event.skipped:
    ui.message.text = event.text
    battle_log.append(event.text)
    if battle_log.size()>3: battle_log.pop_front()
-   if event.action in ["defend","charge"]: effect(figure.home,"guard" if event.action=="defend" else "charge")
+   if event.action in ["defend","charge"]: effect(figure.position,"guard" if event.action=="defend" else "charge")
    for result in event.targets:
     var target: Node2D = figures[result.id]
     var healing: bool = result.type in ["heal","mp","revive"]
     var words := ("+" if healing else "−")+str(result.amount)+( " MP" if result.type=="mp" else "")
-    effect(target.home,Battle.ACTIONS[event.action].effect,words,Color("b3edc3") if healing else Color("fff0cc"))
-    if not healing: target.hurt()
-   sound("sword_0" if event.action in ["attack","cleave"] else ("ui_confirm" if event.action=="defend" else "wind_release"))
+    var impact := effect(target.position,Battle.ACTIONS[event.action].effect,words,Color("b3edc3") if healing else Color("fff0cc"))
+    impact.anchor_height = target.height*.52
+    if event.action=="dart": impact.kind = "dart_hit"
+    if not healing:
+     target.hurt(figure.position)
+     target.hold(timing.pause)
+     impact.hold(timing.pause)
+   sound("sword_0" if event.action in ["attack","cleave"] else ("ui_confirm" if event.action in ["defend","potion","ether","revive","mend"] else "hit_0"))
    ui.render()
-   if not await wait(.65,token): return
+   figure.hold(timing.pause)
+   if timing.pause>0 and not await wait(timing.pause,token): return
+   if not await wait(timing.recovery+timing["return"],token): return
   figure.rest()
   if not await wait(.12,token): return
  if token!=battle_token: return

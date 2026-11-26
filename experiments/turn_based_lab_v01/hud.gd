@@ -2,8 +2,10 @@ extends Control
 const UI := preload("res://experiments/anime_hub_demo_v07/tools/rpg_ui.gd")
 const Figure := preload("res://experiments/turn_based_lab_v01/figure.gd")
 const Battle := preload("res://experiments/turn_based_lab_v01/battle.gd")
-const CREAM := Color("f8e9c7")
-const PALE := Color("c0d1c6")
+const Journal := preload("res://experiments/turn_based_lab_v01/hud_theme.gd")
+const PaintedBar := preload("res://experiments/turn_based_lab_v01/resource_bar.gd")
+const INK := Journal.INK
+const MUTED := Journal.MUTED
 var arena: Node2D
 var title: Label
 var round_label: Label
@@ -17,159 +19,157 @@ var speed_button: Button
 var sound_button: Button
 var encounter_picker: OptionButton
 var environment_picker: OptionButton
-
-# Lightweight brass detailing keeps the battle UI in the game's own palette.
-class FrameLines extends Control:
- func _draw() -> void:
-  var line := StyleBoxFlat.new()
-  line.bg_color = Color.TRANSPARENT
-  line.border_color = Color(.78,.66,.43,.27)
-  line.set_border_width_all(1)
-  line.set_corner_radius_all(6)
-  draw_style_box(line,Rect2(Vector2(6,6),size-Vector2(12,12)))
-  for corner in [Vector2(13,13),Vector2(size.x-13,13),Vector2(13,size.y-13),size-Vector2(13,13)]:
-   draw_colored_polygon(PackedVector2Array([corner+Vector2(-3,0),corner+Vector2(0,-3),corner+Vector2(3,0),corner+Vector2(0,3)]),Color("b89a61"))
+var options: Panel
+var turn_label: Label
+var settings_button: Button
+var bar_battle_token := -1
 
 func party_style(choosing := false, targeted := false) -> StyleBoxFlat:
- var result := UI.style(true,choosing or targeted)
- result.bg_color = Color("263e34") if choosing else Color("1b3029")
- result.bg_color.a = .95 if choosing or targeted else .86
- result.border_color = Color("a7d6b9") if targeted else (Color("e0bf79") if choosing else Color("9c895f"))
- result.set_border_width_all(2 if choosing or targeted else 1)
- result.set_corner_radius_all(12)
- result.shadow_color = Color(0.01,.025,.02,.32)
- result.shadow_size = 8
- result.shadow_offset = Vector2(0,4)
- return result
+ return Journal.paper(choosing,targeted)
 
 func decorate(panel: Panel) -> void:
- var frame := FrameLines.new()
- frame.size = panel.size
- frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
- panel.add_child(frame)
+ Journal.decorate(panel)
 
 func command_button(words: String, at: Vector2, callback: Callable) -> Button:
- var result := button(menu_content,words,at,Vector2(244,48),callback)
+ var result := button(menu_content,words,at,Vector2(244,50),callback)
  result.alignment = HORIZONTAL_ALIGNMENT_LEFT
  result.add_theme_font_override("font",UI.heading_font())
  result.add_theme_font_size_override("font_size",18 if words.length()>22 else (20 if words.length()>16 else 24))
- result.add_theme_color_override("font_color",Color("f5e6c5"))
- result.add_theme_color_override("font_hover_color",Color("fff1cb"))
- result.add_theme_color_override("font_focus_color",Color("fff1cb"))
- result.add_theme_color_override("font_disabled_color",Color("849184"))
+ var primary: bool = words in ["Attack","Magic","Items","Defend"]
  for state in ["normal","hover","pressed","focus","disabled"]:
-  var style := StyleBoxFlat.new()
-  style.bg_color = Color(.57,.65,.45,.18) if state in ["focus","hover"] else Color(0,0,0,0)
-  if state=="pressed": style.bg_color = Color(.65,.68,.42,.25)
-  style.border_color = Color(.83,.73,.46,.45)
-  style.border_width_bottom = 1 if state in ["focus","hover"] else 0
-  style.set_corner_radius_all(5)
-  style.content_margin_left = 40
+  var style := Journal.option(state in ["focus","hover","pressed"],state=="disabled")
+  style.content_margin_left = 69 if primary else 36
   style.content_margin_right = 8
   result.add_theme_stylebox_override(state,style)
- var cursor := Polygon2D.new()
- cursor.position = Vector2(17,24)
- cursor.polygon = PackedVector2Array([Vector2(-6,-8),Vector2(8,0),Vector2(-6,8),Vector2(-2,0)])
- cursor.color = Color("e8c877")
+ if primary:
+  var icon := Journal.CommandIcon.new()
+  icon.kind = words.to_lower()
+  icon.position = Vector2(49,24)
+  icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  result.add_child(icon)
+  for signal_name in ["mouse_entered","mouse_exited","focus_entered","focus_exited"]:
+   result.connect(signal_name,icon.queue_redraw)
+ var cursor := Journal.PaintedCursor.new()
+ cursor.position = Vector2(-8,11)
+ cursor.size = Vector2(31,28)
+ cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
  cursor.hide()
  result.add_child(cursor)
  result.set_meta("cursor",cursor)
  result.focus_exited.connect(func(): cursor.hide())
  return result
 
-func label(parent: Node, words: String, at: Vector2, width: float, pixels := 20, ink := CREAM, serif := false) -> Label:
+func label(parent: Node, words: String, at: Vector2, width: float, pixels := 20, ink := INK, serif := false) -> Label:
  return UI.text(parent,words,at,width,pixels,ink,serif)
 
 func button(parent: Node, words: String, at: Vector2, dimensions: Vector2, callback: Callable) -> Button:
  var result := UI.button(parent,words,at,dimensions)
  result.focus_mode = Control.FOCUS_ALL
  result.add_theme_font_size_override("font_size",20)
- var focus := UI.style(true,true)
- focus.bg_color = Color("476457")
- result.add_theme_stylebox_override("focus",focus)
+ result.add_theme_font_override("font",UI.heading_font())
+ for state in ["normal","hover","pressed","focus","disabled"]:
+  result.add_theme_stylebox_override(state,Journal.option(state in ["focus","hover","pressed"],state=="disabled"))
+ for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:
+  result.add_theme_color_override(state,Color("9b8c73") if state=="font_disabled_color" else (INK if state=="font_color" else Color("fff0ce")))
+ Journal.paint_surface(result)
  result.pressed.connect(callback)
  return result
 
-func bar(parent: Node, at: Vector2, width: float, ink: Color) -> ProgressBar:
- var result := ProgressBar.new()
+func bar(parent: Node, at: Vector2, width: float, ink: Color, height := 14.0) -> ProgressBar:
+ var result := PaintedBar.new()
  result.position = at
- result.size = Vector2(width,14)
- result.show_percentage = false
- result.mouse_filter = Control.MOUSE_FILTER_IGNORE
- var back := StyleBoxFlat.new()
- back.bg_color = Color("10261e")
- back.border_color = Color("798061")
- back.set_border_width_all(1)
- back.set_corner_radius_all(7)
- var fill := back.duplicate()
- fill.bg_color = ink
- fill.border_color = Color(1,1,.85,.26)
- fill.border_width_top = 1
- fill.border_width_bottom = 0
- result.add_theme_stylebox_override("background",back)
- result.add_theme_stylebox_override("fill",fill)
+ result.size = Vector2(width,height)
+ result.resource_kind = "mp" if ink.b>ink.g else ("enemy" if ink.r>ink.g else "hp")
+ result.clock = arena
  parent.add_child(result)
  return result
+
+func picker(parent: Node, at: Vector2, dimensions: Vector2) -> OptionButton:
+ var control := OptionButton.new()
+ control.position = at
+ control.size = dimensions
+ control.add_theme_font_override("font",UI.heading_font())
+ control.add_theme_font_size_override("font_size",20)
+ for state in ["normal","hover","pressed","focus"]:
+  control.add_theme_stylebox_override(state,Journal.option(state!="normal"))
+ control.add_theme_color_override("font_color",INK)
+ for state in ["font_hover_color","font_pressed_color","font_focus_color"]: control.add_theme_color_override(state,Color("fff0ce"))
+ var popup := control.get_popup()
+ popup.add_theme_stylebox_override("panel",Journal.popup())
+ popup.add_theme_stylebox_override("hover",Journal.popup(true))
+ popup.add_theme_color_override("font_color",INK)
+ popup.add_theme_color_override("font_hover_color",Color("fff0ce"))
+ parent.add_child(control)
+ Journal.paint_surface(control)
+ return control
+
+func toggle_options() -> void:
+ options.visible = not options.visible
+ if options.visible:
+  options.move_to_front()
+  environment_picker.grab_focus()
+ else: focus_first.call_deferred()
 
 func _ready() -> void:
  size = Vector2(1920,1080)
  mouse_filter = Control.MOUSE_FILTER_IGNORE
- UI.panel(self,Vector2(40,20),Vector2(1840,88),true)
- title = label(self,arena.environment.profile().title,Vector2(64,27),365,32,CREAM,true)
- label(self,"A turn-based arena",Vector2(66,68),450,15,PALE)
- round_label = label(self,"Round 1",Vector2(470,43),145,23,CREAM,true)
- environment_picker = OptionButton.new()
- environment_picker.position = Vector2(640,39)
- environment_picker.size = Vector2(315,48)
- for id in arena.Battlefield.IDS: environment_picker.add_item(arena.Battlefield.PROFILES[id].name)
- environment_picker.select(arena.Battlefield.IDS.find(arena.environment_id))
- environment_picker.add_theme_font_size_override("font_size",19)
- for state in ["normal","hover","pressed","focus"]: environment_picker.add_theme_stylebox_override(state,UI.style(true,state=="focus"))
- environment_picker.add_theme_color_override("font_color",CREAM)
- add_child(environment_picker)
- environment_picker.item_selected.connect(func(index): arena.set_environment(arena.Battlefield.IDS[index]))
- encounter_picker = OptionButton.new()
- encounter_picker.position = Vector2(1000,39)
- encounter_picker.size = Vector2(270,48)
- encounter_picker.add_item("Castle patrol")
- encounter_picker.add_item("Blackthorn Captain")
- encounter_picker.add_theme_font_size_override("font_size",19)
- for state in ["normal","hover","pressed","focus"]: encounter_picker.add_theme_stylebox_override(state,UI.style(true,state=="focus"))
- encounter_picker.add_theme_color_override("font_color",CREAM)
- add_child(encounter_picker)
- encounter_picker.item_selected.connect(func(index): arena.reset_battle("captain" if index==1 else "patrol"))
- speed_button = button(self,"Speed ×1",Vector2(1300,39),Vector2(160,48),func():
-  arena.speed = 2.0 if arena.speed==1 else 1.0
-  speed_button.text = "Speed ×"+str(int(arena.speed)))
- button(self,"New battle",Vector2(1490,39),Vector2(190,48),func(): arena.reset_battle(arena.model.encounter))
- sound_button = button(self,"Sound on",Vector2(1700,39),Vector2(155,48),func(): arena.set_sound(not arena.sound_enabled))
- var announcement := UI.panel(self,Vector2(510,128),Vector2(900,68),true)
- message = label(announcement,"",Vector2(24,14),852,24,CREAM,true)
+ var location := UI.panel(self,Vector2(28,24),Vector2(440,64))
+ location.add_theme_stylebox_override("panel",Journal.paper())
+ Journal.decorate(location,false,"banner")
+ title = label(location,arena.environment.profile().title,Vector2(39,14),362,29,INK,true)
+ title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ var turn := UI.panel(self,Vector2(646,24),Vector2(628,64))
+ turn.add_theme_stylebox_override("panel",Journal.paper())
+ Journal.decorate(turn,false,"banner")
+ round_label = label(turn,"Round 1",Vector2(72,17),148,25,INK,true)
+ var pill := Panel.new()
+ pill.position = Vector2(233,13)
+ pill.size = Vector2(310,38)
+ pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ pill.add_theme_stylebox_override("panel",Journal.option(true))
+ turn.add_child(pill)
+ Journal.paint_surface(pill,true)
+ turn_label = label(pill,"PARTY TURN",Vector2(9,6),292,20,Color("fff0ce"),true)
+ turn_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ settings_button = button(self,"≡",Vector2(1834,24),Vector2(58,58),toggle_options)
+ settings_button.add_theme_font_size_override("font_size",32)
+ settings_button.tooltip_text = "Arena options · scenery, encounter, speed and sound"
+ var announcement := UI.panel(self,Vector2(510,106),Vector2(900,46))
+ announcement.add_theme_stylebox_override("panel",Journal.paper())
+ Journal.decorate(announcement,false,"banner")
+ message = label(announcement,"",Vector2(18,9),864,20,INK,true)
  message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
- menu = UI.panel(self,Vector2(40,832),Vector2(540,210),true)
- menu.add_theme_stylebox_override("panel",party_style())
- decorate(menu)
+ menu = UI.panel(self,Vector2(28,770),Vector2(550,276))
+ menu.add_theme_stylebox_override("panel",Journal.paper())
+ Journal.decorate(menu,true)
  menu_content = Control.new()
- menu_content.size = Vector2(540,210)
+ menu_content.size = menu.size
  menu_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
  menu.add_child(menu_content)
- label(self,"PARTY",Vector2(1496,633),360,13,Color("d9bf86"))
+ label(menu,"Enter / Cross  Confirm     Esc / Circle  Back",Vector2(133,248),350,13,MUTED)
  for i in 2:
-  var card := UI.panel(self,Vector2(1480,658+i*200),Vector2(400,184),true)
+  var card := UI.panel(self,Vector2(1450,680+i*184),Vector2(442,174))
   card.add_theme_stylebox_override("panel",party_style())
-  decorate(card)
-  var frame := UI.panel(card,Vector2(15,15),Vector2(101,114),true)
-  frame.add_theme_stylebox_override("panel",party_style())
-  UI.image(frame,Figure.portrait("cat" if i==0 else "dog"),Vector2(3,3),Vector2(95,108))
-  var name_text := label(card,"",Vector2(126,14),255,27,CREAM,true)
-  label(card,"Lv 8",Vector2(36,133),80,16,Color("d6bf88"),true)
-  label(card,"HP",Vector2(126,60),32,15,Color("bad79d"))
-  label(card,"MP",Vector2(126,98),32,15,Color("abd6e3"))
-  var hp := bar(card,Vector2(160,67),148,Color("9bc178"))
-  var mp := bar(card,Vector2(160,105),148,Color("79b5ce"))
-  var hp_words := label(card,"",Vector2(319,56),68,17)
-  var mp_words := label(card,"",Vector2(319,94),68,17)
-  var queued := label(card,"",Vector2(18,157),364,14,Color("dfc58c"))
+  var frame := Journal.decorate(card,false,"card")
+  var portrait := Journal.Medallion.new()
+  portrait.position = Vector2(18,29)
+  portrait.size = Vector2(108,108)
+  portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  portrait.portrait_tint = Color(1.25,1.25,1.12) if i==0 else Color.WHITE
+  portrait.portrait = ImageTexture.create_from_image(Figure.portrait("cat" if i==0 else "dog").get_image())
+  card.add_child(portrait)
+  var name_text := label(card,"",Vector2(140,16),190,28,INK,true)
+  var badge := UI.panel(card,Vector2(344,22),Vector2(72,25))
+  badge.add_theme_stylebox_override("panel",Journal.option())
+  Journal.paint_surface(badge)
+  label(badge,"Lv 8",Vector2(7,2),58,17,INK,true).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+  label(card,"HP",Vector2(140,65),35,18,MUTED,true)
+  label(card,"MP",Vector2(140,104),35,18,MUTED,true)
+  var hp := bar(card,Vector2(183,69),137,Color("9fbd70"),20)
+  var mp := bar(card,Vector2(183,108),137,Color("7bb0c8"),20)
+  var hp_words := label(card,"",Vector2(330,62),96,19,INK)
+  var mp_words := label(card,"",Vector2(330,101),96,19,INK)
+  var queued := label(card,"",Vector2(27,141),345,12,MUTED)
   var id := "aster" if i==0 else "bramble"
   var target := Button.new()
   target.size = card.size
@@ -179,8 +179,28 @@ func _ready() -> void:
   target.pressed.connect(arena.pick_target.bind(id))
   target.mouse_entered.connect(arena.highlight_target.bind(id))
   card.add_child(target)
-  cards[id] = {"panel":card,"name":name_text,"hp":hp,"mp":mp,"hp_words":hp_words,"mp_words":mp_words,"queued":queued,"target_button":target}
- label(self,"Arrows / D-pad: choose     Enter / Cross: confirm     Esc / Circle: back     R: new battle",Vector2(46,1053),1800,15,Color("d7d8c5"))
+  cards[id] = {"panel":card,"frame":frame,"name":name_text,"hp":hp,"mp":mp,"hp_words":hp_words,"mp_words":mp_words,"queued":queued,"target_button":target}
+ options = UI.panel(self,Vector2(1396,100),Vector2(496,354))
+ options.z_index = 30
+ options.mouse_filter = Control.MOUSE_FILTER_STOP
+ options.add_theme_stylebox_override("panel",Journal.paper())
+ decorate(options)
+ label(options,"Arena options",Vector2(28,19),430,25,INK,true)
+ environment_picker = picker(options,Vector2(22,65),Vector2(452,48))
+ for id in arena.Battlefield.IDS: environment_picker.add_item(arena.Battlefield.PROFILES[id].name)
+ environment_picker.select(arena.Battlefield.IDS.find(arena.environment_id))
+ environment_picker.item_selected.connect(func(index): arena.set_environment(arena.Battlefield.IDS[index]))
+ encounter_picker = picker(options,Vector2(22,129),Vector2(452,48))
+ encounter_picker.add_item("Castle patrol")
+ encounter_picker.add_item("Blackthorn Captain")
+ encounter_picker.item_selected.connect(func(index): arena.reset_battle("captain" if index==1 else "patrol"))
+ speed_button = button(options,"Speed ×1",Vector2(22,202),Vector2(210,48),func():
+  arena.speed = 2.0 if arena.speed==1 else 1.0
+  speed_button.text = "Speed ×"+str(int(arena.speed)))
+ button(options,"New battle",Vector2(252,202),Vector2(222,48),func(): arena.reset_battle(arena.model.encounter))
+ sound_button = button(options,"Sound on",Vector2(22,278),Vector2(210,48),func(): arena.set_sound(not arena.sound_enabled))
+ button(options,"Close",Vector2(252,278),Vector2(222,48),toggle_options)
+ options.hide()
 
 func clear_plates() -> void:
  for entry in plates.values():
@@ -192,18 +212,25 @@ func make_plates() -> void:
  clear_plates()
  for enemy in arena.model.enemies:
   var point: Vector2 = arena.figures[enemy.id].home
-  var plate := UI.panel(self,point+Vector2(-143,15),Vector2(286,84),true)
-  var name_text := label(plate,enemy.name,Vector2(8,5),270,19,CREAM,true)
+  var plate := UI.panel(self,point+Vector2(-143,15),Vector2(286,62))
+  plate.add_theme_stylebox_override("panel",Journal.paper())
+  var frame := Journal.decorate(plate)
+  var name_text := label(plate,enemy.name,Vector2(8,9),270,18,INK,true)
   name_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
   var hp := bar(plate,Vector2(25,36),168,Color("bd7870"))
   hp.size.y = 7
-  var amount := label(plate,"",Vector2(201,27),80,15,PALE)
-  var intent_text := label(plate,"",Vector2(7,53),272,15,Color("ddc38e"))
+  var amount := label(plate,"",Vector2(201,27),80,15,MUTED)
+  var intent_text := label(plate,"",Vector2(7,65),272,13,Color("fae9c8"))
+  intent_text.add_theme_color_override("font_outline_color",Color("24382d"))
+  intent_text.add_theme_constant_override("outline_size",3)
   intent_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-  plates[enemy.id] = {"panel":plate,"hp":hp,"amount":amount,"intent":intent_text}
+  plates[enemy.id] = {"panel":plate,"frame":frame,"hp":hp,"amount":amount,"intent":intent_text}
 
 func refresh_members() -> void:
+ var fresh_battle: bool = bar_battle_token!=arena.battle_token
  round_label.text = "Round "+str(arena.model.round_number)
+ turn_label.text = "ENEMY TURN" if arena.model.unit(arena.acting_id).get("side","")=="enemy" and arena.input_locked else "PARTY TURN"
+ if arena.model.phase in ["victory","defeat"]: turn_label.text = arena.model.phase.to_upper()
  for hero in arena.model.party:
   var card: Dictionary = cards[hero.id]
   card.name.text = hero.name
@@ -211,10 +238,15 @@ func refresh_members() -> void:
   card.hp.value = hero.hp
   card.mp.max_value = hero.max_mp
   card.mp.value = hero.mp
+  if fresh_battle:
+   card.hp.snap_to_value()
+   card.mp.snap_to_value()
   card.hp_words.text = "%d / %d" % [hero.hp,hero.max_hp]
   card.mp_words.text = "%d / %d" % [hero.mp,hero.max_mp]
   var selected: bool = not arena.input_locked and arena.model.phase=="planning" and arena.current_hero==hero.id
   card.panel.add_theme_stylebox_override("panel",party_style(selected))
+  card.frame.selected = selected
+  card.frame.queue_redraw()
   card.queued.text = "Choose a command" if selected else ("Waiting" if hero.hp>0 else "Fallen")
   for command in arena.model.commands:
    if command.actor==hero.id:
@@ -226,19 +258,27 @@ func refresh_members() -> void:
  for enemy in arena.model.enemies:
   if not plates.has(enemy.id): continue
   var plate: Dictionary = plates[enemy.id]
+  var attacker: Node = arena.figures.get(arena.acting_id)
+  plate.panel.visible = not (arena.input_locked and is_instance_valid(attacker) and attacker.member.side=="party" and attacker.current_action=="attack")
   plate.hp.max_value = enemy.max_hp
   plate.hp.value = enemy.hp
+  if fresh_battle: plate.hp.snap_to_value()
   plate.amount.text = "%d / %d" % [enemy.hp,enemy.max_hp]
   plate.intent.text = arena.model.intent(enemy)
   plate.panel.modulate.a = .42 if enemy.hp<=0 else 1.0
+ bar_battle_token = arena.battle_token
 
 func highlight_target(id: String) -> void:
  for target_id in plates:
   var selected: bool = target_id==id or (id==arena.ALL_ENEMIES and arena.model.unit(target_id).hp>0)
-  plates[target_id].panel.add_theme_stylebox_override("panel",UI.style(true,selected))
+  plates[target_id].panel.add_theme_stylebox_override("panel",Journal.paper(selected))
+  plates[target_id].frame.selected = selected
+  plates[target_id].frame.queue_redraw()
  for target_id in cards:
   var choosing: bool = not arena.input_locked and arena.model.phase=="planning" and arena.current_hero==target_id
   cards[target_id].panel.add_theme_stylebox_override("panel",party_style(choosing,target_id==id))
+  cards[target_id].frame.selected = choosing or target_id==id
+  cards[target_id].frame.queue_redraw()
 
 func focus_target(id: String) -> void:
  for control in buttons:
@@ -247,6 +287,7 @@ func focus_target(id: String) -> void:
    return
 
 func render() -> void:
+ if options.visible: options.move_to_front()
  for child in menu_content.get_children():
   menu_content.remove_child(child)
   child.queue_free()
@@ -260,7 +301,7 @@ func render() -> void:
   var enemy_acting: bool = model.unit(arena.acting_id).get("side","")=="enemy"
   caption = "Enemy turn" if enemy_acting else "Party turn"
   detail = "Enemies act one by one." if enemy_acting else "Your confirmed action is performed immediately."
-  for i in arena.battle_log.size(): label(menu_content,arena.battle_log[i],Vector2(24,53+i*39),492,16,PALE)
+  for i in arena.battle_log.size(): label(menu_content,arena.battle_log[i],Vector2(36,76+i*37),478,15,MUTED)
  elif model.phase=="planning":
   var hero: Dictionary = model.unit(arena.current_hero)
   caption = hero.name+" · "+{"command":"Choose a command","magic":"Magic","items":"Items","target":"Choose a target"}.get(arena.menu_mode,"")
@@ -290,17 +331,13 @@ func render() -> void:
  else:
   caption = "The round unfolds"
   detail = "Allies act first, then enemies act one by one."
- label(menu_content,caption,Vector2(27,12),486,22,CREAM,true)
- var divider := ColorRect.new()
- divider.position = Vector2(26,47)
- divider.size = Vector2(488,1)
- divider.color = Color(.75,.65,.42,.35)
- divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
- menu_content.add_child(divider)
- var help := label(menu_content,detail,Vector2(24,176),492,14,PALE)
+ var heading := label(menu_content,caption,Vector2(127,23),326,18 if caption.length()>28 else 21,INK,true)
+ heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ var help := label(menu_content,detail,Vector2(130,222),350,13,MUTED)
+ help.max_lines_visible = 1
  for i in options.size():
   var option: Array = options[i]
-  var at := Vector2(22+(i%2)*251,56+(i/2)*56)
+  var at := Vector2(26+(i%2)*251,75+(i/2)*59)
   var control := command_button(option[0],at,option[1])
   control.disabled = not option[2]
   var target_id: String = option[4] if option.size()>4 else ""
@@ -313,12 +350,13 @@ func render() -> void:
 func show_help(help: Label, words: String, target_id: String, control: Button) -> void:
  help.text = words
  for choice in buttons:
-  var cursor: Polygon2D = choice.get_meta("cursor")
+  var cursor: CanvasItem = choice.get_meta("cursor")
   cursor.visible = choice==control and not choice.disabled
  if not control.disabled and not control.has_focus(): control.grab_focus()
  if arena.menu_mode=="target": arena.highlight_target(target_id)
 
 func focus_first() -> void:
+ if is_instance_valid(options) and options.visible: return
  for control in buttons:
   if is_instance_valid(control) and not control.disabled:
    control.grab_focus()

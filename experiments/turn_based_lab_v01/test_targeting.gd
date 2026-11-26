@@ -154,6 +154,25 @@ func run() -> void:
   await process_frame
   if not arena.input_locked: break
  check(arena.model.enemies[2].hp==11 and arena.model.enemies[0].hp==38 and arena.model.enemies[1].hp==36,"The resolved spell damages only the enemy selected through the mouse UI")
+ # Options replace the old toolbar without stealing or cancelling a battle choice.
+ await reset()
+ await click(arena.ui.buttons[1])
+ await click(arena.ui.buttons[1])
+ await click(arena.ui.settings_button)
+ check(arena.ui.options.visible and arena.ui.environment_picker.has_focus(),"The options button opens the compact settings panel with keyboard focus")
+ var previous_speed: float = arena.speed
+ await click(arena.ui.speed_button)
+ check(arena.speed!=previous_speed,"The hidden-toolbar speed control remains clickable")
+ await click(arena.ui.sound_button)
+ check(arena.sound_enabled,"Sound remains accessible through the options panel")
+ arena.set_sound(false)
+ await key(KEY_ESCAPE)
+ check(not arena.ui.options.visible and arena.menu_mode=="target" and arena.model.commands.is_empty(),"Escape closes options while preserving the unconfirmed target choice")
+ check(arena.ui.buttons[0].has_focus(),"Closing options restores command navigation focus")
+ await click(arena.ui.plates.center.panel)
+ check(arena.input_locked and arena.model.commands[0].target=="center","Portrait and enemy target controls work after returning from options")
+ await complete()
+ check(arena.current_hero=="bramble" and arena.model.enemies[1].hp==17,"The preserved choice executes normally after closing options")
  arena.queue_free()
  await ticks()
  print("TURN-BASED TARGETING ",checks-failures.size(),"/",checks," FAILURES ",failures)

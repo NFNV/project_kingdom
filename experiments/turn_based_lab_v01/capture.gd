@@ -34,7 +34,7 @@ func run() -> void:
  arena.pick_target("center")
  for i in 1500:
   await process_frame
-  if arena.figures.aster.acting and arena.figures.aster.current_action=="attack" and arena.figures.aster.action_time>.13: break
+  if arena.figures.aster.acting and arena.figures.aster.current_action=="attack" and arena.figures.aster.action_time>arena.figures.aster.choreography.release-.02: break
  await photograph("attack")
  arena.reset_battle("captain")
  await photograph("captain")

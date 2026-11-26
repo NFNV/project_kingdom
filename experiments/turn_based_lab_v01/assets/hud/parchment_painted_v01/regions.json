@@ -1,0 +1,145 @@
+{
+  "book": {
+    "source": "exec-d62458f5-3513-4feb-82ac-c269a2689677.png",
+    "region": [
+      22,
+      32,
+      1740,
+      854
+    ],
+    "size": [
+      1718,
+      822
+    ]
+  },
+  "card": {
+    "source": "exec-8e928455-f89a-4033-b785-4c32b9f46b6d.png",
+    "region": [
+      36,
+      48,
+      1966,
+      748
+    ],
+    "size": [
+      1930,
+      700
+    ]
+  },
+  "button": {
+    "source": "exec-ba13f3ee-03a4-4cf6-b4fa-9ae1df68e885.png",
+    "region": [
+      22,
+      58,
+      1514,
+      348
+    ],
+    "size": [
+      1492,
+      290
+    ]
+  },
+  "button_selected": {
+    "source": "exec-ba13f3ee-03a4-4cf6-b4fa-9ae1df68e885.png",
+    "region": [
+      22,
+      408,
+      1514,
+      706
+    ],
+    "size": [
+      1492,
+      298
+    ]
+  },
+  "banner": {
+    "source": "exec-ba13f3ee-03a4-4cf6-b4fa-9ae1df68e885.png",
+    "region": [
+      12,
+      774,
+      1524,
+      986
+    ],
+    "size": [
+      1512,
+      212
+    ]
+  },
+  "attack": {
+    "source": "exec-fadfb6eb-abf8-4582-a0e5-ac836b76454c.png",
+    "region": [
+      83,
+      62,
+      468,
+      472
+    ],
+    "size": [
+      385,
+      410
+    ]
+  },
+  "magic": {
+    "source": "exec-fadfb6eb-abf8-4582-a0e5-ac836b76454c.png",
+    "region": [
+      579,
+      79,
+      948,
+      465
+    ],
+    "size": [
+      369,
+      386
+    ]
+  },
+  "items": {
+    "source": "exec-fadfb6eb-abf8-4582-a0e5-ac836b76454c.png",
+    "region": [
+      55,
+      593,
+      465,
+      949
+    ],
+    "size": [
+      410,
+      356
+    ]
+  },
+  "defend": {
+    "source": "exec-fadfb6eb-abf8-4582-a0e5-ac836b76454c.png",
+    "region": [
+      585,
+      551,
+      947,
+      984
+    ],
+    "size": [
+      362,
+      433
+    ]
+  },
+  "medallion": {
+    "source": "exec-fadfb6eb-abf8-4582-a0e5-ac836b76454c.png",
+    "region": [
+      43,
+      1065,
+      464,
+      1498
+    ],
+    "size": [
+      421,
+      433
+    ]
+  },
+  "pointer": {
+    "source": "exec-fadfb6eb-abf8-4582-a0e5-ac836b76454c.png",
+    "region": [
+      625,
+      1131,
+      910,
+      1428
+    ],
+    "size": [
+      285,
+      297
+    ]
+  }
+}
