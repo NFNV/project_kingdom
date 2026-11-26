@@ -21,6 +21,7 @@ var tally: Label
 var track_button: Button
 var guidance: Label
 var footer: Label
+var quest_scroll: ScrollContainer
 
 func _ready() -> void:
 	size = Vector2(1920,1080)
@@ -29,10 +30,19 @@ func _ready() -> void:
 	banner = UI.text(sheet,"THE TRAVELLER'S JOURNAL",Vector2(112,79),480,15,Color("8a6237"))
 	heading = UI.text(sheet,"Stories along the road",Vector2(110,105),500,36,UI.INK,true)
 	tally = UI.text(sheet,"",Vector2(112,164),480,17,UI.MUTED)
+	quest_scroll = ScrollContainer.new()
+	quest_scroll.position = Vector2(112,206)
+	quest_scroll.size = Vector2(484,410)
+	quest_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sheet.add_child(quest_scroll)
+	var list := Control.new()
+	list.custom_minimum_size = Vector2(466,hub.state.journal_entries().size()*82)
+	quest_scroll.add_child(list)
 	var row := 0
 	for entry in hub.state.journal_entries():
-		var card := UI.button(sheet,"",Vector2(112,206+row*82),Vector2(466,72))
+		var card := UI.button(list,"",Vector2(0,row*82),Vector2(466,72))
 		card.pressed.connect(func(): selected=entry.id; refresh())
+		card.focus_entered.connect(func(): quest_scroll.ensure_control_visible(card))
 		cards[entry.id] = card
 		names[entry.id] = UI.text(card,entry.title,Vector2(19,9),424,24,Color("f7e8c5"),true)
 		statuses[entry.id] = UI.text(card,"",Vector2(20,43),424,14,Color("d7c392"))
@@ -43,14 +53,16 @@ func _ready() -> void:
 	footer = UI.text(sheet,"",Vector2(114,708),462,15,UI.MUTED)
 	title = UI.text(sheet,"",Vector2(726,101),465,34,UI.INK,true)
 	giver = UI.text(sheet,"",Vector2(728,161),470,17,Color("8a6237"))
-	summary = UI.text(sheet,"",Vector2(728,220),468,20,UI.MUTED)
-	objectives = UI.text(sheet,"",Vector2(728,333),465,20,UI.INK)
-	route = UI.text(sheet,"",Vector2(728,530),465,18,UI.MUTED)
+	summary = UI.text(sheet,"",Vector2(728,220),468,18,UI.MUTED)
+	objectives = UI.text(sheet,"",Vector2(728,325),465,18,UI.INK)
+	objectives.add_theme_constant_override("line_spacing",2)
+	route = UI.text(sheet,"",Vector2(728,553),465,17,UI.MUTED)
 	reward = UI.text(sheet,"",Vector2(728,632),465,20,UI.GREEN,true)
 	track_button = UI.button(sheet,"Track this quest",Vector2(728,711),Vector2(218,44))
 	track_button.pressed.connect(func():
 		if can_accept_notice():
-			hub.state.accept_lighthouse_quest()
+			if selected==hub.GameState.MoonQuest.ID: hub.state.accept_moonlight_quest()
+			else: hub.state.accept_lighthouse_quest()
 		else:
 			hub.state.tracked_quest = selected
 		hub.queue_autosave()
@@ -69,6 +81,7 @@ func open(from_board := false) -> void:
 	selected = hub.GameState.LIGHTHOUSE_QUEST if board_mode and hub.state.lighthouse_stage==hub.GameState.LighthouseStage.AVAILABLE else hub.state.tracked_quest
 	refresh()
 	show()
+	quest_scroll.ensure_control_visible(cards[selected])
 
 func refresh() -> void:
 	var entries: Array = hub.state.journal_entries()
@@ -94,4 +107,6 @@ func refresh() -> void:
 	tally.text = "%d / %d stories completed" % [complete,entries.size()]
 
 func can_accept_notice() -> bool:
-	return board_mode and selected==hub.GameState.LIGHTHOUSE_QUEST and hub.state.lighthouse_stage==hub.GameState.LighthouseStage.AVAILABLE
+	if not board_mode: return false
+	if selected==hub.GameState.MoonQuest.ID: return not hub.GameState.MoonQuest.data(hub.state.moonlight).accepted
+	return selected==hub.GameState.LIGHTHOUSE_QUEST and hub.state.lighthouse_stage==hub.GameState.LighthouseStage.AVAILABLE

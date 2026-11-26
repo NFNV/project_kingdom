@@ -13,6 +13,7 @@ const STONES := Rect2(2340,805,150,125)
 const CHEST := preload("res://experiments/anime_hub_demo_v07/assets/loot/treasure_chest.tscn")
 const LAYOUT := preload("res://experiments/anime_hub_demo_v07/assets/moonlight/layout.tscn")
 const LANTERN_LIGHT := preload("res://experiments/anime_hub_demo_v07/assets/moonlight/lantern_light.tscn")
+const Quest := preload("res://experiments/anime_hub_demo_v07/tools/moonlight_quest.gd")
 const ENEMIES := ["glade_1","glade_2","creek_1","creek_2","cistern_1","cistern_2","chapel_1","chapel_2","vault_keeper","passage_1","passage_2","passage_3","cistern_3","cistern_4"]
 const RESPAWN_SECONDS := 300.0
 const ROOM_ENEMIES := {PASSAGE:["passage_1","passage_2","passage_3"],CISTERN:["cistern_1","cistern_2","cistern_3","cistern_4"]}
@@ -28,14 +29,19 @@ var recovering := false
 var cistern_detail: Node2D
 var forest_detail: Node2D
 var lantern_lights: Array[Node2D] = []
+var supply_chests: Dictionary = {}
 
 static func fresh_progress() -> Dictionary:
- return {"defeated":[],"forest_shortcut":false,"chapel_shortcut":false,"winch":false,"moonwell_claimed":false,"vault_claimed":false,"checkpoint":FOREST,"respawn_at":{}}
+ return {"defeated":[],"forest_shortcut":false,"chapel_shortcut":false,"winch":false,"moonwell_claimed":false,"vault_claimed":false,"checkpoint":FOREST,"respawn_at":{},"adventure":Quest.fresh()}
 
 static func progress_valid(data: Variant) -> bool:
  # Older journeys have seven fields and permanently cleared room enemies.
- if not data is Dictionary or data.size() not in [7,8]: return false
- if data.size()==8 and not data.has("respawn_at"): return false
+ if not data is Dictionary or data.size()<7 or data.size()>9: return false
+ var allowed := FLAGS+["defeated","checkpoint","respawn_at","adventure"]
+ for key in data:
+  if key not in allowed: return false
+ if data.has("adventure") and not Quest.valid(data.adventure): return false
+ if data.get("adventure",{}).get("rewarded",false) and not data.get("vault_claimed",false): return false
  if data.has("respawn_at"):
   if not data.respawn_at is Dictionary: return false
   for room in data.respawn_at:
@@ -79,7 +85,7 @@ static func floor_for(zone: String) -> PackedVector2Array:
  if zone==PASSAGE:
   # Continue north down from the castle; the lower landing opens east.
   # The separate eastern flight climbs north into the Undercroft.
-  return PackedVector2Array([Vector2(450,1040),Vector2(2310,1040),Vector2(2450,620),Vector2(2710,620),Vector2(2710,680),Vector2(2600,1180),Vector2(2790,1280),Vector2(2790,1470),Vector2(1020,1470),Vector2(1020,1640),Vector2(280,1640),Vector2(280,1520)])
+  return PackedVector2Array([Vector2(450,1040),Vector2(1260,1040),Vector2(1310,960),Vector2(1760,960),Vector2(1810,1040),Vector2(2310,1040),Vector2(2450,620),Vector2(2710,620),Vector2(2710,680),Vector2(2600,1180),Vector2(2790,1280),Vector2(2790,1470),Vector2(1020,1470),Vector2(1020,1640),Vector2(280,1640),Vector2(280,1520)])
  return PackedVector2Array([Vector2(400,660),Vector2(760,460),Vector2(2280,460),Vector2(2710,660),Vector2(2740,1540),Vector2(340,1540)])
 
 static func exits_for(zone: String) -> Dictionary:
@@ -111,6 +117,7 @@ static func passage_stonework() -> Dictionary:
  }
 
 static func build(game: Node2D) -> Node2D:
+ if Quest.note_visit(game.state.moonlight,game.zone): game.queue_autosave()
  if refresh_encounter(game.state.moonlight,game.zone): game.queue_autosave()
  var area: Node2D = load("res://experiments/anime_hub_demo_v07/tools/moonlight_forest.gd").new()
  area.hub = game
@@ -175,6 +182,19 @@ func region_prop(path: String, at: Vector2, height: float) -> void:
  anchor.add_child(sprite)
  hub.pieces.append(sprite)
 
+func rect_solid(rect: Rect2) -> StaticBody2D:
+ return hub._solid(PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]))
+
+func supply_cache(id: String, at: Vector2, title: String) -> void:
+ var box: Node2D = CHEST.instantiate()
+ box.position = at
+ box.display_width = 90
+ hub.world.add_child(box)
+ if Quest.data(hub.state.moonlight)[id]: box.open()
+ hub._solid(hub._ellipse(at,Vector2(34,19)))
+ supply_chests[id] = box
+ interactable("moon_"+id,title,at+Vector2(0,58),"An old supply chest, set aside from the main route.")
+
 func build_forest() -> void:
  var detail := preload("res://experiments/anime_hub_demo_v07/assets/moonlight/forest_detail.gd").new()
  forest_detail = detail
@@ -195,8 +215,9 @@ func build_forest() -> void:
   light.position = point(id)
   hub.zone_root.add_child(light)
   lantern_lights.append(light)
- interactable("moon_wicket","Castle wicket · Open shortcut",point("Wicket"),"Unbar the woodland path back to the forest threshold.")
- interactable("moon_wicket_return","Forest threshold wicket",point("WicketReturn"),"The wicket opens from the castle courtyard.")
+ region_prop("res://experiments/overworld_2d_v01/art/region/coastal_rocks.png",point("Inscription"),85)
+ hub._solid(hub._ellipse(point("Inscription"),Vector2(38,22)))
+ interactable("moon_inscription","Moonlit waystone · Read",point("Inscription")+Vector2(0,55),"A worn crescent is carved above an old promise.")
  for id in ["glade_1","glade_2","creek_1","creek_2"]:
   enemy(id,point(id),id=="creek_2")
 
@@ -221,6 +242,16 @@ func build_passage() -> void:
  for id in passage_stonework():
   var body: StaticBody2D = hub._solid(passage_stonework()[id])
   body.name = id
+ var alcove := Sprite2D.new()
+ alcove.texture = load(ROOT+"adventure_v01/archive_alcove.png")
+ alcove.centered = false
+ alcove.scale = Vector2.ONE*(500.0/alcove.texture.get_height())
+ alcove.position = Vector2(1536,1150)-Vector2(375,500)
+ alcove.z_index = -8
+ hub.zone_root.add_child(alcove)
+ for face in [Rect2(1200,920,110,235),Rect2(1760,920,110,235),Rect2(1355,935,210,55),Rect2(1630,935,70,60)]: rect_solid(face)
+ interactable("moon_archive","Castle archive · Read the ledger",point("ArchiveBook"),"The last keeper's record survives beneath the roots.")
+ supply_cache("passage_cache",point("ArchiveCache"),"Archive supplies · Search")
  for id in ["passage_1","passage_2","passage_3"]:
   guard(id,{"passage_1":"ashen_vanguard","passage_2":"briar_spearman","passage_3":"gloam_arbalist"}[id])
 
@@ -249,6 +280,7 @@ func build_cistern() -> void:
   gates["grate"] = hub._solid(PackedVector2Array([Vector2(1410,530),Vector2(1665,530),Vector2(1665,563),Vector2(1410,563)]))
  for id in ["cistern_1","cistern_2","cistern_3","cistern_4"]:
   guard(id,{"cistern_1":"briar_spearman","cistern_2":"ashen_vanguard","cistern_3":"gloam_arbalist","cistern_4":"ashen_vanguard"}[id])
+ supply_cache("cistern_cache",point("SupplyCache"),"Cistern supplies · Search")
 
 func build_chapel() -> void:
  var detail := preload("res://experiments/anime_hub_demo_v07/assets/moonlight/forest_detail.gd").new()
@@ -274,6 +306,26 @@ func can_use_safe_point() -> bool:
 func use(id: String) -> void:
  var progress: Dictionary = hub.state.moonlight
  match id:
+  "moon_inscription":
+   Quest.record(progress,"castle")
+   hub._say("The moonlit waystone","The old guard swore to keep the relic beneath the roots. The castle stairs descend to the lower halls; beyond them, the eastern cistern winch opens Root Chapel.")
+  "moon_archive":
+   Quest.ensure(progress).archive_read = true
+   hub._say("The keeper's ledger","The eastern stairs rise to the Undercroft. Follow the dry aisles to the eastern winch; it opens the path to Root Chapel. Blackthorn still guards the relic there.")
+  "moon_passage_cache","moon_cistern_cache":
+   var key := id.trim_prefix("moon_")
+   var quest := Quest.ensure(progress)
+   if quest[key]:
+    hub._say("An empty supply chest","These supplies have already been collected.")
+    return
+   if hub.state.count("healing_draught")>997:
+    hub._say("Supplies kept safe","Use a draught before collecting these two bottles.")
+    return
+   quest[key] = true
+   hub.coins += 8
+   hub.state.add_item("healing_draught",2)
+   supply_chests[key].open()
+   hub._say("Supplies recovered","8 coins and two healing draughts collected. This cache stays empty when the guards return.")
   "moon_entry":
    if not can_use_safe_point():
     hub._say("Catch your breath","Draw the nearby enemies away before resting.")
@@ -282,6 +334,7 @@ func use(id: String) -> void:
    hub.state.health = hub.state.maximum_health
    hub._say("A quiet moment","Health restored. Your checkpoint is now here.")
   "moon_winch":
+   Quest.record(progress,"winch")
    progress.winch = true
    cistern_detail.set_door_open(true)
    if gates.has("grate"):
@@ -293,36 +346,44 @@ func use(id: String) -> void:
     hub._build_navigation()
    hub.audio.play_event("door",hub.player.position,-5)
    hub._say("The chapel doors open","The path into Root Chapel is open.")
-  "moon_wicket":
-   if progress.forest_shortcut:
-    relocate(point("WicketReturn")+Vector2(60,-30))
-   progress.forest_shortcut = true
-   hub._say("Castle wicket opened","The shortcut back to the forest threshold is open. Use either end to cross.")
-  "moon_wicket_return":
-   if not progress.forest_shortcut:
-    hub._say("A barred wicket","Reach the castle courtyard to unbar this path.")
-    return
-   relocate(point("Wicket")+Vector2(-60,50))
   "moon_chest":
+   if not is_instance_valid(chest): return
+   var recovered := Quest.record(progress,"relic")
    if progress.vault_claimed:
-    hub._say("An empty chest","You have collected the vault treasure.")
-    return
-   progress.vault_claimed = true
-   hub.coins += 100
-   hub.state.add_item("healing_draught",3)
+    if not recovered:
+     hub._say("An empty chest","You have collected the vault treasure.")
+     return
+    hub._say("The moonlit relic","The relic for Mallow is recovered. Return through the castle passages to Moonlight Forest, then travel to Garden Square.")
+   else:
+    progress.vault_claimed = true
+    hub.coins += 100
+    hub.state.add_item("healing_draught",3)
+    hub.audio.play_event("victory",hub.player.position,-5)
+    hub._say("The Sealed Vault",("The moonlit relic is recovered. " if recovered else "")+"100 coins and three healing draughts collected. Return through the castle passages to Moonlight Forest.")
    chest.open()
-   hub.audio.play_event("victory",hub.player.position,-5)
-   hub._say("The Sealed Vault","100 coins and three healing draughts collected. Return through the chapel entrance to reach the Undercroft.")
  hub.queue_autosave()
+ hub._update_hud()
  queue_redraw()
 
-func relocate(at: Vector2) -> void:
- hub.player.position = at
- hub.player.route.clear()
- hub.player.stop_motion()
- hub.player.reset_physics_interpolation()
- hub.camera.reset_smoothing()
- hub.camera.force_update_scroll()
+func quest_target() -> Dictionary:
+ var progress: Dictionary = hub.state.moonlight
+ var quest := Quest.data(progress)
+ if not quest.accepted or quest.rewarded: return {}
+ var exit_id := ""
+ if hub.zone==FOREST:
+  if "relic" in quest.steps: exit_id = "overworld"
+  elif not Quest.found_castle(progress): return hub.interactables.moon_inscription
+  else: exit_id = "castle"
+ elif hub.zone==PASSAGE:
+  exit_id = "castle" if "relic" in quest.steps else "undercroft"
+ elif hub.zone==CISTERN:
+  if "relic" in quest.steps: exit_id = "stairs"
+  elif "winch" not in quest.steps: return hub.interactables.moon_winch
+  else: exit_id = "chapel"
+ elif hub.zone==CHAPEL:
+  if "relic" in quest.steps: exit_id = "cistern"
+  elif hub.interactables.has("moon_chest"): return hub.interactables.moon_chest
+ return {"at":hub.exits[exit_id].at,"height":40.0} if exit_id!="" else {}
 
 func yielded(actor: Node2D) -> void:
  if actor==hub.player:
@@ -341,6 +402,7 @@ func yielded(actor: Node2D) -> void:
  fade.tween_callback(actor.hide)
  hub.combat_active = hub.dogs.any(func(dog): return dog.active)
  if actor.resident_id=="vault_keeper":
+  Quest.record(hub.state.moonlight,"captain")
   show_chest()
   hub._say("The vault falls silent","Blackthorn Captain has yielded. Open the chest beneath the roots.")
  hub.queue_autosave()
@@ -350,10 +412,3 @@ func recover() -> void:
  var game := hub
  game.state.health = game.state.maximum_health
  game._travel.call_deferred(checkpoint,"checkpoint")
-
-func _draw() -> void:
- if not is_instance_valid(hub): return
- if hub.zone==FOREST:
-  for id in ["Wicket","WicketReturn"]:
-   var at := point(id)
-   draw_arc(at+Vector2(0,-5),30,0,TAU,36,Color(.6,.82,1,.25),1.5,true)

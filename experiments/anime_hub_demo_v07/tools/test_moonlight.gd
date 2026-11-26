@@ -208,14 +208,11 @@ func run() -> void:
  var potions: int = game.state.item_counts().healing_draught
  game.interact("moon_well")
  check(game.coins==coins and game.state.item_counts().healing_draught==potions and not game.interactables.has("moon_well"),"Removed forest chest cannot award hidden cache rewards")
- game.interact("moon_wicket_return")
- check(not game.state.moonlight.forest_shortcut,"Camp-side shortcut starts barred")
+ var before_wicket: Vector2 = game.player.position
  game.interact("moon_wicket")
- check(game.state.moonlight.forest_shortcut,"Castle-side wicket unlocks the camp shortcut")
- game.interact("moon_wicket")
- check(game.player.position.distance_to(game.moonlight_area.point("WicketReturn"))<100,"Opened wicket returns to camp")
  game.interact("moon_wicket_return")
- check(game.player.position.distance_to(game.moonlight_area.point("Wicket"))<100,"Opened wicket returns to the castle")
+ check(not game.interactables.has("moon_wicket") and not game.interactables.has("moon_wicket_return"),"Removed castle wicket has no interaction at either end")
+ check(game.player.position==before_wicket,"Retired wicket actions cannot teleport the player")
  # Test normal travel into the next room through the same exit handler.
  game.request_travel("castle")
  for i in 300:

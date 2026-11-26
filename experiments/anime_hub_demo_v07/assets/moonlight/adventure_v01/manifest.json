@@ -1,0 +1,24 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-25",
+  "assets": [
+    {
+      "file": "archive_alcove.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d95ed527-e836-46ca-aeeb-e51ea2668ba8.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "17c595de58638aaada503fab32af8f0ea1d6705fae9638876515cb26eff7176b"
+    },
+    {
+      "file": "gates_and_charm.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-a38f6796-b7cd-4edc-a8aa-2120cefb5d83.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "89c5a0bdf7ecace0cdbae265e59df7af17d2670fae7c3ed214680948db1a71a4"
+    }
+  ]
+}

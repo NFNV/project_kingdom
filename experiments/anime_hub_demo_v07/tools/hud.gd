@@ -357,6 +357,12 @@ func refresh() -> void:
 	elif hub.state.tracked_quest==hub.GameState.LIGHTHOUSE_QUEST:
 		objective.text = hub.state.lighthouse_text()
 		status_label.text = "%d coins  ·  M atlas  ·  J journal" % hub.coins
+	elif hub.state.tracked_quest==hub.GameState.MoonQuest.ID:
+		objective.text = hub.GameState.MoonQuest.text(hub.state.moonlight)
+		status_label.text = "%d coins  ·  M map  ·  J journal" % hub.coins
+	if journal_view.visible and journal_view.selected!=hub.state.tracked_quest:
+		for entry in hub.state.journal_entries():
+			if entry.id==hub.state.tracked_quest: objective.text = "Currently tracking: "+entry.title
 	debug_label.visible = debug_visible
 	debug_label.text = "%d FPS  ·  %d × %d  ·  %s  ·  F3 debug" % [Engine.get_frames_per_second(),RenderSettings.RENDER_SIZE.x,RenderSettings.RENDER_SIZE.y,hub.zone]
 	var suffix := ""
@@ -392,6 +398,7 @@ func _process(delta: float) -> void:
 		stamina_bar.modulate = Color("e5af68") if hub.player.exhausted else Color.WHITE
 	notice_left = maxf(0,notice_left-delta)
 	if is_instance_valid(notice):
+		if hub.journal_open: notice.position.y = 54
 		notice.visible = notice_left>0
 
 func world_to_ui(point: Vector2) -> Vector2:

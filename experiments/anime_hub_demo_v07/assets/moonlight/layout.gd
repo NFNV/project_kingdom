@@ -29,7 +29,16 @@ func _ready() -> void:
 		chapel.name = "ChapelDetailPreview"
 		chapel.panel_root = ROOT+"chapel_panels/"
 		add_child(chapel)
+		add_adventure_previews()
 		show_room()
+
+func add_adventure_previews() -> void:
+	var alcove := Sprite2D.new()
+	alcove.texture = load(ROOT+"adventure_v01/archive_alcove.png")
+	alcove.centered = false
+	alcove.scale = Vector2.ONE*(500.0/alcove.texture.get_height())
+	alcove.position = Vector2(1161,650)
+	get_node("moonlight_passage").add_child(alcove)
 
 func show_room() -> void:
 	for room in get_children():

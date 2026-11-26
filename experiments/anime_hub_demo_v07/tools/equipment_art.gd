@@ -4,6 +4,14 @@ static var textures: Dictionary = {}
 static var generation: Dictionary = {}
 
 static func icon(id: String, definitions: Dictionary = {}) -> Texture2D:
+	if id=="moonroot_charm":
+		if not textures.has(id):
+			var atlas := AtlasTexture.new()
+			atlas.atlas = load(ROOT+"moonlight/adventure_v01/gates_and_charm.png")
+			atlas.region = Rect2(1024,512,512,512)
+			atlas.filter_clip = true
+			textures[id] = atlas
+		return textures[id]
 	var name: String = definitions.get(id,{}).get("icon",id)
 	var path := ROOT+"equipment/"+name+".png"
 	if not FileAccess.file_exists(path):

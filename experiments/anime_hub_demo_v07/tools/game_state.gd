@@ -13,6 +13,7 @@ const STONEBACK_REWARD := 25
 enum StonebackStage { AVAILABLE, ACCEPTED, RETURN, COMPLETE }
 const LIGHTHOUSE_QUEST := "lighthouse_keeper"
 const LIGHTHOUSE_REWARD := 18
+const MoonQuest := preload("res://experiments/anime_hub_demo_v07/tools/moonlight_quest.gd")
 enum LighthouseStage { AVAILABLE, ACCEPTED, BRIEFED, RESTORED, COMPLETE }
 const QUEST_PATH := ROOT+"data/briarwood_patrol.tres"
 const SMITH_PATH := ROOT+"data/emberforge_tools.tres"
@@ -378,14 +379,41 @@ func lighthouse_text() -> String:
 		"The beacon guides boats into Palestone Coast again.",
 	][lighthouse_stage]
 
+func accept_moonlight_quest() -> bool:
+	var progress := MoonQuest.ensure(moonlight)
+	if progress.accepted: return false
+	progress.accepted = true
+	tracked_quest = MoonQuest.ID
+	changed.emit()
+	return true
+
+func can_claim_moonlight() -> bool:
+	var progress := MoonQuest.data(moonlight)
+	return progress.accepted and not progress.rewarded and MoonQuest.STEPS.all(func(step): return step in progress.steps)
+
+func claim_moonlight_reward() -> bool:
+	if not can_claim_moonlight() or owned(MoonQuest.REWARD_ITEM)>0: return false
+	# Mark the unique reward before inventory changes can trigger observers.
+	var progress := MoonQuest.ensure(moonlight)
+	progress.rewarded = true
+	coins += MoonQuest.REWARD_COINS
+	if not add_item(MoonQuest.REWARD_ITEM):
+		progress.rewarded = false
+		coins -= MoonQuest.REWARD_COINS
+		return false
+	changed.emit()
+	return true
+
 func journal_entries() -> Array[Dictionary]:
-	return [
+	var entries: Array[Dictionary] = [
 		{"id":"morning_rounds","title":"Morning rounds","status":"Completed" if delivery_stage>=5 else ("Active" if delivery_stage>0 else "Available"),"giver":"Pippa · Garden Square","summary":"Help the square wake up: warm bread, a fruit basket and a letter connect the neighbours.","route":"Garden Square: bakery cart → Elder Mallow → Moss → Pip → red postbox.","reward":"The neighbours' thanks, and a town full of familiar faces.","objectives":[{"text":"Collect Pippa's warm loaf","done":delivery_stage>=1},{"text":"Deliver the loaf to Elder Mallow","done":delivery_stage>=2},{"text":"Collect Moss's fruit basket","done":delivery_stage>=3},{"text":"Bring the basket to Pip","done":delivery_stage>=4},{"text":"Post Pip's letter","done":delivery_stage>=5}]},
 		{"id":QUEST_ID,"title":"Badges from Briarwood","status":"Completed" if rewarded else ("Active" if accepted else "Available"),"giver":"Bram · Garden Square","summary":"Bram needs help keeping the woodland paths safe. Recover three bandit badges and bring them home.","route":"Garden Square southeast gate → Mosswood → Riverbend bridge → Briarwood. Return to Bram.","reward":"10 coins + Warden's charm (+1 maximum heart).","objectives":[{"text":"Defeat three bandits (%d / 3)" % mini(forest_defeated.size(),3),"done":forest_defeated.size()>=3},{"text":"Collect three fallen badges","done":rewarded or count("bandit_badge")>=3},{"text":"Return the badges to Bram","done":rewarded}]},
 		{"id":"emberforge_tools","title":"The stolen tools","status":"Completed" if smith_rewarded else ("Active" if smith_accepted else "Available"),"giver":"Tomas · Emberforge, Northgate Market Lane","summary":"Rook stole Tomas's favourite hammer and tongs. Recover them and the smith will forge a better sword for you.","route":"Northgate Emberforge → Briarwood's southeast clearing → collect Rook's pouch → return to Tomas.","reward":"12 coins + Embersteel sword (2 sword damage, 4 Wind burst damage).","objectives":[{"text":"Defeat Rook, the club captain","done":forest_defeated.has(CAPTAIN_ID)},{"text":"Collect the stolen hammer and tongs","done":tools_recovered},{"text":"Return the tools to Tomas","done":smith_rewarded}]},
 		{"id":STONEBACK_QUEST,"title":"The Seal of Ivykeep","status":"Completed" if stoneback_stage == StonebackStage.COMPLETE else ("Active" if stoneback_stage >= StonebackStage.ACCEPTED else "Available"),"giver":"Rowan · Windsong Mill","summary":"Rowan wants to bring Ivykeep's old wayfarer's seal back to the inn. Win it from Stoneback, the guardian of the ruins.","route":"Windsong Mill → Ivykeep Ruins (M on the Greenshire map) → return to Rowan.","reward":"%d coins" % STONEBACK_REWARD,"objectives":[{"text":"Speak to Rowan at the mill counter","done":stoneback_stage >= StonebackStage.ACCEPTED},{"text":"Defeat Stoneback and collect the seal from his chest","done":stoneback_stage >= StonebackStage.RETURN},{"text":"Give Rowan the Ivykeep Seal","done":stoneback_stage == StonebackStage.COMPLETE}]},
 		{"id":LIGHTHOUSE_QUEST,"title":"The Lighthouse Keeper","status":"Completed" if lighthouse_stage==LighthouseStage.COMPLETE else ("Active" if lighthouse_stage>LighthouseStage.AVAILABLE else "Available"),"giver":"Quest board · Garden Square","summary":"The beacon at Palestone Coast has gone dark. Keeper Iona needs help getting it back before the boats come in.","route":"Garden Square southwest gate → Greenshire → Palestone Coast → lighthouse.","reward":"%d coins and a restored beacon" % LIGHTHOUSE_REWARD,"objectives":[{"text":"Accept the notice in Garden Square","done":lighthouse_stage>=LighthouseStage.ACCEPTED},{"text":"Talk to Iona at the lighthouse","done":lighthouse_stage>=LighthouseStage.BRIEFED},{"text":"Restart the beacon upstairs","done":lighthouse_stage>=LighthouseStage.RESTORED},{"text":"Return to Iona","done":lighthouse_stage==LighthouseStage.COMPLETE}]}
 	]
+	entries.append(MoonQuest.entry(moonlight))
+	return entries
 
 func can_claim() -> bool:
 	return accepted and not rewarded and forest_defeated.size()>=3 and count("bandit_badge")>=3
@@ -496,6 +524,7 @@ func restore(data: Dictionary, player_health: int) -> void:
 	stoneback_stage = int(data.stoneback_stage)
 	lighthouse_stage = int(data.lighthouse_stage)
 	moonlight = data.get("moonlight",preload("res://experiments/anime_hub_demo_v07/tools/moonlight_forest.gd").fresh_progress()).duplicate(true)
+	MoonQuest.ensure(moonlight)
 	for id in data.items:
 		if int(data.items[id])>0:
 			add_item(id,int(data.items[id]))

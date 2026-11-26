@@ -855,6 +855,11 @@ func draw_map_contents(large: bool) -> void:
 	if lighthouse_quest_tracked():
 		var target: Vector2 = Map.TOWN if journey_loadout.lighthouse_stage==journey_loadout.LighthouseStage.AVAILABLE else Map.COAST
 		FieldMap.draw_quest_pin(hud,map_point(target,large)+Vector2(0,-14 if large else -8),9 if large else 5)
+	if is_instance_valid(journey_loadout) and journey_loadout.tracked_quest==journey_loadout.MoonQuest.ID:
+		var quest: Dictionary = journey_loadout.MoonQuest.data(journey_loadout.moonlight)
+		if quest.accepted and not quest.rewarded:
+			var target: Vector2 = Map.TOWN if "relic" in quest.steps else Map.MOONLIGHT
+			FieldMap.draw_quest_pin(hud,map_point(target,large)+Vector2(0,-14 if large else -8),9 if large else 5)
 	var at := map_point(player,large)
 	FieldMap.draw_position(hud,at,9 if large else 6)
 	hud.draw_line(at,map_point(player+camera_forward()*18,large),Color("9e6543"),2,true)

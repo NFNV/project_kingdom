@@ -1,0 +1,307 @@
+extends Node2D
+## Standalone battle experiment. Never instantiates journey state or touches saves.
+const Battle := preload("res://experiments/turn_based_lab_v01/battle.gd")
+const Figure := preload("res://experiments/turn_based_lab_v01/figure.gd")
+const HUD := preload("res://experiments/turn_based_lab_v01/hud.gd")
+const Effect := preload("res://experiments/turn_based_lab_v01/effect.gd")
+const Render := preload("res://experiments/anime_hub_demo_v07/tools/render_settings.gd")
+const ROOT := "res://experiments/anime_hub_demo_v07/"
+const ALL_ENEMIES := "all_enemies"
+const Battlefield := preload("res://experiments/turn_based_lab_v01/environments/environment.gd")
+@export_enum("forest","corridor","chapel") var environment_id := "forest"
+var environment: Node2D
+var model := Battle.new()
+var figures := {}
+var world: Node2D
+var effects: Node2D
+var ui: Control
+var current_hero := "aster"
+var menu_mode := "command"
+var pending_action := ""
+var speed := 1.0
+var input_locked := false
+var acting_id := ""
+var battle_token := 0
+var sound_enabled := true
+var music: AudioStreamPlayer
+var voices: Array[AudioStreamPlayer] = []
+var clips := {}
+var target_buttons: Array[Button] = []
+var seed_value := 1
+var battle_log: Array[String] = []
+
+func _ready() -> void:
+ Render.configure(get_window())
+ # The project binds keyboard accept/cancel; add mapped pad buttons at runtime.
+ for binding in [["ui_accept",JOY_BUTTON_A],["ui_cancel",JOY_BUTTON_B]]:
+  var event := InputEventJoypadButton.new()
+  event.device = -1
+  event.button_index = binding[1]
+  if not InputMap.action_has_event(binding[0],event): InputMap.action_add_event(binding[0],event)
+ get_window().size = Vector2i(1280,720)
+ get_window().title = "Project Kingdom — Turn-based Arena"
+ scale = Vector2.ONE*Render.SCALE
+ texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ set_environment(environment_id)
+ world = Node2D.new()
+ world.y_sort_enabled = true
+ add_child(world)
+ effects = Node2D.new()
+ effects.z_index = 4
+ add_child(effects)
+ ui = HUD.new()
+ ui.arena = self
+ ui.z_index = 10
+ add_child(ui)
+ setup_audio()
+ reset_battle("patrol")
+
+func set_environment(id: String) -> void:
+ if id not in Battlefield.IDS: return
+ if is_instance_valid(environment):
+  remove_child(environment)
+  environment.queue_free()
+ environment_id = id
+ environment = load(Battlefield.SCENES[id]).instantiate()
+ environment.z_index = -20
+ add_child(environment)
+ get_window().title = "Project Kingdom — Turn-based Arena · "+environment.profile().name
+ for figure in figures.values(): figure.modulate = environment.actor_tint()
+ if is_instance_valid(ui):
+  ui.environment_picker.select(Battlefield.IDS.find(id))
+  ui.title.text = environment.profile().title
+  if not input_locked and model.phase=="planning" and model.round_number==1 and model.commands.is_empty() and menu_mode=="command":
+   ui.message.text = battle_intro()
+
+func battle_intro() -> String:
+ return "Blackthorn watches. Choose your commands." if model.encounter=="captain" else environment.profile().intro
+
+
+func setup_audio() -> void:
+ for id in ["music_battle","sword_0","hit_0","wind_release","ui_confirm","ui_error","victory","defeat"]:
+  var stream := AudioStreamWAV.load_from_file(ProjectSettings.globalize_path(ROOT+"assets/audio/"+id+".wav"))
+  if id=="music_battle":
+   stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+   stream.loop_end = int(stream.get_length()*stream.mix_rate)
+  clips[id] = stream
+ music = AudioStreamPlayer.new()
+ music.stream = clips.music_battle
+ music.volume_db = -24
+ add_child(music)
+ music.play()
+ for i in 5:
+  var voice := AudioStreamPlayer.new()
+  voice.volume_db = -12
+  add_child(voice)
+  voices.append(voice)
+
+func set_sound(enabled: bool) -> void:
+ sound_enabled = enabled
+ ui.sound_button.text = "Sound on" if enabled else "Sound off"
+ music.volume_db = -24 if enabled else -80
+ if not enabled:
+  for voice in voices: voice.stop()
+
+func sound(id: String) -> void:
+ if not sound_enabled: return
+ for voice in voices:
+  if not voice.playing:
+   voice.stream = clips[id]
+   voice.play()
+   break
+
+func reset_battle(kind := "patrol") -> void:
+ battle_token+=1
+ seed_value+=1
+ model.setup(kind,seed_value)
+ input_locked = false
+ acting_id = ""
+ current_hero = model.next_hero()
+ menu_mode = "command"
+ pending_action = ""
+ battle_log.clear()
+ for node in world.get_children():
+  world.remove_child(node)
+  node.queue_free()
+ for node in effects.get_children():
+  effects.remove_child(node)
+  node.queue_free()
+ for control in target_buttons:
+  control.get_parent().remove_child(control)
+  control.queue_free()
+ target_buttons.clear()
+ figures.clear()
+ for member in model.enemies+model.party:
+  var figure := Figure.new()
+  figure.member = member
+  figure.modulate = environment.actor_tint()
+  var marker: String = {"left":"EnemyLeft","center":"EnemyCenter","right":"EnemyRight","aster":"PartyLeft","bramble":"PartyRight"}[member.id]
+  if member.art=="blackthorn_captain": marker = "BossCenter"
+  figure.home = get_node("Formation/"+marker).position
+  figure.position = figure.home
+  figure.height = 245 if member.art=="blackthorn_captain" else (205 if member.side=="party" else 185)
+  figure.heading = Vector2(.45,-1).normalized() if member.id=="aster" else Vector2(-.45,-1).normalized()
+  if member.side=="enemy": figure.heading = (Vector2(960,790)-figure.home).normalized()
+  world.add_child(figure)
+  figures[member.id] = figure
+  var target := Button.new()
+  target.position = figure.home-Vector2(143,figure.height+20)
+  target.size = Vector2(286,figure.height+120)
+  target.flat = true
+  target.focus_mode = Control.FOCUS_NONE
+  for state in ["normal","hover","pressed"]: target.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+  target.pressed.connect(pick_target.bind(member.id))
+  target.mouse_entered.connect(highlight_target.bind(member.id))
+  target.set_meta("id",member.id)
+  ui.add_child(target)
+  target_buttons.append(target)
+ ui.encounter_picker.select(1 if kind=="captain" else 0)
+ ui.make_plates()
+ ui.message.text = battle_intro()
+ refresh()
+
+func refresh() -> void:
+ for figure in figures.values():
+  figure.selected = not input_locked and model.phase=="planning" and figure.member.id==current_hero
+  figure.is_target = false
+ for control in target_buttons:
+  control.visible = menu_mode=="target" and model.phase=="planning" and model.valid_targets(current_hero,pending_action).any(func(t): return t.id==control.get_meta("id"))
+ for id in ui.cards:
+  ui.cards[id].target_button.visible = menu_mode=="target" and model.phase=="planning" and model.valid_targets(current_hero,pending_action).any(func(t): return t.id==id)
+ ui.highlight_target("")
+ ui.render()
+
+func highlight_target(id: String) -> void:
+ var all: bool = Battle.ACTIONS.get(pending_action,{}).get("all",false)
+ var eligible := model.valid_targets(current_hero,pending_action) if menu_mode=="target" else []
+ var active: bool = id==ALL_ENEMIES or eligible.any(func(t): return t.id==id)
+ for figure in figures.values():
+  figure.is_target = active and menu_mode=="target" and eligible.any(func(t): return t.id==figure.member.id) and (all or figure.member.id==id)
+ var highlighted: String = (ALL_ENEMIES if all else id) if active else ""
+ ui.highlight_target(highlighted)
+ if not highlighted.is_empty(): ui.focus_target(highlighted)
+
+func target_choices() -> Array[Dictionary]:
+ if Battle.ACTIONS.get(pending_action,{}).get("all",false):
+  return [{"id":ALL_ENEMIES,"name":"All enemies"}]
+ return model.valid_targets(current_hero,pending_action)
+
+func open_menu(mode: String) -> void:
+ if input_locked or model.phase!="planning": return
+ menu_mode = mode
+ sound("ui_confirm")
+ refresh()
+
+func choose_action(id: String) -> void:
+ if input_locked or model.phase!="planning": return
+ if not model.available(current_hero,id):
+  ui.message.text = "Not enough MP, supplies, or a valid target."
+  sound("ui_error")
+  return
+ pending_action = id
+ var action: Dictionary = Battle.ACTIONS[id]
+ if action.side=="self": commit("")
+ else:
+  menu_mode = "target"
+  ui.message.text = action.name+" · "+("Confirm all enemies" if action.get("all",false) else ("Choose an ally" if action.side=="party" else "Choose an enemy"))
+  sound("ui_confirm")
+  refresh()
+
+func pick_target(id: String) -> void:
+ if menu_mode!="target" or input_locked or model.phase!="planning": return
+ var eligible := model.valid_targets(current_hero,pending_action)
+ if Battle.ACTIONS[pending_action].get("all",false):
+  if id!=ALL_ENEMIES and not eligible.any(func(t): return t.id==id): return
+  id = ALL_ENEMIES
+ elif not eligible.any(func(t): return t.id==id): return
+ commit(id)
+
+func commit(target_id: String) -> void:
+ if not model.submit_action(current_hero,pending_action,target_id):
+  ui.message.text = "That command is unavailable. Choose another."
+  sound("ui_error")
+  return
+ sound("ui_confirm")
+ input_locked = true
+ acting_id = current_hero
+ menu_mode = "command"
+ pending_action = ""
+ battle_log.clear()
+ refresh()
+ resolve_actions.call_deferred(battle_token)
+
+func back() -> void:
+ if input_locked or model.phase!="planning": return
+ if menu_mode=="target":
+  menu_mode = "magic" if pending_action in ["wind","dart","fire","mend"] else ("items" if Battle.ACTIONS[pending_action].get("item",false) else "command")
+ elif menu_mode!="command": menu_mode = "command"
+ else: return
+ sound("ui_confirm")
+ refresh()
+
+func wait(seconds: float, token: int) -> bool:
+ var elapsed := 0.0
+ while elapsed<seconds and token==battle_token:
+  await get_tree().process_frame
+  elapsed+=get_process_delta_time()*speed
+ return token==battle_token
+
+func effect(at: Vector2, kind: String, words := "", ink := Color("fff0c5")) -> void:
+ var flash := Effect.new()
+ flash.position = at
+ flash.kind = kind
+ flash.words = words
+ flash.ink = ink
+ flash.playback_speed = speed
+ effects.add_child(flash)
+
+func resolve_actions(token: int) -> void:
+ while token==battle_token and model.phase=="resolving":
+  var command: Dictionary = model.turn_queue[0]
+  acting_id = command.actor
+  var figure: Node2D = figures[command.actor]
+  var actor: Dictionary = model.unit(command.actor)
+  if actor.hp>0:
+   figure.begin(command.action)
+   ui.message.text = actor.name+" · "+Battle.ACTIONS[command.action].name
+   ui.render()
+   if not await wait(.30,token): return
+  var event: Dictionary = model.resolve_next()
+  if not event.skipped:
+   ui.message.text = event.text
+   battle_log.append(event.text)
+   if battle_log.size()>3: battle_log.pop_front()
+   if event.action in ["defend","charge"]: effect(figure.home,"guard" if event.action=="defend" else "charge")
+   for result in event.targets:
+    var target: Node2D = figures[result.id]
+    var healing: bool = result.type in ["heal","mp","revive"]
+    var words := ("+" if healing else "−")+str(result.amount)+( " MP" if result.type=="mp" else "")
+    effect(target.home,Battle.ACTIONS[event.action].effect,words,Color("b3edc3") if healing else Color("fff0cc"))
+    if not healing: target.hurt()
+   sound("sword_0" if event.action in ["attack","cleave"] else ("ui_confirm" if event.action=="defend" else "wind_release"))
+   ui.render()
+   if not await wait(.65,token): return
+  figure.rest()
+  if not await wait(.12,token): return
+ if token!=battle_token: return
+ input_locked = false
+ acting_id = ""
+ current_hero = model.next_hero()
+ menu_mode = "command"
+ if model.phase=="planning": ui.message.text = model.unit(current_hero).name+" · choose a command."
+ else:
+  ui.message.text = "Victory! The battle is won." if model.phase=="victory" else "The party has fallen. Try a different plan."
+  sound("victory" if model.phase=="victory" else "defeat")
+ refresh()
+
+func _process(_delta: float) -> void:
+ for figure in figures.values(): figure.playback_speed = speed
+ for flash in effects.get_children(): flash.playback_speed = speed
+
+func _unhandled_input(event: InputEvent) -> void:
+ if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_R:
+  reset_battle(model.encounter)
+  get_viewport().set_input_as_handled()
+ elif event.is_action_pressed("ui_cancel"):
+  back()
+  get_viewport().set_input_as_handled()

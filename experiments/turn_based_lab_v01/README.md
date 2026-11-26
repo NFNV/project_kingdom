@@ -1,0 +1,163 @@
+# Turn-based arena
+
+A separate Dragon Quest inspired experiment using Project Kingdom's existing
+painted heroes, enemies, region-specific scenery, spell sheets and sound effects.
+It does not instantiate journey state, read or write saves, or alter the main
+scene or existing action-combat arena. This first version is local single-player;
+one person commands both heroes. It does not implement network co-op.
+
+## Launch
+
+Double-click **Play Turn-based Arena.command** in Finder. Alternatively, open
+`arena.tscn` in Godot and choose **Run Current Scene** (the clapperboard button,
+or Fn-F6 on a Mac whose function keys control system features). F5 still starts
+the normal game.
+
+Mouse controls work throughout. Arrow keys or D-pad navigate commands; Enter or
+the mapped controller confirm button (DualSense Cross) selects; Esc/Circle goes
+back before confirmation. A performed action cannot be revised from the next
+hero's menu.
+**R** or **New battle** restarts. The encounter selector offers **Castle patrol**
+and **Blackthorn Captain**. **Speed ×1/×2** adjusts presentation speed. Sound can
+be toggled without changing the game's saved audio settings.
+
+## Battle environments
+
+Use the first dropdown in the arena header to select **Moonlight Forest**,
+**Castle Corridor** or **Root Chapel**. The second dropdown independently selects
+the patrol or Blackthorn encounter. Switching scenery preserves HP, MP, supplies,
+completed actions and pending target selection, including during an animated
+round.
+Restart and Next encounter keep the chosen environment. The arena opens in the
+forest by default; the main game and its saves are unchanged.
+
+Each composition has a reusable scene in `environments/`:
+
+| Scene | Existing source | Composition |
+| --- | --- | --- |
+| `forest.tscn` | `forest_crossing.png` + nine `panels/` drawings | Upper clearing, above the creek, with existing painted fireflies and a cool actor grade. |
+| `corridor.tscn` | `castle_passage_v02.png` + nine `passage_panels_v02/` drawings | Lower floor between the two stair flights, with warm lantern light. |
+| `chapel.tscn` | `chapel.png` + nine `chapel_panels/` drawings | Root-framed chapel floor, retaining the original arena's composition. |
+
+All originals remain untouched. There are no new generated images or textures.
+`environment.gd` clips the painted panels to the full 1920 × 1080 battlefield,
+continuing the scenery behind the floating HUD. At native QHD, the greatest texture
+magnification is approximately **1.063× forest, 0.991× corridor, 0.574× chapel**.
+The background crops use the detailed panels rather than enlarged screenshots.
+
+Open an environment scene in Godot to preview it. **Crop Override** adjusts its
+source rectangle in the original 3072 × 1728 map coordinates. The shared
+**Formation** markers remain in `arena.tscn`; every party/enemy foot position is
+checked against the source map's floor. The reusable environment does not own
+battle rules, encounter rewards or journey state. A future world integration
+can choose a scene with `arena.set_environment("forest")`, `"corridor"` or
+`"chapel"`.
+
+## Battle flow
+
+Choose a command and target for Aster. The attack, spell, item or guard action
+plays immediately, then Bramble gets a command menu using the updated battle
+state. After the last available ally acts, surviving enemies take their turns
+one by one in formation order. The next round then returns to Aster (or the
+first standing ally). Agility does not reorder this sequence.
+
+Input stays locked during each action's animation and throughout the enemy
+sequence. Back cancels an unconfirmed command or target; completed actions
+cannot be undone. Fallen members are skipped. A revived ally can act if their
+slot has not passed; otherwise they return next round. Victory or defeat ends
+the sequence immediately. Defend halves incoming damage until the defender's
+next action, so an enemy guard remains effective during the following party
+turn. There is no positioning damage, movement input or attack timing.
+
+The enemy formation faces the camera and the allies stand nearer it, facing
+into the encounter. Portrait cards stack along the right side, displaying live
+HP, MP, level and action status. The lower-left command panel uses serif labels,
+subtle brass framing and a gold selection arrow. Mouse hover and keyboard/
+controller focus share the same arrow and help text. Active heroes and selected
+allies have distinct card highlights.
+
+- **Aster:** Attack, Wind arc (4 MP, all enemies), Moon dart (3 MP, one enemy).
+- **Bramble:** Attack, Moonfire (5 MP, one enemy), Mend (4 MP, restore 28 HP).
+- **Both:** Defend, and shared supplies: three Rosehip draughts (30 HP), two
+  Windmint tonics (8 MP), and one Revival leaf (20 HP to a fallen ally).
+
+Select a target from the menu or click its figure or enemy nameplate. Healing
+spells and items offer allies; their portrait cards are also clickable targets.
+Wind arc opens an explicit **All enemies** confirmation before casting.
+Battlefield hover and menu focus share one target cursor, so keyboard/controller
+confirmation follows the highlighted target. Cards show the action currently
+being performed or already completed. Defend targets its user directly.
+Attacks cost no MP; spells and items spend resources at impact, before the next
+hero chooses. The next hero sees the remaining supplies and surviving targets.
+If a target becomes invalid before impact, the action retargets a legal target.
+A defeated actor is skipped without spending resources. Healing and MP
+restoration respect their maximums.
+
+The Ashen guard raises its shield on odd rounds. Blackthorn's three-round cycle
+is gathering strength, a party-wide sweep, then a normal attack. His intent is
+shown under his health bar. Defend together against the sweep, manage supplies,
+and clear his sentries. Victory/defeat screens permit another encounter or a
+fresh attempt. Arena HP, MP and supplies reset together on every new battle.
+
+## Iterate the battlefield
+
+Open `arena.tscn` and move the markers beneath **Formation**: **EnemyLeft**,
+**EnemyCenter**, **EnemyRight**, **BossCenter**, **PartyLeft** and **PartyRight**.
+Positions use the existing 1920 × 1080 UI coordinate system. The native renderer
+is 2560 × 1440 with viewport scaling. Normal enemies, the boss and allies have
+separate presentation heights in `arena.gd`. The painted detail panels render
+at less than their source pixel density; no new bitmap assets were needed.
+
+`battle.gd` owns the sequential turn rules and action history without scene
+dependencies.
+`arena.gd` connects that model to animation and menu input. `figure.gd` adapts
+existing sprite/attack art; `effect.gd` draws the existing spell sheets and hit
+feedback; `hud.gd` owns portraits, commands, target buttons and HP/MP bars.
+Keeping commands explicit leaves a useful foundation for a later co-op trial,
+but networking, world encounters, progression and journey saves remain future
+integration work.
+
+## Verify
+
+Run the scripts with Godot's `--headless --fixed-fps 60 --script` options:
+
+- `test_arena.gd`: immediate first-hero damage and MP costs; second-hero handoff;
+  enemy order; no duplicate turns; skipped casualties; revival timing; guard
+  lifetime on both sides; area magic; shared supplies and resource caps;
+  victory/defeat; twelve complete seeded encounters; real menu, keyboard/pad
+  navigation; HUD state; restart during hero and enemy animations.
+- `test_targeting.gd`: real viewport mouse hit-testing, all enemy choices,
+  figure/nameplate clicks, portrait-based healing and revival, keyboard focus,
+  area confirmation/cancellation, stale targets and immediate damage.
+- `test_environments.gd`: all three scenes, formations on solid floor, native
+  texture density, atmosphere, independent selectors and battle-state
+  preservation during scenery changes.
+- `test_grounding.gd`: foot registration through idle, attacks, guard, casting
+  and hit reactions across all backgrounds.
+
+Run `capture.gd` in native Godot for QHD previews under
+`/tmp/kingdom_turn_arena_*.png`, including the immediate spell, next ally's menu
+and enemy sequence. `capture_environments.gd` creates patrol and captain previews
+for every environment. None of these tools touches journey saves.
+
+## Planted feet and shadows
+
+`grounding.gd` registers the arena's current boots from the original opaque
+sprite pixels and caches each pose. Hero leather pixels distinguish the boots
+from opaque grey cast shadows baked into their sheets. This correction is a
+translation only: shared frames, textures, sprite sizes and attack animations
+stay intact. The arena no longer applies its whole-body vertical idle bob.
+A soft ground shadow and smaller contact shadows sit beneath the visible soles;
+the target ring shares the resulting foot center. These rules also apply during
+attacks, guarding and hit reactions, including Blackthorn's larger sprites.
+The same figures work on the forest, corridor and chapel floors.
+
+`test_grounding.gd` exercises both encounters through idle/blink phases, attack,
+guard, casting and hurt poses, plus all three backgrounds. It checks sole contact,
+valid shadow footprints, unchanged scale and small registration corrections.
+Native foot close-ups and attack previews are used for visual verification.
+
+Validation of sequential combat on 2026-11-26: **287 combat-flow checks** pass
+headlessly and in native Metal. **55 targeting checks** also pass both ways;
+**118 environment checks** pass headlessly. These cover actual menu input and animated turn handoffs,
+not just rule-model calls. Physical DualSense hardware was not available.

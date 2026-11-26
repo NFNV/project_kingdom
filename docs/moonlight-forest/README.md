@@ -1,6 +1,14 @@
 # Moonlight Forest
 
-Playable expansion for the Greenshire. The forest is the first dungeon, with its own encounters, route choice, and shortcut. The ruined castle stands at the far end. Its courtyard opens into the castle’s lower passages: descend the entrance staircase, follow the lower vaulted corridor, then climb the far staircase into the Undercroft.
+[Complete adventure: Beneath the Moonlit Roots](ADVENTURE.md) now connects the
+four existing maps into one journal quest. Accept Mallow's notice at Garden
+Square's board, recover the chapel relic, and return for the Moonroot charm.
+The update adds the small archive alcove and two one-time supply caches. The
+service stairs and castle wickets have been removed; return through the original
+castle route. Quest objectives now begin at acceptance instead of inheriting old
+dungeon exploration.
+
+Playable expansion for the Greenshire. The forest is the first dungeon, with its own encounters and route choice. The ruined castle stands at the far end. Its courtyard opens into the castle’s lower passages: descend the entrance staircase, follow the lower vaulted corridor, then climb the far staircase into the Undercroft.
 
 [Route blueprint](blueprint.svg) · [Overhead blockouts](blockouts.svg) · [Forest and castle sketch](forest-reveal.png) · [Cistern sketch](cistern.png)
 
@@ -35,11 +43,11 @@ The original route and blockout sketches below predate the added castle passage.
 | ID | Area | What the player does |
 | --- | --- | --- |
 | 01 | Forest Threshold | Enter at the marked woodland location or return to it. |
-| 02 | Forest lantern | Follow the illuminated threshold trail. Spot a barred return wicket nearby. |
+| 02 | Forest lantern | Follow the illuminated threshold trail. |
 | 03 | Split Willow Glade | Fight the first small group of enemies in an open clearing. Pick a route after the fight. |
 | 04 | Creek Crossing | Take the main route over a stone footbridge into a wider encounter space. |
 | 05 | Creekside clearing | Take the optional creekside route. Stepping stones lead onward to the same courtyard. |
-| 06 | Ruined Castle | Reach the courtyard, open the wicket back to the forest threshold from this side, and enter the lower passages through the lit arch. |
+| 06 | Ruined Castle | Reach the courtyard and enter the lower passages through the lit arch. |
 
 Use the split willow and the castle towers as landmarks. The first full view of the castle comes across the creek. Keep walking paths clear of the darker foreground branches. The forest should be accessible at any hour, with cool light beneath the canopy as its visual signature.
 
@@ -63,7 +71,7 @@ The route blueprint shows connections and encounter spaces. The overhead plans s
 
 New background paintings, the castle cutout and winch are stored with the [dungeon assets](../../experiments/anime_hub_demo_v07/assets/moonlight/). The [generation manifest](../../experiments/anime_hub_demo_v07/assets/moonlight/generation.json) records the prompts and built-in image-generation provenance.
 
-[The integration check](../../experiments/anime_hub_demo_v07/tools/test_moonlight.gd) exercises the normal town-to-overworld transition, forest entry, physical movement through the crossings, both castle stair flights, the lower corridor and around the cistern, combat and damage, locked passage, castle shortcut, chapel return travel, defeat recovery, one-time rewards, save/load, old-save compatibility and return to the marked location. It uses an isolated save under `/tmp`.
+[The integration check](../../experiments/anime_hub_demo_v07/tools/test_moonlight.gd) exercises the normal town-to-overworld transition, forest entry, physical movement through the crossings, both castle stair flights, the lower corridor and around the cistern, combat and damage, locked passage, removed-shortcut cleanup, chapel return travel, defeat recovery, one-time rewards, save/load, old-save compatibility and return to the marked location. It uses an isolated save under `/tmp`.
 
 The latest native 2560 × 1440 run passed 140 dungeon checks with no script errors. These cover the new castle passage and its HUD, detail density in all four maps, northward entrance continuity, arrival facing, physical descent and ascent, both return connections, saving and loading on the stairs, recovery from the former entrance location, solid central and outer walls, collision across both stair railings and their complete painted support faces, walking/rolling attempts against the reported pillars, safe click-to-move targets and recovery of saves on the old walkable pillars, distant forest entrance visibility and approach scaling, chapel door states and collision, retired ladder-save compatibility, combat, loot, checkpoint recovery and the complete return journey. The prior existing journey suite passed 99/99 checks. Godot reported its existing shutdown resource-cleanup warnings.
 

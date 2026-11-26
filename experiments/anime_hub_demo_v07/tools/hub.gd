@@ -416,6 +416,12 @@ func _load_zone(destination: String, entry: String) -> void:
 	elif zone==Moonlight.CISTERN and entry==Moonlight.PASSAGE:
 		player.facing = Vector2.UP
 		player.sprite.tick(0,0,player.facing)
+	elif zone==Moonlight.CISTERN and entry==Moonlight.CHAPEL:
+		player.facing = Vector2.DOWN
+		player.sprite.tick(0,0,player.facing)
+	elif zone==Moonlight.CHAPEL or (zone==Moonlight.FOREST and entry=="overworld"):
+		player.facing = Vector2.UP
+		player.sprite.tick(0,0,player.facing)
 	player.reset_physics_interpolation()
 	if not is_instance_valid(camera):
 		camera = Camera2D.new()
@@ -1286,6 +1292,12 @@ func interact(id := "") -> void:
 	if zone == "town" and id == "quest_board":
 		toggle_journal(true)
 		return
+	if zone=="town" and id=="elder" and state.can_claim_moonlight():
+		if state.claim_moonlight_reward():
+			_say("Elder Mallow","You brought the moonlit relic home. Those roots remember our oldest promises. Take this Moonroot charm and 30 coins for the journey.")
+			queue_autosave()
+			_update_hud()
+		return
 	if zone in Moonlight.ZONES and id.begins_with("moon_"):
 		moonlight_area.use(id)
 		return
@@ -1641,7 +1653,8 @@ func _update_hud() -> void:
 
 
 func _update_prompt() -> void:
-	prompt.visible = (not nearest.is_empty() or not near_exit.is_empty()) and (not combat_active or near_exit!="" or nearest.begins_with("loot:")) and not shopping and not transitioning and not paused
+	var dungeon_interaction := zone in Moonlight.ZONES and nearest.begins_with("moon_")
+	prompt.visible = (not nearest.is_empty() or not near_exit.is_empty()) and (not combat_active or near_exit!="" or nearest.begins_with("loot:") or dungeon_interaction) and not shopping and not transitioning and not paused
 	if prompt.visible:
 		var offset_y := -165.0 if dialogue_left>0 else 25.0
 		prompt.position = (ui.world_to_ui(player.global_position)+Vector2(-140,offset_y)).clamp(Vector2(15,170),Vector2(1620,940))
@@ -1666,6 +1679,13 @@ func _update_prompt() -> void:
 		target = interactables.mill_keeper
 	if state.tracked_quest==GameState.LIGHTHOUSE_QUEST:
 		target = lighthouse_quest_target()
+	elif state.tracked_quest==GameState.MoonQuest.ID:
+		if zone in Moonlight.ZONES:
+			target = moonlight_area.quest_target()
+		elif zone=="town" and not GameState.MoonQuest.data(state.moonlight).rewarded:
+			if state.can_claim_moonlight(): target = interactables.elder
+			elif not GameState.MoonQuest.data(state.moonlight).accepted: target = interactables.quest_board
+			else: target = {"at":exits.southwest.at,"height":40.0}
 	quest_marker.visible = not target.is_empty() and not transitioning and not paused
 	if quest_marker.visible:
 		var at: Vector2 = target.anchor.position if target.has("anchor") else target.at

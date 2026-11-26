@@ -139,6 +139,8 @@ func draw_area(rect: Rect2) -> void:
 			draw_string(font,at+Vector2(-9,5),str(index),HORIZONTAL_ALIGNMENT_CENTER,18,14,Color("fff4d7"))
 		index += 1
 	var quest: Dictionary = hub.lighthouse_quest_target()
+	if hub.zone in hub.Moonlight.ZONES and hub.state.tracked_quest==hub.GameState.MoonQuest.ID:
+		quest = hub.moonlight_area.quest_target()
 	if not quest.is_empty():
 		var pin_size := 9.0 if detailed else 5.0
 		draw_quest_pin(self,origin+quest.at*ratio+Vector2.UP*(pin_size+3),pin_size)

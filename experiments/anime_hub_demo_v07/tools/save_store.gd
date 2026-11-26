@@ -1,6 +1,6 @@
 extends RefCounted
 ## Whitelisted, versioned JSON. Validate everything before touching live state.
-const VERSION := 7
+const VERSION := 9
 const POTION_IDS := ["healing_draught","wind_tonic"]
 const Legacy := preload("res://experiments/anime_hub_demo_v07/tools/save_v1.gd")
 const State := preload("res://experiments/anime_hub_demo_v07/tools/game_state.gd")
@@ -111,8 +111,10 @@ func validate(doc: Variant) -> bool:
 		return false
 	if smith.rewarded and (not smith.accepted or not smith.tools_recovered):
 		return false
-	if data.get("tracked_quest") not in ["morning_rounds","briarwood_patrol","emberforge_tools",State.STONEBACK_QUEST,State.LIGHTHOUSE_QUEST]:
+	if data.get("tracked_quest") not in ["morning_rounds","briarwood_patrol","emberforge_tools",State.STONEBACK_QUEST,State.LIGHTHOUSE_QUEST,State.MoonQuest.ID]:
 		return false
+	var moon_rewarded: bool = State.MoonQuest.data(data.get("moonlight",{})).rewarded
+	if int(owned[State.MoonQuest.REWARD_ITEM])!=int(moon_rewarded): return false
 	if not whole(data.get("lighthouse_stage"),State.LighthouseStage.AVAILABLE,State.LighthouseStage.COMPLETE):
 		return false
 	var stoneback_stage: Variant = data.get("stoneback_stage")
@@ -181,6 +183,8 @@ func upgrade(source: Variant) -> Dictionary:
 		# Add only items introduced since the saved version.
 		var needs_shields: bool = source.version == 2
 		var new_items := [State.STONEBACK_RELIC]
+		if source.get("state",{}).get("items",{}).has(State.MoonQuest.REWARD_ITEM)==false:
+			new_items.append(State.MoonQuest.REWARD_ITEM)
 		if source.version < 4:
 			new_items.append_array(POTION_IDS)
 		if needs_shields:
@@ -207,6 +211,8 @@ func upgrade(source: Variant) -> Dictionary:
 		return upgrade_health(source.duplicate(true))
 	if source.get("version")==6:
 		return upgrade_lighthouse(source.duplicate(true))
+	if source.get("version") in [7,8]:
+		return upgrade_adventure(source.duplicate(true))
 	return source
 
 func upgrade_health(doc: Dictionary) -> Dictionary:
@@ -231,6 +237,17 @@ func upgrade_lighthouse(doc: Dictionary) -> Dictionary:
 	if not doc.get("state") is Dictionary:
 		return {}
 	doc.state.lighthouse_stage = State.LighthouseStage.AVAILABLE
+	return upgrade_adventure(doc)
+
+func upgrade_adventure(doc: Dictionary) -> Dictionary:
+	var data: Variant = doc.get("state")
+	if not data is Dictionary or not data.get("items") is Dictionary: return {}
+	if not data.items.has(State.MoonQuest.REWARD_ITEM):
+		if data.items.size()!=definitions.size()-1: return {}
+		data.items[State.MoonQuest.REWARD_ITEM] = 0
+	if data.has("moonlight") and not Moonlight.progress_valid(data.moonlight): return {}
+	if not data.has("moonlight"): data.moonlight = Moonlight.fresh_progress()
+	State.MoonQuest.ensure(data.moonlight)
 	doc.version = VERSION
 	migrated = true
 	return doc

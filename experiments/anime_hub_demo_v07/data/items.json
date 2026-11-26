@@ -170,5 +170,15 @@
     "kind": "quest",
     "icon": "smith_tools",
     "max_stack_size": 1
+  },
+  "moonroot_charm": {
+    "name": "Moonroot charm",
+    "description": "A silver crescent and moonstone wrapped in ancient roots. Elder Mallow’s gift for recovering the chapel relic. +1 maximum heart and Wind recharge reduced by 0.5 seconds.",
+    "slot": "charm",
+    "icon": "moonroot_charm",
+    "hearts": 1,
+    "haste": 0.5,
+    "max_stack_size": 1,
+    "kind": "gear"
   }
 }
