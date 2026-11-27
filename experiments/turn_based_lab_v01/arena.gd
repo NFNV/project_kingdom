@@ -1,5 +1,11 @@
 extends Node2D
-## Standalone battle experiment. Never instantiates journey state or touches saves.
+## Shared battle presentation. Journey host owns persistence and world rewards.
+signal journey_return_requested(outcome: String)
+signal journey_sound_changed(enabled: bool)
+var journey_request: Dictionary = {}
+var journey_returned := false
+var journey_mode: bool:
+ get: return not journey_request.is_empty()
 const Battle := preload("res://experiments/turn_based_lab_v01/battle.gd")
 const Figure := preload("res://experiments/turn_based_lab_v01/figure.gd")
 const HUD := preload("res://experiments/turn_based_lab_v01/hud.gd")
@@ -8,6 +14,9 @@ const Render := preload("res://experiments/anime_hub_demo_v07/tools/render_setti
 const ROOT := "res://experiments/anime_hub_demo_v07/"
 const ALL_ENEMIES := "all_enemies"
 const Battlefield := preload("res://experiments/turn_based_lab_v01/environments/environment.gd")
+const Entry := preload("res://experiments/turn_based_lab_v01/battle_entry.gd")
+var entry: Control
+var entering := false
 @export_enum("forest","corridor","chapel") var environment_id := "forest"
 var environment: Node2D
 var model := Battle.new()
@@ -31,15 +40,16 @@ var seed_value := 1
 var battle_log: Array[String] = []
 
 func _ready() -> void:
- Render.configure(get_window())
+ if not journey_mode: Render.configure(get_window())
  # The project binds keyboard accept/cancel; add mapped pad buttons at runtime.
  for binding in [["ui_accept",JOY_BUTTON_A],["ui_cancel",JOY_BUTTON_B]]:
   var event := InputEventJoypadButton.new()
   event.device = -1
   event.button_index = binding[1]
   if not InputMap.action_has_event(binding[0],event): InputMap.action_add_event(binding[0],event)
- get_window().size = Vector2i(1280,720)
- get_window().title = "Project Kingdom — Turn-based Arena"
+ if not journey_mode:
+  get_window().size = Vector2i(1280,720)
+  get_window().title = "Project Kingdom — Turn-based Arena"
  scale = Vector2.ONE*Render.SCALE
  texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
  set_environment(environment_id)
@@ -57,23 +67,28 @@ func _ready() -> void:
  reset_battle("patrol")
 
 func set_environment(id: String) -> void:
- if id not in Battlefield.IDS: return
+ if id not in Battlefield.IDS and id not in Battlefield.JOURNEY_IDS: return
  if is_instance_valid(environment):
   remove_child(environment)
   environment.queue_free()
  environment_id = id
- environment = load(Battlefield.SCENES[id]).instantiate()
+ if Battlefield.SCENES.has(id): environment = load(Battlefield.SCENES[id]).instantiate()
+ else:
+  environment = Battlefield.new()
+  environment.environment_id = id
  environment.z_index = -20
  add_child(environment)
- get_window().title = "Project Kingdom — Turn-based Arena · "+environment.profile().name
+ if journey_mode and journey_request.has("lighting"): environment.apply_journey_lighting(journey_request.lighting)
+ get_window().title = "Project Kingdom — "+environment.profile().name+(" · Battle" if journey_mode else " · Turn-based Arena")
  for figure in figures.values(): figure.modulate = environment.actor_tint()
  if is_instance_valid(ui):
-  ui.environment_picker.select(Battlefield.IDS.find(id))
+  if id in Battlefield.IDS: ui.environment_picker.select(Battlefield.IDS.find(id))
   ui.title.text = environment.profile().title
   if not input_locked and model.phase=="planning" and model.round_number==1 and model.commands.is_empty() and menu_mode=="command":
    ui.message.text = battle_intro()
 
 func battle_intro() -> String:
+ if journey_mode: return journey_request.get("intro","The party faces a new encounter.")
  return "Blackthorn watches. Choose your commands." if model.encounter=="captain" else environment.profile().intro
 
 
@@ -85,12 +100,14 @@ func setup_audio() -> void:
    stream.loop_end = int(stream.get_length()*stream.mix_rate)
   clips[id] = stream
  music = AudioStreamPlayer.new()
+ if journey_mode: music.bus = "KingdomMusic"
  music.stream = clips.music_battle
  music.volume_db = -24
  add_child(music)
  music.play()
  for i in 5:
   var voice := AudioStreamPlayer.new()
+  if journey_mode: voice.bus = "KingdomEffects"
   voice.volume_db = -12
   add_child(voice)
   voices.append(voice)
@@ -101,6 +118,7 @@ func set_sound(enabled: bool) -> void:
  music.volume_db = -24 if enabled else -80
  if not enabled:
   for voice in voices: voice.stop()
+ if journey_mode: journey_sound_changed.emit(enabled)
 
 func sound(id: String) -> void:
  if not sound_enabled: return
@@ -111,9 +129,16 @@ func sound(id: String) -> void:
    break
 
 func reset_battle(kind := "patrol") -> void:
+ if is_instance_valid(entry):
+  entry.hide()
+  entry.queue_free()
+ entry = null
+ entering = false
+ if is_instance_valid(ui): ui.show()
  battle_token+=1
  seed_value+=1
- model.setup(kind,seed_value)
+ if journey_mode: model.setup_journey(journey_request,seed_value)
+ else: model.setup(kind,seed_value)
  input_locked = false
  acting_id = ""
  current_hero = model.next_hero()
@@ -136,10 +161,10 @@ func reset_battle(kind := "patrol") -> void:
   figure.member = member
   figure.modulate = environment.actor_tint()
   var marker: String = {"left":"EnemyLeft","center":"EnemyCenter","right":"EnemyRight","aster":"PartyLeft","bramble":"PartyRight"}[member.id]
-  if member.art=="blackthorn_captain": marker = "BossCenter"
+  if member.art in ["blackthorn_captain","stoneback"]: marker = "BossCenter"
   figure.home = get_node("Formation/"+marker).position
   figure.position = figure.home
-  figure.height = 245 if member.art=="blackthorn_captain" else (205 if member.side=="party" else 185)
+  figure.height = 245 if member.art in ["blackthorn_captain","stoneback"] else (205 if member.side=="party" else 185)
   figure.heading = Vector2(.45,-1).normalized() if member.id=="aster" else Vector2(-.45,-1).normalized()
   if member.side=="enemy": figure.heading = (Vector2(960,790)-figure.home).normalized()
   world.add_child(figure)
@@ -157,7 +182,35 @@ func reset_battle(kind := "patrol") -> void:
   target_buttons.append(target)
  ui.encounter_picker.select(1 if kind=="captain" else 0)
  ui.make_plates()
+ if journey_mode: ui.title.text = journey_request.title
  ui.message.text = battle_intro()
+ refresh()
+
+func play_entry() -> bool:
+ if entering or input_locked or model.phase!="planning": return false
+ entering = true
+ input_locked = true
+ ui.hide()
+ entry = Entry.new()
+ entry.party = model.party
+ entry.enemies = model.enemies
+ entry.location = journey_request.get("title",environment.profile().title)
+ entry.scenery = environment.source.get_node("BasePainting").texture
+ entry.z_index = 100
+ entry.finished.connect(finish_entry.bind(battle_token),CONNECT_DEFERRED)
+ add_child(entry)
+ sound("wind_release")
+ return true
+
+func finish_entry(token: int) -> void:
+ if token!=battle_token or not entering: return
+ if is_instance_valid(entry):
+  entry.hide()
+  entry.queue_free()
+ entry = null
+ entering = false
+ input_locked = false
+ ui.show()
  refresh()
 
 func refresh() -> void:
@@ -328,9 +381,15 @@ func _process(_delta: float) -> void:
  for figure in figures.values(): figure.playback_speed = speed
  for flash in effects.get_children(): flash.playback_speed = speed
 
+func return_to_journey() -> void:
+ if not journey_mode or journey_returned or input_locked or model.phase not in ["victory","defeat"]: return
+ journey_returned = true
+ journey_return_requested.emit(model.phase)
+
 func _unhandled_input(event: InputEvent) -> void:
+ if entering: return
  if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_R:
-  reset_battle(model.encounter)
+  if not journey_mode: reset_battle(model.encounter)
   get_viewport().set_input_as_handled()
  elif event.is_action_pressed("ui_cancel"):
   back()

@@ -6,6 +6,11 @@ const Actor := preload("res://experiments/anime_hub_demo_v07/tools/actor.gd")
 const JourneyPlayer := preload("res://experiments/anime_hub_demo_v07/tools/journey_player.gd")
 const JourneyCombat := preload("res://experiments/anime_hub_demo_v07/tools/journey_combat.gd")
 const JourneyController := preload("res://experiments/anime_hub_demo_v07/tools/journey_controller.gd")
+const TurnBattles := preload("res://experiments/anime_hub_demo_v07/tools/journey_battles.gd")
+var turn_battles: Node
+const PartyFollowers := preload("res://experiments/anime_hub_demo_v07/tools/party_followers.gd")
+var party_followers: Node
+@export var turn_based_enabled := true
 var combat: Node2D
 var controller: Node
 var hit_stop := 0.0
@@ -153,14 +158,15 @@ var inventory: Dictionary:
 	get: return state.item_counts()
 const GOODS := [
 	{"id":"bread","name":"Warm sourdough","description":"Restore 2 hearts. H to eat a loaf on the trail.","price":2},
-	{"id":"tea","name":"Meadow tea","description":"Restore 2 hearts and refresh Wind burst.","price":3},
+	{"id":"tea","name":"Meadow tea","description":"Restore two thirds of an ally’s HP and 8 MP outside battle.","price":3},
 	{"id":"honey","name":"Valley honey","description":"Restore 3 hearts. Wildflowers from Mosswood.","price":4}
 ]
 
 
 const POTIONS := [
-	{"id":"healing_draught","name":"Rosehip Draught","description":"Restores 4 hearts. Use it from your satchel.","price":6},
-	{"id":"wind_tonic","name":"Windmint Tonic","description":"Restores 1 heart and refreshes Wind burst.","price":5}
+	{"id":"healing_draught","name":"Rosehip Draught","description":"Restores 30 HP to one ally. Use it from your satchel.","price":6},
+	{"id":"wind_tonic","name":"Windmint Tonic","description":"Restores 8 MP to one ally.","price":5},
+	{"id":"revival_leaf","name":"Revival leaf","description":"Revives a fallen ally with 20 HP.","price":8}
 ]
 
 
@@ -190,6 +196,12 @@ func _ready() -> void:
 	combat = JourneyCombat.new()
 	combat.game = self
 	add_child(combat)
+	turn_battles = TurnBattles.new()
+	turn_battles.hub = self
+	add_child(turn_battles)
+	party_followers = PartyFollowers.new()
+	party_followers.hub = self
+	add_child(party_followers)
 	_install_input()
 	catalog = JSON.parse_string(FileAccess.get_file_as_string(ART+"catalog.json"))["assets"]
 	human_catalog = JSON.parse_string(FileAccess.get_file_as_string(HUMAN_ART+"catalog.json"))["assets"]
@@ -217,7 +229,7 @@ func _ready() -> void:
 		_say("Welcome to Northgate", "The northern town opens into streets, wide sidewalks, Sunstone Plaza and Linden Park. E to chat; the southern avenue returns to Garden Square.")
 	elif "--wilds" in OS.get_cmdline_user_args():
 		_load_zone("wilds","river")
-		_say("Briarwood Wilds", "Sword raiders slash and lunge; club maulers sweep wide. Sidestep red lanes or move behind amber warnings. Space / click to strike; Q casts Wind burst. The west trail leads to safety.")
+		_say("Briarwood Wilds", "Approach a bandit patrol to begin a turn-based battle. Choose an action and target for each ally; enemies respond afterward. HP, MP and supplies carry between fights. The west trail leads to safety.")
 	elif "--river" in OS.get_cmdline_user_args():
 		_load_zone("river","trail")
 	if "--capture" in OS.get_cmdline_user_args():
@@ -258,6 +270,7 @@ func zone_title() -> String:
 
 
 func _load_zone(destination: String, entry: String) -> void:
+	if is_instance_valid(turn_battles) and turn_battles.busy: return
 	if is_instance_valid(combat) and is_instance_valid(player): combat.reset_transients()
 	if is_instance_valid(player):
 		player.get_parent().remove_child(player)
@@ -450,6 +463,7 @@ func _load_zone(destination: String, entry: String) -> void:
 	zone_root.add_child(markings)
 	markings.draw.connect(_draw_exit_marks.bind(markings))
 	markings.queue_redraw()
+	party_followers.rebuild()
 	_update_lighting()
 	_update_hud()
 	get_window().title = "Project Kingdom — "+zone_title()
@@ -559,7 +573,7 @@ func _travel(destination: String, entry: String) -> void:
 	dialogue_left = 0
 	talk_panel.hide()
 	if destination=="wilds":
-		_say("Briarwood Wilds", "Dog bandits guard four woodland clearings. Space or left click to attack; Q casts Wind burst. Dodge the red warning circles. Follow the western trail to retreat.")
+		_say("Briarwood Wilds", "Dog bandits guard four woodland clearings. Approach an enemy to begin turn-based combat. Party HP and MP carry between encounters; rest to recover. Follow the western trail home.")
 	if destination in Moonlight.ZONES and entry=="checkpoint":
 		player.grace = 3.0
 		_say("Safe by the lantern", "You return to your checkpoint. Your progress and coins are safe.")
@@ -948,6 +962,7 @@ func queue_autosave() -> void:
 		autosave_delay = .7
 
 func return_to_title() -> void:
+	if turn_battles.busy: return
 	if get_parent().has_method("return_to_title"):
 		get_parent().return_to_title.call_deferred()
 	elif not transitioning and player.active:
@@ -1041,6 +1056,7 @@ func toggle_backpack() -> void:
 
 
 func use_item(id: String) -> bool:
+	if turn_based_enabled: return turn_battles.use_field_item(id)
 	if transitioning or shopping or (paused and not backpack_open) or not player.active or player.swing>0 or not state.definitions.has(id) or state.count(id)<=0:
 		return false
 	var item: Dictionary = state.definitions[id]
@@ -1084,6 +1100,7 @@ func make_save_document() -> Dictionary:
 
 
 func save_game(automatic := false) -> bool:
+	if turn_battles.busy: return false
 	if transitioning or not player.active or player.swing>0 or player.windup>0 or player.roll_left>0 or player.guarding or player.guard_break>0 or player.charging or player.parry_left>0 or player.cast_left>0:
 		ui.show_notice("Finish your action before saving.")
 		return false
@@ -1094,6 +1111,7 @@ func save_game(automatic := false) -> bool:
 
 
 func load_game() -> bool:
+	if turn_battles.busy: return false
 	if transitioning:
 		return false
 	var document := saves.latest_document(save_path)
@@ -1133,6 +1151,7 @@ func load_game() -> bool:
 	player.reset_physics_interpolation()
 	camera.reset_smoothing()
 	camera.force_update_scroll()
+	party_followers.reset_following()
 	clock_target = -1
 	dialogue_left = 0
 	talk_panel.hide()
@@ -1507,7 +1526,7 @@ func _recover_in_forest() -> void:
 	fade.tween_property(ui.fade,"modulate:a",1.0,.3)
 	await fade.finished
 	forest_recoveries += 1
-	state.health = state.maximum_health
+	state.TurnParty.rest(state)
 	_load_zone("wilds","river")
 	await get_tree().physics_frame
 	_say("A moment to catch your breath", "You return to the sheltered western trail with full health. Defeated bandits stay defeated, and your coins are safe. Try drawing one pack away from the others.")
@@ -1524,7 +1543,7 @@ func advance_time() -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
-	if autosave_queued and not title_active:
+	if autosave_queued and not title_active and not turn_battles.busy:
 		autosave_delay -= delta
 		var safe := peaceful_mode or not dogs.any(func(dog): return dog.active and dog.alerted and dog.position.distance_to(player.position)<500)
 		if autosave_delay<=0 and safe and not transitioning and player.active and player.swing<=0 and not player.charging and player.parry_left<=0 and player.cast_left<=0 and player.roll_left<=0 and not player.guarding and player.guard_break<=0:
@@ -1614,10 +1633,12 @@ func _update_lighting() -> void:
 	for piece in pieces:
 		piece.modulate = Color.WHITE if piece.get_meta("mill_room_painting",false) else actor_tint
 	for foliage in occluders:
-		if is_instance_valid(player) and player.position.y<foliage.get_parent().position.y:
-			var local_point := foliage.to_local(player.global_position-Vector2(0,60))
-			if foliage.get_rect().has_point(local_point):
-				foliage.modulate.a = .34
+		for actor in [player]+party_followers.followers:
+			if is_instance_valid(actor) and actor.position.y<foliage.get_parent().position.y:
+				var local_point := foliage.to_local(actor.global_position-Vector2(0,60))
+				if foliage.get_rect().has_point(local_point):
+					foliage.modulate.a = .34
+					break
 	if is_instance_valid(ripples):
 		ripples.modulate.a = clampf(actor_tint.g,0.4,1.0)
 	if is_instance_valid(ui):
@@ -1713,6 +1734,7 @@ func set_paused(value: bool) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(turn_battles) and turn_battles.busy: return
 	if not is_node_ready():
 		return
 	if resting:
@@ -1782,6 +1804,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(turn_battles) and turn_battles.busy: return
 	if not is_node_ready() or resting:
 		return
 	if title_active:
@@ -1820,6 +1843,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					player.route = find_path(player.position,goal)
 					dialogue_left = 0
 
+
+func uses_turn_based_combat() -> bool:
+	return turn_based_enabled
 
 func uses_journey_combat() -> bool:
 	return true

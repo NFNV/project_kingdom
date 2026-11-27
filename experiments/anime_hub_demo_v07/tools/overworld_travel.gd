@@ -63,6 +63,7 @@ func begin(from_zone := "town") -> void:
 	overworld.linked_journey = true
 	overworld.journey_loadout = hub.state
 	overworld.journey_audio = hub.audio
+	overworld.journey_battles = hub.turn_battles if hub.turn_based_enabled else null
 	overworld.day_phase = hub.clock
 	overworld.auto_clock = hub.auto_clock
 	overworld.clock_target = hub.clock_target
@@ -107,11 +108,14 @@ func save_from_overworld() -> void:
 
 func save_arena_loot() -> void:
 	if hub.autosave_enabled and not save_checkpoint(true):
-		overworld.arena.loot_message = "Ivykeep Seal collected · Autosave failed"
+		if is_instance_valid(overworld.arena): overworld.arena.loot_message = "Ivykeep Seal collected · Autosave failed"
+		else:
+			overworld.notice = "Ivykeep Seal collected · Autosave failed"
+			overworld.notice_left = 7
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(overworld) and not regional_visit:
-		var quiet: bool = overworld.paused or overworld.region_map
+		var quiet: bool = overworld.paused or overworld.region_map or hub.turn_battles.busy
 		if hub.audio.paused!=quiet: hub.audio.set_paused(quiet)
 
 func restore_window() -> void:
@@ -197,6 +201,7 @@ func return_to_town() -> void:
 	hub.player.position = hub.Map.arrival("town","overworld")
 	hub.player.facing = Vector2(1,-.65).normalized()
 	settle_player()
+	hub.party_followers.reset_following()
 	hub.player.reset_physics_interpolation()
 	hub.near_exit = ""
 	hub.nearest = ""

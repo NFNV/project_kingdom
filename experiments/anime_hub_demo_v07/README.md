@@ -4,16 +4,25 @@
 proportions stay the same; the default output window remains 1280 × 720.
 [Rendering details and native captures](RENDERING.md).
 
-**The arena combat is now integrated into the main game.** Three-hit combos,
-charged heavies, target lock and strafing, deliberate parry, whole-body quickstep,
-painted skills, and visible enemy stagger run in the combat areas and both bosses.
-Original character movement resources and journey scale are retained. Existing
-saves, equipment upgrades, quest rewards and room respawns remain supported.
+**Turn-based combat is now the main game's default.** Approach a hostile patrol
+in Briarwood or the Moonlight dungeon route; Ivykeep's challenge opens the same
+shared battle system for Stoneback. Confirm an action and target, watch it resolve,
+then command the next ally. Enemies respond one by one afterward. The painted
+parchment HUD, animated resource bars, existing attack and spell art all carry over.
+HP, MP and consumed items persist between encounters and in saves. Existing quests,
+loot, equipment upgrades and dungeon respawns continue through the world bridge.
 [Current combat controls and rules](COMBAT.md).
 
-The bottom-left skill dock has clickable Wind burst, Moon dart and Moonfire
-paintings. Hearts and stamina stay at upper left; the minimap and journal stay
-at the right. [HUD details](HUD.md).
+The exploration HUD keeps hearts, the clock, map and journal. Battle commands
+replace the field skill dock and stamina bar. The satchel shows party resources
+and turn-based equipment comparisons.
+
+**Your party now follows you in the world.** The current companion walks behind
+its leader in towns, interiors and dungeons, retracing corners and narrow paths.
+On the Greenshire map, companions follow on their own frog mounts with normal
+perspective and scenery occlusion. Party identity and appearance come from the
+same roster as combat; travel and Continue regroup companions safely. Followers
+never block doors, trigger battles independently or change saved resources.
 
 Walk as the cat adventurer through a painted anime town, a woodland trail, and
 a riverside glade, enterable bakery and blacksmith, and the large Briarwood combat forest. A 1.5× camera follows the cat
@@ -25,7 +34,7 @@ no longer starts sparring. Combat is enabled in Briarwood, Moonlight Forest and 
 at Windsong Ridge, press **F** for its flower garden and backyard, then **E** at
 the front steps for the cozy hearthroom. Four friendly cat residents, a tea corner,
 fireplace and three upstairs inn rooms make it a peaceful stop. Use E at the stairs,
-then E beside a bed to rest until 7 AM and restore your hearts. The same journey and
+then E beside a bed to rest until 7 AM and restore the party’s HP and MP. The same journey and
 save/load systems continue through the visit. [Mill details and previews](WINDSONG_MILL.md).
 
 ## Play
@@ -44,12 +53,11 @@ New Journey / Continue. F6 still runs the currently edited scene, which may be a
 |---|---|
 | WASD / arrows | Walk |
 | Shift | Run |
-| Right click | Hold/release charged heavy in combat; navigate in peaceful areas |
-| Space / left click | Sword combo; left click aims the strike |
-| F / G | Hold directional guard / deliberate parry |
-| V / Ctrl | Quickstep along movement, or backward when still |
-| Q / X; Z; C | Wind burst; Moon dart; Moonfire flask |
-| Tab / middle click; wheel | Target lock; switch targets |
+| Right click | Navigate on foot |
+| Approach a hostile patrol | Enter a turn-based battle |
+| Mouse / arrows / D-pad | Choose a battle command and target |
+| Enter / controller Cross | Confirm the selected command or target |
+| Esc / controller Circle | Back out of an unconfirmed selection |
 | E | Speak, deliver, enter a building, browse the shop, or use an exit |
 | 1 / 2 / 3, or shop buttons | Buy bread / tea / honey while shopping |
 | J | Open / close the full quest journal and select a tracked quest |
@@ -84,8 +92,7 @@ and north district connections retain their existing destinations.
 
 Speak to **Bram**, the friendly dog warden by the fountain, with **E** to accept
 **Badges from Briarwood**. Take the southeast gate through Mosswood, continue
-to Riverbend, cross the bridge and enter Briarwood. Defeat three bandits with
-Space / click or Q, then approach their glowing pouches and press E to collect
+to Riverbend, cross the bridge and enter Briarwood. Approach a patrol and defeat three bandits in turn-based combat, then approach their glowing pouches and press E to collect
 the badges. Return along the same connected route and speak to Bram again.
 He takes three badges and gives **10 coins and a warden's charm**, once only.
 The existing five-step town delivery errand remains available alongside this
@@ -97,11 +104,12 @@ Click an item to inspect it and compare stats, double-click to equip it, or drag
 it to the matching slot. Drag equipped gear back to the backpack to remove it.
 Food, Gear and Quest filters help find items in the 24-cell bag. The equipment
 screen pauses the world. Equipment changes affect health, damage, movement and
-skill recharge; the character illustration currently remains a fixed base outfit.
+spell damage; the character illustration currently remains a fixed base outfit.
 
-Visit Clover inside Bluebird Bakery for bread (two hearts), tea (two hearts and
-Wind Slash refresh) and honey (three hearts). Full-health use keeps food unless
-tea can refresh a cooling-down skill. H eats bread without opening the inventory.
+Visit Clover inside Bluebird Bakery for bread, tea and honey. Bread restores
+two thirds of an ally’s HP, honey restores full HP, and tea restores two thirds
+of HP plus 8 MP. Food stays in the bag when neither ally needs it. H eats bread
+without opening the inventory.
 Crossing zones preserves health; defeat recovery returns the cat to the sheltered
 forest entrance with full health.
 
@@ -112,17 +120,17 @@ on Market Lane**, approach its doorstep and press **E** to enter. Speak to Tomas
 behind the counter to accept **The stolen tools** and browse four equipment
 upgrades. Nico, his apprentice, remains outside in Garden Square.
 
-Rook waits in **Briarwood's southeast clearing**. He has twelve hearts, a
-three-heart heavy strike and a two-hit combo with a fresh warning between hits. Defeat him, collect his pouch with E,
+Rook waits in **Briarwood's southeast clearing**, with his patrol. Defeat him in
+turn-based combat, collect his pouch with E,
 and return the tools to Tomas for **12 coins and the Embersteel sword**. The
-sword deals two damage per normal hit and raises Wind Slash from three to four.
+sword adds four attack and two spell damage over the travel sword.
 The tools also drop if Rook was defeated before accepting the quest. Quest
 rewards and unique equipment cannot be collected twice.
 
 The shop sells a Scout cap (+1 maximum heart, 8 coins), Emberguard vest (+2
 hearts, 12 coins), Pathfinder boots (+10% movement, 10 coins), Windfeather
-charm (4.5s Wind Slash recharge, 12 coins), and Ironleaf shield (30% less guard
-stamina cost, 14 coins). Choose between the faster recharge
+charm (+3 spell damage, 12 coins), and Ironleaf shield (+3 defence, 14 coins).
+Choose between the spell damage
 and Bram's +1-heart charm. **J** opens all three quests, with objectives, routes,
 rewards and a Track button that also changes the on-screen guide.
 
@@ -304,6 +312,10 @@ Results are saved to [district_test_results.json](district_test_results.json) an
 [Market Lane](previews/district_market.png), [night](previews/district_night.png).
 
 ## Briarwood Wilds — the combat forest
+
+The area, art and animation notes below document the original action prototype.
+Current playable combat uses the turn-based rules in [COMBAT.md](COMBAT.md);
+Space/Q attacks and real-time dodge/parry controls below are historical.
 
 From Garden Square, take the **southeast gate → Mosswood Trail → Riverbend
 Glade**. Cross Riverbend's footbridge and continue to the **Briarwood Wilds**
@@ -567,7 +579,7 @@ available alongside their conversations.
 The new art remains a prototype: some silhouettes and changes between directions
 can still benefit from animation-artist cleanup.
 There are two enterable interiors: Bluebird Bakery and Emberforge Workshop.
-Combat remains available in Briarwood only. Equipment, three quests, useful food,
+Combat is available in Briarwood, the Moonlight dungeon route and Ivykeep. Equipment, three quests, useful food,
 manual saves, safe autosaves, sound and saved volume preferences are included.
 Further buildings and a branching dialogue addon remain future work.
 

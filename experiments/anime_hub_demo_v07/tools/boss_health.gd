@@ -12,6 +12,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	target = null
+	if hub.get("turn_based_enabled")==true:
+		hide()
+		return
 	if not is_instance_valid(hub.player):
 		hide()
 		return

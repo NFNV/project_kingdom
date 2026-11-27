@@ -1,10 +1,12 @@
 # Turn-based arena
 
-A separate Dragon Quest inspired experiment using Project Kingdom's existing
+The shared Dragon Quest inspired battle scene using Project Kingdom's existing
 painted heroes, enemies, region-specific scenery, spell sheets and sound effects.
-It does not instantiate journey state, read or write saves, or alter the main
-scene or existing action-combat arena. This first version is local single-player;
-one person commands both heroes. It does not implement network co-op.
+Running this scene directly remains an isolated practice arena: it does not read
+or write journey saves. The main game now instantiates it with a `journey_request`;
+`tools/journey_battles.gd` owns encounters, persistent party resources, rewards and
+returning to the world. This is local single-player; one person commands both
+heroes. Network co-op is not implemented.
 
 ## Launch
 
@@ -33,7 +35,8 @@ the patrol or Blackthorn encounter. Switching scenery preserves HP, MP, supplies
 completed actions and pending target selection, including during an animated
 round.
 Restart and Next encounter keep the chosen environment. The arena opens in the
-forest by default; the main game and its saves are unchanged.
+forest by default. In the main journey, scenery is selected by the encounter and
+replay / encounter selectors are hidden; Continue returns to the world.
 
 Each composition has a reusable scene in `environments/`:
 
@@ -53,8 +56,8 @@ Open an environment scene in Godot to preview it. **Crop Override** adjusts its
 source rectangle in the original 3072 × 1728 map coordinates. The shared
 **Formation** markers remain in `arena.tscn`; every party/enemy foot position is
 checked against the source map's floor. The reusable environment does not own
-battle rules, encounter rewards or journey state. A future world integration
-can choose a scene with `arena.set_environment("forest")`, `"corridor"` or
+battle rules, encounter rewards or journey state. The world bridge
+chooses a scene with `arena.set_environment("forest")`, `"corridor"` or
 `"chapel"`.
 
 ## Battle flow
@@ -235,3 +238,21 @@ highlights and unblocked text; the 63 interaction checks also run natively.
 The painted resource-bar pass adds **27 checks**, passing headlessly and in
 native Metal with screenshots of full, partial, critical, empty and healed
 states. The **287 combat** and **63 targeting/options** regressions also pass.
+
+## Journey integration
+
+The main game additionally selects dry Undercroft aisles, Briarwood woodland,
+and the existing Ivykeep courtyard. Outdoor encounters inherit the current
+world lighting and night firefly strength. Briarwood reuses the forest scenery;
+it does not introduce new concept artwork. `journey_enemy_art.gd` adapts existing
+bandit meshes and the Stoneback atlas to the shared choreography and grounding.
+
+Production mode hides encounter switching and replay. The actual journey bag
+provides supplies, and only a terminal Continue commits the result once. Main
+world processing, movement input and saves remain suspended during combat.
+The journey calls `arena.play_entry()` before commands become available. The
+reusable `battle_entry.gd` animates the actual enemies and allies in upper / lower
+close-up strips around a VS emblem, using existing character and HUD art. It
+finishes automatically or accepts Enter / Cross / left click to skip. The practice
+arena opens directly at commands; its rules and reset loop remain independent.
+See the main game's `COMBAT.md` for persistence, rest, rewards and migration.

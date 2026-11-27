@@ -10,6 +10,7 @@ func _ready() -> void:
 	collision_mask = 1 # Preserve navigation around NPCs and existing scenery.
 
 func can_fight() -> bool:
+	if hub.has_method("uses_turn_based_combat") and hub.uses_turn_based_combat(): return false
 	return can_defend() and not hub.peaceful_mode and int(hub.state.stats().attack)>0
 
 func busy() -> bool:
@@ -25,6 +26,10 @@ func start_move(next: Resource) -> bool:
 	if not can_fight(): return false
 	route.clear()
 	return super.start_move(next)
+
+func try_roll() -> bool:
+	if hub.has_method("uses_turn_based_combat") and hub.uses_turn_based_combat(): return false
+	return super.try_roll()
 
 func try_parry() -> bool:
 	return super.try_parry() if can_fight() and float(hub.state.stats().guard)>0 else false

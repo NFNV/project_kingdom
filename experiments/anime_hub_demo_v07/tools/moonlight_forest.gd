@@ -331,8 +331,8 @@ func use(id: String) -> void:
     hub._say("Catch your breath","Draw the nearby enemies away before resting.")
     return
    progress.checkpoint = hub.zone
-   hub.state.health = hub.state.maximum_health
-   hub._say("A quiet moment","Health restored. Your checkpoint is now here.")
+   hub.state.TurnParty.rest(hub.state)
+   hub._say("A quiet moment","Party HP and MP restored. Your checkpoint is now here.")
   "moon_winch":
    Quest.record(progress,"winch")
    progress.winch = true
@@ -410,5 +410,5 @@ func yielded(actor: Node2D) -> void:
 func recover() -> void:
  var checkpoint: String = hub.state.moonlight.checkpoint
  var game := hub
- game.state.health = game.state.maximum_health
+ game.state.TurnParty.rest(game.state)
  game._travel.call_deferred(checkpoint,"checkpoint")

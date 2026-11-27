@@ -1,6 +1,6 @@
 extends RefCounted
 ## Whitelisted, versioned JSON. Validate everything before touching live state.
-const VERSION := 9
+const VERSION := 10
 const POTION_IDS := ["healing_draught","wind_tonic"]
 const Legacy := preload("res://experiments/anime_hub_demo_v07/tools/save_v1.gd")
 const State := preload("res://experiments/anime_hub_demo_v07/tools/game_state.gd")
@@ -62,6 +62,7 @@ func validate(doc: Variant) -> bool:
 		return false
 	if data.has("appearance") and not State.HeroLook.valid(data.appearance):
 		return false
+	if not data.has("turn_party"): return false
 	if not whole(data.get("coins"),0,999999) or not whole(data.get("delivery_stage"),0,5) or not number(data.get("clock"),0,3.99999999) or not whole(data.get("forest_recoveries"),0,999999):
 		return false
 	if not ids_valid(data.get("discoveries"),MEMORIES) or not ids_valid(data.get("district_places"),PLACES) or not ids_valid(data.get("forest_defeated"),enemy_ids()):
@@ -92,6 +93,7 @@ func validate(doc: Variant) -> bool:
 				return false
 			owned[id] += 1
 			maximum_hearts += int(definitions[id].get("hearts",0))
+	if not State.TurnParty.valid(data.turn_party,data.get("appearance",{}),maximum_hearts*State.Hearts.UNITS_PER_HEART): return false
 	for id in definitions:
 		if definitions[id].has("slot") and owned[id]>1:
 			return false
@@ -149,6 +151,7 @@ func validate(doc: Variant) -> bool:
 		dimensions = Vector2(1280,720)
 	if not pair_valid(player.get("position"),dimensions.x,dimensions.y) or not whole(player.get("health"),1,maximum_hearts * State.Hearts.UNITS_PER_HEART):
 		return false
+	if data.turn_party.world_health!=player.health: return false
 	var facing: Variant = player.get("facing")
 	if not facing is Array or facing.size()!=2 or not number(facing[0],-1,1) or not number(facing[1],-1,1) or Vector2(facing[0],facing[1]).length_squared()<.01 or not number(player.get("skill_cooldown"),0,6):
 		return false
@@ -182,7 +185,7 @@ func upgrade(source: Variant) -> Dictionary:
 	if source.get("version")==2 or source.get("version")==3 or source.get("version")==4:
 		# Add only items introduced since the saved version.
 		var needs_shields: bool = source.version == 2
-		var new_items := [State.STONEBACK_RELIC]
+		var new_items := [State.STONEBACK_RELIC,"revival_leaf"]
 		if source.get("state",{}).get("items",{}).has(State.MoonQuest.REWARD_ITEM)==false:
 			new_items.append(State.MoonQuest.REWARD_ITEM)
 		if source.version < 4:
@@ -211,6 +214,8 @@ func upgrade(source: Variant) -> Dictionary:
 		return upgrade_health(source.duplicate(true))
 	if source.get("version")==6:
 		return upgrade_lighthouse(source.duplicate(true))
+	if source.get("version")==9:
+		return upgrade_turn_party(source.duplicate(true))
 	if source.get("version") in [7,8]:
 		return upgrade_adventure(source.duplicate(true))
 	return source
@@ -242,12 +247,26 @@ func upgrade_lighthouse(doc: Dictionary) -> Dictionary:
 func upgrade_adventure(doc: Dictionary) -> Dictionary:
 	var data: Variant = doc.get("state")
 	if not data is Dictionary or not data.get("items") is Dictionary: return {}
-	if not data.items.has(State.MoonQuest.REWARD_ITEM):
-		if data.items.size()!=definitions.size()-1: return {}
-		data.items[State.MoonQuest.REWARD_ITEM] = 0
+	var additions := [State.MoonQuest.REWARD_ITEM,"revival_leaf"]
+	var missing := additions.filter(func(id): return not data.items.has(id))
+	if data.items.size()!=definitions.size()-missing.size(): return {}
+	for id in missing: data.items[id] = 0
 	if data.has("moonlight") and not Moonlight.progress_valid(data.moonlight): return {}
 	if not data.has("moonlight"): data.moonlight = Moonlight.fresh_progress()
 	State.MoonQuest.ensure(data.moonlight)
+	return upgrade_turn_party(doc)
+
+func upgrade_turn_party(doc: Dictionary) -> Dictionary:
+	if not doc.get("state") is Dictionary or not doc.get("player") is Dictionary: return {}
+	var data: Dictionary = doc.state
+	if not data.get("items") is Dictionary or not data.get("equipment") is Dictionary: return {}
+	if not data.items.has("revival_leaf"):
+		if data.items.size()!=definitions.size()-1: return {}
+		data.items.revival_leaf = 0
+	var maximum := State.Hearts.BASE_HEALTH
+	for id in data.equipment.values(): maximum+=int(definitions.get(id,{}).get("hearts",0))*State.Hearts.UNITS_PER_HEART
+	if not whole(doc.player.get("health"),1,maximum): return {}
+	data.turn_party = State.TurnParty.fresh(data.get("appearance",{}),int(doc.player.health),maximum)
 	doc.version = VERSION
 	migrated = true
 	return doc

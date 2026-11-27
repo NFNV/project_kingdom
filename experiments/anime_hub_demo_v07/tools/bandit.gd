@@ -48,6 +48,9 @@ func profile() -> Dictionary:
 	return ATTACKS[attack_kind]
 
 func _physics_process(delta: float) -> void:
+	if hub.has_method("uses_turn_based_combat") and hub.uses_turn_based_combat():
+		hub.turn_battles.enemy_tick(self,delta)
+		return
 	if hub.paused or hub.transitioning or not active:
 		return
 	if journey_stagger!=null:
@@ -321,7 +324,7 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font,Vector2(-45,-sprite.display_height-49),"ARMORED",HORIZONTAL_ALIGNMENT_CENTER,90,11,Color("f2c67b"))
 	if not captain:
 		EnemyHealth.mob(self,Vector2(0,-sprite.display_height-12),level,health,maximum_health)
-		if journey_stagger!=null: journey_stagger.draw_on(self,Rect2(-29,-sprite.display_height-4,58,3))
+		if journey_stagger!=null and not (hub.has_method("uses_turn_based_combat") and hub.uses_turn_based_combat()): journey_stagger.draw_on(self,Rect2(-29,-sprite.display_height-4,58,3))
 	if windup>0 and defence_flash<=0:
 		draw_string_outline(ThemeDB.fallback_font,Vector2(-26,-sprite.display_height-39),attack_kind.to_upper(),HORIZONTAL_ALIGNMENT_LEFT,-1,11,3,Color("353d3a"))
 		draw_string(ThemeDB.fallback_font,Vector2(-26,-sprite.display_height-39),attack_kind.to_upper(),HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("fce5ae"))

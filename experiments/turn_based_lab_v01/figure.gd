@@ -3,16 +3,20 @@ extends Node2D
 const Motion := preload("res://experiments/anime_hub_demo_v07/tools/motion_sprite.gd")
 const Combat := preload("res://experiments/anime_hub_demo_v07/tools/cat_combat.gd")
 const EnemyArt := preload("res://experiments/anime_hub_demo_v07/assets/moonlight_guard/enemy_art.gd")
+const JourneyEnemyArt := preload("res://experiments/turn_based_lab_v01/journey_enemy_art.gd")
 const DogArt := preload("res://experiments/anime_hub_demo_v07/tools/dog_art.gd")
 const Look := preload("res://experiments/anime_hub_demo_v07/tools/hero_look.gd")
 const Grounding := preload("res://experiments/turn_based_lab_v01/grounding.gd")
 const Presentation := preload("res://experiments/turn_based_lab_v01/presentation.gd")
 const Sword := preload("res://experiments/anime_hub_demo_v07/tools/cat_sword.gd")
+const Equipment := preload("res://experiments/turn_based_lab_v01/battle_equipment.gd")
 var member: Dictionary
 var body: Node2D
 var motion: AnimatedSprite2D
 var combat: Polygon2D
 var blade: Node2D
+var equipment: Node2D
+var battle_ready := true
 var height := 200.0
 var heading := Vector2(1,-1).normalized()
 var home := Vector2.ZERO
@@ -42,7 +46,7 @@ func _ready() -> void:
   motion = Motion.new()
   body.add_child(motion)
   motion.configure("cat",height)
-  var look := Look.DEFAULT.duplicate()
+  var look: Dictionary = member.get("appearance",Look.DEFAULT).duplicate()
   look.species = member.art
   motion.set_appearance(look)
   motion.heading_angle = heading.angle()
@@ -56,13 +60,17 @@ func _ready() -> void:
   blade.near_hand = false
   body.add_child(blade)
   blade.hide()
+  equipment = Equipment.new()
+  equipment.figure = self
+  body.add_child(equipment)
  else:
-  var enemy := EnemyArt.new()
+  var enemy: Node2D = JourneyEnemyArt.new() if member.art in ["raider","mauler","stoneback"] else EnemyArt.new()
   enemy.archetype = member.art
   enemy.display_height = height
   enemy.facing = "se" if home.x<960 else "sw"
   body.add_child(enemy)
   body.set_meta("enemy_art",enemy)
+ _process(0)
 
 static func portrait(species: String) -> Texture2D:
  var texture := AtlasTexture.new()
@@ -155,12 +163,16 @@ func _process(delta: float) -> void:
    stage = "return"
    position = strike_at.lerp(home,smoothstep(choreography.impact+choreography.recovery,action_duration,action_time))
  if reacting>0: position+=recoil*sin(PI*(1-reacting/.32))
- if member.side=="enemy": body.get_meta("enemy_art").art.speed_scale = 0 if freeze_left>0 else playback_speed
+ if member.side=="enemy": body.get_meta("enemy_art").art.speed_scale = 0 if freeze_left>0 or fallen else playback_speed
  body.modulate = Color("828a99") if fallen else (Color("ffdebb") if reacting>0 else Color.WHITE)
  body.modulate.a = .22 if fallen else 1.0
  body.position.x = sin(reacting*75)*reacting*4 if reacting>0 else 0.0
  body.position.y = 0.0
- body.rotation = -.14 if fallen else 0.0
+ var waiting: bool = battle_ready and not acting and reacting<=0 and not fallen
+ var phase := float(posmod(hash(member.id+member.art),997))/997.0*TAU
+ var breath := sin(elapsed*1.6+phase)
+ body.rotation = -.14 if fallen else (breath*.018 if waiting else 0.0)
+ if waiting: body.position.x+=sin(elapsed*.8+phase)*height*.004
  if member.side=="party":
   var posing: bool = acting and stage in ["windup","release","recover"] and (current_action=="attack" or choreography.cast)
   motion.visible = not posing
@@ -173,25 +185,47 @@ func _process(delta: float) -> void:
     combat.pose(heading,charge/.72,true)
    else: combat.pose(heading,pose_time/.60,false)
    if member.art=="dog":
-    blade.position = combat.dog_grip
+    normalize_dog_strike()
     blade.rotation = combat.dog_blade_angle
     blade.z_index = 1 if combat.dog_weapon_in_front else -1
     blade.scale = Vector2.ONE*height/73.0*.82
-  else: motion.tick(delta,position.distance_to(previous) if stage in ["approach","return"] else 0.0,heading,true)
+    blade.position = combat.dog_grip-Vector2(0,-2).rotated(blade.rotation)*blade.scale
+  else:
+   motion.tick(0 if fallen else delta,position.distance_to(previous) if stage in ["approach","return"] else 0.0,heading,member.art!="dog")
+   if member.art=="dog": normalize_dog_motion()
+  equipment.sync()
  elif reacting<=0:
   var action := "idle"
   if acting:
    action = {"approach":"walk","windup":"windup","release":"strike","recover":"recover","return":"walk"}.get(stage,"idle")
    if current_action in ["defend","charge"]: action = "windup" if stage=="windup" else "idle"
-  body.get_meta("enemy_art").play_action(action)
+  var enemy: Node2D = body.get_meta("enemy_art")
+  enemy.facing = ("se" if heading.x>=0 else "sw") if heading.y>=0 else ("ne" if heading.x>=0 else "nw")
+  if enemy is JourneyEnemyArt: enemy.playback_speed = playback_speed
+  enemy.play_action(action)
  plant_feet()
  queue_redraw()
+
+func dog_reference(direction: String) -> float:
+ var reference := DogArt.cel("motion",direction,0)
+ return height*float(reference.head[2])/float(reference.height)
+
+func normalize_dog_motion() -> void:
+ var factor := dog_reference(motion.facing_direction)/float(motion.dog_cel.head[2])
+ motion.scale = Vector2.ONE*factor
+
+func normalize_dog_strike() -> void:
+ var entry := DogArt.cel("combat",combat.current_direction,combat.current_pose)
+ var factor := dog_reference(combat.current_direction)/float(entry.head[2])
+ combat.dog_body.scale = Vector2.ONE*factor
+ combat.dog_grip = DogArt.point(entry,"weapon",Look.MIRRORED.has(combat.current_direction))*factor
 
 func pose_contacts() -> Array:
  if member.side=="party":
   if combat.visible:
    return Grounding.sprite_contacts(combat.dog_body,height,true) if member.art=="dog" else Grounding.combat_contacts(combat)
   return Grounding.sprite_contacts(motion,height,true)
+ if member.art in ["raider","mauler"]: return body.get_meta("enemy_art").bandit_contacts()
  return Grounding.sprite_contacts(body.get_meta("enemy_art").art,height)
 
 func plant_feet() -> void:

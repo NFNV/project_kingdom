@@ -51,6 +51,7 @@ func reset_transients() -> void:
 
 func handle_input(event: InputEvent) -> bool:
 	controller.keyboard_used(event)
+	if game.has_method("uses_turn_based_combat") and game.uses_turn_based_combat(): return controller.handle(event)
 	if controller.handle(event): return true
 	if not controller.can_act(): return false
 	if event is InputEventKey and event.pressed and not event.echo:

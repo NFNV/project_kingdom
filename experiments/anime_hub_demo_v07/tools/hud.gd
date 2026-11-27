@@ -306,6 +306,11 @@ func refresh() -> void:
 	if int(hub.state.stats().attack)<=0:
 		skill_label.text = "Equip a weapon"
 	controls_label.text = "Space combo · Hold RMB heavy · F guard · G parry · V quickstep · Tab lock · Q wind · Z dart · C flask" if not hub.peaceful_mode else "WASD walk · Shift run · V quickstep · E interact · Right click walk"
+	if hub.turn_based_enabled:
+		controls_label.text = "WASD / arrows Walk · Shift Run · E / Cross Interact · Approach enemies to battle · I Satchel · J Journal"
+		skill_panel.hide()
+		stamina_bar.hide()
+		boss_health.hide()
 	if hub.zone=="town":
 		objective.text = hub.OBJECTIVES[hub.quest_stage]
 		status_label.text = "%d / 5 deliveries  ·  The wardens are friendly" % mini(hub.quest_stage,5)

@@ -11,6 +11,7 @@ const ACTIONS := {
  "revive":{"name":"Revival leaf","cost":0,"side":"party","power":20,"revive":true,"item":true,"effect":"heal","description":"Revive a fallen ally with 20 HP."},
  "defend":{"name":"Defend","cost":0,"side":"self","effect":"guard","description":"Halve incoming damage until your next turn."},
  "charge":{"name":"Gathering strength","cost":0,"side":"self","effect":"charge"},
+ "quake":{"name":"Quake ring","cost":0,"side":"enemy","power":18,"physical":true,"all":true,"effect":"charge"},
  "cleave":{"name":"Blackthorn sweep","cost":0,"side":"enemy","power":21,"physical":true,"all":true,"effect":"slash"}
 }
 var party: Array[Dictionary] = []
@@ -44,6 +45,13 @@ func setup(kind := "patrol", seed_value := 1) -> void:
  else:
   enemies = [fighter("left","Ashen guard","enemy","ashen_vanguard",38,0,10,4,7,[]),fighter("center","Briar guard","enemy","briar_spearman",36,0,12,2,10,[]),fighter("right","Gloam scout","enemy","gloam_arbalist",30,0,9,1,14,[])]
  items = {"potion":3,"ether":2,"revive":1}
+
+func setup_journey(request: Dictionary, seed_value := 1) -> void:
+ setup("patrol",seed_value)
+ encounter = request.get("encounter","journey")
+ party.assign(request.party.duplicate(true))
+ enemies.assign(request.enemies.duplicate(true))
+ items = request.items.duplicate(true)
 
 func unit(id: String) -> Dictionary:
  for member in party+enemies:
@@ -96,6 +104,7 @@ func next_hero() -> String:
  return ""
 
 func enemy_action(enemy: Dictionary) -> String:
+ if enemy.art=="stoneback": return "charge" if round_number%3==1 else ("quake" if round_number%3==2 else "attack")
  if enemy.art=="blackthorn_captain": return "charge" if round_number%3==1 else ("cleave" if round_number%3==2 else "attack")
  if enemy.art=="ashen_vanguard" and round_number%2==1: return "defend"
  return "attack"
@@ -103,7 +112,7 @@ func enemy_action(enemy: Dictionary) -> String:
 func intent(enemy: Dictionary) -> String:
  if enemy.hp<=0: return "Defeated"
  if enemy.defending: return "Shield raised"
- return {"charge":"Preparing a sweep","cleave":"Sweep · all allies","defend":"Raising its shield","attack":"Ready to strike"}[enemy_action(enemy)]
+ return {"charge":"Preparing a sweep","quake":"Quake · all allies","cleave":"Sweep · all allies","defend":"Raising its shield","attack":"Ready to strike"}[enemy_action(enemy)]
 
 func start_enemy_turn() -> void:
  side_turn = "enemy"
@@ -134,7 +143,7 @@ func resolve_next() -> Dictionary:
   actor.defending = true
   event.text = actor.name+" raises a guard until their next turn."
  elif command.action=="charge":
-  event.text = "Blackthorn gathers strength. A sweeping strike is coming next round!"
+  event.text = actor.name+" gathers strength. A party-wide strike is coming next round!"
  else:
   var selected: Array[Dictionary] = []
   if action.get("all",false): selected.assign(candidates)
@@ -163,6 +172,7 @@ func resolve_next() -> Dictionary:
     type = "mp"
    else:
     if command.action=="attack": amount = int(actor.attack)
+    elif not action.get("physical",false): amount+=int(actor.get("magic_bonus",0))
     if action.get("physical",false): amount = maxi(1,amount-int(target.defence))
     if target.defending: amount = maxi(1,ceili(amount*.5))
     amount = mini(amount,target.hp)

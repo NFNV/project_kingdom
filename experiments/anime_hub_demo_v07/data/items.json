@@ -8,7 +8,7 @@
   },
   "tea": {
     "name": "Meadow tea",
-    "description": "Restore 2 hearts and refresh Wind burst.",
+    "description": "Restore two thirds of an ally’s HP and 8 MP outside battle.",
     "heal": 2,
     "refresh_skill": true,
     "max_stack_size": 99,
@@ -23,14 +23,14 @@
   },
   "healing_draught": {
     "name": "Rosehip Draught",
-    "description": "Iris's rosehip potion restores 4 hearts.",
+    "description": "Restore 30 HP to a standing ally, in battle or on the trail.",
     "heal": 4,
     "max_stack_size": 99,
     "kind": "food"
   },
   "wind_tonic": {
     "name": "Windmint Tonic",
-    "description": "An herbal potion that restores 1 heart and refreshes Wind burst.",
+    "description": "Restore 8 MP to a standing ally, in battle or on the trail.",
     "heal": 1,
     "refresh_skill": true,
     "max_stack_size": 99,
@@ -44,7 +44,7 @@
   },
   "ivykeep_seal": {
     "name": "Ivykeep Seal",
-    "description": "The bronze seal from Stoneback's chest. Bring it to Rowan at Windsong Mill.",
+    "description": "The bronze seal won from Stoneback. Bring it to Rowan at Windsong Mill.",
     "max_stack_size": 1,
     "kind": "quest"
   },
@@ -130,7 +130,7 @@
   },
   "tempered_sword": {
     "name": "Embersteel sword",
-    "description": "A fine tempered blade, forged in gratitude. Sword strikes deal two damage.",
+    "description": "A fine tempered blade, forged in gratitude. Raises attack by 4 and spell damage by 2 over the travel sword.",
     "slot": "weapon",
     "icon": "tempered_sword",
     "attack": 2,
@@ -139,7 +139,7 @@
   },
   "swift_charm": {
     "name": "Windfeather charm",
-    "description": "A breeze caught in turquoise. Wind burst recharges in 4.5 seconds.",
+    "description": "A breeze caught in turquoise. Adds 3 spell damage.",
     "slot": "charm",
     "icon": "swift_charm",
     "haste": 1.5,
@@ -149,7 +149,7 @@
   },
   "trail_shield": {
     "name": "Trailwarden buckler",
-    "description": "Oak, brass and a leaf crest. Hold F to guard the direction you face; raise it just before impact to parry.",
+    "description": "Oak, brass and a leaf crest. Adds 2 defence. Choose Defend in battle to halve incoming damage until your next turn.",
     "slot": "shield",
     "guard": 1.0,
     "max_stack_size": 1,
@@ -157,7 +157,7 @@
   },
   "ironleaf_shield": {
     "name": "Ironleaf shield",
-    "description": "Tomas's reinforced oak shield. Blocking costs thirty percent less stamina. F guards; a well-timed raise parries.",
+    "description": "Reinforced oak from Tomas. Adds 3 defence; one more than the Trailwarden buckler.",
     "slot": "shield",
     "guard": 1.428571,
     "price": 14,
@@ -173,12 +173,21 @@
   },
   "moonroot_charm": {
     "name": "Moonroot charm",
-    "description": "A silver crescent and moonstone wrapped in ancient roots. Elder Mallow’s gift for recovering the chapel relic. +1 maximum heart and Wind recharge reduced by 0.5 seconds.",
+    "description": "Elder Mallow’s gift for recovering the chapel relic. Adds one maximum heart and 1 spell damage.",
     "slot": "charm",
     "icon": "moonroot_charm",
     "hearts": 1,
     "haste": 0.5,
     "max_stack_size": 1,
     "kind": "gear"
+  },
+  "revival_leaf": {
+    "name": "Revival leaf",
+    "description": "Revives one fallen party member with 20 HP in turn-based combat.",
+    "kind": "food",
+    "heal": 0,
+    "price": 8,
+    "max_stack_size": 99,
+    "icon": "honey"
   }
 }

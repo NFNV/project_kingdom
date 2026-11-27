@@ -122,10 +122,11 @@ func rest(id: String) -> void:
  await fade.finished
  hub.clock_target = -1.0
  hub.clock = 1.0/6.0 # 7 AM; the shared clock starts at 6 AM.
- hub.player.health = hub.player.maximum_health
+ hub.state.TurnParty.rest(hub.state)
  hub.player.skill_cooldown = 0
  var wake: Vector2 = BEDS[id].wake
  hub.player.position = point(wake.x,wake.y)
+ hub.party_followers.reset_following()
  hub.player.reset_physics_interpolation()
  hub._update_lighting()
  hub._update_hud()
@@ -136,5 +137,5 @@ func rest(id: String) -> void:
  hub.transitioning = false
  hub.resting = false
  hub.audio.play_event("ui_confirm",hub.player.position,-8)
- hub.ui.show_notice("Good morning · 7 AM · All hearts restored")
+ hub.ui.show_notice("Good morning · 7 AM · Party HP and MP restored")
  hub.queue_autosave()

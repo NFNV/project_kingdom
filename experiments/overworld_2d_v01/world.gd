@@ -16,6 +16,7 @@ const IvykeepArena := preload("res://experiments/overworld_2d_v01/ivykeep_arena.
 var arena: IvykeepArena
 var journey_loadout: Node
 var journey_audio: Node
+var journey_battles: Node
 var arena_fade: ColorRect
 
 const Atmosphere := preload("res://experiments/overworld_2d_v01/atmosphere.gd")
@@ -57,6 +58,8 @@ const DEFAULT_BEND := .0014
 const MAX_BEND := .003
 const CAMERA_LEAD := 28.0
 var mounted_rider: RefCounted
+const OverworldParty := preload("res://experiments/overworld_2d_v01/overworld_party.gd")
+var world_party: RefCounted
 var hop_study := false
 var player := Map.START
 var camera_yaw := 0.0
@@ -109,6 +112,8 @@ func _ready() -> void:
 	font = ThemeDB.fallback_font
 	ground_contacts = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"art/ground_contacts.json")).assets
 	mounted_rider = Rider.new()
+	world_party = OverworldParty.new()
+	world_party.world = self
 	if is_instance_valid(journey_loadout):
 		mounted_rider.set_appearance(journey_loadout.appearance)
 	moon_texture = cache_texture(ROOT+"art/sky/moon_full_v1.png")
@@ -183,6 +188,7 @@ func _ready() -> void:
 	clock_dial.position = Vector2(848,7)
 	clock_dial.scale = Vector2(.8,.8)
 	add_child(clock_dial)
+	world_party.reset()
 	update_lighting()
 	update_shader()
 	update_visible()
@@ -343,6 +349,7 @@ func move_player(direction: Vector2, delta: float, running := false) -> void:
 	# Axis separation permits sliding along tree trunks and riverbanks.
 	if can_stand(player+Vector2(step.x,0)):
 		player.x += step.x
+	world_party.record(player)
 	if can_stand(player+Vector2(0,step.y)):
 		player.y += step.y
 	var travelled := before.distance_to(player)
@@ -373,6 +380,7 @@ func _physics_process(delta: float) -> void:
 		direction = Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)),float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP))-float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)))
 		direction = world_vector(direction)
 	move_player(direction,delta,Input.is_physical_key_pressed(KEY_SHIFT) and not automated)
+	world_party.tick(delta)
 	update_camera()
 	near_landmark = ""
 	for marker in Map.landmarks(bridge_center.x):
@@ -389,6 +397,7 @@ func enter_from_town() -> void:
 	mounted_rider.reset()
 	mounted_rider.set_direction(view_vector(facing))
 	gate_cooldown = .25
+	world_party.reset()
 	update_camera()
 	update_visible()
 	get_window().title = "Project Kingdom — The Greenshire"
@@ -427,6 +436,7 @@ func enter_from_mill() -> void:
 	player = Map.WINDMILL+Vector2(10,-15)
 	velocity = Vector2.ZERO
 	gate_cooldown = 1.0
+	world_party.reset()
 	update_camera()
 	update_visible()
 	notice = "Windsong Mill is behind you. F near the mill visits its garden and hearthroom."
@@ -440,6 +450,7 @@ func enter_from_coast() -> void:
 	mounted_rider.reset()
 	mounted_rider.set_direction(view_vector(facing))
 	gate_cooldown = 1.0
+	world_party.reset()
 	update_camera()
 	update_visible()
 	get_window().title = "Project Kingdom — The Greenshire"
@@ -461,6 +472,7 @@ func enter_from_moonlight() -> void:
 	facing = Vector2(0,-1)
 	mounted_rider.reset()
 	gate_cooldown = 1.0
+	world_party.reset()
 	update_camera()
 	update_visible()
 	notice = "Moonlight Forest is behind you. F at the silver woodland entrance returns to the dungeon."
@@ -592,6 +604,7 @@ func update_visible() -> void:
 	if view_point(Stoneback.SITE).y > 1 and camera_ground.distance_to(Stoneback.SITE) < limit - 4:
 		visible_props.append({"p":Stoneback.SITE,"kind":"stoneback"})
 	visible_props.append({"p":player,"kind":"rider","height":3.5})
+	world_party.append_visible(visible_props,limit)
 	visible_props.sort_custom(func(a: Dictionary,b: Dictionary): return view_point(a.p).y>view_point(b.p).y)
 
 func draw_scene() -> void:
@@ -615,6 +628,9 @@ func draw_scene() -> void:
 			continue
 		if item.kind=="rider":
 			draw_rider(project(p,RiverbendBridge.deck_height(p,bridge_center)))
+			continue
+		if item.kind=="party_rider":
+			world_party.draw(scenery,item)
 			continue
 		if item.kind=="bridge_section":
 			if item.p.y<=player.y:
@@ -895,6 +911,7 @@ func visit(index: int) -> void:
 	var markers := Map.landmarks(bridge_center.x)
 	var marker: Dictionary = markers[clampi(index,0,markers.size()-1)]
 	player = marker.p
+	world_party.reset()
 	update_camera()
 	velocity = Vector2.ZERO
 	stride = 0
@@ -981,6 +998,9 @@ func fade_ivykeep(alpha: float) -> void:
 	await tween.finished
 
 func enter_ivykeep() -> void:
+	if linked_journey and is_instance_valid(journey_battles):
+		journey_battles.begin_stoneback(self,boss)
+		return
 	await fade_ivykeep(1)
 	arena = IvykeepArena.new()
 	arena.boss = boss

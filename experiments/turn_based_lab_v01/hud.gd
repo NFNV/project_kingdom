@@ -197,9 +197,19 @@ func _ready() -> void:
  speed_button = button(options,"Speed ×1",Vector2(22,202),Vector2(210,48),func():
   arena.speed = 2.0 if arena.speed==1 else 1.0
   speed_button.text = "Speed ×"+str(int(arena.speed)))
- button(options,"New battle",Vector2(252,202),Vector2(222,48),func(): arena.reset_battle(arena.model.encounter))
+ var restart_button := button(options,"New battle",Vector2(252,202),Vector2(222,48),func(): arena.reset_battle(arena.model.encounter))
  sound_button = button(options,"Sound on",Vector2(22,278),Vector2(210,48),func(): arena.set_sound(not arena.sound_enabled))
- button(options,"Close",Vector2(252,278),Vector2(222,48),toggle_options)
+ var close_button := button(options,"Close",Vector2(252,278),Vector2(222,48),toggle_options)
+ if arena.journey_mode:
+  environment_picker.hide()
+  encounter_picker.hide()
+  restart_button.hide()
+  options.size.y = 212
+  for child in options.get_children():
+   if child is Journal.PaperArt: child.size = options.size
+  speed_button.position = Vector2(22,65)
+  sound_button.position = Vector2(252,65)
+  close_button.position = Vector2(252,139)
  options.hide()
 
 func clear_plates() -> void:
@@ -234,6 +244,7 @@ func refresh_members() -> void:
  for hero in arena.model.party:
   var card: Dictionary = cards[hero.id]
   card.name.text = hero.name
+  card.name.add_theme_font_size_override("font_size",clampi(roundi(340.0/maxi(12,hero.name.length())),15,28))
   card.hp.max_value = hero.max_hp
   card.hp.value = hero.hp
   card.mp.max_value = hero.max_mp
@@ -313,7 +324,10 @@ func render() -> void:
    for id in actions:
     var action: Dictionary = Battle.ACTIONS[id]
     var words: String = action.name+(" · All" if action.get("all",false) else "")+("  ·  %d MP" % action.cost if arena.menu_mode=="magic" else "  ×"+str(model.items[id]))
-    options.append([words,arena.choose_action.bind(id),model.available(hero.id,id),action.description])
+    var help_text: String = action.description
+    if hero.get("magic_bonus",0)>0 and action.side=="enemy" and not action.get("physical",false):
+     help_text = "Deal %d magic damage to %s. %d MP." % [action.power+hero.magic_bonus,"every enemy" if action.get("all",false) else "one enemy",action.cost]
+    options.append([words,arena.choose_action.bind(id),model.available(hero.id,id),help_text])
    options.append(["Back",func(): arena.back(),true,"Return to commands."])
    detail = "MP is spent when the spell is cast." if arena.menu_mode=="magic" else "Supplies are shared by both heroes."
   else:
@@ -328,6 +342,9 @@ func render() -> void:
   caption = "Victory" if model.phase=="victory" else "The party has fallen"
   options = [["Try again",func(): arena.reset_battle(model.encounter),true,"Restart with full HP, MP and supplies."],["Next encounter",func(): arena.reset_battle("captain" if model.encounter=="patrol" else "patrol"),true,"Try the other encounter."]]
   detail = "The trial is complete. Your journey remains untouched." if model.phase=="victory" else "Try Defend before Blackthorn's sweeping strike."
+  if arena.journey_mode:
+   options = [["Continue",arena.return_to_journey,true,"Return to the world. Resources and supplies carry over."]]
+   detail = "Return to the world and collect your rewards." if model.phase=="victory" else "Return to a safe checkpoint and recover."
  else:
   caption = "The round unfolds"
   detail = "Allies act first, then enemies act one by one."
@@ -356,6 +373,7 @@ func show_help(help: Label, words: String, target_id: String, control: Button) -
  if arena.menu_mode=="target": arena.highlight_target(target_id)
 
 func focus_first() -> void:
+ if not is_inside_tree() or not is_visible_in_tree() or arena.entering: return
  if is_instance_valid(options) and options.visible: return
  for control in buttons:
   if is_instance_valid(control) and not control.disabled:

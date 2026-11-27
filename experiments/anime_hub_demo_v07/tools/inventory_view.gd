@@ -159,6 +159,13 @@ func refresh() -> void:
 		filters[key].add_theme_stylebox_override("normal",UI.style(true,filter==key))
 	var stats: Dictionary = state.stats()
 	stats_label.text = "HEARTS  %s / %d     •     SWORD  %d damage     •     WIND SLASH  %d damage / %.1f s     •     MOVEMENT  %d%%" % [Hearts.amount(hub.player.health),stats.hearts,stats.attack,stats.wind,stats.recharge,roundi(stats.speed*100)]
+	if hub.turn_based_enabled:
+		state.TurnParty.sync(state)
+		var battle: Dictionary = state.TurnParty.battle_stats(state)
+		var lead: Dictionary = state.turn_party.members[state.TurnParty.primary(state.appearance)]
+		var companion: Dictionary = state.turn_party.members["aster" if state.appearance.species=="dog" else "bramble"]
+		purse.text = "%d coins  ·  Ally HP %d/%d · MP %d/18" % [hub.coins,companion.hp,companion.max_hp,companion.mp]
+		stats_label.text = "HP %d/%d  •  MP %d/18  •  ATTACK %d  •  DEFENCE %d  •  MAGIC +%d  •  MOVE %d%%" % [lead.hp,lead.max_hp,lead.mp,battle.attack,battle.defence,battle.magic_bonus,roundi(battle.speed*100)]
 	refresh_details()
 
 func refresh_details() -> void:
@@ -185,6 +192,10 @@ func refresh_details() -> void:
 		comparison.text = "After %s:\nHearts %d (%+d)   •   Sword %d (%+d)\nSkill %.1f s (%+.1f)   •   Movement %d%%" % ["removing" if source=="equipped" else "equipping",after.hearts,int(after.hearts)-int(now.hearts),after.attack,int(after.attack)-int(now.attack),after.recharge,float(after.recharge)-float(now.recharge),roundi(after.speed*100)]
 		if item.slot=="shield":
 			comparison.text = "Guard: %s → %s\nF: guard · G: parry · V / Ctrl: quickstep" % ["%d%% stamina cost" % roundi(100/now.guard) if now.guard>0 else "unavailable","%d%% stamina cost" % roundi(100/after.guard) if after.guard>0 else "unavailable"]
+		if hub.turn_based_enabled:
+			var current: Dictionary = state.TurnParty.battle_stats(state)
+			var next: Dictionary = state.TurnParty.battle_stats(state,replacements)
+			comparison.text = "After %s:\nHP %d (%+d)  •  Attack %d (%+d)\nDefence %d (%+d)  •  Magic +%d (%+d)\nMovement %d%%" % ["removing" if source=="equipped" else "equipping",next.max_hp,int(next.max_hp)-int(current.max_hp),next.attack,int(next.attack)-int(current.attack),next.defence,int(next.defence)-int(current.defence),next.magic_bonus,int(next.magic_bonus)-int(current.magic_bonus),roundi(next.speed*100)]
 		primary_button.text = "Unequip to backpack" if source=="equipped" else "Equip in "+state.SLOT_NAMES[item.slot]
 		primary_button.disabled = hub.player.swing>0 or (source=="bag" and state.count(selected)==0)
 	elif item.kind=="food":
@@ -194,6 +205,9 @@ func refresh_details() -> void:
 			comparison.text += "\nAlso refreshes Wind burst."
 		primary_button.text = "Use provision"
 		primary_button.disabled = state.count(selected)==0 or hub.player.swing>0 or (hub.player.health>=hub.player.maximum_health and not (item.get("refresh_skill",false) and hub.player.skill_cooldown>0))
+		if hub.turn_based_enabled:
+			comparison.text = "Use on the first party member who needs it.\nPotions and revival leaves also work during battle."
+			primary_button.disabled = state.count(selected)==0 or state.TurnParty.field_target(state,selected).is_empty()
 	else:
 		category.text = "QUEST ITEM  ·  %d IN BACKPACK" % state.count(selected)
 		comparison.text = "Keep this for the person who needs it."

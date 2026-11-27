@@ -1,107 +1,178 @@
 # Journey combat
 
-The testing arena's tuned combat now runs in the regular game: Briarwood,
-Moonlight Forest, Lower Passages, the Undercroft, Root Chapel, and Stoneback's
-Ivykeep duel. Start normally with **F5 / Run Project**, then Continue or New
-Journey. The arena remains available separately for isolated practice.
+Turn-based combat is the default in the main game. Run **Project / F5**, then
+New Journey or Continue. The standalone turn-based arena remains available for
+practice; the old action arena remains an isolated experiment.
 
-## Controls
+## Starting and finishing battles
 
-| Input | Action |
-|---|---|
-| WASD / arrows; Shift | Move; run |
-| Space / left click | Three-hit sword combo; queue one follow-up during contact |
-| Hold right click, release | Charged heavy in combat areas; early release gives a light cut |
-| F | Hold frontal shield guard; holding guard does not parry |
-| G | Deliberate parry swipe; attack after success for a counter |
-| V / Ctrl | Whole-body quickstep; no movement input means a backward evade |
-| Tab / middle mouse | Toggle target lock and strafe |
-| Mouse wheel / Shift+Tab | Cycle targets |
-| Q / X | Frontal Wind burst |
-| Z | Moon dart projectile |
-| C | Delayed Moonfire flask |
-| E | Interact, collect loot, open doors, use exits |
+Approach a visible hostile in Briarwood Wilds, Moonlight Forest, Lower Passages,
+the Undercroft or Root Chapel. Nearby enemies become a single encounter, up to
+three at once. Briarwood uses the actual camp grouping; dungeon encounters use
+nearby enemies with a clear path. The Root Chapel includes Blackthorn Captain
+and its remaining escorts. Enemies already defeated do not join another fight.
+At Ivykeep, accept Stoneback's challenge with F as before.
 
-Right click still follows a navigation route in peaceful areas. The skill
-paintings at bottom left are clickable. Wind retains equipment-dependent
-damage and recharge; Dart has a 2.5-second recharge. Moonfire has three throws
-per expedition, resupplied on entering a peaceful area. Dungeon-to-dungeon
-travel does not refill it. The independent Stoneback rematch resupplies its duel.
+Each world encounter begins with a 2.45-second animated versus screen: close-ups
+of the actual enemies above, the current party below, and a brass-and-parchment
+VS emblem between them. The strips slide in, hold with a gentle push-in, then
+part to reveal the battlefield. Enter / Cross / left click (or Esc / Circle)
+skips after a short input guard. The intro uses existing character drawings,
+palette choices, scenery and painted HUD assets. Commands and world input stay
+locked until the reveal has finished; skipping never also confirms a command.
 
-Combat controller bindings use the standard DualSense layout: left stick move,
-R1 sword, R2 hold/release heavy, L2 guard, L1 parry, Circle quickstep, R3 lock,
-right-stick flick switch target, Square Wind, Triangle Moonfire. Cross interacts
-when an interaction is available and otherwise casts Dart. D-pad up/right/down
-also cast Dart/Wind/Moonfire; left uses bread. Options pauses/closes an open
-modal; touchpad toggles the map and Create toggles the journal in journey rooms.
-Arena encounter-reset/debug bindings are not exposed in the journey.
-In Stoneback's defeat screen, Cross retries; Circle leaves after defeat or victory.
+The shared battle screen uses the existing paintings and character animations.
+Lower Passages, Undercroft, Root Chapel and Ivykeep use their local interiors;
+Briarwood reuses the forest composition. The Undercroft is framed around a dry
+side aisle so direct melee approaches do not cross the pool. Outdoor scenery,
+characters and fireflies inherit the journey's time-of-day lighting.
 
-## Combat rules
+Choose an action, then its target. It executes immediately, including the spell
+or attack animation and impact. The next living ally chooses afterward. Once
+all allies have acted, living enemies respond one by one. Defend halves damage
+until that member's next action. Revival never grants an extra earlier turn.
+Blackthorn and Stoneback announce their party-wide strikes a round in advance.
 
-Normal sword cuts cost no stamina, but delay recovery. Heavy attacks cost 27;
-quicksteps cost 28. Blocking costs 24 stamina per damage divided by the equipped
-shield's guard multiplier. Holding guard prevents recovery. Empty stamina
-shortens dodge protection and makes incoming hits cost one extra half-heart;
-recovering to 25 stamina clears exhaustion. The original three-heart system
-and equipment health upgrades remain.
+Select **Continue** after victory or defeat. Production battles have no replay,
+encounter switch or scenery switch. The independent lab retains those controls.
 
-The original journey weapon stat is the opening/return cut damage. The finisher
-adds 1, charged heavy adds 3, and parry counter adds 4. Sword upgrades therefore
-continue to matter. Both cat and dog keep the original idle/walk/run resources
-and journey size. Arena attack, spell, quickstep and separate equipment drawings
-are reused; this does not introduce a replacement full-character animation rig.
+| Input | In exploration | In battle |
+|---|---|---|
+| WASD / arrows, left stick | Walk | Arrows / D-pad navigate commands |
+| Shift | Run | — |
+| Right click | Navigate on foot | — |
+| E / Cross | Interact | Cross confirms selection |
+| Mouse | World UI | Click command, target name, character or ally card |
+| Enter | — | Confirm |
+| Esc / Circle | Close a menu / pause | Cancel an unconfirmed selection |
+| I / J / M | Satchel / journal / map | Suspended |
+| F5 / F9 | Save / load | Suspended |
 
-Ivory tracks below enemy health show stagger pressure. Light combo pressure is
-14 / 20 / 38; heavy is 80, counter 90, Dart 12, Wind 80 and Moonfire 90. Normal
-enemies stagger at 70 for 1.15 seconds. Captains/bosses use 140 and a shorter
-0.9-second pressure opening. Pressure drains at 30/second after a 1.4-second
-pause in accepted hits. Full openings turn gold; follow-up hits do not renew
-the opening. A successful parry keeps its 1.25-second opening.
+The exploration skill dock, stamina and boss banner are hidden. Real-time sword,
+spell, guard, parry and dodge inputs are disabled in the main game. Visible
+hostiles still patrol and approach; contact starts a battle instead of dealing
+field damage. Peaceful residents remain peaceful.
 
-Ashen Vanguard soldiers have an independent gold shield guard track. Frontal
-hits drain guard while flanking builds stagger. A charged heavy breaks the
-shield, deals one damage and exposes a two-second opening. Stoneback retains
-its existing guarded/vulnerable phases and chest reward. Its stagger track and
-parry use the duel's existing recovery phase.
+## Battle presentation
 
-Existing patrols, line-of-sight checks, navigation, boss patterns, defeat IDs,
-quests, loot and five-minute room respawns remain in their area systems. Group
-attack starts permit at most one melee commitment and two total commitments.
+Living combatants use phase-offset waiting motions: a small weight shift and
+weapon sway, with the soles re-registered to the ground. Their body scale stays
+fixed. Defeated figures and hit pauses suspend this motion. The versus portraits
+retain their separate close-up presentation.
 
-## Saves and travel
+Heroes carry swords and shields while waiting, approaching and returning. Gear
+uses the existing frame-specific paw registration, shield views and sword drawing;
+the leader's equipped slots control visibility. Original attack art takes over
+at the strike, with the dog's separate blade attached to its registered grip.
+Ready equipment stays out of exploration, followers and versus portraits.
+Shields use a smaller forearm carry, grip-centered pivots and view-dependent
+foreshortening. The dog’s hidden offhand in both rear three-quarter views stays
+behind the body, with the shield edge outside the backpack silhouette.
 
-Save format 7 accepts optional validated `player.combat` data for Dart recharge,
-Moonfire recharge and remaining throws. Old saves remain readable. Loading
-restores Wind recharge through the existing field. Saving is refused during
-active combat actions. Travel, menus and controller disconnect clear held
-inputs safely; room changes discard effects, charging, buffered attacks and
-target locks. Boss re-entry resets its stagger along with the existing encounter.
+The dog's battle approach uses its stable walking cels. Battle-only head-width
+calibration matches every sword / casting cel to that view's idle reference,
+preventing the sprint sheet's different proportions from enlarging the dog on an
+attack. Root scale, original source images and field movement remain unchanged.
+
+## Party, equipment and provisions
+
+
+The full current party is visible during exploration. `TurnParty.roster` is the
+shared identity / appearance source for encounters and followers. On foot,
+companions retrace the leader's ground-space breadcrumbs, keeping a 64-unit
+spacing and stopping at corners. They collide with scenery but are non-blocking
+for the leader and are excluded from enemy AI and interaction lists. A separated
+companion uses the existing navigation grid to rejoin. Travel, loading and waking
+at an inn place the party safely around the new arrival. Followers share the
+world's depth sorting, light grade and foreground foliage treatment.
+
+On the linked overworld, the same companions travel on their own frog mounts,
+4.8 map units apart. Rider positions, bridge elevation, perspective scale and
+occlusion come from map coordinates and the normal scenery depth sort. Movement
+pauses with menus, map screens, transitions, and battles. This does not add a
+second inventory, health pool, save slot or independent encounter trigger.
+
+The selected cat or dog leads the two-member party and retains the player's name
+and appearance. Aster or Bramble fills the other slot. Base HP is 48 for the cat
+and 58 for the dog, with 18 MP each. Armour and health charms scale the leader's
+maximum HP from the existing heart capacity. Increasing capacity does not heal
+existing injuries. The field heart display mirrors the leader's exact battle HP;
+a fallen leader can still explore while a living companion commands battles.
+
+Existing equipment affects the leader. A travel sword gives 14 cat / 12 dog
+attack; the Embersteel upgrade adds 4 attack and 2 spell damage. No sword means
+6 unarmed attack. Shields add 2 or 3 defence. Windfeather adds 3 spell damage;
+Moonroot adds 1 spell damage and the existing health upgrade. Boots retain their
+exploration movement benefit. Satchel comparisons show the actual battle stats.
+
+HP and MP carry between fights and survive save/load. Beds at Windsong Mill and
+Moonlight resting points restore both members, including fallen allies. Existing
+field food restores a proportion of HP; Meadow tea also restores 8 MP.
+
+The first encounter grants one starter batch: three Rosehip Draughts, two
+Windmint Tonics and one Revival Leaf. This grant is saved and cannot be repeated
+by leaving, resting or loading. Battle inventory reads the actual journey bag:
+Rosehip restores 30 HP, Windmint restores 8 MP, and Revival Leaf revives with
+20 HP. Iris sells all three. Items used in a lost battle remain spent. Satchel
+provisions go to the first ally who needs them, starting with the protagonist;
+battle items use the normal explicit ally targeting menu.
+
+## World results and saves
+
+Victory records only the participating world actors through the existing
+`actor_yielded` hooks. Briarwood still drops badge pouches and Rook's tools for
+collection; dungeon progress, supply chests and relic hand-in remain in their
+existing quest systems. Blackthorn's victory unlocks the chapel chest. Stoneback
+awards the Ivykeep Seal once when its quest is accepted, then returns to Rowan.
+Repeating a completed challenge cannot duplicate its unique quest reward.
+
+Victories return to the exact local position with a short contact grace period.
+Defeats restore the party at the established Moonlight checkpoint, Briarwood
+entrance, or outside Ivykeep. Defeats grant no kill credit or rewards. Lower
+Passages and Undercroft keep their five-minute repopulation. Leaving Root Chapel
+retains the existing boss reset policy; combat does not change the room layout.
+
+Save format **10** adds validated exact party HP / MP and the starter-supply
+flag. Versions 1–9 migrate through the existing schema upgrades without changing
+quest rewards, equipment or inventory. Migration reads do not rewrite the old
+save. Saving and loading are blocked during battle; Continue commits the result
+once, restores world processing and schedules the normal safe autosave.
+
+`tools/journey_battles.gd` owns the bridge; `tools/turn_party.gd` owns persistent
+resources. `experiments/turn_based_lab_v01/` owns shared rules and presentation,
+without importing the live quest or save systems into the pure battle rules.
+This version is local single-player, with one player commanding both allies.
 
 ## Verification
 
-`tools/test_journey_combat.gd` exercises the shipped hub and Stoneback duel,
-real combo contacts, equipment damage/guard, enemy shield breaks, stagger,
-parry, quickstep, skills, clickable HUD, controller input, saves and room resets.
-It uses an isolated `/tmp` save. `tools/capture_journey_combat.gd` produces
-native 2560×1440 captures for both characters and the chapel encounter.
+`tools/test_turn_journey.gd` exercises the actual main scene, contact triggers,
+explicit spell targeting and immediate resolution, every regional battlefield,
+Continue, frozen world / save controls, exact return positions, inventory spending,
+quest rewards, room cooldowns, defeat recovery, both protagonist species,
+equipment and save migrations. It uses an isolated `/tmp` slot. Pass
+`-- --capture-journey` in a native run for screenshots in `/tmp`.
 
-The existing arena, complete journey, dungeon encounter and dungeon respawn
-suites also cover the integration. The older `test_defence.gd` describes the
-retired instant shield-raise parry and rolling controller; use the current
-journey combat suite for the new rules.
+The standalone rule, painted resource bar, complete Moonlight adventure and
+dungeon respawn suites cover the shared rules and existing adventure behaviour.
+Older action combat suites describe the retained isolated action experiment.
 
-Validated on 2026-11-24 with Godot 4.7.2:
+`experiments/turn_based_lab_v01/test_battle_entry.gd` checks natural playback,
+keyboard / mouse / controller skipping, input isolation, custom appearances,
+fallen allies, boss and patrol compositions, cancellation and unchanged resources.
+Its `-- --capture-entry` native option writes versus screenshots under `/tmp`.
 
-- Main-game integration: **58 checks passed**.
-- Arena regression: **685 checks passed**.
-- Complete journey, quest hand-in, equipment and saving: **99 checks passed**.
-- Dungeon encounters, boss rewards and return travel: **67 checks passed**.
-- Dungeon respawn and save compatibility: **44 checks passed**.
-- Native Metal captures inspected at **2560×1440**: chapel contact, skill
-  casting, cat quickstep, dog idle/quickstep, and Stoneback with its skill HUD.
-- Standard controller events were simulated; no physical controller was connected.
+`tools/test_party_followers.gd` checks breadcrumb corners and loops, walking and
+running, safe interiors / dungeon arrivals, navigation recovery, pause, save/load,
+both protagonist species, roster matching, battle suspension and return, mounted
+bridge crossings and projected depth sorting. It uses `/tmp` saves; native
+`-- --capture-party` runs write screenshots there as well.
 
-All checks use temporary save slots. The final runs contain no script errors.
-The engine's existing shutdown resource warnings and headless macOS certificate
-warning remain. `git diff --check` passes.
+`experiments/turn_based_lab_v01/test_battle_readiness.gd` checks actual rendered
+dog head size and silhouette bounds through all sword stages and eight facings,
+paw / grip attachment, equipped-slot visibility, grounded waiting motion for
+all enemy families, defeated stillness and hit pauses. Native `-- --capture-ready`
+runs write formation and attack samples under `/tmp`.
+
+`experiments/turn_based_lab_v01/test_shield_carry.gd` checks carry size, grip
+attachment, side / rear projection and hidden-offhand layering in all eight views
+of both heroes. Native `-- --capture-shields` writes review sheets to `/tmp`.
