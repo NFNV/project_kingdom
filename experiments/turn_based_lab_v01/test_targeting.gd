@@ -71,7 +71,7 @@ func run() -> void:
   await click(arena.ui.plates[ids[i]].panel)
   check(arena.input_locked and arena.model.commands[0].action=="dart" and arena.model.commands[0].target==ids[i],"Clicking an enemy nameplate selects that enemy "+ids[i])
   await complete()
-  check(arena.model.party[0].mp==15 and arena.model.enemies[i].hp==arena.model.enemies[i].max_hp-19,"The spell spends MP and damages the selected enemy immediately "+ids[i])
+  check(arena.model.party[0].mp==15 and arena.model.enemies[i].hp==arena.model.enemies[i].max_hp-[19,19,26][i],"Moon damage accounts for Magic Defence and the scout's weakness "+ids[i])
  await reset()
  await click(arena.ui.buttons[0])
  var point: Vector2 = arena.figures.right.home+Vector2(0,-90)
@@ -153,7 +153,7 @@ func run() -> void:
  for i in 500:
   await process_frame
   if not arena.input_locked: break
- check(arena.model.enemies[2].hp==11 and arena.model.enemies[0].hp==38 and arena.model.enemies[1].hp==36,"The resolved spell damages only the enemy selected through the mouse UI")
+ check(arena.model.enemies[2].hp==4 and arena.model.enemies[0].hp==38 and arena.model.enemies[1].hp==36,"The resolved spell exploits Moon weakness only on the enemy selected through the mouse UI")
  # Options replace the old toolbar without stealing or cancelling a battle choice.
  await reset()
  await click(arena.ui.buttons[1])

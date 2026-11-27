@@ -55,6 +55,12 @@ func contact_point() -> Vector2:
 
 func sync_pose() -> void:
 	if not is_instance_valid(image): return
+	# JourneyPlayer inherits the old rig for movement; its shield is no longer
+	# part of the turn-based game's presentation. Keep the node for that rig's
+	# existing callbacks, and prevent saved gear/timers from drawing it again.
+	if actor.hub.get("turn_based_enabled")==true:
+		hide()
+		return
 	equipped = actor.hub.state.equipped_id("shield")
 	var was_visible := visible
 	visible = actor.active and actor.is_in_combat() and equipped!="" and actor.swing<=0 and actor.roll_left<=0 and actor.cast_left<=0 and not actor.charging

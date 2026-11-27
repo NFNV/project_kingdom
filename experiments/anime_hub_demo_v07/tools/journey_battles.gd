@@ -77,7 +77,8 @@ func party_members(model: RefCounted) -> Array:
  for identity in Party.roster(hub.state.appearance):
   var id: String = identity.id
   var data: Dictionary = hub.state.turn_party.members[id]
-  var member: Dictionary = model.fighter(id,"Aster" if id=="aster" else "Bramble","party","cat" if id=="aster" else "dog",data.max_hp,18,14 if id=="aster" else 12,4 if id=="aster" else 7,12 if id=="aster" else 8,["wind","dart"] if id=="aster" else ["fire","mend"])
+  var member: Dictionary = model.profile_fighter(id,identity.art)
+  member.max_hp = data.max_hp
   member.hp = data.hp
   member.mp = data.mp
   member.name = identity.name
@@ -102,7 +103,8 @@ func enemy_member(model: RefCounted, enemy: Node2D, slot: String) -> Dictionary:
  if enemy.get("captain")==true: title = "Rook, the club captain"
  var boss: bool = art=="blackthorn_captain"
  var maximum: int = 145 if boss else (45 if enemy.get("captain")==true else (38 if art in ["mauler","ashen_vanguard"] else 32))
- var member: Dictionary = model.fighter(slot,title,"enemy",art,maximum,0,17 if boss else 10,5 if boss else 3,8,[])
+ var profile: Resource = model.Catalog.profile(art)
+ var member: Dictionary = model.fighter(slot,title,"enemy",art,maximum,0,profile.attack,profile.defence,8,[])
  member.world_id = enemy.resident_id
  return member
 

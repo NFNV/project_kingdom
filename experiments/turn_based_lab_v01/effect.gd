@@ -2,6 +2,7 @@ extends Node2D
 ## Reuses the painted spell sheets; caller owns timing and lifetime.
 const SkillArt := preload("res://experiments/combat_lab_v01/skill_art.gd")
 const Sheets := preload("res://experiments/combat_lab_v01/spell_vfx.gd").SHEETS
+const Numbers := preload("res://experiments/turn_based_lab_v01/painted_numbers.gd")
 var kind := "slash"
 var playback_speed := 1.0
 var elapsed := 0.0
@@ -12,7 +13,20 @@ var size_factor := 1.0
 var mode := "impact"
 var destination := Vector2.ZERO
 var anchor_height := 105.0
+var number_height := 0.0
+var number_style := "damage"
+var annotation := ""
+var annotation_ink := Color("f5db9c")
 var freeze_left := 0.0
+var feedback: Node2D
+
+func _ready() -> void:
+ texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ if not words.is_empty() and mode=="impact": duration = maxf(duration,.95)
+ feedback = FloatingFeedback.new()
+ feedback.effect = self
+ feedback.z_index = 20 # Combat numbers/labels stay readable above enemy plates.
+ add_child(feedback)
 
 func hold(seconds: float) -> void:
  freeze_left = maxf(freeze_left,seconds)
@@ -24,18 +38,20 @@ func _process(delta: float) -> void:
  elapsed+=delta-frozen
  if elapsed>=duration: queue_free()
  queue_redraw()
+ if is_instance_valid(feedback): feedback.queue_redraw()
 
 func _draw() -> void:
  var t := elapsed/duration
  var alpha := 1.0-smoothstep(.55,1,t)
  var center := Vector2(0,-anchor_height)
  if mode=="gather":
-  var glow := Color("a9d7ef") if kind=="dart" else (Color("f8c17c") if kind=="blast" else Color("b4e6bc"))
+  var glow := Color("a9d7ef") if kind=="dart" else (Color("f8c17c") if kind in ["blast","charge"] else Color("b4e6bc"))
   var pulse := sin(t*PI)
   for i in 3:
    draw_arc(Vector2.ZERO,18+i*9+pulse*8,-PI*.8+t*2,PI*.6+t*2,40,Color(glow,pulse*.7),2,true)
-  var icon: Texture2D = SkillArt.SKILLS[{"dart":0,"wind":1,"blast":2}.get(kind,0)].texture
-  draw_texture_rect(icon,Rect2(Vector2(-28,-28),Vector2(56,56)),false,Color(1,1,1,pulse*.8))
+  if kind in ["dart","wind","blast"]:
+   var icon: Texture2D = SkillArt.SKILLS[{"dart":0,"wind":1,"blast":2}.get(kind,0)].texture
+   draw_texture_rect(icon,Rect2(Vector2(-28,-28),Vector2(56,56)),false,Color(1,1,1,pulse*.8))
   return
  if mode=="travel":
   var point := destination*t
@@ -52,11 +68,16 @@ func _draw() -> void:
    draw_texture_rect_region(sheet,Rect2(-extent*.5,extent),Rect2(Vector2(frame%2,frame/2)*cell,cell))
   draw_set_transform(Vector2.ZERO)
   return
+ # Floating numbers linger longer; existing spell/contact paintings keep
+ # their original playback speed and fade instead of slowing down with them.
+ t = clampf(elapsed/minf(duration,.65),0,1)
+ alpha = 1.0-smoothstep(.55,1,t)
  if kind in ["dart","wind","blast"]:
   var sheet: Texture2D = Sheets[kind]
   var cell := sheet.get_size()/2
   var frame := mini(3,int(t*4))
   var extent := Vector2(290,290)*size_factor
+  if kind=="blast": extent*=1.3
   if kind=="dart": extent = Vector2(310,180)*size_factor
   draw_texture_rect_region(sheet,Rect2(center-extent*.5,extent),Rect2(Vector2(frame%2,frame/2)*cell,cell),Color(1,1,1,alpha))
  elif kind in ["slash","dart_hit"]:
@@ -80,7 +101,19 @@ func _draw() -> void:
   for i in 9:
    var at := center+Vector2.from_angle(i*TAU/9+elapsed)*Vector2(65,85)*(1-t*.4)
    draw_circle(at,2.5,Color(glow,alpha),true,-1,true)
- if not words.is_empty():
-  var point := center+Vector2(-110,-50-t*40)
-  draw_string_outline(ThemeDB.fallback_font,point,words,HORIZONTAL_ALIGNMENT_CENTER,220,30,5,Color("1d302c",alpha))
-  draw_string(ThemeDB.fallback_font,point,words,HORIZONTAL_ALIGNMENT_CENTER,220,30,Color(ink,alpha))
+func draw_feedback(canvas: CanvasItem) -> void:
+ if mode!="impact": return
+ if not words.is_empty() or not annotation.is_empty():
+  var number_t := elapsed/duration
+  var point := Vector2(0,-(number_height if number_height>0 else anchor_height+50)-smoothstep(0,1,number_t)*42)
+  var number_alpha := 1.0-smoothstep(.60,1,number_t)
+  if not words.is_empty(): Numbers.draw(canvas,words,number_style,point,elapsed,number_alpha)
+  if not annotation.is_empty():
+   var at := point+Vector2(-120,15)
+   canvas.draw_string_outline(ThemeDB.fallback_font,at,annotation,HORIZONTAL_ALIGNMENT_CENTER,240,16,4,Color("35291f",number_alpha))
+   canvas.draw_string(ThemeDB.fallback_font,at,annotation,HORIZONTAL_ALIGNMENT_CENTER,240,16,Color(annotation_ink,number_alpha))
+
+class FloatingFeedback extends Node2D:
+ var effect: Node2D
+ func _draw() -> void:
+  if is_instance_valid(effect): effect.draw_feedback(self)

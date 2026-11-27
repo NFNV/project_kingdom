@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "armour_break"
+display_name = "Armour Break"
+cost = 3
+physical = true
+attack_scale = 0.65
+status_id = "defence_down"
+effect = "slash"
+description = "A light sword strike. Lower Defence by 40% for 2 turns. Refreshes rather than stacking. 3 MP."

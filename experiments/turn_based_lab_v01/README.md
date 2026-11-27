@@ -27,6 +27,13 @@ The upper-right **≡** button opens **Arena options** for scenery, encounter,
 speed, restart and sound. Esc/Circle closes options before changing a battle
 menu. Opening options preserves the current unconfirmed target selection.
 
+The upper-right **Restore HP & MP** button refills the whole party, including
+fallen members, during command selection. It also appears in the current
+prototype's journey battles. It costs no turn and keeps enemy HP, supplies,
+completed actions and the round intact. It returns to the command menu so an
+unconfirmed revival target cannot become stale. It is unavailable during the
+entry animation, action/enemy sequences or a finished battle.
+
 ## Battle environments
 
 Use the first dropdown in the arena header to select **Moonlight Forest**,
@@ -103,10 +110,52 @@ prompts, and `regions.json` records lossless atlas packaging. The wide testing t
 location and turn panels plus the options menu. Enemy plates retain their
 combat intent text.
 
-- **Aster:** Attack, Wind arc (4 MP, all enemies), Moon dart (3 MP, one enemy).
-- **Bramble:** Attack, Moonfire (5 MP, one enemy), Mend (4 MP, restore 28 HP).
+- **Aster:** Wind Arc (4 MP, all enemies), Moon Dart (3 MP, one enemy),
+  Armour Break (3 MP, a light physical hit and Defence −40% for 2 turns).
+- **Bramble:** Moonfire (5 MP, Fire damage and Burn), Mend (4 MP, up to 28 HP),
+  Rally (3 MP, one ally's Attack +50% for their next 2 turns).
 - **Both:** Defend, and shared supplies: three Rosehip draughts (30 HP), two
   Windmint tonics (8 MP), and one Revival leaf (20 HP to a fallen ally).
+
+The **Skills** command contains spells and weapon/support techniques. Basic
+Attack remains free. The visible stat line shows current Attack, Defence, Magic
+and Magic Defence alongside the existing HP/MP bars. Hover a party card or enemy
+plate for the complete stat sheet and active status names. Weaknesses and
+resistances are printed under enemy HP; single-target selection marks affected
+enemies and previews actual direct damage, including guard and stat modifiers.
+
+## Combat rules and tuning
+
+All actions, the three temporary statuses and the six starting battler profiles
+are editable Godot Resources under `rules/skills/`, `rules/statuses/` and
+`rules/battlers/`. Their scripts declare exported fields; open a `.tres` in the
+Inspector to tune MP cost, power, stats, affinities, durations and skill lists.
+`rules/catalog.gd` registers the available IDs. The current compact menu is
+designed around three skills per hero. This is a first balance pass; leveling,
+skill unlocking and network co-op are not part of this milestone.
+
+- Physical damage: skill power + scaled effective Attack − effective Defence.
+- Magic damage: skill power + effective Magic − Magic Defence. Existing journey
+  magic equipment bonuses contribute to effective Magic.
+- Elemental weaknesses multiply direct damage by **1.5**; resistances by **0.5**.
+  Damage is rounded to an integer with a minimum of 1, then guard halves it.
+  Healing and item restoration remain capped at the missing resource.
+- Burn deals 3 damage after each of the affected battler's next two turns,
+  including guard/charge turns. It ignores Defence and guard. Burn ticks are
+  separate presentation events, and a final tick can finish the encounter.
+- Stat changes last two affected-owner turns. A fresh self-cast is not consumed
+  by the casting turn. Reapplying refreshes duration; identical effects do not
+  stack. Icons show remaining turns. Effects clear on death/new encounters and
+  never change the save schema; exact HP/MP still carry back into the journey.
+- If both sides fall in the same action, defeat takes priority so checkpoint
+  recovery restores a valid party. A surviving party wins a final Burn kill.
+
+The three patrol roles are an armoured guard (Wind-weak, Fire-resistant, guards
+on odd rounds), a high-Attack Briar guard (Fire-weak), and a Gloam scout
+(Moon-weak, Wind-resistant, aims a magical Moonshot at the lowest proportional
+HP). Intent previews do not consume randomness. Blackthorn retains his
+charge → sweep → attack cycle and higher Magic Defence. Defence reduction,
+Rally, guarding and healing offer alternatives to spending every turn on spells.
 
 Select a target from the menu or click its figure or enemy nameplate. Healing
 spells and items offer allies; their portrait cards are also clickable targets.
@@ -140,11 +189,18 @@ dependencies.
 `arena.gd` connects that model to animation and menu input. `figure.gd` adapts
 existing sprite/attack art; `effect.gd` draws the existing spell sheets and hit
 feedback; `hud.gd` owns portraits, commands, target buttons and HP/MP bars.
-Keeping commands explicit leaves a useful foundation for a later co-op trial,
-but networking, world encounters, progression and journey saves remain future
-integration work.
+Keeping commands explicit leaves a useful foundation for a later co-op trial.
+The journey bridge already owns world encounters, rewards and saves; networking
+and broader character progression remain future work.
 
 ## Action presentation
+
+Damage uses painted red number sprites; healing, revival and MP recovery use
+green sprites. They assemble the actual amount at impact, pop above the target
+and float upward before fading. `painted_numbers.gd` shares a transparent atlas
+and registered glyph regions in `assets/numbers/`. Party shield overlays have
+been removed from the battle and main journey. Defend remains available, and
+existing inventory/save data is retained.
 
 `presentation.gd` supplies a shared clock for approach, anticipation, release,
 projectile travel, impact, recovery and return. The controller resolves damage
@@ -163,6 +219,22 @@ sound cues and live HP/MP updates reinforce the hit. Body scale stays fixed;
 foot registration also applies during movement and casting. Enemy attacks use
 their existing walk, anticipation, strike and recovery drawings. This pass
 reuses existing art; it does not introduce a new character rig or sprite sheet.
+
+Party swords use the **same cached painted textures as their inventory icons**:
+Traveller's sword (`travel_sword`) and Embersteel (`tempered_sword`). The journey
+passes the equipped item ID into each battle; changing it changes both ready
+and attack artwork. `painted_sword.gd` registers each painting at the grip and
+keeps its proportions fixed. The cat's battle adapter omits the obsolete blade
+from all 32 source poses before applying the original body deformation, then
+places the equipped painting beneath the original fingers. Original PNGs,
+character scales, foot registrations and animation timing remain intact.
+
+The dog attack paintings have a heavier lower body than the walking drawings.
+`dog_battle_pose.gd` fits the torso, limbs and boots through a short neck blend,
+preserving the registered head size and original textures. Side-facing attacks
+also account for the slimmer walking profile. Sword grips and actual sole
+contacts follow the same deformation, so neither the weapon nor the shadow
+uses the unfitted source body.
 
 ## Verify
 
@@ -188,6 +260,27 @@ Run the scripts with Godot's `--headless --fixed-fps 60 --script` options:
   approach distance, projectile aim, no damage before impact, synchronized MP,
   recoil and resource bars, clean return and restart during projectile flight.
   A native run also captures the poses under `/tmp/kingdom_turn_polish_*.png`.
+- `test_painted_swords.gd`: exact inventory texture identity, live equipment
+  changes, empty slots, ready/strike hand anchors, all 32 cat poses and unchanged
+  grounding. A native run with `-- --capture-swords` saves both swords/species
+  and every cat attack drawing under `/tmp/kingdom_swords_*.png`.
+- `test_dog_attack_size.gd`: head registration, adjusted sword grip, foot contact
+  and return to idle in all eight directions. Run natively to compare opaque
+  rendered body area below the jaw between idle, attack and casting frames;
+  this catches swelling that a fixed root scale or head-width check misses.
+- `test_painted_numbers.gd`: transparent glyph registration, dynamic amounts,
+  centering, spacing, lifetime, speed, impact pause, real red damage and green
+  healing, and clean restart. Native previews: `/tmp/kingdom_painted_numbers_*.png`.
+- `test_shield_carry.gd`: retained entry point verifies the removed overlay stays
+  absent in all eight views, with saved shield items and while defending.
+- `test_restore_resources.gd`: real refill-button clicks, HP/MP bars, fallen
+  allies, preserved turns/enemies/supplies, stale revival targets, action/entry
+  locks and the shared journey HUD. Native preview: `/tmp/kingdom_restore_resources.png`.
+- `test_tactics.gd`: editable profiles, stat formulas, per-target affinities,
+  skill costs, buff/debuff combinations and expiry, self-casts, Burn ticks and
+  final/simultaneous KOs, intent targeting, encounter cleanup, eight full tactical
+  encounters, real skill animations and visible status/weakness UI. Run natively
+  with `-- --capture-tactics` for `/tmp/kingdom_tactics_*.png` previews.
 
 Run `capture.gd` in native Godot for QHD previews under
 `/tmp/kingdom_turn_arena_*.png`, including the immediate spell, next ally's menu

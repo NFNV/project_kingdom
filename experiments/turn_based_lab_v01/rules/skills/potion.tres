@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "potion"
+display_name = "Rosehip draught"
+side = "party"
+power = 30
+healing = true
+consumable = true
+effect = "heal"
+description = "Restore up to 30 HP to a standing ally."

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ether"
+display_name = "Windmint tonic"
+side = "party"
+power = 8
+mana_restore = true
+consumable = true
+effect = "mana"
+description = "Restore up to 8 MP to a standing ally."

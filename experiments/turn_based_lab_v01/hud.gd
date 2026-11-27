@@ -4,6 +4,7 @@ const Figure := preload("res://experiments/turn_based_lab_v01/figure.gd")
 const Battle := preload("res://experiments/turn_based_lab_v01/battle.gd")
 const Journal := preload("res://experiments/turn_based_lab_v01/hud_theme.gd")
 const PaintedBar := preload("res://experiments/turn_based_lab_v01/resource_bar.gd")
+const StatusStrip := preload("res://experiments/turn_based_lab_v01/status_strip.gd")
 const INK := Journal.INK
 const MUTED := Journal.MUTED
 var arena: Node2D
@@ -22,6 +23,7 @@ var environment_picker: OptionButton
 var options: Panel
 var turn_label: Label
 var settings_button: Button
+var restore_button: Button
 var bar_battle_token := -1
 
 func party_style(choosing := false, targeted := false) -> StyleBoxFlat:
@@ -35,7 +37,7 @@ func command_button(words: String, at: Vector2, callback: Callable) -> Button:
  result.alignment = HORIZONTAL_ALIGNMENT_LEFT
  result.add_theme_font_override("font",UI.heading_font())
  result.add_theme_font_size_override("font_size",18 if words.length()>22 else (20 if words.length()>16 else 24))
- var primary: bool = words in ["Attack","Magic","Items","Defend"]
+ var primary: bool = words in ["Attack","Skills","Items","Defend"]
  for state in ["normal","hover","pressed","focus","disabled"]:
   var style := Journal.option(state in ["focus","hover","pressed"],state=="disabled")
   style.content_margin_left = 69 if primary else 36
@@ -43,7 +45,7 @@ func command_button(words: String, at: Vector2, callback: Callable) -> Button:
   result.add_theme_stylebox_override(state,style)
  if primary:
   var icon := Journal.CommandIcon.new()
-  icon.kind = words.to_lower()
+  icon.kind = "magic" if words=="Skills" else words.to_lower()
   icon.position = Vector2(49,24)
   icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
   result.add_child(icon)
@@ -134,6 +136,8 @@ func _ready() -> void:
  settings_button = button(self,"≡",Vector2(1834,24),Vector2(58,58),toggle_options)
  settings_button.add_theme_font_size_override("font_size",32)
  settings_button.tooltip_text = "Arena options · scenery, encounter, speed and sound"
+ restore_button = button(self,"Restore HP & MP",Vector2(1572,31),Vector2(242,46),arena.restore_party_resources)
+ restore_button.tooltip_text = "Refill the entire party's HP and MP, including fallen allies, without spending a turn. Available between actions."
  var announcement := UI.panel(self,Vector2(510,106),Vector2(900,46))
  announcement.add_theme_stylebox_override("panel",Journal.paper())
  Journal.decorate(announcement,false,"banner")
@@ -159,6 +163,7 @@ func _ready() -> void:
   portrait.portrait = ImageTexture.create_from_image(Figure.portrait("cat" if i==0 else "dog").get_image())
   card.add_child(portrait)
   var name_text := label(card,"",Vector2(140,16),190,28,INK,true)
+  var stats := label(card,"",Vector2(141,47),281,12,MUTED)
   var badge := UI.panel(card,Vector2(344,22),Vector2(72,25))
   badge.add_theme_stylebox_override("panel",Journal.option())
   Journal.paint_surface(badge)
@@ -169,7 +174,11 @@ func _ready() -> void:
   var mp := bar(card,Vector2(183,108),137,Color("7bb0c8"),20)
   var hp_words := label(card,"",Vector2(330,62),96,19,INK)
   var mp_words := label(card,"",Vector2(330,101),96,19,INK)
-  var queued := label(card,"",Vector2(27,141),345,12,MUTED)
+  var status := StatusStrip.new()
+  status.position = Vector2(143,130)
+  status.size = Vector2(190,22)
+  card.add_child(status)
+  var queued := label(card,"",Vector2(27,153),390,11,MUTED)
   var id := "aster" if i==0 else "bramble"
   var target := Button.new()
   target.size = card.size
@@ -179,7 +188,7 @@ func _ready() -> void:
   target.pressed.connect(arena.pick_target.bind(id))
   target.mouse_entered.connect(arena.highlight_target.bind(id))
   card.add_child(target)
-  cards[id] = {"panel":card,"frame":frame,"name":name_text,"hp":hp,"mp":mp,"hp_words":hp_words,"mp_words":mp_words,"queued":queued,"target_button":target}
+  cards[id] = {"panel":card,"frame":frame,"name":name_text,"hp":hp,"mp":mp,"hp_words":hp_words,"mp_words":mp_words,"queued":queued,"target_button":target,"statuses":status,"stats":stats}
  options = UI.panel(self,Vector2(1396,100),Vector2(496,354))
  options.z_index = 30
  options.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -222,7 +231,7 @@ func make_plates() -> void:
  clear_plates()
  for enemy in arena.model.enemies:
   var point: Vector2 = arena.figures[enemy.id].home
-  var plate := UI.panel(self,point+Vector2(-143,15),Vector2(286,62))
+  var plate := UI.panel(self,point+Vector2(-143,15),Vector2(286,86))
   plate.add_theme_stylebox_override("panel",Journal.paper())
   var frame := Journal.decorate(plate)
   var name_text := label(plate,enemy.name,Vector2(8,9),270,18,INK,true)
@@ -230,13 +239,20 @@ func make_plates() -> void:
   var hp := bar(plate,Vector2(25,36),168,Color("bd7870"))
   hp.size.y = 7
   var amount := label(plate,"",Vector2(201,27),80,15,MUTED)
-  var intent_text := label(plate,"",Vector2(7,65),272,13,Color("fae9c8"))
+  var affinity_text := label(plate,"",Vector2(8,48),270,11,MUTED)
+  affinity_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+  var status := StatusStrip.new()
+  status.position = Vector2(12,60)
+  status.size = Vector2(260,22)
+  plate.add_child(status)
+  var intent_text := label(plate,"",Vector2(7,90),272,13,Color("fae9c8"))
   intent_text.add_theme_color_override("font_outline_color",Color("24382d"))
   intent_text.add_theme_constant_override("outline_size",3)
   intent_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-  plates[enemy.id] = {"panel":plate,"frame":frame,"hp":hp,"amount":amount,"intent":intent_text}
+  plates[enemy.id] = {"panel":plate,"frame":frame,"hp":hp,"amount":amount,"intent":intent_text,"affinity":affinity_text,"statuses":status}
 
 func refresh_members() -> void:
+ restore_button.disabled = not arena.can_restore_party_resources()
  var fresh_battle: bool = bar_battle_token!=arena.battle_token
  round_label.text = "Round "+str(arena.model.round_number)
  turn_label.text = "ENEMY TURN" if arena.model.unit(arena.acting_id).get("side","")=="enemy" and arena.input_locked else "PARTY TURN"
@@ -244,6 +260,7 @@ func refresh_members() -> void:
  for hero in arena.model.party:
   var card: Dictionary = cards[hero.id]
   card.name.text = hero.name
+  card.stats.text = "ATK %d · DEF %d · MAG %d · MDEF %d" % [arena.model.effective_stat(hero,"attack"),arena.model.effective_stat(hero,"defence"),arena.model.effective_stat(hero,"magic"),arena.model.effective_stat(hero,"magic_defence")]
   card.name.add_theme_font_size_override("font_size",clampi(roundi(340.0/maxi(12,hero.name.length())),15,28))
   card.hp.max_value = hero.max_hp
   card.hp.value = hero.hp
@@ -254,6 +271,9 @@ func refresh_members() -> void:
    card.mp.snap_to_value()
   card.hp_words.text = "%d / %d" % [hero.hp,hero.max_hp]
   card.mp_words.text = "%d / %d" % [hero.mp,hero.max_mp]
+  card.statuses.statuses = hero.get("statuses",{})
+  card.statuses.queue_redraw()
+  card.panel.tooltip_text = arena.model.stats_summary(hero)+"\n"+arena.model.status_summary(hero)
   var selected: bool = not arena.input_locked and arena.model.phase=="planning" and arena.current_hero==hero.id
   card.panel.add_theme_stylebox_override("panel",party_style(selected))
   card.frame.selected = selected
@@ -270,12 +290,16 @@ func refresh_members() -> void:
   if not plates.has(enemy.id): continue
   var plate: Dictionary = plates[enemy.id]
   var attacker: Node = arena.figures.get(arena.acting_id)
-  plate.panel.visible = not (arena.input_locked and is_instance_valid(attacker) and attacker.member.side=="party" and attacker.current_action=="attack")
+  plate.panel.visible = not (arena.input_locked and is_instance_valid(attacker) and attacker.member.side=="party" and attacker.current_action in ["attack","armour_break"])
   plate.hp.max_value = enemy.max_hp
   plate.hp.value = enemy.hp
   if fresh_battle: plate.hp.snap_to_value()
   plate.amount.text = "%d / %d" % [enemy.hp,enemy.max_hp]
   plate.intent.text = arena.model.intent(enemy)
+  plate.affinity.text = arena.model.affinity_summary(enemy)
+  plate.statuses.statuses = enemy.get("statuses",{})
+  plate.statuses.queue_redraw()
+  plate.panel.tooltip_text = arena.model.stats_summary(enemy)+"\n"+arena.model.affinity_summary(enemy)+"\n"+arena.model.status_summary(enemy)
   plate.panel.modulate.a = .42 if enemy.hp<=0 else 1.0
  bar_battle_token = arena.battle_token
 
@@ -315,9 +339,9 @@ func render() -> void:
   for i in arena.battle_log.size(): label(menu_content,arena.battle_log[i],Vector2(36,76+i*37),478,15,MUTED)
  elif model.phase=="planning":
   var hero: Dictionary = model.unit(arena.current_hero)
-  caption = hero.name+" · "+{"command":"Choose a command","magic":"Magic","items":"Items","target":"Choose a target"}.get(arena.menu_mode,"")
+  caption = hero.name+" · "+{"command":"Choose a command","magic":"Skills","items":"Items","target":"Choose a target"}.get(arena.menu_mode,"")
   if arena.menu_mode=="command":
-   options = [["Attack",func(): arena.choose_action("attack"),true,"A sword strike against one enemy."],["Magic",func(): arena.open_menu("magic"),true,"Spend MP on a spell."],["Items",func(): arena.open_menu("items"),true,"Use supplies from the shared bag."],["Defend",func(): arena.choose_action("defend"),true,Battle.ACTIONS.defend.description]]
+   options = [["Attack",func(): arena.choose_action("attack"),true,"A sword strike against one enemy."],["Skills",func(): arena.open_menu("magic"),true,"Spells, weapon techniques and support skills."],["Items",func(): arena.open_menu("items"),true,"Use supplies from the shared bag."],["Defend",func(): arena.choose_action("defend"),true,Battle.ACTIONS.defend.description]]
    detail = "Act now. Enemies respond after every ally has acted."
   elif arena.menu_mode in ["magic","items"]:
    var actions: Array = hero.spells if arena.menu_mode=="magic" else ["potion","ether","revive"]
@@ -325,17 +349,19 @@ func render() -> void:
     var action: Dictionary = Battle.ACTIONS[id]
     var words: String = action.name+(" · All" if action.get("all",false) else "")+("  ·  %d MP" % action.cost if arena.menu_mode=="magic" else "  ×"+str(model.items[id]))
     var help_text: String = action.description
-    if hero.get("magic_bonus",0)>0 and action.side=="enemy" and not action.get("physical",false):
-     help_text = "Deal %d magic damage to %s. %d MP." % [action.power+hero.magic_bonus,"every enemy" if action.get("all",false) else "one enemy",action.cost]
     options.append([words,arena.choose_action.bind(id),model.available(hero.id,id),help_text])
    options.append(["Back",func(): arena.back(),true,"Return to commands."])
-   detail = "MP is spent when the spell is cast." if arena.menu_mode=="magic" else "Supplies are shared by both heroes."
+   detail = "MP is spent when the skill takes effect." if arena.menu_mode=="magic" else "Supplies are shared by both heroes."
   else:
    var action: Dictionary = Battle.ACTIONS[arena.pending_action]
    caption = action.name+" · "+("Confirm targets" if action.get("all",false) else ("Choose an ally" if action.side=="party" else "Choose an enemy"))
    for target in arena.target_choices():
-    var help_text: String = "Hit every standing enemy. Confirm to cast now." if target.id==arena.ALL_ENEMIES else "%s · HP %d / %d · MP %d / %d" % [target.name,target.hp,target.max_hp,target.mp,target.max_mp]
-    options.append([target.name,arena.pick_target.bind(target.id),true,help_text,target.id])
+    var help_text: String = "Hit every standing enemy. Weaknesses apply individually." if target.id==arena.ALL_ENEMIES else model.target_hint(hero.id,arena.pending_action,target)
+    var target_name: String = target.name
+    if target.id!=arena.ALL_ENEMIES and action.side=="enemy":
+     var multiplier: float = model.affinity(target,action.get("element","none"))
+     if multiplier!=1: target_name+=" · Weak" if multiplier>1 else " · Resists"
+    options.append([target_name,arena.pick_target.bind(target.id),true,help_text,target.id])
    options.append(["Back",func(): arena.back(),true,"Choose another command."])
    detail = "Select a name here or click the highlighted character."
  elif model.phase in ["victory","defeat"]:
@@ -356,6 +382,7 @@ func render() -> void:
   var option: Array = options[i]
   var at := Vector2(26+(i%2)*251,75+(i/2)*59)
   var control := command_button(option[0],at,option[1])
+  control.tooltip_text = option[3]
   control.disabled = not option[2]
   var target_id: String = option[4] if option.size()>4 else ""
   control.set_meta("target_id",target_id)

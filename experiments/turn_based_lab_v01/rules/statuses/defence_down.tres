@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/status_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "defence_down"
+display_name = "Armour broken"
+stat = "defence"
+multiplier = 0.6
+description = "Defence is reduced by 40%."

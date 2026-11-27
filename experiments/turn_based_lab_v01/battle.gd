@@ -1,19 +1,9 @@
 extends RefCounted
 ## Pure arena rules. No scene, physics, inventory, quest or save dependencies.
-const ACTIONS := {
- "attack":{"name":"Attack","cost":0,"side":"enemy","power":0,"physical":true,"effect":"slash","description":"Strike one enemy with your sword."},
- "wind":{"name":"Wind arc","cost":4,"side":"enemy","power":12,"all":true,"effect":"wind","description":"Deal 12 magic damage to every enemy. 4 MP."},
- "dart":{"name":"Moon dart","cost":3,"side":"enemy","power":19,"effect":"dart","description":"Deal 19 magic damage to one enemy. 3 MP."},
- "fire":{"name":"Moonfire","cost":5,"side":"enemy","power":27,"effect":"blast","description":"Deal 27 magic damage to one enemy. 5 MP."},
- "mend":{"name":"Mend","cost":4,"side":"party","power":28,"heal":true,"effect":"heal","description":"Restore 28 HP to a standing ally. 4 MP."},
- "potion":{"name":"Rosehip draught","cost":0,"side":"party","power":30,"heal":true,"item":true,"effect":"heal","description":"Restore 30 HP to a standing ally."},
- "ether":{"name":"Windmint tonic","cost":0,"side":"party","power":8,"mp_restore":true,"item":true,"effect":"mana","description":"Restore 8 MP to a standing ally."},
- "revive":{"name":"Revival leaf","cost":0,"side":"party","power":20,"revive":true,"item":true,"effect":"heal","description":"Revive a fallen ally with 20 HP."},
- "defend":{"name":"Defend","cost":0,"side":"self","effect":"guard","description":"Halve incoming damage until your next turn."},
- "charge":{"name":"Gathering strength","cost":0,"side":"self","effect":"charge"},
- "quake":{"name":"Quake ring","cost":0,"side":"enemy","power":18,"physical":true,"all":true,"effect":"charge"},
- "cleave":{"name":"Blackthorn sweep","cost":0,"side":"enemy","power":21,"physical":true,"all":true,"effect":"slash"}
-}
+const Catalog := preload("res://experiments/turn_based_lab_v01/rules/catalog.gd")
+static var ACTIONS: Dictionary = Catalog.actions()
+var action_serial := 0
+
 var party: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 var items := {}
@@ -28,7 +18,12 @@ var encounter := "patrol"
 var rng := RandomNumberGenerator.new()
 
 func fighter(id: String, title: String, side: String, art: String, hp: int, mp: int, attack: int, defence: int, agility: int, spells: Array) -> Dictionary:
- return {"id":id,"name":title,"side":side,"art":art,"hp":hp,"max_hp":hp,"mp":mp,"max_mp":mp,"attack":attack,"defence":defence,"agility":agility,"spells":spells,"defending":false}
+ var profile: Resource = Catalog.profile(art)
+ return {"id":id,"name":title,"side":side,"art":art,"hp":hp,"max_hp":hp,"mp":mp,"max_mp":mp,"attack":attack,"defence":defence,"magic":profile.magic,"magic_defence":profile.magic_defence,"affinities":profile.affinities.duplicate(),"statuses":{},"agility":agility,"spells":spells,"defending":false}
+
+func profile_fighter(id: String, art: String) -> Dictionary:
+ var profile: Resource = Catalog.profile(art)
+ return fighter(id,profile.display_name,"party" if art in ["cat","dog"] else "enemy",art,profile.hp,profile.mp,profile.attack,profile.defence,12 if art=="cat" else 8,profile.skills.duplicate())
 
 func setup(kind := "patrol", seed_value := 1) -> void:
  encounter = kind
@@ -37,13 +32,18 @@ func setup(kind := "patrol", seed_value := 1) -> void:
  phase = "planning"
  side_turn = "party"
  party_turn_index = 0
+ action_serial = 0
  commands.clear()
  turn_queue.clear()
- party = [fighter("aster","Aster","party","cat",48,18,14,4,12,["wind","dart"]),fighter("bramble","Bramble","party","dog",58,18,12,7,8,["fire","mend"])]
+ party = [profile_fighter("aster","cat"),profile_fighter("bramble","dog")]
  if kind=="captain":
-  enemies = [fighter("left","Ashen guard","enemy","ashen_vanguard",28,0,10,3,7,[]),fighter("center","Blackthorn Captain","enemy","blackthorn_captain",145,0,17,5,9,[]),fighter("right","Briar guard","enemy","briar_spearman",30,0,12,2,10,[])]
+  enemies = [profile_fighter("left","ashen_vanguard"),profile_fighter("center","blackthorn_captain"),profile_fighter("right","briar_spearman")]
+  enemies[0].hp = 28
+  enemies[0].max_hp = 28
+  enemies[2].hp = 30
+  enemies[2].max_hp = 30
  else:
-  enemies = [fighter("left","Ashen guard","enemy","ashen_vanguard",38,0,10,4,7,[]),fighter("center","Briar guard","enemy","briar_spearman",36,0,12,2,10,[]),fighter("right","Gloam scout","enemy","gloam_arbalist",30,0,9,1,14,[])]
+  enemies = [profile_fighter("left","ashen_vanguard"),profile_fighter("center","briar_spearman"),profile_fighter("right","gloam_arbalist")]
  items = {"potion":3,"ether":2,"revive":1}
 
 func setup_journey(request: Dictionary, seed_value := 1) -> void:
@@ -52,6 +52,68 @@ func setup_journey(request: Dictionary, seed_value := 1) -> void:
  party.assign(request.party.duplicate(true))
  enemies.assign(request.enemies.duplicate(true))
  items = request.items.duplicate(true)
+ for member in party+enemies:
+  var profile: Resource = Catalog.profile(member.art)
+  for stat in ["magic","magic_defence"]:
+   if not member.has(stat): member[stat] = profile.get(stat)
+  member.affinities = member.get("affinities",profile.affinities).duplicate()
+  member.statuses = {} # Temporary effects never cross encounter/save boundaries.
+
+func effective_stat(member: Dictionary, stat: String) -> int:
+ var value := float(member.get(stat,0))
+ if stat=="magic": value+=float(member.get("magic_bonus",0))
+ for id in member.get("statuses",{}):
+  var status: Resource = Catalog.status(id)
+  if status.stat==stat: value*=status.multiplier
+ return maxi(0,roundi(value))
+
+func affinity(target: Dictionary, element: String) -> float:
+ return float(target.get("affinities",{}).get(element,1.0)) if element!="none" else 1.0
+
+func damage_amount(actor: Dictionary, target: Dictionary, action: Dictionary) -> int:
+ var amount: int = int(action.get("power",0))
+ if action.get("physical",false):
+  amount+=roundi(effective_stat(actor,"attack")*float(action.get("attack_scale",0)))
+  amount-=effective_stat(target,"defence")
+ else:
+  amount+=effective_stat(actor,"magic")-effective_stat(target,"magic_defence")
+ amount = maxi(1,roundi(maxi(1,amount)*affinity(target,action.get("element","none"))))
+ if target.defending: amount = maxi(1,ceili(amount*.5))
+ return amount
+
+func apply_status(target: Dictionary, id: String, turns: int) -> void:
+ if target.hp<=0: return
+ target.statuses[id] = {"turns":turns,"applied":action_serial}
+
+func status_summary(member: Dictionary) -> String:
+ var pieces: Array[String] = []
+ for id in member.get("statuses",{}):
+  pieces.append(Catalog.status(id).display_name+" · "+str(member.statuses[id].turns)+" turns")
+ return "; ".join(pieces)
+
+func stats_summary(member: Dictionary) -> String:
+ return "HP %d/%d · MP %d/%d\nAttack %d · Defence %d\nMagic %d · Magic Defence %d" % [member.hp,member.max_hp,member.mp,member.max_mp,effective_stat(member,"attack"),effective_stat(member,"defence"),effective_stat(member,"magic"),effective_stat(member,"magic_defence")]
+
+func affinity_summary(member: Dictionary) -> String:
+ var weak: Array[String] = []
+ var resist: Array[String] = []
+ for element in ["fire","wind","moon"]:
+  var multiplier := affinity(member,element)
+  if multiplier>1: weak.append(element.capitalize())
+  elif multiplier<1: resist.append(element.capitalize())
+ var parts: Array[String] = []
+ if not weak.is_empty(): parts.append("Weak: "+", ".join(weak))
+ if not resist.is_empty(): parts.append("Resists: "+", ".join(resist))
+ return " · ".join(parts) if not parts.is_empty() else "No elemental weakness"
+
+func target_hint(actor_id: String, action_id: String, target: Dictionary) -> String:
+ var action: Dictionary = ACTIONS[action_id]
+ if action.side!="enemy":
+  return "HP %d/%d · MP %d/%d · ATK %d · DEF %d" % [target.hp,target.max_hp,target.mp,target.max_mp,effective_stat(target,"attack"),effective_stat(target,"defence")]
+ var element: String = action.get("element","none")
+ var multiplier := affinity(target,element)
+ var match := "Weak ×1.5" if multiplier>1 else ("Resists ×0.5" if multiplier<1 else "Normal")
+ return "%s · %s · %d damage" % [element.capitalize() if element!="none" else "Physical",match,mini(target.hp,damage_amount(unit(actor_id),target,action))]
 
 func unit(id: String) -> Dictionary:
  for member in party+enemies:
@@ -104,6 +166,7 @@ func next_hero() -> String:
  return ""
 
 func enemy_action(enemy: Dictionary) -> String:
+ if enemy.art=="gloam_arbalist": return "moon_shot"
  if enemy.art=="stoneback": return "charge" if round_number%3==1 else ("quake" if round_number%3==2 else "attack")
  if enemy.art=="blackthorn_captain": return "charge" if round_number%3==1 else ("cleave" if round_number%3==2 else "attack")
  if enemy.art=="ashen_vanguard" and round_number%2==1: return "defend"
@@ -112,21 +175,37 @@ func enemy_action(enemy: Dictionary) -> String:
 func intent(enemy: Dictionary) -> String:
  if enemy.hp<=0: return "Defeated"
  if enemy.defending: return "Shield raised"
+ if enemy.art=="gloam_arbalist":
+  if living("party").is_empty(): return "Moonshot"
+  var aimed := enemy_target(enemy)
+  for command in turn_queue:
+   if command.actor==enemy.id and unit(command.target).get("hp",0)>0: aimed = unit(command.target)
+  return "Moonshot → "+aimed.name
  return {"charge":"Preparing a sweep","quake":"Quake · all allies","cleave":"Sweep · all allies","defend":"Raising its shield","attack":"Ready to strike"}[enemy_action(enemy)]
+
+func enemy_target(enemy: Dictionary) -> Dictionary:
+ var candidates := living("party")
+ if candidates.is_empty(): return {}
+ if enemy.art=="gloam_arbalist":
+  var wounded: Dictionary = candidates[0]
+  for ally in candidates:
+   if float(ally.hp)/ally.max_hp<float(wounded.hp)/wounded.max_hp: wounded = ally
+  return wounded
+ return candidates[rng.randi_range(0,candidates.size()-1)]
 
 func start_enemy_turn() -> void:
  side_turn = "enemy"
  for enemy in living("enemy"):
-  var candidates := living("party")
-  turn_queue.append({"actor":enemy.id,"action":enemy_action(enemy),"target":candidates[rng.randi_range(0,candidates.size()-1)].id})
+  turn_queue.append({"actor":enemy.id,"action":enemy_action(enemy),"target":enemy_target(enemy).id})
  phase = "resolving"
 
 func resolve_next() -> Dictionary:
  if phase!="resolving" or turn_queue.is_empty(): return {}
  var command: Dictionary = turn_queue.pop_front()
+ action_serial+=1
  var actor := unit(command.actor)
  var action: Dictionary = ACTIONS[command.action]
- var event := {"actor":actor.id,"action":command.action,"targets":[],"text":"","skipped":false,"outcome":""}
+ var event := {"actor":actor.id,"action":command.action,"targets":[],"status_ticks":[],"text":"","skipped":false,"outcome":""}
  if actor.hp<=0:
   event.skipped = true
   return finish_action(event)
@@ -150,7 +229,7 @@ func resolve_next() -> Dictionary:
   if selected.is_empty():
    var target := unit(command.target)
    if target.is_empty() or not candidates.any(func(t): return t.id==target.id):
-    target = candidates[0]
+    target = enemy_target(actor) if actor.art=="gloam_arbalist" and actor.side=="enemy" else candidates[0]
     if action.get("heal",false):
      for ally in candidates:
       if float(ally.hp)/ally.max_hp<float(target.hp)/target.max_hp: target = ally
@@ -170,24 +249,46 @@ func resolve_next() -> Dictionary:
     amount = mini(amount,target.max_mp-target.mp)
     target.mp+=amount
     type = "mp"
+   elif action.get("status","")!="" and Catalog.status(action.status).positive:
+    amount = 0
+    type = "buff"
    else:
-    if command.action=="attack": amount = int(actor.attack)
-    elif not action.get("physical",false): amount+=int(actor.get("magic_bonus",0))
-    if action.get("physical",false): amount = maxi(1,amount-int(target.defence))
-    if target.defending: amount = maxi(1,ceili(amount*.5))
-    amount = mini(amount,target.hp)
+    amount = mini(damage_amount(actor,target,action),target.hp)
     target.hp-=amount
-   event.targets.append({"id":target.id,"amount":amount,"type":type,"guarded":target.defending and type=="damage","fallen":target.hp<=0})
+   var applied := ""
+   if action.get("status","")!="" and target.hp>0:
+    applied = action.status
+    apply_status(target,applied,action.status_turns)
+   if target.hp<=0: target.statuses.clear()
+   event.targets.append({"id":target.id,"amount":amount,"type":type,"guarded":target.defending and type=="damage","fallen":target.hp<=0,"element":action.get("element","none"),"affinity":affinity(target,action.get("element","none")),"status":applied})
   var names := ", ".join(selected.map(func(t): return t.name))
   event.text = actor.name+" uses "+action.name+" on "+("all enemies" if action.get("all",false) and actor.side=="party" else ("the party" if action.get("all",false) else names))+"."
  return finish_action(event)
 
 func finish_action(event: Dictionary) -> Dictionary:
+ var actor := unit(event.actor)
+ if actor.hp>0:
+  for id in actor.statuses.keys():
+   var state: Dictionary = actor.statuses[id]
+   if state.applied==action_serial: continue
+   var status: Resource = Catalog.status(id)
+   if status.tick_damage>0:
+    var amount := mini(actor.hp,int(status.tick_damage))
+    actor.hp-=amount
+    event.status_ticks.append({"id":actor.id,"amount":amount,"type":"damage","status":id,"element":"fire","affinity":1.0})
+    event.text+=" Burn deals %d damage to %s." % [amount,actor.name]
+   state.turns-=1
+   if state.turns<=0: actor.statuses.erase(id)
+   if actor.hp<=0:
+    actor.statuses.clear()
+    break
  if side_turn=="party":
   for index in party.size():
    if party[index].id==event.actor: party_turn_index = index+1
- if living("enemy").is_empty(): phase = "victory"
- elif living("party").is_empty(): phase = "defeat"
+ # A final enemy can die to Burn after its attack downs the last ally. Treat
+ # that simultaneous wipe as defeat, so the journey recovers a valid party.
+ if living("party").is_empty(): phase = "defeat"
+ elif living("enemy").is_empty(): phase = "victory"
  elif side_turn=="party":
   if next_hero().is_empty(): start_enemy_turn()
   else: phase = "planning"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "quake"
+display_name = "Quake ring"
+power = 18
+physical = true
+all_targets = true
+effect = "charge"

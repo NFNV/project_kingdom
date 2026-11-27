@@ -44,7 +44,7 @@ func run() -> void:
   check(figure.body.transform.is_equal_approx(stopped),figure.member.name+" respects hit pause")
   figure.freeze_left = 0
   if figure.member.side=="party":
-   check(figure.equipment.visible and figure.equipment.sword.visible and figure.equipment.shield.visible,figure.member.name+" holds a sword and shield while awaiting a command")
+   check(figure.equipment.visible and figure.equipment.sword.visible and figure.equipment.get_child_count()==2,figure.member.name+" holds its sword without the removed shield")
    check((figure.equipment.sword.transform*Vector2(0,-2)).distance_to(figure.equipment.weapon_hand)<.01,figure.member.name+" sword handle attaches to the actual drawn paw")
   figure.member.hp = 0
   figure._process(0)
@@ -73,7 +73,9 @@ func run() -> void:
     direction = dog.combat.current_direction
     source = dog.DogArt.cel("combat",direction,dog.combat.current_pose)
     width = source.head[2]*dog.combat.dog_body.scale.x
-    visual_height = source.region[3]*dog.combat.dog_body.scale.y
+    var rendered := Rect2(dog.dog_pose.art.polygon[0],Vector2.ZERO)
+    for vertex in dog.dog_pose.art.polygon: rendered = rendered.expand(vertex)
+    visual_height = rendered.size.y*dog.dog_pose.scale.y
     if dog.blade.visible:
      check((dog.blade.transform*Vector2(0,-2)).distance_to(dog.combat.dog_grip)<.01,"Dog sword stays in the same grip through strike and recovery")
    else:
@@ -97,7 +99,7 @@ func run() -> void:
   hero.member.weapon = ""
   hero.member.shield = ""
   hero._process(0)
-  check(not hero.equipment.sword.visible and not hero.equipment.shield.visible,"Unequipped gear stays hidden")
+  check(not hero.equipment.sword.visible,"Unequipped gear stays hidden")
   hero.member.erase("weapon")
   hero.member.erase("shield")
   hero.rest()

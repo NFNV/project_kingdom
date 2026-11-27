@@ -63,6 +63,11 @@ func run() -> void:
  check(game.turn_based_enabled,"Turn-based combat is enabled in the shipped main scene")
  check(not game.turn_battles.can_start(),"Town residents never trigger battle")
  check(not game.player.can_fight(),"World sword and spell damage cannot run beside JRPG combat")
+ check(is_instance_valid(game.player.dodge_art) and is_instance_valid(game.player.shield),"World character finishes initializing its inherited movement rig")
+ game.player.combat_left = 10
+ game.player.shield.sync_pose()
+ check(not game.player.shield.visible,"Legacy combat timers cannot restore the removed journey shield")
+ game.player.combat_left = 0
  enter("wilds")
  var bridge: Node = game.turn_battles
  var bandit: Node2D = game.dogs[0]
@@ -176,6 +181,8 @@ func run() -> void:
   if not bridge.busy: continue
   var ids: Array = bridge.actors.map(func(a): return a.resident_id)
   check(bridge.battle.environment_id=={Moon.FOREST:"forest",Moon.PASSAGE:"corridor",Moon.CISTERN:"undercroft",Moon.CHAPEL:"chapel"}[zone],"Local battle scenery matches "+zone)
+  check(bridge.battle.model.party.all(func(h): return ("armour_break" if h.id=="aster" else "rally") in h.spells and h.has("magic_defence")),"Journey encounters use the shared tactical movesets and stats")
+  check(bridge.battle.model.enemies.all(func(e): return e.has("affinities") and e.has("statuses") and e.magic_defence>0),"World enemies receive elemental roles and temporary battle state")
   await shot(zone)
   if zone==Moon.CHAPEL:
    check(bridge.battle.model.enemies.any(func(e): return e.art=="blackthorn_captain"),"Root Chapel includes its actual boss")

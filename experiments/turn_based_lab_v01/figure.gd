@@ -1,20 +1,23 @@
 extends Node2D
 ## Presentation adapter for existing painted heroes and Moonlight Guard sprites.
 const Motion := preload("res://experiments/anime_hub_demo_v07/tools/motion_sprite.gd")
-const Combat := preload("res://experiments/anime_hub_demo_v07/tools/cat_combat.gd")
+const Combat := preload("res://experiments/turn_based_lab_v01/armed_cat_combat.gd")
 const EnemyArt := preload("res://experiments/anime_hub_demo_v07/assets/moonlight_guard/enemy_art.gd")
 const JourneyEnemyArt := preload("res://experiments/turn_based_lab_v01/journey_enemy_art.gd")
 const DogArt := preload("res://experiments/anime_hub_demo_v07/tools/dog_art.gd")
 const Look := preload("res://experiments/anime_hub_demo_v07/tools/hero_look.gd")
 const Grounding := preload("res://experiments/turn_based_lab_v01/grounding.gd")
 const Presentation := preload("res://experiments/turn_based_lab_v01/presentation.gd")
-const Sword := preload("res://experiments/anime_hub_demo_v07/tools/cat_sword.gd")
+const Sword := preload("res://experiments/turn_based_lab_v01/painted_sword.gd")
 const Equipment := preload("res://experiments/turn_based_lab_v01/battle_equipment.gd")
+const DogBattlePose := preload("res://experiments/turn_based_lab_v01/dog_battle_pose.gd")
 var member: Dictionary
 var body: Node2D
 var motion: AnimatedSprite2D
 var combat: Polygon2D
 var blade: Node2D
+var sword_paw: Polygon2D
+var dog_pose: Node2D
 var equipment: Node2D
 var battle_ready := true
 var height := 200.0
@@ -56,10 +59,16 @@ func _ready() -> void:
   combat.configure_reference(motion.metadata,height)
   combat.set_appearance(look)
   combat.hide()
+  if member.art=="dog":
+   dog_pose = DogBattlePose.new()
+   combat.add_child(dog_pose)
   blade = Sword.new()
-  blade.near_hand = false
   body.add_child(blade)
   blade.hide()
+  sword_paw = Polygon2D.new()
+  sword_paw.z_index = 2
+  body.add_child(sword_paw)
+  sword_paw.hide()
   equipment = Equipment.new()
   equipment.figure = self
   body.add_child(equipment)
@@ -174,10 +183,12 @@ func _process(delta: float) -> void:
  body.rotation = -.14 if fallen else (breath*.018 if waiting else 0.0)
  if waiting: body.position.x+=sin(elapsed*.8+phase)*height*.004
  if member.side=="party":
-  var posing: bool = acting and stage in ["windup","release","recover"] and (current_action=="attack" or choreography.cast)
+  var posing: bool = acting and stage in ["windup","release","recover"] and (current_action in ["attack","armour_break"] or choreography.cast)
   motion.visible = not posing
   combat.visible = posing
-  blade.visible = posing and current_action=="attack" and member.art=="dog"
+  blade.equip(member.get("weapon","travel_sword"))
+  blade.visible = posing and current_action in ["attack","armour_break"] and blade.texture!=null
+  sword_paw.visible = blade.visible and member.art=="cat"
   if posing:
    if choreography.cast:
     var charge := .12+.12*clampf((action_time-choreography.approach)/choreography.windup,0,1)
@@ -190,6 +201,8 @@ func _process(delta: float) -> void:
     blade.z_index = 1 if combat.dog_weapon_in_front else -1
     blade.scale = Vector2.ONE*height/73.0*.82
     blade.position = combat.dog_grip-Vector2(0,-2).rotated(blade.rotation)*blade.scale
+   elif not combat.weapon_pose.is_empty():
+    sync_cat_sword()
   else:
    motion.tick(0 if fallen else delta,position.distance_to(previous) if stage in ["approach","return"] else 0.0,heading,member.art!="dog")
    if member.art=="dog": normalize_dog_motion()
@@ -206,6 +219,26 @@ func _process(delta: float) -> void:
  plant_feet()
  queue_redraw()
 
+func sync_cat_sword() -> void:
+ var grip: Vector2 = combat.source_point(combat.weapon_pose.grip)
+ var tip: Vector2 = combat.source_point(combat.weapon_pose.tip)
+ blade.rotation = (tip-grip).angle()+PI/2
+ blade.z_index = 1
+ blade.scale = Vector2.ONE*height/73.0*.82
+ blade.position = grip-Vector2(0,-2).rotated(blade.rotation)*blade.scale
+ # Repaint original fingers over the handle with the body's UV deformation;
+ # the weapon itself retains its painted inventory colours.
+ var uv := PackedVector2Array()
+ var points := PackedVector2Array()
+ for i in 16:
+  var source: Vector2 = combat.weapon_pose.grip+Vector2.from_angle(TAU*i/16)*11
+  uv.append(source)
+  points.append(combat.source_point(source))
+ sword_paw.uv = uv
+ sword_paw.polygon = points
+ sword_paw.texture = combat.texture
+ sword_paw.material = combat.material
+
 func dog_reference(direction: String) -> float:
  var reference := DogArt.cel("motion",direction,0)
  return height*float(reference.head[2])/float(reference.height)
@@ -218,12 +251,13 @@ func normalize_dog_strike() -> void:
  var entry := DogArt.cel("combat",combat.current_direction,combat.current_pose)
  var factor := dog_reference(combat.current_direction)/float(entry.head[2])
  combat.dog_body.scale = Vector2.ONE*factor
- combat.dog_grip = DogArt.point(entry,"weapon",Look.MIRRORED.has(combat.current_direction))*factor
+ dog_pose.sync(combat.dog_body,combat.current_direction,combat.current_pose,motion.direction_for(heading) in ["e","w"])
+ combat.dog_grip = dog_pose.point(DogArt.vector(entry.weapon))*factor
 
 func pose_contacts() -> Array:
  if member.side=="party":
   if combat.visible:
-   return Grounding.sprite_contacts(combat.dog_body,height,true) if member.art=="dog" else Grounding.combat_contacts(combat)
+   return dog_pose.contacts(height) if member.art=="dog" else Grounding.combat_contacts(combat)
   return Grounding.sprite_contacts(motion,height,true)
  if member.art in ["raider","mauler"]: return body.get_meta("enemy_art").bandit_contacts()
  return Grounding.sprite_contacts(body.get_meta("enemy_art").art,height)

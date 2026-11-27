@@ -2,6 +2,7 @@ extends RefCounted
 ## Persistent JRPG resources, with an explicit bridge to the existing field hearts.
 const BASE := {"aster":48,"bramble":58}
 const ITEMS := {"potion":"healing_draught","ether":"wind_tonic","revive":"revival_leaf"}
+const Catalog := preload("res://experiments/turn_based_lab_v01/rules/catalog.gd")
 static func primary(appearance: Dictionary) -> String:
  return "bramble" if appearance.get("species","cat")=="dog" else "aster"
 static func roster(appearance: Dictionary) -> Array[Dictionary]:
@@ -16,7 +17,8 @@ static func capacity(id: String, hero: String, world_max: int) -> int:
 static func battle_stats(state: Node, replacements: Dictionary = {}) -> Dictionary:
  var field: Dictionary = state.stats(replacements)
  var hero := primary(state.appearance)
- return {"max_hp":capacity(hero,hero,int(field.hearts)*2),"attack":(14 if hero=="aster" else 12)+maxi(0,int(field.attack)-1)*4 if field.attack>0 else 6,"defence":(4 if hero=="aster" else 7)+roundi(float(field.guard)*2),"magic_bonus":maxi(0,int(field.wind)-3)*2+roundi(maxf(0,6.0-field.recharge)*2),"speed":field.speed}
+ var profile: Resource = Catalog.profile("cat" if hero=="aster" else "dog")
+ return {"max_hp":capacity(hero,hero,int(field.hearts)*2),"attack":int(profile.attack)+maxi(0,int(field.attack)-1)*4 if field.attack>0 else 6,"defence":int(profile.defence)+roundi(float(field.guard)*2),"magic_bonus":maxi(0,int(field.wind)-3)*2+roundi(maxf(0,6.0-field.recharge)*2),"speed":field.speed}
 static func field_target(state: Node, id: String) -> Dictionary:
  sync(state)
  var hero := primary(state.appearance)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/battler_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Gloam scout"
+hp = 30
+attack = 9
+defence = 2
+magic_defence = 14
+affinities = {"moon": 1.5, "wind": 0.5}

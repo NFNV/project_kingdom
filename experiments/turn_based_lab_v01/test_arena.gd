@@ -55,7 +55,7 @@ func run() -> void:
  act(m,"bramble","defend")
  check(m.enemies[0].defending,"The Ashen guard raises its shield on its own enemy turn")
  events = act(m,"aster","attack","left")
- check(events[0].targets[0].guarded and events[0].targets[0].amount==5,"Enemy guard protects against the following party turn")
+ check(events[0].targets[0].guarded and events[0].targets[0].amount==3,"Enemy guard halves damage after its heavy armour reduction")
  act(m,"bramble","defend")
  check(not m.enemies[0].defending,"Enemy guard expires when that enemy next acts")
  m.setup("patrol",7)

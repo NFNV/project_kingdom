@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wind"
+display_name = "Wind Arc"
+cost = 4
+power = 12
+element = "wind"
+all_targets = true
+effect = "wind"
+description = "Wind damage to every enemy. Especially useful against armoured guards. 4 MP."

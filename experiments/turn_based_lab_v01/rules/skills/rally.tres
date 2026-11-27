@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rally"
+display_name = "Rally"
+cost = 3
+side = "party"
+status_id = "attack_up"
+effect = "charge"
+description = "Raise one ally’s Attack by 50% for their next 2 turns. Refreshes rather than stacking. 3 MP."

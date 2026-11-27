@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "defend"
+display_name = "Defend"
+side = "self"
+effect = "guard"
+description = "Halve incoming direct damage until your next turn. Burn ignores guard."

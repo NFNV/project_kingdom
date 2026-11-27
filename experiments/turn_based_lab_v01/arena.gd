@@ -128,6 +128,27 @@ func sound(id: String) -> void:
    voice.play()
    break
 
+func can_restore_party_resources() -> bool:
+ return not input_locked and not entering and not journey_returned and model.phase=="planning" and model.side_turn=="party"
+
+func restore_party_resources() -> bool:
+ if not can_restore_party_resources(): return false
+ # A previously skipped fallen hero waits until next round. Restoring resources
+ # must not move the current turn backward or grant an extra action.
+ for index in model.party.size():
+  if model.party[index].id==current_hero:
+   model.party_turn_index = maxi(model.party_turn_index,index)
+ for hero in model.party:
+  hero.hp = hero.max_hp
+  hero.mp = hero.max_mp
+  figures[hero.id]._process(0)
+ menu_mode = "command"
+ pending_action = ""
+ ui.message.text = "Party HP and MP restored."
+ sound("ui_confirm")
+ refresh()
+ return true
+
 func reset_battle(kind := "patrol") -> void:
  if is_instance_valid(entry):
   entry.hide()
@@ -289,7 +310,7 @@ func back() -> void:
   return
  if input_locked or model.phase!="planning": return
  if menu_mode=="target":
-  menu_mode = "magic" if pending_action in ["wind","dart","fire","mend"] else ("items" if Battle.ACTIONS[pending_action].get("item",false) else "command")
+  menu_mode = "magic" if pending_action in model.unit(current_hero).spells else ("items" if Battle.ACTIONS[pending_action].get("item",false) else "command")
  elif menu_mode!="command": menu_mode = "command"
  else: return
  sound("ui_confirm")
@@ -319,9 +340,11 @@ func resolve_actions(token: int) -> void:
   var figure: Node2D = figures[command.actor]
   var actor: Dictionary = model.unit(command.actor)
   var target_unit: Dictionary = model.unit(command.target)
-  if target_unit.is_empty():
-   var candidates := model.valid_targets(command.actor,command.action)
-   if not candidates.is_empty(): target_unit = candidates[0]
+  var candidates := model.valid_targets(command.actor,command.action)
+  if target_unit.is_empty() or not candidates.any(func(candidate): return candidate.id==target_unit.id):
+   if not candidates.is_empty():
+    target_unit = model.enemy_target(actor) if actor.art=="gloam_arbalist" and actor.side=="enemy" else candidates[0]
+    if not Battle.ACTIONS[command.action].get("all",false): command.target = target_unit.id
   var target_at: Vector2 = figures[target_unit.id].position if not target_unit.is_empty() else figure.home
   var timing: Dictionary = figure.Presentation.for_action(command.action,actor.side=="party")
   if actor.hp>0:
@@ -329,7 +352,7 @@ func resolve_actions(token: int) -> void:
    ui.message.text = actor.name+" · "+Battle.ACTIONS[command.action].name
    ui.render()
    if timing.cast:
-    var gathering := effect(figure.cast_origin(),timing.projectile if not timing.projectile.is_empty() else "wind")
+    var gathering := effect(figure.cast_origin(),timing.projectile if not timing.projectile.is_empty() else ("charge" if command.action=="rally" else "wind"))
     gathering.mode = "gather"
     gathering.duration = timing.release
    if not await wait(timing.release,token): return
@@ -351,15 +374,32 @@ func resolve_actions(token: int) -> void:
    for result in event.targets:
     var target: Node2D = figures[result.id]
     var healing: bool = result.type in ["heal","mp","revive"]
-    var words := ("+" if healing else "−")+str(result.amount)+( " MP" if result.type=="mp" else "")
+    var damaging: bool = result.type=="damage"
+    var words := (("+" if healing else "−")+str(result.amount)+( " MP" if result.type=="mp" else "")) if healing or damaging else ""
     var impact := effect(target.position,Battle.ACTIONS[event.action].effect,words,Color("b3edc3") if healing else Color("fff0cc"))
     impact.anchor_height = target.height*.52
-    if event.action=="dart": impact.kind = "dart_hit"
-    if not healing:
+    impact.number_height = target.height+18
+    impact.number_style = "healing" if healing else "damage"
+    var annotations: Array[String] = []
+    if float(result.get("affinity",1))>1: annotations.append("WEAK!")
+    elif float(result.get("affinity",1))<1: annotations.append("RESISTED")
+    var status: String = result.get("status","")
+    if status!="": annotations.append({"burn":"BURN","defence_down":"DEFENCE ↓","attack_up":"ATTACK ↑"}.get(status,model.Catalog.status(status).display_name.to_upper()))
+    impact.annotation = " · ".join(annotations)
+    if event.action in ["dart","moon_shot"]: impact.kind = "dart_hit"
+    if damaging:
      target.hurt(figure.position)
      target.hold(timing.pause)
      impact.hold(timing.pause)
-   sound("sword_0" if event.action in ["attack","cleave"] else ("ui_confirm" if event.action in ["defend","potion","ether","revive","mend"] else "hit_0"))
+   for tick in event.get("status_ticks",[]):
+    var burned: Node2D = figures[tick.id]
+    var ember := effect(burned.position,"blast","−"+str(tick.amount))
+    ember.size_factor = .35
+    ember.anchor_height = burned.height*.52
+    ember.number_height = burned.height+18
+    ember.annotation = "BURN"
+    burned.hurt()
+   sound("sword_0" if event.action in ["attack","armour_break","cleave"] else ("ui_confirm" if event.action in ["defend","potion","ether","revive","mend","rally"] else "hit_0"))
    ui.render()
    figure.hold(timing.pause)
    if timing.pause>0 and not await wait(timing.pause,token): return

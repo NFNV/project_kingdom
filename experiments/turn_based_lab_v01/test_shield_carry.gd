@@ -1,5 +1,5 @@
 extends SceneTree
-## Eight-view visual review plus carry geometry and hidden-arm regressions.
+## Retained test entry point: removed party shields must not return in any view.
 const Figure := preload("res://experiments/turn_based_lab_v01/figure.gd")
 const Rules := preload("res://experiments/turn_based_lab_v01/battle.gd")
 const Render := preload("res://experiments/anime_hub_demo_v07/tools/render_settings.gd")
@@ -42,22 +42,16 @@ func run() -> void:
    figure.set_process(false)
    figure._process(0)
    var equipment: Node2D = figure.equipment
-   var shield: Sprite2D = equipment.shield
-   check(equipment.visible and shield.visible,"Equipped shield is carried in "+species+" / "+facing)
-   check((shield.transform*(equipment.shield_grip+shield.offset)).distance_to(equipment.shield_anchor)<.001,"Shield's actual grip stays attached to the carry anchor")
-   var border := Rect2(Vector2(28,12),Vector2(200,236))
-   var corners := PackedVector2Array([border.position,Vector2(border.end.x,border.position.y),border.end,Vector2(border.position.x,border.end.y)])
-   var bounds := Rect2(shield.transform*corners[0],Vector2.ZERO)
-   for point in corners: bounds = bounds.expand(shield.transform*point)
-   check(bounds.size.y<figure.height*.32,"Shield remains a forearm-sized buckler")
-   if facing in ["ne","nw"]:
-    check(shield.scale.x/shield.scale.y<.55 and absf(shield.rotation)>.1,"Three-quarter shield is foreshortened and angled")
-    if species=="dog":
-     check(shield.z_index<0 and absf(shield.position.x)>figure.height*.14,"Hidden dog offhand stays beyond the backpack and behind the body")
-   if facing in ["e","w"]: check(shield.scale.x/shield.scale.y<.3,"Side view shows the shield edge")
-   var before := shield.position
+   check(equipment.visible and equipment.sword.visible,"Sword remains visible without the removed shield")
+   check(equipment.get_child_count()==2 and not equipment.get_children().any(func(child): return child is Sprite2D),"No shield renderer exists: "+species+" / "+facing)
+   check((equipment.sword.transform*Vector2(0,-2)).distance_to(equipment.weapon_hand)<.001,"Sword still attaches to its original paw")
+   figure.member.shield = "ironleaf_shield"
    figure._process(.6)
-   check(shield.position.distance_to(before)<.01,"Waiting sway keeps the shield anchored")
+   check(equipment.get_child_count()==2,"Existing saved shield equipment cannot restore the overlay")
+   figure.begin("defend")
+   figure._process(.1)
+   check(equipment.get_child_count()==2,"Defend never redraws a shield")
+   figure.rest()
    var label := Label.new()
    label.text = species.to_upper()+" · "+facing.to_upper()
    label.position = Vector2((index%4)*480+150,45+(index/4)*520)

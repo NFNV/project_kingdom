@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fire"
+display_name = "Moonfire"
+cost = 5
+power = 27
+element = "fire"
+status_id = "burn"
+effect = "blast"
+description = "Fire damage and Burn for 2 turns. Burn deals 3 damage after each affected turn. 5 MP."
