@@ -1,6 +1,7 @@
 extends RefCounted
 ## Pure arena rules. No scene, physics, inventory, quest or save dependencies.
 const Catalog := preload("res://experiments/turn_based_lab_v01/rules/catalog.gd")
+const StonebackBrain := preload("res://experiments/turn_based_lab_v01/rules/stoneback_brain.gd")
 static var ACTIONS: Dictionary = Catalog.actions()
 var action_serial := 0
 
@@ -36,7 +37,9 @@ func setup(kind := "patrol", seed_value := 1) -> void:
  commands.clear()
  turn_queue.clear()
  party = [profile_fighter("aster","cat"),profile_fighter("bramble","dog")]
- if kind=="captain":
+ if kind=="stoneback":
+  enemies = [profile_fighter("center","stoneback")]
+ elif kind=="captain":
   enemies = [profile_fighter("left","ashen_vanguard"),profile_fighter("center","blackthorn_captain"),profile_fighter("right","briar_spearman")]
   enemies[0].hp = 28
   enemies[0].max_hp = 28
@@ -45,6 +48,7 @@ func setup(kind := "patrol", seed_value := 1) -> void:
  else:
   enemies = [profile_fighter("left","ashen_vanguard"),profile_fighter("center","briar_spearman"),profile_fighter("right","gloam_arbalist")]
  items = {"potion":3,"ether":2,"revive":1}
+ prepare_bosses()
 
 func setup_journey(request: Dictionary, seed_value := 1) -> void:
  setup("patrol",seed_value)
@@ -58,6 +62,12 @@ func setup_journey(request: Dictionary, seed_value := 1) -> void:
    if not member.has(stat): member[stat] = profile.get(stat)
   member.affinities = member.get("affinities",profile.affinities).duplicate()
   member.statuses = {} # Temporary effects never cross encounter/save boundaries.
+  member.erase("boss_state")
+ prepare_bosses()
+
+func prepare_bosses() -> void:
+ for enemy in enemies:
+  if enemy.art=="stoneback" and enemy.hp>0: StonebackBrain.prepare(self,enemy)
 
 func effective_stat(member: Dictionary, stat: String) -> int:
  var value := float(member.get(stat,0))
@@ -65,6 +75,9 @@ func effective_stat(member: Dictionary, stat: String) -> int:
  for id in member.get("statuses",{}):
   var status: Resource = Catalog.status(id)
   if status.stat==stat: value*=status.multiplier
+ if member.get("boss_state",{}).get("exposed",false):
+  if stat=="defence": value*=.5
+  elif stat=="magic_defence": value*=.75
  return maxi(0,roundi(value))
 
 func affinity(target: Dictionary, element: String) -> float:
@@ -75,6 +88,7 @@ func damage_amount(actor: Dictionary, target: Dictionary, action: Dictionary) ->
  if action.get("physical",false):
   amount+=roundi(effective_stat(actor,"attack")*float(action.get("attack_scale",0)))
   amount-=effective_stat(target,"defence")
+  if actor.get("boss_state",{}).get("phase",1)==2: amount+=4
  else:
   amount+=effective_stat(actor,"magic")-effective_stat(target,"magic_defence")
  amount = maxi(1,roundi(maxi(1,amount)*affinity(target,action.get("element","none"))))
@@ -113,7 +127,11 @@ func target_hint(actor_id: String, action_id: String, target: Dictionary) -> Str
  var element: String = action.get("element","none")
  var multiplier := affinity(target,element)
  var match := "Weak ×1.5" if multiplier>1 else ("Resists ×0.5" if multiplier<1 else "Normal")
- return "%s · %s · %d damage" % [element.capitalize() if element!="none" else "Physical",match,mini(target.hp,damage_amount(unit(actor_id),target,action))]
+ var counter := ""
+ if target.art=="stoneback":
+  if action_id=="wind" and enemy_action(target)=="stone_quake": counter = " · Interrupts quake"
+  elif action_id=="armour_break" and target.statuses.has("granite_guard"): counter = " · Shatters granite"
+ return ("%s · %s · %d damage" % [element.capitalize() if element!="none" else "Physical",match,mini(target.hp,damage_amount(unit(actor_id),target,action))])+counter
 
 func unit(id: String) -> Dictionary:
  for member in party+enemies:
@@ -167,13 +185,14 @@ func next_hero() -> String:
 
 func enemy_action(enemy: Dictionary) -> String:
  if enemy.art=="gloam_arbalist": return "moon_shot"
- if enemy.art=="stoneback": return "charge" if round_number%3==1 else ("quake" if round_number%3==2 else "attack")
+ if enemy.art=="stoneback": return StonebackBrain.action(enemy)
  if enemy.art=="blackthorn_captain": return "charge" if round_number%3==1 else ("cleave" if round_number%3==2 else "attack")
  if enemy.art=="ashen_vanguard" and round_number%2==1: return "defend"
  return "attack"
 
 func intent(enemy: Dictionary) -> String:
  if enemy.hp<=0: return "Defeated"
+ if enemy.art=="stoneback": return StonebackBrain.intent(self,enemy)
  if enemy.defending: return "Shield raised"
  if enemy.art=="gloam_arbalist":
   if living("party").is_empty(): return "Moonshot"
@@ -186,6 +205,7 @@ func intent(enemy: Dictionary) -> String:
 func enemy_target(enemy: Dictionary) -> Dictionary:
  var candidates := living("party")
  if candidates.is_empty(): return {}
+ if enemy.art=="stoneback": return StonebackBrain.target(self,enemy)
  if enemy.art=="gloam_arbalist":
   var wounded: Dictionary = candidates[0]
   for ally in candidates:
@@ -223,6 +243,8 @@ func resolve_next() -> Dictionary:
   event.text = actor.name+" raises a guard until their next turn."
  elif command.action=="charge":
   event.text = actor.name+" gathers strength. A party-wide strike is coming next round!"
+ elif command.action in ["stone_recover","stone_stagger"]:
+  event.text = "Stoneback reels as the quake collapses. His defences are exposed!" if command.action=="stone_stagger" else "Stoneback catches his breath. His defences are exposed!"
  else:
   var selected: Array[Dictionary] = []
   if action.get("all",false): selected.assign(candidates)
@@ -256,17 +278,25 @@ func resolve_next() -> Dictionary:
     amount = mini(damage_amount(actor,target,action),target.hp)
     target.hp-=amount
    var applied := ""
-   if action.get("status","")!="" and target.hp>0:
+   if action.get("status","")!="" and target.hp>0 and not (action.get("status_blocked_by_guard",false) and target.defending):
     applied = action.status
     apply_status(target,applied,action.status_turns)
    if target.hp<=0: target.statuses.clear()
-   event.targets.append({"id":target.id,"amount":amount,"type":type,"guarded":target.defending and type=="damage","fallen":target.hp<=0,"element":action.get("element","none"),"affinity":affinity(target,action.get("element","none")),"status":applied})
+   var result := {"id":target.id,"amount":amount,"type":type,"guarded":target.defending and type=="damage","fallen":target.hp<=0,"element":action.get("element","none"),"affinity":affinity(target,action.get("element","none")),"status":applied}
+   if target.art=="stoneback": StonebackBrain.hit(target,command.action,result)
+   event.targets.append(result)
   var names := ", ".join(selected.map(func(t): return t.name))
   event.text = actor.name+" uses "+action.name+" on "+("all enemies" if action.get("all",false) and actor.side=="party" else ("the party" if action.get("all",false) else names))+"."
+  for result in event.targets:
+   if result.has("notice"): event.text+=" "+result.notice.capitalize()+"!"
  return finish_action(event)
 
 func finish_action(event: Dictionary) -> Dictionary:
  var actor := unit(event.actor)
+ if not event.skipped:
+  if actor.art=="stoneback": StonebackBrain.acted(actor,event.action)
+  for enemy in enemies:
+   if enemy.art=="stoneback" and enemy.hp>0: StonebackBrain.observe(self,enemy,event)
  if actor.hp>0:
   for id in actor.statuses.keys():
    var state: Dictionary = actor.statuses[id]
@@ -298,6 +328,7 @@ func finish_action(event: Dictionary) -> Dictionary:
   side_turn = "party"
   party_turn_index = 0
   commands.clear()
+  prepare_bosses()
  if phase in ["victory","defeat"]:
   event.outcome = phase
   turn_queue.clear()

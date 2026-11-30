@@ -249,6 +249,11 @@ func make_plates() -> void:
   intent_text.add_theme_color_override("font_outline_color",Color("24382d"))
   intent_text.add_theme_constant_override("outline_size",3)
   intent_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+  if enemy.art=="stoneback":
+   intent_text.position.x = -117
+   intent_text.size = Vector2(520,50)
+   intent_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   intent_text.add_theme_font_size_override("font_size",16)
   plates[enemy.id] = {"panel":plate,"frame":frame,"hp":hp,"amount":amount,"intent":intent_text,"affinity":affinity_text,"statuses":status}
 
 func refresh_members() -> void:
@@ -291,12 +296,14 @@ func refresh_members() -> void:
   var plate: Dictionary = plates[enemy.id]
   var attacker: Node = arena.figures.get(arena.acting_id)
   plate.panel.visible = not (arena.input_locked and is_instance_valid(attacker) and attacker.member.side=="party" and attacker.current_action in ["attack","armour_break"])
+  if arena.input_locked and enemy.art=="stoneback" and attacker==arena.figures[enemy.id] and attacker.current_action in ["stone_bash","stone_sweep"]: plate.panel.visible = false
   plate.hp.max_value = enemy.max_hp
   plate.hp.value = enemy.hp
   if fresh_battle: plate.hp.snap_to_value()
   plate.amount.text = "%d / %d" % [enemy.hp,enemy.max_hp]
   plate.intent.text = arena.model.intent(enemy)
   plate.affinity.text = arena.model.affinity_summary(enemy)
+  if enemy.get("boss_state",{}).get("phase",1)==2: plate.affinity.text = "Enraged · "+plate.affinity.text
   plate.statuses.statuses = enemy.get("statuses",{})
   plate.statuses.queue_redraw()
   plate.panel.tooltip_text = arena.model.stats_summary(enemy)+"\n"+arena.model.affinity_summary(enemy)+"\n"+arena.model.status_summary(enemy)

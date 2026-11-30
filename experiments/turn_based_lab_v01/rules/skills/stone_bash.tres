@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "stone_bash"
+display_name = "Shield Bash"
+power = 6
+physical = true
+attack_scale = 0.9
+status_id = "defence_down"
+status_blocked_by_guard = true
+effect = "stone_hit"
+description = "A committed lunge at one ally. Defend halves damage and prevents broken armour."

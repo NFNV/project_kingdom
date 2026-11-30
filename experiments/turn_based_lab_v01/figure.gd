@@ -99,7 +99,7 @@ static func portrait(species: String) -> Texture2D:
 func begin(action: String, target_at := Vector2.INF) -> void:
  idle_heading = heading
  current_action = action
- choreography = Presentation.for_action(action,member.side=="party")
+ choreography = Presentation.for_action(action,member.side=="party",member.art)
  action_duration = choreography.duration
  action_time = 0
  freeze_left = 0
@@ -109,6 +109,8 @@ func begin(action: String, target_at := Vector2.INF) -> void:
   heading = (target_at-home).normalized()
   if choreography.approach>0:
    strike_at = target_at-heading*120 if member.side=="party" else home+heading*22
+   if member.art=="stoneback":
+    strike_at = target_at-heading*145 if action=="stone_bash" else home+heading*85
  if member.side=="party": motion.heading_angle = heading.angle()
  _process(0)
 
@@ -172,8 +174,15 @@ func _process(delta: float) -> void:
    stage = "return"
    position = strike_at.lerp(home,smoothstep(choreography.impact+choreography.recovery,action_duration,action_time))
  if reacting>0: position+=recoil*sin(PI*(1-reacting/.32))
+ if acting and current_action=="stone_bash":
+  var shove := 0.0
+  if stage=="release": shove = smoothstep(choreography.release,choreography.impact,action_time)
+  elif stage=="recover": shove = 1.0
+  elif stage=="return": shove = 1.0-smoothstep(choreography.impact+choreography.recovery,action_duration,action_time)
+  position+=heading*26*shove
  if member.side=="enemy": body.get_meta("enemy_art").art.speed_scale = 0 if freeze_left>0 or fallen else playback_speed
  body.modulate = Color("828a99") if fallen else (Color("ffdebb") if reacting>0 else Color.WHITE)
+ if member.art=="stoneback" and not fallen and reacting<=0 and member.get("boss_state",{}).get("phase",1)==2: body.modulate = Color("ffe0bf")
  body.modulate.a = .22 if fallen else 1.0
  body.position.x = sin(reacting*75)*reacting*4 if reacting>0 else 0.0
  body.position.y = 0.0
@@ -182,6 +191,12 @@ func _process(delta: float) -> void:
  var breath := sin(elapsed*1.6+phase)
  body.rotation = -.14 if fallen else (breath*.018 if waiting else 0.0)
  if waiting: body.position.x+=sin(elapsed*.8+phase)*height*.004
+ if member.art=="stoneback" and not fallen:
+  if waiting:
+   position.x+=sin(elapsed*.85+phase)*4
+   body.rotation = breath*.009
+  elif acting and current_action in ["stone_quake","stone_bash","stone_sweep"]:
+   body.rotation = -.045*sin(PI*clampf(action_time/choreography.release,0,1)) if stage=="windup" else (.035 if stage=="release" else 0.0)
  if member.side=="party":
   var posing: bool = acting and stage in ["windup","release","recover"] and (current_action in ["attack","armour_break"] or choreography.cast)
   motion.visible = not posing
@@ -212,6 +227,10 @@ func _process(delta: float) -> void:
   if acting:
    action = {"approach":"walk","windup":"windup","release":"strike","recover":"recover","return":"walk"}.get(stage,"idle")
    if current_action in ["defend","charge"]: action = "windup" if stage=="windup" else "idle"
+   if current_action in ["stone_recover","stone_stagger"]: action = "recover" if current_action=="stone_recover" else "hurt"
+   elif current_action=="stone_guard": action = "windup"
+   elif current_action=="stone_bash" and stage=="release": action = "bash"
+  elif member.art=="stoneback" and member.statuses.has("granite_guard"): action = "windup"
   var enemy: Node2D = body.get_meta("enemy_art")
   enemy.facing = ("se" if heading.x>=0 else "sw") if heading.y>=0 else ("ne" if heading.x>=0 else "nw")
   if enemy is JourneyEnemyArt: enemy.playback_speed = playback_speed
@@ -289,6 +308,16 @@ func _draw() -> void:
  shadow(ground_center+Vector2(0,1),height*.29,.27,.038*opacity)
  for foot in ground_contacts:
   shadow(foot.point+Vector2(0,.7),maxf(height*.045,foot.width*.58),.25,.105*opacity)
+ if member.art=="stoneback" and member.hp>0:
+  var state: Dictionary = member.get("boss_state",{})
+  if state.get("plan","")=="stone_quake":
+   draw_set_transform(ground_center,0,Vector2(1,.32))
+   for ring in 2:
+    var radius: float = height*(.60+ring*.16)+sin(elapsed*3+ring)*4
+    draw_arc(Vector2.ZERO,radius,.12,TAU-.12,64,Color(.91,.66,.32,.48+sin(elapsed*3)*.12),2.2,true)
+   draw_set_transform(Vector2.ZERO)
+  if state.get("exposed",false):
+   draw_arc(Vector2(0,-height*.55),height*.36,PI*.08,PI*.92,32,Color(.91,.77,.52,.65),2,true)
  if selected or is_target:
   draw_set_transform(ground_center,0,Vector2(1,.32))
   draw_arc(Vector2.ZERO,height*.38,0,TAU,64,Color("e7c984") if not is_target else Color("fff0b9"),4,true)

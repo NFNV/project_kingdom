@@ -149,7 +149,7 @@ func begin_stoneback(overworld: Node2D, guardian: RefCounted) -> bool:
  actors.clear()
  stoneback = guardian
  var model := Rules.new()
- var foe := model.fighter("center","Stoneback","enemy","stoneback",135,0,15,5,8,[])
+ var foe := model.profile_fighter("center","stoneback")
  return begin(overworld,"ivykeep","Ivykeep Ruins",[foe])
 
 func begin(source: Node2D, scenery: String, title: String, foes: Array) -> bool:

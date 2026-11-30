@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "stone_recover"
+display_name = "Catching Breath"
+side = "self"
+effect = "stone_guard"
+description = "Stoneback rests after the quake, leaving Defence and Magic Defence reduced."

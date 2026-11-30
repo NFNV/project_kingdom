@@ -44,6 +44,9 @@ func _draw() -> void:
  var t := elapsed/duration
  var alpha := 1.0-smoothstep(.55,1,t)
  var center := Vector2(0,-anchor_height)
+ if kind in ["stone_hit","stone_quake","stone_sweep","stone_guard"]:
+  draw_stone(t,alpha,center)
+  return
  if mode=="gather":
   var glow := Color("a9d7ef") if kind=="dart" else (Color("f8c17c") if kind in ["blast","charge"] else Color("b4e6bc"))
   var pulse := sin(t*PI)
@@ -101,6 +104,34 @@ func _draw() -> void:
   for i in 9:
    var at := center+Vector2.from_angle(i*TAU/9+elapsed)*Vector2(65,85)*(1-t*.4)
    draw_circle(at,2.5,Color(glow,alpha),true,-1,true)
+
+func draw_stone(t: float, alpha: float, center: Vector2) -> void:
+ var gathering := mode=="gather"
+ var radius := (95+35*sin(t*PI)) if gathering else lerpf(25,620 if kind=="stone_quake" else 165,t)
+ var dust := Color("c7af7c")
+ if kind=="stone_hit": radius = lerpf(12,65,t)
+ var flatten := .55 if kind=="stone_quake" else (.8 if kind=="stone_hit" else .32)
+ draw_set_transform(center,0,Vector2(1,flatten))
+ for ring in 3:
+  var strength := sin(t*PI)*.55 if gathering else alpha*(.8-ring*.18)
+  var start := -PI*.85 if kind=="stone_sweep" else .08
+  var finish := PI*.12 if kind=="stone_sweep" else TAU-.08
+  draw_arc(Vector2.ZERO,radius+ring*14,start,finish,64,Color(.30,.23,.16,strength*.65),5-ring*.6,true)
+  draw_arc(Vector2.ZERO,radius+ring*14,start,finish,64,Color(dust,strength),3-ring*.6,true)
+ if kind=="stone_quake" and not gathering:
+  for i in 9:
+   var axis := Vector2.from_angle(i*TAU/9+.3)
+   var crack := PackedVector2Array([axis*radius*.45,axis*radius*.68+axis.orthogonal()*11,axis*radius*.80-axis.orthogonal()*7,axis*radius])
+   draw_polyline(crack,Color(.30,.23,.16,alpha*.4),1.8,true)
+ draw_set_transform(Vector2.ZERO)
+ for i in 12:
+  var axis := Vector2.from_angle(i*TAU/12+.19)
+  var at := center+axis*Vector2(radius,radius*flatten)
+  var lift := sin(t*PI)*(7 if gathering else 22)
+  at.y-=lift
+  var shard := PackedVector2Array([at+Vector2(-4,2),at+Vector2(-2,-4),at+Vector2(4,-2),at+Vector2(5,3)])
+  draw_colored_polygon(shard,Color(dust,alpha*.65))
+  draw_line(shard[0],shard[1],Color("635445",alpha*.8),1.3,true)
 func draw_feedback(canvas: CanvasItem) -> void:
  if mode!="impact": return
  if not words.is_empty() or not annotation.is_empty():

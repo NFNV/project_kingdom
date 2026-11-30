@@ -346,11 +346,16 @@ func resolve_actions(token: int) -> void:
     target_unit = model.enemy_target(actor) if actor.art=="gloam_arbalist" and actor.side=="enemy" else candidates[0]
     if not Battle.ACTIONS[command.action].get("all",false): command.target = target_unit.id
   var target_at: Vector2 = figures[target_unit.id].position if not target_unit.is_empty() else figure.home
-  var timing: Dictionary = figure.Presentation.for_action(command.action,actor.side=="party")
+  var timing: Dictionary = figure.Presentation.for_action(command.action,actor.side=="party",actor.art)
   if actor.hp>0:
    figure.begin(command.action,target_at)
    ui.message.text = actor.name+" · "+Battle.ACTIONS[command.action].name
    ui.render()
+   if actor.art=="stoneback" and command.action in ["charge","stone_quake","stone_guard"]:
+    var tell := effect(figure.home,"stone_guard" if command.action=="stone_guard" else "stone_quake")
+    tell.mode = "gather"
+    tell.anchor_height = 0
+    tell.duration = timing.release
    if timing.cast:
     var gathering := effect(figure.cast_origin(),timing.projectile if not timing.projectile.is_empty() else ("charge" if command.action=="rally" else "wind"))
     gathering.mode = "gather"
@@ -371,6 +376,9 @@ func resolve_actions(token: int) -> void:
    battle_log.append(event.text)
    if battle_log.size()>3: battle_log.pop_front()
    if event.action in ["defend","charge"]: effect(figure.position,"guard" if event.action=="defend" else "charge")
+   if event.action in ["stone_quake","stone_sweep"]:
+    var ground_wave := effect(figure.position,"stone_quake" if event.action=="stone_quake" else "stone_sweep")
+    ground_wave.anchor_height = 0
    for result in event.targets:
     var target: Node2D = figures[result.id]
     var healing: bool = result.type in ["heal","mp","revive"]
@@ -385,6 +393,7 @@ func resolve_actions(token: int) -> void:
     elif float(result.get("affinity",1))<1: annotations.append("RESISTED")
     var status: String = result.get("status","")
     if status!="": annotations.append({"burn":"BURN","defence_down":"DEFENCE ↓","attack_up":"ATTACK ↑"}.get(status,model.Catalog.status(status).display_name.to_upper()))
+    if result.has("notice"): annotations.append(result.notice)
     impact.annotation = " · ".join(annotations)
     if event.action in ["dart","moon_shot"]: impact.kind = "dart_hit"
     if damaging:

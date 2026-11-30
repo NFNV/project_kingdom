@@ -955,7 +955,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 		KEY_F:
 			if not paused and not region_map and boss.phase == "idle" and player.distance_to(Stoneback.SITE)<19:
-				transitioning = true
 				velocity = Vector2.ZERO
 				enter_ivykeep.call_deferred()
 				get_viewport().set_input_as_handled()
@@ -999,8 +998,12 @@ func fade_ivykeep(alpha: float) -> void:
 
 func enter_ivykeep() -> void:
 	if linked_journey and is_instance_valid(journey_battles):
+		# The bridge validates first, then owns the transition. Locking the world
+		# in the F handler makes its transition guard reject our own request.
 		journey_battles.begin_stoneback(self,boss)
 		return
+	if transitioning or is_instance_valid(arena): return
+	transitioning = true
 	await fade_ivykeep(1)
 	arena = IvykeepArena.new()
 	arena.boss = boss

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "stone_quake"
+display_name = "Ivykeep Quake"
+power = 28
+physical = true
+all_targets = true
+effect = "stone_hit"
+description = "A heavy party-wide quake. Wind Arc interrupts its preparation; Defend reduces damage. Leaves Stoneback exposed next round."

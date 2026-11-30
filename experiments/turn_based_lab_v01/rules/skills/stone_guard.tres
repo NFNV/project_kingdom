@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/rules/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "stone_guard"
+display_name = "Granite Guard"
+side = "self"
+status_id = "granite_guard"
+status_turns = 1
+effect = "stone_guard"
+description = "Double Defence until the next boss action. Spells bypass the added armour; Armour Break shatters it."

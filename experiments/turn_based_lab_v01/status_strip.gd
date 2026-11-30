@@ -15,6 +15,8 @@ func _draw() -> void:
    draw_colored_polygon(PackedVector2Array([at+Vector2(-5,5),at+Vector2(-6,0),at+Vector2(-1,-8),at+Vector2(0,-1),at+Vector2(4,-5),at+Vector2(6,2),at+Vector2(3,6)]),ink)
   elif id=="defence_down":
    draw_polyline(PackedVector2Array([at+Vector2(-5,-6),at+Vector2(-6,2),at+Vector2(-1,7),at+Vector2(2,2),at+Vector2(-1,-1),at+Vector2(4,-6)]),ink,2,true)
+  elif id=="granite_guard":
+   draw_polyline(PackedVector2Array([at+Vector2(-6,-5),at+Vector2(0,-7),at+Vector2(6,-5),at+Vector2(5,2),at+Vector2(0,7),at+Vector2(-5,2),at+Vector2(-6,-5)]),ink,2,true)
   else:
    draw_line(at+Vector2(0,7),at+Vector2(0,-6),ink,2,true)
    draw_polyline(PackedVector2Array([at+Vector2(-5,-1),at+Vector2(0,-6),at+Vector2(5,-1)]),ink,2,true)

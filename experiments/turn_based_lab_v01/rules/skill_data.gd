@@ -15,8 +15,9 @@ extends Resource
 @export var consumable := false
 @export var status_id := ""
 @export var status_turns := 2
+@export var status_blocked_by_guard := false
 @export var effect := "slash"
 @export_multiline var description := ""
 
 func action() -> Dictionary:
- return {"name":display_name,"cost":cost,"side":side,"power":power,"physical":physical,"attack_scale":attack_scale,"element":element,"all":all_targets,"heal":healing,"mp_restore":mana_restore,"revive":revival,"item":consumable,"status":status_id,"status_turns":status_turns,"effect":effect,"description":description}
+ return {"name":display_name,"cost":cost,"side":side,"power":power,"physical":physical,"attack_scale":attack_scale,"element":element,"all":all_targets,"heal":healing,"mp_restore":mana_restore,"revive":revival,"item":consumable,"status":status_id,"status_turns":status_turns,"status_blocked_by_guard":status_blocked_by_guard,"effect":effect,"description":description}

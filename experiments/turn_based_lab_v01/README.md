@@ -349,3 +349,39 @@ close-up strips around a VS emblem, using existing character and HUD art. It
 finishes automatically or accepts Enter / Cross / left click to skip. The practice
 arena opens directly at commands; its rules and reset loop remain independent.
 See the main game's `COMBAT.md` for persistence, rest, rewards and migration.
+
+## Stoneback encounter
+
+The linked overworld's F challenge uses the shared arena and the dedicated
+`rules/battlers/stoneback.tres` profile (160 HP, 16 Attack, 6 Defence, 12 Magic
+Defence). `rules/stoneback_brain.gd` commits one action and target at the start
+of each party round. Reading the HUD never changes decisions or consumes RNG.
+Damage and healing build decaying threat for the next announced Shield Bash.
+Two physical hits during a bash round can provoke Granite Guard, with a
+three-round cooldown to prevent repeated defensive turns.
+
+- **Gathering strength → Ivykeep Quake:** Wind Arc interrupts the prepared
+  quake at impact, consumes the boss action and immediately exposes Defence
+  and Magic Defence for the next ally. Both heroes can instead Defend to
+  halve the quake's damage. A completed quake leaves a full recovery round.
+- **Shield Bash:** a grounded, targeted lunge. Defend prevents its two-turn
+  broken-armour debuff as well as halving damage.
+- **Granite Guard:** doubles Defence through the next party turn. Spells
+  use Magic Defence; Armour Break shatters the stance at impact.
+- **Enraged:** at half HP, the next round announces the second phase. Physical
+  attacks gain four damage and Ruin Sweep joins the pattern. The boss still
+  receives one action per enemy turn.
+
+Recovery halves Defence and reduces Magic Defence by a quarter. Intent labels
+and target previews explain the counters. These encounter-only decisions and
+stances reset on retry; journey HP, MP, supplies and quest rewards continue to
+use the existing transactional bridge.
+
+Presentation reuses the four registered Stoneback drawings. Separate timings
+drive the bash approach, shield shove, sweep, quake anticipation, stagger and
+return. Ground rings, stone fragments, constant body scale and sole registration
+keep the moves readable and grounded. The phase-two tint follows the same art.
+
+`test_stoneback.gd` exercises the decision/counter rules, complete resource-limited
+fights with either leader, and live choreography for all six new actions. Run
+with `-- --capture-stoneback` under native Godot to save previews in `/tmp`.

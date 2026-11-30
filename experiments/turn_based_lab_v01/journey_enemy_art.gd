@@ -18,8 +18,8 @@ func _ready() -> void:
   art.centered = false
   art.sprite_frames = SpriteFrames.new()
   var atlas: Texture2D = load(Stoneback.ATLAS)
-  for action in ["idle","walk","windup","strike","recover","hurt"]:
-   var index: int = {"windup":1,"strike":2,"recover":3,"hurt":3}.get(action,0)
+  for action in ["idle","walk","windup","strike","recover","hurt","bash"]:
+   var index: int = {"windup":1,"bash":1,"strike":2,"recover":3,"hurt":3}.get(action,0)
    var frame := AtlasTexture.new()
    frame.atlas = atlas
    frame.region = Stoneback.REGIONS[index]
@@ -31,7 +31,7 @@ func _ready() -> void:
 func play_action(action: String) -> void:
  if not is_instance_valid(art): return
  if archetype=="stoneback":
-  var index: int = {"windup":1,"strike":2,"recover":3,"hurt":3}.get(action,0)
+  var index: int = {"windup":1,"bash":1,"strike":2,"recover":3,"hurt":3}.get(action,0)
   art.offset = -Stoneback.FEET[index]
   art.play(action)
  else:
