@@ -3,6 +3,7 @@ extends Node2D
 const SkillArt := preload("res://experiments/combat_lab_v01/skill_art.gd")
 const Sheets := preload("res://experiments/combat_lab_v01/spell_vfx.gd").SHEETS
 const Numbers := preload("res://experiments/turn_based_lab_v01/painted_numbers.gd")
+const Painted := preload("res://experiments/turn_based_lab_v01/painted_skill_effects.gd")
 var kind := "slash"
 var playback_speed := 1.0
 var elapsed := 0.0
@@ -44,8 +45,8 @@ func _draw() -> void:
  var t := elapsed/duration
  var alpha := 1.0-smoothstep(.55,1,t)
  var center := Vector2(0,-anchor_height)
- if kind in ["stone_hit","stone_quake","stone_sweep","stone_guard"]:
-  draw_stone(t,alpha,center)
+ if Painted.ASSETS.has(kind):
+  Painted.draw(self,kind,elapsed,duration,mode,Vector2.ZERO if mode=="gather" else center,size_factor)
   return
  if mode=="gather":
   var glow := Color("a9d7ef") if kind=="dart" else (Color("f8c17c") if kind in ["blast","charge"] else Color("b4e6bc"))
@@ -83,55 +84,7 @@ func _draw() -> void:
   if kind=="blast": extent*=1.3
   if kind=="dart": extent = Vector2(310,180)*size_factor
   draw_texture_rect_region(sheet,Rect2(center-extent*.5,extent),Rect2(Vector2(frame%2,frame/2)*cell,cell),Color(1,1,1,alpha))
- elif kind in ["slash","dart_hit"]:
-  var contact := 1.0-smoothstep(.05,.38,t)
-  var tint := Color("f5d99b") if kind=="slash" else Color("b8e7ff")
-  if contact>0:
-   for i in 8:
-    var axis := Vector2.from_angle(i*TAU/8+.2)
-    draw_line(center+axis*(6+t*30),center+axis*(17+t*65),Color(tint,contact),2.5,true)
-   if kind=="slash":
-    var axis := Vector2(.75,-.66)
-    var side := axis.orthogonal()*3.5*contact
-    draw_colored_polygon(PackedVector2Array([center-axis*42,center+side,center+axis*42,center-side]),Color(1,.97,.83,contact))
-   else:
-    draw_circle(center,12*contact,Color(.65,.86,1,contact*.35),true,-1,true)
-    draw_arc(center,18+t*35,0,TAU,32,Color(tint,contact),2,true)
- elif kind in ["heal","mana","guard","charge"]:
-  var glow := Color("9be1bb") if kind=="heal" else (Color("9bcfe8") if kind=="mana" else Color("e2bc78"))
-  for i in 3:
-   draw_arc(center,25+t*85+i*12,-PI*.8,PI*.8,40,Color(glow,alpha*(1.0-i*.2)),2,true)
-  for i in 9:
-   var at := center+Vector2.from_angle(i*TAU/9+elapsed)*Vector2(65,85)*(1-t*.4)
-   draw_circle(at,2.5,Color(glow,alpha),true,-1,true)
 
-func draw_stone(t: float, alpha: float, center: Vector2) -> void:
- var gathering := mode=="gather"
- var radius := (95+35*sin(t*PI)) if gathering else lerpf(25,620 if kind=="stone_quake" else 165,t)
- var dust := Color("c7af7c")
- if kind=="stone_hit": radius = lerpf(12,65,t)
- var flatten := .55 if kind=="stone_quake" else (.8 if kind=="stone_hit" else .32)
- draw_set_transform(center,0,Vector2(1,flatten))
- for ring in 3:
-  var strength := sin(t*PI)*.55 if gathering else alpha*(.8-ring*.18)
-  var start := -PI*.85 if kind=="stone_sweep" else .08
-  var finish := PI*.12 if kind=="stone_sweep" else TAU-.08
-  draw_arc(Vector2.ZERO,radius+ring*14,start,finish,64,Color(.30,.23,.16,strength*.65),5-ring*.6,true)
-  draw_arc(Vector2.ZERO,radius+ring*14,start,finish,64,Color(dust,strength),3-ring*.6,true)
- if kind=="stone_quake" and not gathering:
-  for i in 9:
-   var axis := Vector2.from_angle(i*TAU/9+.3)
-   var crack := PackedVector2Array([axis*radius*.45,axis*radius*.68+axis.orthogonal()*11,axis*radius*.80-axis.orthogonal()*7,axis*radius])
-   draw_polyline(crack,Color(.30,.23,.16,alpha*.4),1.8,true)
- draw_set_transform(Vector2.ZERO)
- for i in 12:
-  var axis := Vector2.from_angle(i*TAU/12+.19)
-  var at := center+axis*Vector2(radius,radius*flatten)
-  var lift := sin(t*PI)*(7 if gathering else 22)
-  at.y-=lift
-  var shard := PackedVector2Array([at+Vector2(-4,2),at+Vector2(-2,-4),at+Vector2(4,-2),at+Vector2(5,3)])
-  draw_colored_polygon(shard,Color(dust,alpha*.65))
-  draw_line(shard[0],shard[1],Color("635445",alpha*.8),1.3,true)
 func draw_feedback(canvas: CanvasItem) -> void:
  if mode!="impact": return
  if not words.is_empty() or not annotation.is_empty():

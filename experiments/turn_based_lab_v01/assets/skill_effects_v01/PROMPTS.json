@@ -1,0 +1,87 @@
+{
+  "generator": "Built-in image_gen",
+  "common": "Use case: stylized-concept. Asset type: production 2D RPG visual-effect animation sprite sheet. Hand-painted storybook gouache and coloured-pencil fantasy art, warm brown ink edges, ivory highlights, visible brush texture, matching a woodland RPG with painted cat and dog heroes. This is an EFFECT drawing, not a UI icon. Exactly four successive chronological animation drawings in an exact 2 by 2 equal square grid (top-left birth, top-right peak, bottom-left release, bottom-right dispersal). Square canvas, truly transparent alpha background, including the gaps inside effects. Identical fixed origin in every cell at cell centre, same perspective, at least 18 percent fully transparent padding on ALL four edges of EVERY cell. Nothing crossing the midpoint lines. No text, numbers, borders, boxes, grid, characters, scenery, floor tile, checkerboard or broad fog. Frame 4 is visibly dissolving, not a second peak. Narrow semitransparent glow only immediately next to the brush strokes. ",
+  "assets": [
+    [
+      "mend",
+      "A restorative green leaf-magic burst: two curving stems of sage and mint light grow upward from a tiny ivory seed; open into a graceful hollow wreath of small leaves and four pale cream flower petals; the wreath opens and releases upward drifting healing leaves; last frame only a few floating fading leaves and petal sparks. Not a cross, not a medical logo. An open airy vertical silhouette with plenty of transparency through its centre. Seafoam green, sage, ivory."
+    ],
+    [
+      "rally",
+      "An encouraging golden woodland battle blessing: an amber ribbon unfurls in an ascending upward chevron with small oak leaves, reaches a bold double rising ribbon curl with a tiny luminous golden acorn at its centre, fans into outward sweeping golden leaves, then dissolves into separated honey-coloured leaf sparks. No lettering or drawn arrow sign, communicate upward energy through organic brushstrokes. Honey gold, warm ochre, ivory. Open centre, no solid disc."
+    ],
+    [
+      "armour_break",
+      "Armour-breaking melee impact: a small weathered steel breastplate-shaped magical silhouette (no wearer, no body) forms with a sharp copper diagonal cut; at peak the little grey armour plate visibly splits down the middle with warm red-orange cracks and ivory metal sparks; next frame broken metal shards fly outward along the slash; final frame only a few small falling shards and copper embers. Cracked armour, not a shield. Controlled painterly grey metal, rust red and cream. No explosion smoke cloud."
+    ],
+    [
+      "ward",
+      "A magical woodland defensive ward: a small jade-and-antique-gold kite-shaped shield outline, purely magic with no handle or physical weapon, emerges around a tiny leaf-shaped light; opens into a translucent hollow shield of sweeping emerald brushstrokes with a subtle brass rim and an ivory leaf motif; ripples gently outward; then separates into green and gold leaf wisps. Centre remains largely transparent so a game character behind it is visible. Not a flat inventory icon."
+    ],
+    [
+      "mana",
+      "Mana restoration: a deep-blue seed of light opens into three spiralling pale-blue and moon-silver waterlike ribbons with a few lavender star motes; the ribbons bloom into an open airy rising helix; they separate into turquoise droplets and silver moon sparks; last frame only scattered fading blue motes. Azure blue, muted lavender, silver ivory, delicate painted edges. No bottle or flask, no opaque blue orb."
+    ],
+    [
+      "slash",
+      "A weapon-contact and sword-sweep effect with no physical sword: a thin bright ivory curved slash with a muted brass trailing edge appears diagonally from lower-left to upper-right; grows into a forceful sweeping open crescent of ivory light edged in warm ochre, with three tiny steel-coloured flecks; splits into two fading tapered crescent trails; last frame only broken ivory brushstrokes and a few brass sparks. Same diagonal axis and fixed central origin in all cells. Broad horizontal gesture, no complete circular ring."
+    ],
+    [
+      "stone_quake",
+      "Stone-earth magic shockwave viewed at a three-quarter RPG ground angle, elliptical perspective: first a small hollow ochre ring with a few floating tiny weathered granite chips; second a large thin jagged elliptical ring of golden earthen energy with hand-drawn dark umber branching cracks radiating from an EMPTY transparent centre and scattered rock shards; third a wider broken ring with outward flung stone fragments and fading cracks; fourth just a few fading broken elliptical brushstrokes and small settling stones. The ground itself is not painted: every space between lines and chips is transparent. Hollow shockwave, no opaque floor, no mound, no dirt disc."
+    ],
+    [
+      "granite_guard",
+      "A stone guardian's defensive and charging spell: tiny moss-grey granite slabs and ochre motes rise into an open vertical oval; at peak five small ancient weathered stone plates with subtle golden fissures form a hollow protective arch around an EMPTY centre, with two trailing golden energy ribbons; the plates separate and dissolve into smaller floating fragments; last frame only a few small granite chips and golden sparks. Three-quarter gameplay effect, earthy stone and antique gold palette, tiny touches of moss. No character, no full wall, no flat emblem."
+    ],
+    [
+      "stone_hit",
+      "A short heavy stone impact and stagger dust effect: a small sharp ivory-and-ochre impact star with three tiny granite chips; peak a compact angular burst of eight hand-painted grey-brown stone shards and a few pale golden grit flecks, with airy fine beige dust only close to shards; third shards separate and fall outward; final just three small settling pebbles and very faint flecks. Sparse transparent gaps, no solid opaque dust cloud, no scenery. Distinct grounded rough stone texture."
+    ]
+  ],
+  "selected": {
+    "mend": {
+      "file": "mend_sheet.png",
+      "revision": true
+    },
+    "rally": {
+      "file": "rally_sheet.png",
+      "revision": false
+    },
+    "armour_break": {
+      "file": "armour_break_sheet.png",
+      "revision": false
+    },
+    "ward": {
+      "file": "ward_sheet.png",
+      "revision": true
+    },
+    "mana": {
+      "file": "mana_sheet.png",
+      "revision": true
+    },
+    "slash": {
+      "file": "slash_sheet.png",
+      "revision": true
+    },
+    "stone_quake": {
+      "file": "stone_quake_sheet.png",
+      "revision": false
+    },
+    "granite_guard": {
+      "file": "granite_guard_sheet.png",
+      "revision": true
+    },
+    "stone_hit": {
+      "file": "stone_hit_sheet.png",
+      "revision": false
+    }
+  },
+  "revisions": {
+    "mend": "Production sprite-sheet correction of the reference, which is the EDIT TARGET. Preserve the same four chronological green leaf healing drawings, same painterly gouache style, ivory flowers, sage green palette and exact 2 by 2 square grid. Change ONLY isolation, fog and scale: remove ALL broad pale fog, white cloud, haze or background tint. The holes inside the wreath must be TRANSPARENT, not pale green fill. Keep the leaves and petals opaque with only very narrow soft edge halos. Scale each complete effect including every petal down to 60 percent of its present size, centre it within its own exact square quadrant, so at least 20 percent of each cell on ALL FOUR SIDES is fully alpha zero. Nothing touches a cell boundary or crosses the midpoint. Four distinct frames: seed and sprout; open healing leaf wreath with four ivory flowers; wreath opening into loose petals; a few isolated fading leaves and petal sparks. Genuine transparent alpha across the entire image and all gutters. No text, labels, numbers, checkerboard, grid or added shapes.",
+    "granite_guard": "Production image edit. The reference is the EDIT TARGET, a four-cel RPG effect sheet. Keep the exact 2 by 2 equal-cell layout, chronological order and painted gouache art style. Preserve only the hand-painted floating moss-grey stone plates, tiny chips, etched golden cracks and thin golden energy ribbons. Remove EVERY bit of broad white/grey fog and filled glow: the space inside and around each stone arch must be completely alpha transparent. No white background, no haze. Narrow soft edge halos only. Shrink each complete effect to 70 percent current size and centre it in its square quadrant with at least 18 percent transparent padding on all edges. Genuine transparent RGBA background. No text, grid lines, borders, numbers or scene.",
+    "slash": "Production image edit. The reference is the EDIT TARGET, a four-cel RPG effect sheet. Keep the exact 2 by 2 equal-cell layout, chronological order and painted gouache art style. Remove the grey/white CHECKERBOARD PATCHES that are painted into the trailing strokes of the bottom two frames. Replace them with clean transparent gaps and a few tapering ivory/gold brushstrokes. Preserve the four chronological slash silhouettes, palette and brush texture, exact 2 by 2 grid and their positions. No checkerboard anywhere, no solid smoke, no broad haze. Ensure 12 percent transparent margin on every cell edge. Genuine transparent RGBA background. No text, grid lines, borders, numbers or scene.",
+    "mana": "Production sprite-sheet correction. The reference is the edit target. Preserve its four chronological drawings, same painted gouache texture, exact 2 by 2 equal square grid, same colours and action. Change ONLY transparency, cell isolation and scale. Remove ALL white fog, broad coloured haze, filled clouds and opaque glow between the ribbons/shapes. Internal gaps must be genuinely transparent. Retain opaque painted brushstrokes and only tiny immediate edge halos. Centre each complete effect within its own square quadrant and shrink it to 70 percent of current size; leave wide transparent gutters on EVERY cell edge. Nothing crosses midpoint lines or touches any canvas boundary. Genuine transparent alpha background. No lettering, labels, grid, checkerboard or extra elements. The four frames are blue seed, open azure/silver helix, breaking waterlike ribbons, scattered fading blue and lavender motes. No white filled interior or white cloud.",
+    "ward": "Production sprite-sheet correction. The reference is the edit target. Preserve its four chronological drawings, same painted gouache texture, exact 2 by 2 equal square grid, same colours and action. Change ONLY transparency, cell isolation and scale. Remove ALL white fog, broad coloured haze, filled clouds and opaque glow between the ribbons/shapes. Internal gaps must be genuinely transparent. Retain opaque painted brushstrokes and only tiny immediate edge halos. Centre each complete effect within its own square quadrant and shrink it to 70 percent of current size; leave wide transparent gutters on EVERY cell edge. Nothing crosses midpoint lines or touches any canvas boundary. Genuine transparent alpha background. No lettering, labels, grid, checkerboard or extra elements. The four frames are small jade magic ward, peak hollow leaf shield outline, outward ward ripple, dissolving green-gold leaf wisps. Keep central shield mostly transparent, no physical shield plank or handle."
+  }
+}

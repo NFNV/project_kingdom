@@ -1,0 +1,136 @@
+{
+  "layout": [
+    2,
+    2
+  ],
+  "frames": 4,
+  "unmodified_generated_pngs": true,
+  "assets": [
+    {
+      "id": "mend",
+      "file": "mend_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "cc7fcd979022d1d89ff6b16a21dd295b16eefb8cc498cffe4793e97e5d1bb3eb"
+    },
+    {
+      "id": "rally",
+      "file": "rally_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "92c2b2f5e701e3f91790802409d7cab8667f610d0936993ab15de3535d952192"
+    },
+    {
+      "id": "armour_break",
+      "file": "armour_break_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "4ad51912feccad74310727916abc3f0c83551e785675c39e10cb9a4cd0d4340f"
+    },
+    {
+      "id": "ward",
+      "file": "ward_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "f589bb0caab2c0208cf45daba1f8e24f6a50d9c7dd5a7d20a39d23c2a6f170f2"
+    },
+    {
+      "id": "mana",
+      "file": "mana_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "b3ce3beb103cc7b020aa8f97d4ee331f17b8f220261439f0366afa091603d2c0"
+    },
+    {
+      "id": "slash",
+      "file": "slash_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "c495bf524dcfefdcfda7b27e7372415e63d5eebdcdb308fb951806ef4cad7ba4"
+    },
+    {
+      "id": "stone_quake",
+      "file": "stone_quake_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "7664819cee13770e6087e9bd51a245cfec1b66a9710b56610e2a48ff53276350"
+    },
+    {
+      "id": "granite_guard",
+      "file": "granite_guard_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "0f2086a41632ac68110ab4ca7fb32876bbbaafe1addb0251678f03ef09c1a170"
+    },
+    {
+      "id": "stone_hit",
+      "file": "stone_hit_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "cell_size": [
+        627.0,
+        627.0
+      ],
+      "mode": "RGBA",
+      "sha256": "21ff6a7ed153d7e48aa82f0ba72d483992bdc70693485ac31da5dc2d4f68a9e4"
+    }
+  ]
+}

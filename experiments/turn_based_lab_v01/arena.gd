@@ -52,6 +52,7 @@ func _ready() -> void:
   get_window().title = "Project Kingdom — Turn-based Arena"
  scale = Vector2.ONE*Render.SCALE
  texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ Effect.Painted.prepare()
  set_environment(environment_id)
  world = Node2D.new()
  world.y_sort_enabled = true
@@ -357,7 +358,7 @@ func resolve_actions(token: int) -> void:
     tell.anchor_height = 0
     tell.duration = timing.release
    if timing.cast:
-    var gathering := effect(figure.cast_origin(),timing.projectile if not timing.projectile.is_empty() else ("charge" if command.action=="rally" else "wind"))
+    var gathering := effect(figure.cast_origin(),timing.projectile if not timing.projectile.is_empty() else Battle.ACTIONS[command.action].effect)
     gathering.mode = "gather"
     gathering.duration = timing.release
    if not await wait(timing.release,token): return
@@ -375,9 +376,14 @@ func resolve_actions(token: int) -> void:
    ui.message.text = event.text
    battle_log.append(event.text)
    if battle_log.size()>3: battle_log.pop_front()
-   if event.action in ["defend","charge"]: effect(figure.position,"guard" if event.action=="defend" else "charge")
-   if event.action in ["stone_quake","stone_sweep"]:
-    var ground_wave := effect(figure.position,"stone_quake" if event.action=="stone_quake" else "stone_sweep")
+   if event.action in ["defend","charge"]:
+    var ward := effect(figure.position,"guard" if event.action=="defend" else ("stone_guard" if actor.art=="stoneback" else "charge"))
+    ward.anchor_height = figure.height*.50
+   if event.action in ["stone_recover","stone_stagger"]:
+    var dust := effect(figure.position,"stone_dust")
+    dust.anchor_height = 0
+   if event.action in ["stone_quake","stone_sweep","quake"]:
+    var ground_wave := effect(figure.position,"stone_sweep" if event.action=="stone_sweep" else "stone_quake")
     ground_wave.anchor_height = 0
    for result in event.targets:
     var target: Node2D = figures[result.id]

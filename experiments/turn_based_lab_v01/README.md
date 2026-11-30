@@ -385,3 +385,25 @@ keep the moves readable and grounded. The phase-two tint follows the same art.
 `test_stoneback.gd` exercises the decision/counter rules, complete resource-limited
 fights with either leader, and live choreography for all six new actions. Run
 with `-- --capture-stoneback` under native Godot to save previews in `/tmp`.
+
+## Painted skill effects
+
+Every action now has painted visual-effect coverage. The original Moon Dart,
+Wind Arc and Moonfire paintings are joined by nine four-cel sheets in
+`assets/skill_effects_v01`: leaf healing, golden Rally, cracked armour, a leaf
+ward, blue mana ribbons, sword sweeps, an earthen quake, granite wards and stone
+impacts. Revival reuses the healing painting at a larger scale with a golden
+tint; recovery/stagger reuse lighter stone dust. These are reusable transparent
+paintings rather than character-specific animation frames.
+
+`painted_skill_effects.gd` draws each atlas with short cel transitions and the
+existing effect clock. The arena warms the textures on entry. Gatherings use
+the actual skill's art; damage, MP, buffs and supplies still resolve at impact.
+Painted red/green numbers remain independent and above the effects. The new
+sheets have mipmaps and clipped cell sampling, and retain their generated alpha.
+Their prompts and original-file hashes are recorded alongside the assets.
+
+`test_painted_skills.gd` exercises all action mappings, distinct cels, transparency,
+pause/speed/cleanup, and real Armour Break, Defend, Rally, Mend, MP recovery and
+revival. `-- --capture-painted-skills` under native Godot saves live previews
+in `/tmp`; the Stoneback suite covers its painted boss skills.

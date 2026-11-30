@@ -9,4 +9,4 @@ display_name = "Quake ring"
 power = 18
 physical = true
 all_targets = true
-effect = "charge"
+effect = "stone_hit"

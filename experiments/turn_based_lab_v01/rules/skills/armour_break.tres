@@ -10,5 +10,5 @@ cost = 3
 physical = true
 attack_scale = 0.65
 status_id = "defence_down"
-effect = "slash"
+effect = "armour_break"
 description = "A light sword strike. Lower Defence by 40% for 2 turns. Refreshes rather than stacking. 3 MP."

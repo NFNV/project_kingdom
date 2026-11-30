@@ -10,5 +10,5 @@ side = "party"
 power = 20
 revival = true
 consumable = true
-effect = "heal"
+effect = "revive"
 description = "Revive a fallen ally with up to 20 HP."
