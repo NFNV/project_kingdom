@@ -32,14 +32,21 @@ func enemy_tick(enemy: Node2D, delta: float) -> void:
  enemy.windup = 0
  enemy.swing = 0
  enemy.knockback = Vector2.ZERO
+ # This bridge bypasses _enemy_intent(), which normally advances navigation.
+ # Without this timer, the first path is reused forever, even after arrival.
+ enemy.path_timer = maxf(0,enemy.path_timer-delta)
  var before: Vector2 = enemy.position
  var distance: float = enemy.ground_vector(enemy.position-hub.player.position).length()
  var direction := Vector2.ZERO
  if enemy.enemy and hub.combat_active:
-  if distance<280 and hub.clear_line(enemy.position,hub.player.position):
+  var chasing: bool = distance<280 and hub.clear_line(enemy.position,hub.player.position)
+  if chasing!=enemy.alerted:
+   enemy.route.clear()
+   enemy.path_timer = 0
+  if chasing:
    enemy.alerted = true
    enemy.state = "chase"
-   direction = enemy._toward(hub.player.position,.2)
+   direction = walk_toward(enemy,hub.player.position,.2)
    if distance<135 and can_start():
     pending = true
     begin_encounter.call_deferred(enemy)
@@ -52,13 +59,27 @@ func enemy_tick(enemy: Node2D, delta: float) -> void:
     if enemy.position.distance_to(goal)<18:
      enemy.patrol_index = (enemy.patrol_index+1)%enemy.patrol.size()
      enemy.patrol_wait = 1.0
-    else: direction = enemy._toward(goal,.4)
+     enemy.route.clear()
+     enemy.path_timer = 0
+    else: direction = walk_toward(enemy,goal,.4)
  if direction.length()>.01: enemy.facing = direction.normalized()
+ enemy.intent = direction
  enemy.velocity = Vector2(direction.x,direction.y*.65)*90
  enemy.move_and_slide()
- enemy._update_animation(delta,enemy.position.distance_to(before))
+ enemy.moved_distance = enemy.ground_vector(enemy.position-before).length()
+ enemy._update_animation(delta,enemy.moved_distance)
  enemy.sprite.modulate = hub.actor_tint
  enemy.queue_redraw()
+
+func walk_toward(enemy: Node2D, goal: Vector2, refresh: float) -> Vector2:
+ if enemy.path_timer<=0:
+  enemy.path_timer = refresh
+  enemy.route = hub.find_path(enemy.position,goal)
+  # Grid paths end at a cell centre, which can sit outside the waypoint's
+  # arrival radius. Finish at the authored point when that last join is safe.
+  if not enemy.route.is_empty() and hub._can_join_navigation(enemy.route[-1],goal):
+   enemy.route.append(goal)
+ return enemy.follow_route()
 
 func group_for(enemy: Node2D) -> Array:
  var result: Array = [enemy]
