@@ -288,6 +288,8 @@ func build_region() -> void:
 	var shader := terrain.material as ShaderMaterial
 	var bounds: Rect2 = region_layout.mask_bounds
 	shader.set_shader_parameter("layout_bounds",Vector4(bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y))
+	shader.set_shader_parameter("regional_water",ImageTexture.create_from_image(Map.WATERWAYS.bake_mask(bounds,4)))
+	shader.set_shader_parameter("has_regional_water",true)
 	region_layout.mask.generate_mipmaps()
 	shader.set_shader_parameter("layout_mask",ImageTexture.create_from_image(region_layout.mask))
 	region_layout.road_detail.generate_mipmaps()
@@ -302,10 +304,12 @@ func build_region() -> void:
 	prop_grid.clear()
 	dressed_props.clear()
 	for item in region_layout.woodland:
-		if Map.safe_ground(item.at,bridge_center.x) and not region_layout.reserved(item.at) and not fortifications.blocks(item.at,item.radius):
-			props.append(Dressing.make_prop(item.kind,item.at,item.height,item.radius,item.tint))
+		if scenery_ground(item) and not region_layout.reserved(item.at) and not fortifications.blocks(item.at,item.radius):
+			var prop := Dressing.make_prop(item.kind,item.at,item.height,item.radius,item.tint)
+			prop.placement_name = item.placement_name
+			props.append(prop)
 	for item in region_layout.props:
-		if item.kind!="city_illustration" and Map.safe_ground(item.at,bridge_center.x):
+		if item.kind!="city_illustration" and scenery_ground(item):
 			var prop := Dressing.make_prop(item.kind,item.at,item.height,item.radius,item.tint)
 			prop.placement_name = item.placement_name
 			if item.has("footprint"):
@@ -319,6 +323,9 @@ func build_region() -> void:
 		var cell := grid_cell(item.p)
 		if not prop_grid.has(cell): prop_grid[cell] = []
 		prop_grid[cell].append(item)
+
+func scenery_ground(item: Dictionary) -> bool:
+	return Map.safe_ground(item.at,bridge_center.x) and (item.kind not in Dressing.TREE_KINDS or Map.coastal_grass(item.at,maxf(1.5,item.height*.22)))
 
 func grid_cell(p: Vector2) -> Vector2i:
 	return Vector2i(floori(p.x/16),floori(p.y/16))
@@ -841,6 +848,14 @@ func draw_map_contents(large: bool) -> void:
 	hud.draw_set_transform(map_point(Map.LAKE,large),0,Map.LAKE_SIZE*scale)
 	hud.draw_circle(Vector2.ZERO,1,Color("78aaa5"))
 	hud.draw_set_transform(Vector2.ZERO)
+	for index in Map.WATERWAYS.ponds.size():
+		var outline := PackedVector2Array()
+		for point in Map.WATERWAYS.pond_outline(index): outline.append(map_point(point,large))
+		hud.draw_colored_polygon(outline,Color("78aaa5"))
+	for index in Map.WATERWAYS.streams.size():
+		var points := PackedVector2Array()
+		for point in Map.WATERWAYS.stream_path(index): points.append(map_point(point,large))
+		hud.draw_polyline(points,Color("78aaa5"),maxf(.8,Map.WATERWAYS.stream_widths[index]*scale),true)
 	for route in region_layout.routes:
 		var points := PackedVector2Array()
 		for p in route.points: points.append(map_point(p,large))

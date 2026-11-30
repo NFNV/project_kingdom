@@ -1,0 +1,63 @@
+{
+  "generator": "Built-in image_gen",
+  "unmodified_generated_pngs": true,
+  "assets": [
+    {
+      "id": "silver_birch",
+      "file": "silver_birch.png",
+      "contact_pixel": [
+        463,
+        1411
+      ],
+      "source_size": [
+        1024,
+        1536
+      ],
+      "solid_bounds": [
+        132,
+        111,
+        892,
+        1412
+      ],
+      "sha256": "3ff2c61bbd6597e4d1f8b8af39bbf9380d18968e5940331869f6a151d74dd943"
+    },
+    {
+      "id": "copper_beech",
+      "file": "copper_beech.png",
+      "contact_pixel": [
+        645,
+        1125
+      ],
+      "source_size": [
+        1312,
+        1199
+      ],
+      "solid_bounds": [
+        43,
+        66,
+        1274,
+        1126
+      ],
+      "sha256": "e69098ab12c632789079ed4f0c5945d922aa05a123e26c25490902ea0100b2e4"
+    },
+    {
+      "id": "rowan",
+      "file": "rowan.png",
+      "contact_pixel": [
+        639,
+        1121
+      ],
+      "source_size": [
+        1312,
+        1199
+      ],
+      "solid_bounds": [
+        129,
+        84,
+        1183,
+        1122
+      ],
+      "sha256": "88416d7aa07ca28b3850b067bbab90d4db43ce2c4df507d7b6be03f47a8e5922"
+    }
+  ]
+}

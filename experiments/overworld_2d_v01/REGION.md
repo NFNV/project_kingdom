@@ -17,6 +17,35 @@ Willowmere Lake and Palestone Coast. Trees are kept off road corridors. Lake,
 river and sea boundaries block walking; the bridge remains a physical crossing.
 Scenery collision uses a 16-unit spatial grid, checked against a full object scan.
 
+The woodland variety pass adds silver birch, copper beech and berry-bearing
+rowan paintings. Twenty-eight editable mixed groves add 204 trees along meadow
+edges, riverbanks, village approaches, woodland margins and the northern routes.
+Another 113 existing broadleaf placements use the new species at their original
+positions. Clusters retain varied heights and clear space beside road shoulders;
+water, buildings, fields, walls and landmark entrances stay accessible.
+`Woodland/MixedGroves` instances `mixed_groves.tscn`; open that scene to move
+whole groves or individual tree markers. The three new **Kind** choices work
+on any scenery marker. Asset prompts and grounding metadata are documented in
+`art/woodland_variety_v01/README.md`.
+
+The wider woodland pass also replaces 278 pine placements with elm, birch,
+rowan and copper beech, plus three beech accents in the southern broadleaf woods.
+Each large woodland group now contains at least four tree kinds, including the
+previously repetitive groves near the western rampart. Existing paintings and
+varied heights keep the new mix consistent with the region's art.
+
+Eight small pools and springs break up the meadows and northern woods. Four
+curving streams connect the spring pools, with Meadow Brook joining the existing
+Riverbend river. Irregular shores, soil banks, animated ripples and night shading
+use the ground renderer. Thirty-one existing woodland props were moved onto dry
+ground, and `water_banks.tscn` adds 25 waterside trees and rocks. Road widths,
+door approaches and quest destinations remain clear.
+
+The sandy coastal strip stays free of trees. Thirty-four former beach trees
+were moved inland, with room for roots beyond the sand-to-grass transition.
+Runtime placement applies the same coastal grass check to all tree species,
+including decorative coastal pines, while leaving the beach walkable.
+
 Press **M** for a larger north-up region map with roads, water, vegetation areas,
 landmark artwork and place names. Movement and animation pause while the map is
 open. **Esc** or **M** returns to roaming. **1–8** preview the eight destinations;
@@ -48,6 +77,22 @@ these are development shortcuts, not unlocked fast travel.
    with a gatehouse so the stonework meets its towers. Reuse
    [gatehouse.tscn](gatehouse.tscn) or the separate paintings under
    [art/fortifications](art/fortifications).
+7. Select **Waterways** and expand its shared **Waterways** resource, or open
+   [regional_water.tres](regional_water.tres). Pond entries use `(east, north,
+   east radius, north radius)`; streams contain map-space control points with a
+   matching entry in **Stream Widths**. The editor preview shows the shorelines.
+   Stream curves pass through the control points and smooth the bends
+   automatically. Save and restart the scene to rebuild the terrain mask.
+   **Woodland/WaterBanks** contains the editable shoreline props.
+
+`waterways.gd` supplies the same shapes to terrain, walking boundaries, editor
+preview and both maps. Terrain samples one floating-point distance field baked
+at four samples per map unit. Walking retains a 0.75-unit margin from the water.
+When moving water, check nearby scenery and road shoulders too; terrain editing
+does not automatically relocate them. Run `test_waterland.gd` to check the
+live water mask, shoreline collision, dry roads, props and regional tree variety.
+Use `-- --capture-waterland` with native Godot for day, night and map screenshots
+in `/tmp/kingdom_waterland_*.png`.
 
 Save the layout and run the project normally. For a quick overworld-only
 preview, open [world.tscn](world.tscn) and use **Run Current Scene**. The game

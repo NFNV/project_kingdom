@@ -10,6 +10,9 @@
 
 [ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/mill_neighborhood.tscn" id="8_mill"]
 [ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/wildlife_habitats.tscn" id="9_wildlife"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/mixed_groves.tscn" id="10_groves"]
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/waterway_preview.gd" id="11_water"]
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/water_banks.tscn" id="12_banks"]
 
 [sub_resource type="Curve2D" id="Curve_NorthRoad"]
 bake_interval = 2.0
@@ -1037,20 +1040,20 @@ radius = 1.1
 
 [node name="Oak01" type="Marker2D" parent="Woodland/LowerEast" unique_id=1143028112]
 modulate = Color(0.9843137, 0.9529412, 0.94509804, 1)
-position = Vector2(186.70004, -199.92123)
+position = Vector2(164.209595, -172.921204)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.274588585
+kind = "silver_birch"
+height = 6.275
 radius = 1.1
 
 [node name="Oak02" type="Marker2D" parent="Woodland/LowerEast" unique_id=88969385]
 modulate = Color(0.99215686, 0.95686275, 0.94509804, 1)
-position = Vector2(181.14294, -155.3301)
+position = Vector2(169.744873, -155.330078)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.304765701
+kind = "silver_birch"
+height = 6.305
 radius = 1.1
 
 [node name="Rock04" type="Marker2D" parent="Woodland/LowerEast" unique_id=2058722582]
@@ -1145,7 +1148,7 @@ radius = 0.75
 
 [node name="Oak04" type="Marker2D" parent="Woodland/LowerEast" unique_id=560596984]
 modulate = Color(0.9843137, 0.9490196, 0.9411765, 1)
-position = Vector2(194.16476, -158.35176)
+position = Vector2(169.321915, -161.351730)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -1217,11 +1220,11 @@ radius = 0.75
 
 [node name="Oak06" type="Marker2D" parent="Woodland/LowerEast" unique_id=390671870]
 modulate = Color(0.93333334, 0.9137255, 0.9098039, 1)
-position = Vector2(181.89249, -161.24722)
+position = Vector2(165.917191, -158.247223)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.241261005
+kind = "rowan"
+height = 3.800
 radius = 1.1
 
 [node name="Rock08" type="Marker2D" parent="Woodland/LowerEast" unique_id=929556142]
@@ -1361,7 +1364,7 @@ radius = 0.75
 
 [node name="Oak09" type="Marker2D" parent="Woodland/LowerEast" unique_id=1909509046]
 modulate = Color(0.95686275, 0.9254902, 0.91764706, 1)
-position = Vector2(194.17203, -140.29326)
+position = Vector2(171.806183, -140.293243)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -1384,8 +1387,8 @@ modulate = Color(0.99607843, 0.972549, 0.9647059, 1)
 position = Vector2(24.820892, -139.90466)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.611698151
+kind = "silver_birch"
+height = 5.612
 radius = 1.1
 
 [node name="Oak03" type="Marker2D" parent="Woodland/LowerMideast" unique_id=210722759]
@@ -1510,8 +1513,8 @@ modulate = Color(0.9607843, 0.9372549, 0.92941177, 1)
 position = Vector2(27.271912, -115.16301)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.920825005
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Rock02" type="Marker2D" parent="Woodland/LowerMideast" unique_id=1895254890]
@@ -1591,8 +1594,8 @@ modulate = Color(0.9843137, 0.9607843, 0.95686275, 1)
 position = Vector2(25.905151, -136.13847)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.176166058
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush05" type="Marker2D" parent="Woodland/LowerMideast" unique_id=1403669902]
@@ -1618,8 +1621,8 @@ modulate = Color(0.9843137, 0.9843137, 0.9843137, 1)
 position = Vector2(76.78766, -130.29153)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.982964993
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Willow04" type="Marker2D" parent="Woodland/LowerMideast" unique_id=1299463488]
@@ -1708,8 +1711,8 @@ modulate = Color(1, 0.96862745, 0.96862745, 1)
 position = Vector2(71.70325, -192.2414)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.507118225
+kind = "rowan"
+height = 3.800
 radius = 1.1
 
 [node name="Pine04" type="Marker2D" parent="Woodland/LowerMideast" unique_id=428468238]
@@ -1726,8 +1729,8 @@ modulate = Color(0.95686275, 0.9529412, 0.9529412, 1)
 position = Vector2(26.17511, -65.50816)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.215354443
+kind = "silver_birch"
+height = 6.215
 radius = 1.1
 
 [node name="Rock05" type="Marker2D" parent="Woodland/LowerMideast" unique_id=1093312216]
@@ -1753,8 +1756,8 @@ modulate = Color(0.96862745, 0.94509804, 0.9411765, 1)
 position = Vector2(68.149414, -144.94547)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.273557663
+kind = "silver_birch"
+height = 6.274
 radius = 1.1
 
 [node name="Willow07" type="Marker2D" parent="Woodland/LowerMideast" unique_id=1520364555]
@@ -2211,11 +2214,11 @@ radius = 1.1
 
 [node name="Pine10" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=2111519249]
 modulate = Color(0.96862745, 0.9529412, 0.9529412, 1)
-position = Vector2(-15.20166, -185.27695)
+position = Vector2(-15.202, -185.277)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.592339516
+kind = "oak"
+height = 5.592
 radius = 1.1
 
 [node name="Rock08" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1002408556]
@@ -2247,29 +2250,29 @@ radius = 1.1
 
 [node name="Pine11" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=2087537367]
 modulate = Color(0.9882353, 0.98039216, 0.9764706, 1)
-position = Vector2(-75.53635, -199.2764)
+position = Vector2(-75.536, -199.276)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.107368946
+kind = "rowan"
+height = 4.188
 radius = 1.1
 
 [node name="Pine12" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=2129666578]
 modulate = Color(1, 0.9764706, 0.972549, 1)
-position = Vector2(-101.95532, -164.64647)
+position = Vector2(-101.955, -164.646)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.877642155
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine13" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1129526377]
 modulate = Color(0.93333334, 0.9019608, 0.8980392, 1)
-position = Vector2(-79.830444, -179.21417)
+position = Vector2(-79.830, -179.214)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.668200016
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush10" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=857030799]
@@ -2292,11 +2295,11 @@ radius = 0.75
 
 [node name="Pine14" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=668533617]
 modulate = Color(0.98039216, 0.9607843, 0.9607843, 1)
-position = Vector2(-47.412277, -156.59543)
+position = Vector2(-47.412, -156.595)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.096571445
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Oak06" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1677623913]
@@ -2304,8 +2307,8 @@ modulate = Color(0.93333334, 0.9254902, 0.9254902, 1)
 position = Vector2(-26.409637, -150.86255)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.765954018
+kind = "rowan"
+height = 4.613
 radius = 1.1
 
 [node name="Bush11" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=585620913]
@@ -2328,11 +2331,11 @@ radius = 0.75
 
 [node name="Pine15" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1406412225]
 modulate = Color(0.98039216, 0.93333334, 0.93333334, 1)
-position = Vector2(-69.75374, -171.78831)
+position = Vector2(-69.754, -171.788)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.403030396
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Oak07" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=364796833]
@@ -2355,11 +2358,11 @@ radius = 1.1
 
 [node name="Pine16" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=414165278]
 modulate = Color(1, 0.96862745, 0.9607843, 1)
-position = Vector2(-84.98697, -198.4148)
+position = Vector2(-84.987, -198.415)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.122569084
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Bush12" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1528909824]
@@ -2391,11 +2394,11 @@ radius = 0.75
 
 [node name="Pine17" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1637708814]
 modulate = Color(0.94509804, 0.90588236, 0.90588236, 1)
-position = Vector2(-111.64586, -188.33441)
+position = Vector2(-111.646, -188.334)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.009922504
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Oak09" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=86538388]
@@ -2445,11 +2448,11 @@ radius = 0.75
 
 [node name="Pine18" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=724873485]
 modulate = Color(0.9647059, 0.9607843, 0.9607843, 1)
-position = Vector2(-17.459198, -159.73688)
+position = Vector2(-17.459, -159.737)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.404459476
+kind = "oak"
+height = 6.404
 radius = 1.1
 
 [node name="Bush14" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1898383767]
@@ -2517,11 +2520,11 @@ radius = 1.1
 
 [node name="Pine19" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=906789464]
 modulate = Color(1, 0.972549, 0.96862745, 1)
-position = Vector2(-83.241, -163.78622)
+position = Vector2(-83.241, -163.786)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.657287121
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Rock15" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=805799351]
@@ -2535,11 +2538,11 @@ radius = 0.75
 
 [node name="Pine20" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=299394803]
 modulate = Color(0.92941177, 0.90588236, 0.9019608, 1)
-position = Vector2(-58.448227, -163.06538)
+position = Vector2(-58.448, -163.065)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.269562244
+kind = "rowan"
+height = 4.321
 radius = 1.1
 
 [node name="Rock16" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1763719318]
@@ -2580,11 +2583,11 @@ radius = 1.1
 
 [node name="Pine21" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1710514075]
 modulate = Color(0.96862745, 0.9607843, 0.9607843, 1)
-position = Vector2(-109.517975, -178.30197)
+position = Vector2(-109.518, -178.302)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.187984943
+kind = "silver_birch"
+height = 6.188
 radius = 1.1
 
 [node name="Rock18" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=2136790955]
@@ -2601,8 +2604,8 @@ modulate = Color(0.972549, 0.9372549, 0.9254902, 1)
 position = Vector2(-12.721481, -136.84569)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.359551907
+kind = "copper_beech"
+height = 5.360
 radius = 1.1
 
 [node name="Willow08" type="Marker2D" parent="Woodland/LowerMidwest" unique_id=1192262028]
@@ -2774,8 +2777,8 @@ modulate = Color(0.9843137, 0.972549, 0.972549, 1)
 position = Vector2(-121.27448, -117.96167)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.617953777
+kind = "copper_beech"
+height = 5.618
 radius = 1.1
 
 [node name="Bush03" type="Marker2D" parent="Woodland/LowerWest" unique_id=1736741098]
@@ -2900,8 +2903,8 @@ modulate = Color(0.9529412, 0.9529412, 0.9490196, 1)
 position = Vector2(-152.70079, -118.09735)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.107076168
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Rock03" type="Marker2D" parent="Woodland/LowerWest" unique_id=531683957]
@@ -2936,17 +2939,17 @@ modulate = Color(0.9647059, 0.9529412, 0.9529412, 1)
 position = Vector2(-191.94856, -146.3031)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.857523441
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Pine10" type="Marker2D" parent="Woodland/LowerWest" unique_id=1942161596]
 modulate = Color(0.9529412, 0.9137255, 0.90588236, 1)
-position = Vector2(-180.1568, -179.69147)
+position = Vector2(-180.157, -179.691)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.260829926
+kind = "oak"
+height = 6.261
 radius = 1.1
 
 [node name="Oak16" type="Marker2D" parent="Woodland/LowerWest" unique_id=493050185]
@@ -2954,8 +2957,8 @@ modulate = Color(0.98039216, 0.9647059, 0.9607843, 1)
 position = Vector2(-145.63731, -118.591934)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.560027599
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak17" type="Marker2D" parent="Woodland/LowerWest" unique_id=1721156399]
@@ -2972,8 +2975,8 @@ modulate = Color(0.9764706, 0.9490196, 0.9411765, 1)
 position = Vector2(-235.25699, -141.3526)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.36842823
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak19" type="Marker2D" parent="Woodland/LowerWest" unique_id=427509630]
@@ -2999,8 +3002,8 @@ modulate = Color(0.972549, 0.96862745, 0.96862745, 1)
 position = Vector2(-203.24857, -147.27881)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.871061325
+kind = "silver_birch"
+height = 5.871
 radius = 1.1
 
 [node name="Oak21" type="Marker2D" parent="Woodland/LowerWest" unique_id=657048469]
@@ -3014,11 +3017,11 @@ radius = 1.1
 
 [node name="Pine11" type="Marker2D" parent="Woodland/LowerWest" unique_id=1431201902]
 modulate = Color(0.96862745, 0.94509804, 0.9411765, 1)
-position = Vector2(-209.55661, -168.23997)
+position = Vector2(-209.557, -168.240)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.867436409
+kind = "copper_beech"
+height = 5.867
 radius = 1.1
 
 [node name="Bush05" type="Marker2D" parent="Woodland/LowerWest" unique_id=1120685786]
@@ -3041,11 +3044,11 @@ radius = 0.75
 
 [node name="Pine12" type="Marker2D" parent="Woodland/LowerWest" unique_id=601640054]
 modulate = Color(0.9764706, 0.95686275, 0.9529412, 1)
-position = Vector2(-228.67476, -171.897)
+position = Vector2(-228.675, -171.897)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.504687309
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Willow07" type="Marker2D" parent="Woodland/LowerWest" unique_id=890932219]
@@ -3086,11 +3089,11 @@ radius = 1.1
 
 [node name="Pine13" type="Marker2D" parent="Woodland/LowerWest" unique_id=1313668401]
 modulate = Color(0.95686275, 0.9254902, 0.92156863, 1)
-position = Vector2(-218.4993, -157.90572)
+position = Vector2(-218.499, -157.906)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.652602196
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Oak23" type="Marker2D" parent="Woodland/LowerWest" unique_id=1298438696]
@@ -3185,11 +3188,11 @@ radius = 1.1
 
 [node name="Pine14" type="Marker2D" parent="Woodland/LowerWest" unique_id=1581266138]
 modulate = Color(0.9882353, 0.9529412, 0.9490196, 1)
-position = Vector2(-165.06488, -168.19469)
+position = Vector2(-165.065, -168.195)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.684324741
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Bush12" type="Marker2D" parent="Woodland/LowerWest" unique_id=945755787]
@@ -3203,20 +3206,20 @@ radius = 0.75
 
 [node name="Pine15" type="Marker2D" parent="Woodland/LowerWest" unique_id=521758710]
 modulate = Color(0.9529412, 0.91764706, 0.90588236, 1)
-position = Vector2(-175.60902, -181.47507)
+position = Vector2(-175.609, -181.475)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.670489311
+kind = "rowan"
+height = 4.650
 radius = 1.1
 
 [node name="Pine16" type="Marker2D" parent="Woodland/LowerWest" unique_id=744692449]
 modulate = Color(0.9647059, 0.92941177, 0.92941177, 1)
-position = Vector2(-199.61131, -197.79773)
+position = Vector2(-199.611, -197.798)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.176623821
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Willow10" type="Marker2D" parent="Woodland/LowerWest" unique_id=1110043594]
@@ -3230,11 +3233,11 @@ radius = 1.1
 
 [node name="Pine17" type="Marker2D" parent="Woodland/LowerWest" unique_id=2007662390]
 modulate = Color(0.9764706, 0.9372549, 0.93333334, 1)
-position = Vector2(-189.75117, -174.29659)
+position = Vector2(-189.751, -174.297)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.397950649
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush13" type="Marker2D" parent="Woodland/LowerWest" unique_id=300777806]
@@ -3260,8 +3263,8 @@ modulate = Color(0.9607843, 0.9411765, 0.9372549, 1)
 position = Vector2(-141.19301, -124.0143)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.036180496
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Willow12" type="Marker2D" parent="Woodland/LowerWest" unique_id=1574042625]
@@ -3286,7 +3289,7 @@ radius = 0.75
 
 [node name="Oak01" type="Marker2D" parent="Woodland/NorthEast" unique_id=12269350]
 modulate = Color(1, 0.99607843, 0.99215686, 1)
-position = Vector2(199.38669, -358.88815)
+position = Vector2(126.959602, -382.888123)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -3325,8 +3328,8 @@ modulate = Color(0.9764706, 0.9764706, 0.9764706, 1)
 position = Vector2(176.43057, -404.79266)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.929356098
+kind = "silver_birch"
+height = 5.929
 radius = 1.1
 
 [node name="Bush01" type="Marker2D" parent="Woodland/NorthEast" unique_id=748577175]
@@ -3376,7 +3379,7 @@ radius = 1.1
 
 [node name="Oak10" type="Marker2D" parent="Woodland/NorthEast" unique_id=890924201]
 modulate = Color(0.972549, 0.9411765, 0.9372549, 1)
-position = Vector2(190.61993, -449.66583)
+position = Vector2(172.427383, -449.665802)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -3433,8 +3436,8 @@ modulate = Color(0.99215686, 0.9882353, 0.9882353, 1)
 position = Vector2(134.44043, -411.91666)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.95666647
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Rock03" type="Marker2D" parent="Woodland/NorthEast" unique_id=132386041]
@@ -3451,13 +3454,13 @@ modulate = Color(0.9607843, 0.9254902, 0.91764706, 1)
 position = Vector2(131.9346, -475.5866)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.46518898
+kind = "rowan"
+height = 5.172
 radius = 1.1
 
 [node name="Oak16" type="Marker2D" parent="Woodland/NorthEast" unique_id=1571749268]
 modulate = Color(0.9529412, 0.92941177, 0.9254902, 1)
-position = Vector2(183.50421, -402.16104)
+position = Vector2(176.375031, -411.161011)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -3466,7 +3469,7 @@ radius = 1.1
 
 [node name="Oak17" type="Marker2D" parent="Woodland/NorthEast" unique_id=434847259]
 modulate = Color(0.99607843, 0.9647059, 0.95686275, 1)
-position = Vector2(187.16559, -449.268)
+position = Vector2(172.477875, -443.268005)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -3475,20 +3478,20 @@ radius = 1.1
 
 [node name="Oak18" type="Marker2D" parent="Woodland/NorthEast" unique_id=1459363348]
 modulate = Color(0.972549, 0.9607843, 0.9607843, 1)
-position = Vector2(197.76462, -404.278)
+position = Vector2(176.313141, -416.277985)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.567275047
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak19" type="Marker2D" parent="Woodland/NorthEast" unique_id=289476799]
 modulate = Color(0.9647059, 0.9411765, 0.9372549, 1)
-position = Vector2(196.09921, -447.73694)
+position = Vector2(172.670441, -453.736877)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.505961418
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak20" type="Marker2D" parent="Woodland/NorthEast" unique_id=631401427]
@@ -3520,7 +3523,7 @@ radius = 0.75
 
 [node name="Oak21" type="Marker2D" parent="Woodland/NorthEast" unique_id=185595324]
 modulate = Color(0.9647059, 0.92941177, 0.92156863, 1)
-position = Vector2(176.89972, -462.96777)
+position = Vector2(170.652664, -462.967773)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -3529,11 +3532,11 @@ radius = 1.1
 
 [node name="Oak22" type="Marker2D" parent="Woodland/NorthEast" unique_id=99757595]
 modulate = Color(0.9411765, 0.9254902, 0.92156863, 1)
-position = Vector2(188.16681, -444.8676)
+position = Vector2(173.023163, -438.867615)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.663899899
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Oak23" type="Marker2D" parent="Woodland/NorthEast" unique_id=1866010443]
@@ -3541,8 +3544,8 @@ modulate = Color(0.95686275, 0.9411765, 0.9411765, 1)
 position = Vector2(176.88834, -431.87042)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.260489464
+kind = "silver_birch"
+height = 6.260
 radius = 1.1
 
 [node name="Oak24" type="Marker2D" parent="Woodland/NorthEast" unique_id=1537358308]
@@ -3592,7 +3595,7 @@ radius = 0.75
 
 [node name="Oak26" type="Marker2D" parent="Woodland/NorthEast" unique_id=1382971420]
 modulate = Color(0.95686275, 0.9411765, 0.9372549, 1)
-position = Vector2(194.77069, -392.0366)
+position = Vector2(176.499374, -401.036560)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -3664,16 +3667,16 @@ radius = 0.75
 
 [node name="Oak29" type="Marker2D" parent="Woodland/NorthEast" unique_id=291808626]
 modulate = Color(0.9607843, 0.9607843, 0.9607843, 1)
-position = Vector2(201.50888, -430.69946)
+position = Vector2(174.573822, -427.699463)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.782589436
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak30" type="Marker2D" parent="Woodland/NorthEast" unique_id=564286655]
 modulate = Color(0.9607843, 0.9372549, 0.92941177, 1)
-position = Vector2(181.16501, -466.8731)
+position = Vector2(170.110443, -466.873047)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -3709,11 +3712,11 @@ radius = 0.75
 
 [node name="Oak31" type="Marker2D" parent="Woodland/NorthEast" unique_id=1179896652]
 modulate = Color(0.94509804, 0.93333334, 0.92941177, 1)
-position = Vector2(203.78683, -403.28058)
+position = Vector2(176.343811, -421.280518)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.027493477
+kind = "silver_birch"
+height = 6.027
 radius = 1.1
 
 [node name="Bush13" type="Marker2D" parent="Woodland/NorthEast" unique_id=674355500]
@@ -4040,8 +4043,8 @@ modulate = Color(0.9607843, 0.92941177, 0.9254902, 1)
 position = Vector2(108.61005, -459.338)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.520015717
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Oak09" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1996717323]
@@ -4058,8 +4061,8 @@ modulate = Color(0.9411765, 0.9372549, 0.93333334, 1)
 position = Vector2(79.96417, -405.71887)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.207031727
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Rock01" type="Marker2D" parent="Woodland/NorthMideast" unique_id=212568017]
@@ -4094,8 +4097,8 @@ modulate = Color(1, 0.95686275, 0.9529412, 1)
 position = Vector2(88.220825, -418.76807)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.16231823
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Bush05" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1581972676]
@@ -4112,8 +4115,8 @@ modulate = Color(0.9843137, 0.95686275, 0.95686275, 1)
 position = Vector2(85.47098, -345.54144)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.506403446
+kind = "silver_birch"
+height = 5.506
 radius = 1.1
 
 [node name="Pine16" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1215027765]
@@ -4139,8 +4142,8 @@ modulate = Color(0.99215686, 0.98039216, 0.9764706, 1)
 position = Vector2(67.3779, -352.0061)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.224846363
+kind = "silver_birch"
+height = 6.225
 radius = 1.1
 
 [node name="Bush06" type="Marker2D" parent="Woodland/NorthMideast" unique_id=637987658]
@@ -4172,29 +4175,29 @@ radius = 1.1
 
 [node name="Pine20" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1871085709]
 modulate = Color(0.972549, 0.94509804, 0.9372549, 1)
-position = Vector2(41.606415, -358.00635)
+position = Vector2(41.606, -358.006)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.639986515
+kind = "copper_beech"
+height = 5.640
 radius = 1.1
 
 [node name="Pine21" type="Marker2D" parent="Woodland/NorthMideast" unique_id=832274888]
 modulate = Color(0.98039216, 0.9764706, 0.972549, 1)
-position = Vector2(48.38672, -460.60455)
+position = Vector2(48.387, -460.605)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.969166279
+kind = "silver_birch"
+height = 5.969
 radius = 1.1
 
 [node name="Pine22" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1172344083]
 modulate = Color(0.972549, 0.95686275, 0.9490196, 1)
-position = Vector2(22.782623, -397.02835)
+position = Vector2(22.783, -397.028)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.218844414
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Oak15" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1227201768]
@@ -4208,11 +4211,11 @@ radius = 1.1
 
 [node name="Pine23" type="Marker2D" parent="Woodland/NorthMideast" unique_id=402018100]
 modulate = Color(0.9882353, 0.9843137, 0.9843137, 1)
-position = Vector2(31.875885, -390.47855)
+position = Vector2(31.876, -390.479)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.832931042
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Oak16" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1694092810]
@@ -4226,11 +4229,11 @@ radius = 1.1
 
 [node name="Pine24" type="Marker2D" parent="Woodland/NorthMideast" unique_id=881645414]
 modulate = Color(0.98039216, 0.9647059, 0.9647059, 1)
-position = Vector2(1.9272461, -342.69083)
+position = Vector2(1.927, -342.691)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.551923752
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Bush07" type="Marker2D" parent="Woodland/NorthMideast" unique_id=564114473]
@@ -4244,11 +4247,11 @@ radius = 0.75
 
 [node name="Pine25" type="Marker2D" parent="Woodland/NorthMideast" unique_id=31398794]
 modulate = Color(0.9529412, 0.9137255, 0.9098039, 1)
-position = Vector2(46.732147, -460.1941)
+position = Vector2(46.732, -460.194)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.403690338
+kind = "copper_beech"
+height = 5.404
 radius = 1.1
 
 [node name="Bush08" type="Marker2D" parent="Woodland/NorthMideast" unique_id=984124939]
@@ -4280,11 +4283,11 @@ radius = 0.75
 
 [node name="Pine26" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1287123856]
 modulate = Color(0.9529412, 0.93333334, 0.9254902, 1)
-position = Vector2(60.918488, -395.50647)
+position = Vector2(60.918, -395.506)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.317166328
+kind = "silver_birch"
+height = 6.317
 radius = 1.1
 
 [node name="Oak18" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1606265551]
@@ -4292,17 +4295,17 @@ modulate = Color(0.9647059, 0.93333334, 0.92941177, 1)
 position = Vector2(69.547455, -365.6136)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.810264111
+kind = "copper_beech"
+height = 5.810
 radius = 1.1
 
 [node name="Pine27" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1092937907]
 modulate = Color(0.93333334, 0.93333334, 0.93333334, 1)
-position = Vector2(0.5783844, -425.6557)
+position = Vector2(0.578, -425.656)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.239330292
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Oak19" type="Marker2D" parent="Woodland/NorthMideast" unique_id=121979768]
@@ -4316,11 +4319,11 @@ radius = 1.1
 
 [node name="Pine28" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1305719256]
 modulate = Color(0.972549, 0.9411765, 0.9372549, 1)
-position = Vector2(35.345306, -416.27197)
+position = Vector2(35.345, -416.272)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.460480213
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Oak20" type="Marker2D" parent="Woodland/NorthMideast" unique_id=503704185]
@@ -4352,11 +4355,11 @@ radius = 1.1
 
 [node name="Pine29" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1115486233]
 modulate = Color(0.9490196, 0.93333334, 0.93333334, 1)
-position = Vector2(27.076324, -362.34537)
+position = Vector2(27.076, -362.345)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.104524612
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine30" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1683819788]
@@ -4382,8 +4385,8 @@ modulate = Color(0.93333334, 0.9019608, 0.8901961, 1)
 position = Vector2(72.18997, -467.08167)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.213048458
+kind = "silver_birch"
+height = 6.213
 radius = 1.1
 
 [node name="Bush09" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1607400402]
@@ -4400,8 +4403,8 @@ modulate = Color(0.9372549, 0.89411765, 0.8901961, 1)
 position = Vector2(95.427734, -423.84167)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.286563396
+kind = "copper_beech"
+height = 6.287
 radius = 1.1
 
 [node name="Rock04" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1781794942]
@@ -4589,8 +4592,8 @@ modulate = Color(0.9411765, 0.9019608, 0.8980392, 1)
 position = Vector2(101.604706, -344.01788)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.731747627
+kind = "silver_birch"
+height = 5.732
 radius = 1.1
 
 [node name="Oak33" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1281896193]
@@ -4634,8 +4637,8 @@ modulate = Color(0.93333334, 0.93333334, 0.93333334, 1)
 position = Vector2(79.397, -396.57834)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.408651829
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Pine40" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1333493338]
@@ -4670,8 +4673,8 @@ modulate = Color(0.95686275, 0.9411765, 0.9411765, 1)
 position = Vector2(89.92331, -408.84924)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.393666267
+kind = "silver_birch"
+height = 6.394
 radius = 1.1
 
 [node name="Bush13" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1745606871]
@@ -4697,8 +4700,8 @@ modulate = Color(0.9882353, 0.972549, 0.96862745, 1)
 position = Vector2(88.2406, -448.29816)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.806915283
+kind = "copper_beech"
+height = 5.807
 radius = 1.1
 
 [node name="Bush15" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1606020614]
@@ -4850,8 +4853,8 @@ modulate = Color(0.9764706, 0.9607843, 0.95686275, 1)
 position = Vector2(109.109924, -407.66318)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.797171116
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Pine45" type="Marker2D" parent="Woodland/NorthMideast" unique_id=1813896077]
@@ -4903,83 +4906,83 @@ radius = 1.1
 
 [node name="Pine01" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=826025933]
 modulate = Color(0.99607843, 0.98039216, 0.98039216, 1)
-position = Vector2(-22.731506, -471.16473)
+position = Vector2(-22.732, -471.165)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.044574261
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine02" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=661151470]
 modulate = Color(0.93333334, 0.92941177, 0.92941177, 1)
-position = Vector2(-92.567795, -362.84656)
+position = Vector2(-92.568, -362.847)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.447965145
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine03" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=2060921247]
 modulate = Color(0.93333334, 0.9019608, 0.89411765, 1)
-position = Vector2(-28.0578, -419.447)
+position = Vector2(-28.058, -419.447)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.407354355
+kind = "oak"
+height = 6.407
 radius = 1.1
 
 [node name="Pine04" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1532982128]
 modulate = Color(0.93333334, 0.92156863, 0.92156863, 1)
-position = Vector2(-46.800323, -370.255)
+position = Vector2(-46.800, -370.255)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.290098667
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine05" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=331074064]
 modulate = Color(0.9764706, 0.9529412, 0.9490196, 1)
-position = Vector2(-58.650192, -444.01538)
+position = Vector2(-58.650, -444.015)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.868758202
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine06" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=434577500]
 modulate = Color(0.9764706, 0.9529412, 0.9490196, 1)
-position = Vector2(-71.4559, -419.2751)
+position = Vector2(-71.456, -419.275)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.459954739
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine07" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1519860830]
 modulate = Color(0.95686275, 0.9254902, 0.9254902, 1)
-position = Vector2(-92.47125, -401.06708)
+position = Vector2(-92.471, -401.067)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.173480988
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine08" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=2130481672]
 modulate = Color(0.99215686, 0.99215686, 0.99215686, 1)
-position = Vector2(-62.85045, -365.8217)
+position = Vector2(-62.850, -365.822)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.181440353
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine09" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=266946556]
 modulate = Color(0.9647059, 0.92941177, 0.9254902, 1)
-position = Vector2(-105.92688, -398.53748)
+position = Vector2(-105.927, -398.537)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.144685745
+kind = "oak"
+height = 5.145
 radius = 1.1
 
 [node name="Pine10" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1337792600]
@@ -5083,20 +5086,20 @@ radius = 1.1
 
 [node name="Pine20" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1487083680]
 modulate = Color(0.92941177, 0.90588236, 0.9019608, 1)
-position = Vector2(-7.352051, -393.93707)
+position = Vector2(-7.352, -393.937)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.390347481
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine21" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1232569263]
 modulate = Color(0.99607843, 0.99607843, 0.99607843, 1)
-position = Vector2(-48.968155, -410.78247)
+position = Vector2(-48.968, -410.782)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.807040215
+kind = "silver_birch"
+height = 5.807
 radius = 1.1
 
 [node name="Rock02" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=676749219]
@@ -5110,29 +5113,29 @@ radius = 0.75
 
 [node name="Pine22" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=649937626]
 modulate = Color(0.99607843, 0.9607843, 0.9607843, 1)
-position = Vector2(-87.99283, -448.3103)
+position = Vector2(-87.993, -448.310)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.390765667
+kind = "oak"
+height = 6.391
 radius = 1.1
 
 [node name="Pine23" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=500703577]
 modulate = Color(0.9529412, 0.9137255, 0.9098039, 1)
-position = Vector2(-114.627495, -427.80496)
+position = Vector2(-114.627, -427.805)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.273343086
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine24" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=192492912]
 modulate = Color(0.9411765, 0.9254902, 0.9254902, 1)
-position = Vector2(-63.791367, -366.83224)
+position = Vector2(-63.791, -366.832)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.265958786
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Bush01" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=160098098]
@@ -5155,74 +5158,74 @@ radius = 0.75
 
 [node name="Pine25" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1863543665]
 modulate = Color(0.94509804, 0.9098039, 0.9019608, 1)
-position = Vector2(-10.775253, -458.99384)
+position = Vector2(-10.775, -458.994)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.969762325
+kind = "silver_birch"
+height = 5.970
 radius = 1.1
 
 [node name="Pine26" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=184652076]
 modulate = Color(0.9764706, 0.9529412, 0.94509804, 1)
-position = Vector2(-46.498398, -476.28192)
+position = Vector2(-46.498, -476.282)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.469675541
+kind = "rowan"
+height = 5.305
 radius = 1.1
 
 [node name="Pine27" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=787137387]
 modulate = Color(0.99607843, 0.98039216, 0.9764706, 1)
-position = Vector2(-55.032883, -455.17975)
+position = Vector2(-55.033, -455.180)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.240494728
+kind = "oak"
+height = 6.240
 radius = 1.1
 
 [node name="Pine28" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=823404116]
 modulate = Color(0.972549, 0.9490196, 0.9490196, 1)
-position = Vector2(-15.574524, -364.91776)
+position = Vector2(-15.575, -364.918)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.568015575
+kind = "rowan"
+height = 4.566
 radius = 1.1
 
 [node name="Pine29" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1638344101]
 modulate = Color(0.9529412, 0.9490196, 0.9490196, 1)
-position = Vector2(-2.6745758, -466.65253)
+position = Vector2(-2.675, -466.653)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.370313644
+kind = "oak"
+height = 5.370
 radius = 1.1
 
 [node name="Pine30" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1038296827]
 modulate = Color(0.93333334, 0.92941177, 0.92941177, 1)
-position = Vector2(-59.841507, -428.4531)
+position = Vector2(-59.842, -428.453)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.745586395
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine31" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1070069889]
 modulate = Color(0.9647059, 0.9372549, 0.93333334, 1)
-position = Vector2(-55.070282, -460.87177)
+position = Vector2(-55.070, -460.872)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.616602898
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine32" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1526280809]
 modulate = Color(0.9529412, 0.9098039, 0.90588236, 1)
-position = Vector2(-50.178772, -395.3774)
+position = Vector2(-50.179, -395.377)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.137085438
+kind = "copper_beech"
+height = 6.137
 radius = 1.1
 
 [node name="Bush02" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=834033311]
@@ -5236,20 +5239,20 @@ radius = 0.75
 
 [node name="Pine33" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1706751686]
 modulate = Color(0.9764706, 0.95686275, 0.9529412, 1)
-position = Vector2(-18.021759, -473.82666)
+position = Vector2(-18.022, -473.827)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.617192268
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine34" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1918671386]
 modulate = Color(0.9372549, 0.9137255, 0.9098039, 1)
-position = Vector2(-72.49835, -386.95654)
+position = Vector2(-72.498, -386.957)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.316030979
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush03" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1542577230]
@@ -5263,38 +5266,38 @@ radius = 0.75
 
 [node name="Pine35" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=2061643087]
 modulate = Color(0.9607843, 0.9254902, 0.92156863, 1)
-position = Vector2(-39.45018, -417.7489)
+position = Vector2(-39.450, -417.749)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.495400429
+kind = "oak"
+height = 6.495
 radius = 1.1
 
 [node name="Pine36" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=485599950]
 modulate = Color(0.9647059, 0.92941177, 0.92156863, 1)
-position = Vector2(-65.46156, -468.82635)
+position = Vector2(-65.462, -468.826)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.593912125
+kind = "oak"
+height = 5.594
 radius = 1.1
 
 [node name="Pine37" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1641259619]
 modulate = Color(0.9843137, 0.98039216, 0.98039216, 1)
-position = Vector2(-114.75845, -447.97217)
+position = Vector2(-114.758, -447.972)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.520040512
+kind = "copper_beech"
+height = 5.520
 radius = 1.1
 
 [node name="Pine38" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=127276431]
 modulate = Color(0.93333334, 0.89411765, 0.89411765, 1)
-position = Vector2(-117.40086, -349.16516)
+position = Vector2(-117.401, -349.165)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.282893181
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush04" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=655716113]
@@ -5308,11 +5311,11 @@ radius = 0.75
 
 [node name="Pine39" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1705296706]
 modulate = Color(0.9647059, 0.9490196, 0.94509804, 1)
-position = Vector2(-47.577713, -421.9853)
+position = Vector2(-47.578, -421.985)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.374537468
+kind = "rowan"
+height = 5.227
 radius = 1.1
 
 [node name="Pine40" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1248209473]
@@ -5434,74 +5437,74 @@ radius = 1.1
 
 [node name="Pine50" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=845015853]
 modulate = Color(0.9490196, 0.9372549, 0.93333334, 1)
-position = Vector2(-90.00995, -391.4619)
+position = Vector2(-90.010, -391.462)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.225113392
+kind = "oak"
+height = 5.225
 radius = 1.1
 
 [node name="Pine51" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=814559942]
 modulate = Color(0.9843137, 0.9490196, 0.9490196, 1)
-position = Vector2(-112.512886, -344.23483)
+position = Vector2(-112.513, -344.235)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.069574356
+kind = "copper_beech"
+height = 6.070
 radius = 1.1
 
 [node name="Pine52" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=724062852]
 modulate = Color(0.9411765, 0.92156863, 0.9137255, 1)
-position = Vector2(-30.726318, -445.7636)
+position = Vector2(-30.726, -445.764)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.611187935
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine53" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=309838851]
 modulate = Color(0.9411765, 0.93333334, 0.93333334, 1)
-position = Vector2(-24.292908, -410.48248)
+position = Vector2(-24.293, -410.482)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.185036182
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine54" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1690912848]
 modulate = Color(0.9529412, 0.9254902, 0.9254902, 1)
-position = Vector2(-5.301422, -427.44763)
+position = Vector2(-5.301, -427.448)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.706892967
+kind = "oak"
+height = 5.707
 radius = 1.1
 
 [node name="Pine55" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1223149167]
 modulate = Color(0.9372549, 0.92156863, 0.9137255, 1)
-position = Vector2(-26.35672, -458.68268)
+position = Vector2(-26.357, -458.683)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.926488876
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine56" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1193973615]
 modulate = Color(0.93333334, 0.9254902, 0.92156863, 1)
-position = Vector2(-44.265182, -348.18945)
+position = Vector2(-44.265, -348.189)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.050672531
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine57" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1483230128]
 modulate = Color(0.9843137, 0.96862745, 0.9647059, 1)
-position = Vector2(-39.13623, -362.70926)
+position = Vector2(-39.136, -362.709)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.376450539
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Rock06" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1271596013]
@@ -5524,83 +5527,83 @@ radius = 0.75
 
 [node name="Pine58" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=590668924]
 modulate = Color(0.9607843, 0.9372549, 0.9372549, 1)
-position = Vector2(-80.22182, -422.9904)
+position = Vector2(-80.222, -422.990)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.270318508
+kind = "silver_birch"
+height = 6.270
 radius = 1.1
 
 [node name="Pine59" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1063403842]
 modulate = Color(0.95686275, 0.94509804, 0.94509804, 1)
-position = Vector2(-67.15933, -410.61642)
+position = Vector2(-67.159, -410.616)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.317732811
+kind = "oak"
+height = 5.318
 radius = 1.1
 
 [node name="Pine60" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=2033427526]
 modulate = Color(0.972549, 0.9490196, 0.9411765, 1)
-position = Vector2(-12.116135, -458.86694)
+position = Vector2(-12.116, -458.867)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.538374901
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine61" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=768045765]
 modulate = Color(0.99607843, 0.9529412, 0.9490196, 1)
-position = Vector2(-12.2267, -400.43338)
+position = Vector2(-12.227, -400.433)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.224433899
+kind = "oak"
+height = 6.224
 radius = 1.1
 
 [node name="Pine62" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=194063438]
 modulate = Color(0.95686275, 0.9529412, 0.9490196, 1)
-position = Vector2(-54.889404, -461.16766)
+position = Vector2(-54.889, -461.168)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.431429863
+kind = "copper_beech"
+height = 6.431
 radius = 1.1
 
 [node name="Pine63" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1087316489]
 modulate = Color(0.9843137, 0.9529412, 0.9490196, 1)
-position = Vector2(-23.627472, -412.77612)
+position = Vector2(-23.627, -412.776)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.852460861
+kind = "silver_birch"
+height = 5.852
 radius = 1.1
 
 [node name="Pine64" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1914974096]
 modulate = Color(0.9607843, 0.9607843, 0.9607843, 1)
-position = Vector2(-91.2733, -365.8715)
+position = Vector2(-91.273, -365.871)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.54013586
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine65" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=297037713]
 modulate = Color(0.972549, 0.9529412, 0.9529412, 1)
-position = Vector2(-54.03488, -477.3653)
+position = Vector2(-54.035, -477.365)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.381030083
+kind = "oak"
+height = 5.381
 radius = 1.1
 
 [node name="Pine66" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1114014145]
 modulate = Color(0.95686275, 0.92156863, 0.92156863, 1)
-position = Vector2(-13.5577545, -453.46783)
+position = Vector2(-13.558, -453.468)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.820803165
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Rock08" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=727184377]
@@ -5614,20 +5617,20 @@ radius = 0.75
 
 [node name="Pine67" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=325651635]
 modulate = Color(1, 0.9764706, 0.96862745, 1)
-position = Vector2(-107.703125, -374.0432)
+position = Vector2(-107.703, -374.043)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.163394928
+kind = "oak"
+height = 6.163
 radius = 1.1
 
 [node name="Pine68" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1666068424]
 modulate = Color(0.9647059, 0.9411765, 0.9372549, 1)
-position = Vector2(-108.467606, -373.56482)
+position = Vector2(-108.468, -373.565)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.684556961
+kind = "rowan"
+height = 4.661
 radius = 1.1
 
 [node name="Rock09" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=343611214]
@@ -5650,11 +5653,11 @@ radius = 0.75
 
 [node name="Pine69" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=202411103]
 modulate = Color(0.93333334, 0.9019608, 0.8980392, 1)
-position = Vector2(-112.82035, -433.9173)
+position = Vector2(-112.820, -433.917)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.161551476
+kind = "copper_beech"
+height = 5.162
 radius = 1.1
 
 [node name="Pine70" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=162322718]
@@ -5758,184 +5761,184 @@ radius = 1.1
 
 [node name="Pine80" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=573224601]
 modulate = Color(0.99215686, 0.9764706, 0.972549, 1)
-position = Vector2(-103.45688, -420.36896)
+position = Vector2(-103.457, -420.369)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.083929539
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine81" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1940035917]
 modulate = Color(0.9882353, 0.95686275, 0.9529412, 1)
-position = Vector2(-10.605713, -448.2588)
+position = Vector2(-10.606, -448.259)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.695747852
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine82" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=716809420]
 modulate = Color(0.9490196, 0.9137255, 0.90588236, 1)
-position = Vector2(-72.33919, -395.90576)
+position = Vector2(-72.339, -395.906)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.079408646
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine83" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=200272686]
 modulate = Color(0.9372549, 0.9098039, 0.9019608, 1)
-position = Vector2(-31.95404, -415.46136)
+position = Vector2(-31.954, -415.461)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.715167999
+kind = "silver_birch"
+height = 5.715
 radius = 1.1
 
 [node name="Pine84" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=623804367]
 modulate = Color(0.94509804, 0.9254902, 0.9254902, 1)
-position = Vector2(-12.673569, -394.23367)
+position = Vector2(-12.674, -394.234)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.684856892
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine85" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1354150221]
 modulate = Color(0.9647059, 0.9372549, 0.93333334, 1)
-position = Vector2(-58.506317, -344.30997)
+position = Vector2(-58.506, -344.310)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.318033218
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine86" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=383099246]
 modulate = Color(0.99215686, 0.9529412, 0.9490196, 1)
-position = Vector2(-82.962204, -468.16046)
+position = Vector2(-82.962, -468.160)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.460943222
+kind = "oak"
+height = 6.461
 radius = 1.1
 
 [node name="Pine87" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=508478454]
 modulate = Color(0.972549, 0.94509804, 0.9372549, 1)
-position = Vector2(-33.095367, -396.44006)
+position = Vector2(-33.095, -396.440)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.0849218369999996
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine88" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1210179173]
 modulate = Color(0.96862745, 0.96862745, 0.96862745, 1)
-position = Vector2(-91.28343, -443.48907)
+position = Vector2(-91.283, -443.489)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.734839916
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine89" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=281997132]
 modulate = Color(0.9647059, 0.9254902, 0.92156863, 1)
-position = Vector2(-76.55588, -474.89154)
+position = Vector2(-76.556, -474.892)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.547860622
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine90" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=2053613665]
 modulate = Color(0.96862745, 0.94509804, 0.9372549, 1)
-position = Vector2(-106.83876, -364.2621)
+position = Vector2(-106.839, -364.262)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.737719536
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine91" type="Marker2D" parent="Woodland/NorthMidwest" unique_id=1125234482]
 modulate = Color(0.9411765, 0.9372549, 0.9372549, 1)
-position = Vector2(-10.044052, -443.46667)
+position = Vector2(-10.044, -443.467)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.979206562
+kind = "rowan"
+height = 4.903
 radius = 1.1
 
 [node name="NorthWest" type="Node2D" parent="Woodland" unique_id=1692266989]
 
 [node name="Pine01" type="Marker2D" parent="Woodland/NorthWest" unique_id=1645568527]
 modulate = Color(0.99215686, 0.9647059, 0.9607843, 1)
-position = Vector2(-135.81682, -365.818)
+position = Vector2(-135.817, -365.818)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.353316307
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine02" type="Marker2D" parent="Woodland/NorthWest" unique_id=538598323]
 modulate = Color(0.94509804, 0.91764706, 0.9137255, 1)
-position = Vector2(-176.32588, -353.72238)
+position = Vector2(-176.326, -353.722)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.101639271
+kind = "oak"
+height = 6.102
 radius = 1.1
 
 [node name="Pine03" type="Marker2D" parent="Woodland/NorthWest" unique_id=739060616]
 modulate = Color(1, 0.99607843, 0.99607843, 1)
-position = Vector2(-139.53986, -350.19888)
+position = Vector2(-139.540, -350.199)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.629582405
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine04" type="Marker2D" parent="Woodland/NorthWest" unique_id=1775639216]
 modulate = Color(0.9372549, 0.9372549, 0.9372549, 1)
-position = Vector2(-198.04395, -474.41907)
+position = Vector2(-198.044, -474.419)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.053308964
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine05" type="Marker2D" parent="Woodland/NorthWest" unique_id=1107367216]
 modulate = Color(0.96862745, 0.9607843, 0.9607843, 1)
-position = Vector2(-196.24345, -466.90936)
+position = Vector2(-196.243, -466.909)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.594388962
+kind = "oak"
+height = 5.594
 radius = 1.1
 
 [node name="Pine06" type="Marker2D" parent="Woodland/NorthWest" unique_id=1831475621]
 modulate = Color(0.9529412, 0.9372549, 0.93333334, 1)
-position = Vector2(-226.90405, -444.8086)
+position = Vector2(-226.904, -444.809)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.173171043
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine07" type="Marker2D" parent="Woodland/NorthWest" unique_id=1993325671]
 modulate = Color(0.96862745, 0.94509804, 0.94509804, 1)
-position = Vector2(-217.60265, -427.26614)
+position = Vector2(-217.603, -427.266)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.032100677
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine08" type="Marker2D" parent="Woodland/NorthWest" unique_id=1875119850]
 modulate = Color(0.9607843, 0.9137255, 0.9137255, 1)
-position = Vector2(-135.55084, -421.62488)
+position = Vector2(-135.551, -421.625)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.756373405
+kind = "rowan"
+height = 4.720
 radius = 1.1
 
 [node name="Bush01" type="Marker2D" parent="Woodland/NorthWest" unique_id=1217226943]
@@ -5949,11 +5952,11 @@ radius = 0.75
 
 [node name="Pine09" type="Marker2D" parent="Woodland/NorthWest" unique_id=761935127]
 modulate = Color(0.9843137, 0.972549, 0.972549, 1)
-position = Vector2(-177.08307, -456.3872)
+position = Vector2(-177.083, -456.387)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.197566032
+kind = "oak"
+height = 6.198
 radius = 1.1
 
 [node name="Pine10" type="Marker2D" parent="Woodland/NorthWest" unique_id=1470578212]
@@ -6066,11 +6069,11 @@ radius = 1.1
 
 [node name="Pine22" type="Marker2D" parent="Woodland/NorthWest" unique_id=705537176]
 modulate = Color(0.99607843, 0.9647059, 0.9607843, 1)
-position = Vector2(-158.97296, -418.6647)
+position = Vector2(-155.623, -420.850)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
-height = 4.690666199
+height = 4.691
 radius = 1.1
 
 [node name="Pine23" type="Marker2D" parent="Woodland/NorthWest" unique_id=274084945]
@@ -6093,56 +6096,56 @@ radius = 1.1
 
 [node name="Pine25" type="Marker2D" parent="Woodland/NorthWest" unique_id=1931658116]
 modulate = Color(0.9647059, 0.9372549, 0.93333334, 1)
-position = Vector2(-197.712, -441.9077)
+position = Vector2(-197.712, -441.908)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.513512611
+kind = "copper_beech"
+height = 5.514
 radius = 1.1
 
 [node name="Pine26" type="Marker2D" parent="Woodland/NorthWest" unique_id=413624430]
 modulate = Color(0.972549, 0.972549, 0.972549, 1)
-position = Vector2(-152.9674, -444.72162)
+position = Vector2(-152.967, -444.722)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.302036762
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine27" type="Marker2D" parent="Woodland/NorthWest" unique_id=630703712]
 modulate = Color(0.9647059, 0.94509804, 0.94509804, 1)
-position = Vector2(-232.58904, -343.52066)
+position = Vector2(-232.589, -343.521)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.388702869
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine28" type="Marker2D" parent="Woodland/NorthWest" unique_id=819029012]
 modulate = Color(0.9490196, 0.9411765, 0.9411765, 1)
-position = Vector2(-233.99315, -341.53067)
+position = Vector2(-233.993, -341.531)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.146461487
+kind = "oak"
+height = 6.146
 radius = 1.1
 
 [node name="Pine29" type="Marker2D" parent="Woodland/NorthWest" unique_id=876670295]
 modulate = Color(0.9529412, 0.91764706, 0.9137255, 1)
-position = Vector2(-165.81955, -421.44354)
+position = Vector2(-166.079, -423.427)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.320613861
+kind = "oak"
+height = 5.321
 radius = 1.1
 
 [node name="Pine30" type="Marker2D" parent="Woodland/NorthWest" unique_id=1460262434]
 modulate = Color(0.98039216, 0.96862745, 0.96862745, 1)
-position = Vector2(-185.84534, -340.1083)
+position = Vector2(-185.845, -340.108)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.20158577
+kind = "oak"
+height = 6.202
 radius = 1.1
 
 [node name="Rock01" type="Marker2D" parent="Woodland/NorthWest" unique_id=1989793951]
@@ -6156,29 +6159,29 @@ radius = 0.75
 
 [node name="Pine31" type="Marker2D" parent="Woodland/NorthWest" unique_id=1885505931]
 modulate = Color(0.96862745, 0.94509804, 0.9411765, 1)
-position = Vector2(-234.89246, -359.7735)
+position = Vector2(-234.892, -359.773)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.588553429
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine32" type="Marker2D" parent="Woodland/NorthWest" unique_id=1209491594]
 modulate = Color(0.9647059, 0.9490196, 0.9490196, 1)
-position = Vector2(-204.17691, -344.1563)
+position = Vector2(-204.177, -344.156)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.034081459
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine33" type="Marker2D" parent="Woodland/NorthWest" unique_id=1599449584]
 modulate = Color(0.9411765, 0.9411765, 0.9411765, 1)
-position = Vector2(-236.03072, -439.4519)
+position = Vector2(-236.031, -439.452)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.581326962
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Bush02" type="Marker2D" parent="Woodland/NorthWest" unique_id=1709025790]
@@ -6192,38 +6195,38 @@ radius = 0.75
 
 [node name="Pine34" type="Marker2D" parent="Woodland/NorthWest" unique_id=94159086]
 modulate = Color(0.9607843, 0.95686275, 0.95686275, 1)
-position = Vector2(-159.85873, -416.04047)
+position = Vector2(-159.466, -423.029)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.71653986
+kind = "oak"
+height = 5.717
 radius = 1.1
 
 [node name="Pine35" type="Marker2D" parent="Woodland/NorthWest" unique_id=389551929]
 modulate = Color(1, 0.99607843, 0.99607843, 1)
-position = Vector2(-236.09157, -469.47955)
+position = Vector2(-236.092, -469.480)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.206083775
+kind = "rowan"
+height = 4.269
 radius = 1.1
 
 [node name="Pine36" type="Marker2D" parent="Woodland/NorthWest" unique_id=1110620637]
 modulate = Color(0.95686275, 0.93333334, 0.92941177, 1)
-position = Vector2(-122.973076, -379.07)
+position = Vector2(-122.973, -379.070)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.313290119
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine37" type="Marker2D" parent="Woodland/NorthWest" unique_id=1176793072]
 modulate = Color(1, 0.9764706, 0.972549, 1)
-position = Vector2(-199.48112, -432.81595)
+position = Vector2(-199.481, -432.816)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.494465351
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush03" type="Marker2D" parent="Woodland/NorthWest" unique_id=468625048]
@@ -6255,20 +6258,20 @@ radius = 0.75
 
 [node name="Pine38" type="Marker2D" parent="Woodland/NorthWest" unique_id=555343932]
 modulate = Color(0.92941177, 0.9098039, 0.90588236, 1)
-position = Vector2(-130.28899, -362.58798)
+position = Vector2(-130.289, -362.588)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.22499609
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine39" type="Marker2D" parent="Woodland/NorthWest" unique_id=1354807925]
 modulate = Color(0.9372549, 0.9098039, 0.90588236, 1)
-position = Vector2(-167.78003, -365.1185)
+position = Vector2(-167.780, -365.118)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.755805016
+kind = "silver_birch"
+height = 5.756
 radius = 1.1
 
 [node name="Pine40" type="Marker2D" parent="Woodland/NorthWest" unique_id=2126507373]
@@ -6471,11 +6474,11 @@ radius = 1.1
 
 [node name="Pine56" type="Marker2D" parent="Woodland/NorthWest" unique_id=757384690]
 modulate = Color(0.94509804, 0.9372549, 0.9372549, 1)
-position = Vector2(-132.97696, -360.81424)
+position = Vector2(-132.977, -360.814)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.219693184
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush08" type="Marker2D" parent="Woodland/NorthWest" unique_id=2075125323]
@@ -6498,20 +6501,20 @@ radius = 0.75
 
 [node name="Pine57" type="Marker2D" parent="Woodland/NorthWest" unique_id=185878024]
 modulate = Color(0.9607843, 0.9411765, 0.9372549, 1)
-position = Vector2(-194.18849, -444.5611)
+position = Vector2(-194.188, -444.561)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.823518276
+kind = "copper_beech"
+height = 5.824
 radius = 1.1
 
 [node name="Pine58" type="Marker2D" parent="Woodland/NorthWest" unique_id=1376475449]
 modulate = Color(0.9529412, 0.9411765, 0.9372549, 1)
-position = Vector2(-168.57117, -432.28625)
+position = Vector2(-168.571, -432.286)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.524740219
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush10" type="Marker2D" parent="Woodland/NorthWest" unique_id=141205068]
@@ -6525,38 +6528,38 @@ radius = 0.75
 
 [node name="Pine59" type="Marker2D" parent="Woodland/NorthWest" unique_id=2018329231]
 modulate = Color(0.95686275, 0.9372549, 0.93333334, 1)
-position = Vector2(-226.21227, -446.96234)
+position = Vector2(-226.212, -446.962)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.28426075
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine60" type="Marker2D" parent="Woodland/NorthWest" unique_id=310661255]
 modulate = Color(0.99607843, 0.9764706, 0.96862745, 1)
-position = Vector2(-153.77118, -441.92273)
+position = Vector2(-153.771, -441.923)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.995206356
+kind = "rowan"
+height = 4.916
 radius = 1.1
 
 [node name="Pine61" type="Marker2D" parent="Woodland/NorthWest" unique_id=868378511]
 modulate = Color(0.9843137, 0.9490196, 0.9411765, 1)
-position = Vector2(-125.88982, -397.04376)
+position = Vector2(-125.890, -397.044)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.858933926
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine62" type="Marker2D" parent="Woodland/NorthWest" unique_id=523770136]
 modulate = Color(0.94509804, 0.9019608, 0.9019608, 1)
-position = Vector2(-232.97069, -387.2467)
+position = Vector2(-232.971, -387.247)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.166944504
+kind = "rowan"
+height = 4.237
 radius = 1.1
 
 [node name="Bush11" type="Marker2D" parent="Woodland/NorthWest" unique_id=1779301507]
@@ -6570,56 +6573,56 @@ radius = 0.75
 
 [node name="Pine63" type="Marker2D" parent="Woodland/NorthWest" unique_id=1187671559]
 modulate = Color(0.9529412, 0.91764706, 0.91764706, 1)
-position = Vector2(-185.67337, -382.23645)
+position = Vector2(-185.673, -382.236)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.76866293
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine64" type="Marker2D" parent="Woodland/NorthWest" unique_id=1757464982]
 modulate = Color(0.9607843, 0.91764706, 0.9137255, 1)
-position = Vector2(-141.98187, -374.10522)
+position = Vector2(-141.982, -374.105)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.215551376
+kind = "silver_birch"
+height = 6.216
 radius = 1.1
 
 [node name="Pine65" type="Marker2D" parent="Woodland/NorthWest" unique_id=958460252]
 modulate = Color(0.93333334, 0.93333334, 0.93333334, 1)
-position = Vector2(-151.18353, -425.3032)
+position = Vector2(-151.184, -425.303)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.173877716
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine66" type="Marker2D" parent="Woodland/NorthWest" unique_id=28280567]
 modulate = Color(0.95686275, 0.9529412, 0.9529412, 1)
-position = Vector2(-230.87662, -343.81955)
+position = Vector2(-230.877, -343.820)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.463584423
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine67" type="Marker2D" parent="Woodland/NorthWest" unique_id=1209144198]
 modulate = Color(0.972549, 0.9372549, 0.93333334, 1)
-position = Vector2(-168.94614, -364.68826)
+position = Vector2(-168.946, -364.688)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.023401737
+kind = "oak"
+height = 6.023
 radius = 1.1
 
 [node name="Pine68" type="Marker2D" parent="Woodland/NorthWest" unique_id=1605971192]
 modulate = Color(0.9529412, 0.9137255, 0.9137255, 1)
-position = Vector2(-155.12566, -368.56772)
+position = Vector2(-155.126, -368.568)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.208417892
+kind = "copper_beech"
+height = 6.208
 radius = 1.1
 
 [node name="Rock06" type="Marker2D" parent="Woodland/NorthWest" unique_id=602215776]
@@ -6633,11 +6636,11 @@ radius = 0.75
 
 [node name="Pine69" type="Marker2D" parent="Woodland/NorthWest" unique_id=1381085673]
 modulate = Color(0.9490196, 0.9098039, 0.9098039, 1)
-position = Vector2(-148.65031, -459.72363)
+position = Vector2(-148.650, -459.724)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.304597855
+kind = "silver_birch"
+height = 6.305
 radius = 1.1
 
 [node name="Rock07" type="Marker2D" parent="Woodland/NorthWest" unique_id=1492146810]
@@ -6822,11 +6825,11 @@ radius = 1.1
 
 [node name="Pine87" type="Marker2D" parent="Woodland/NorthWest" unique_id=143012712]
 modulate = Color(0.9372549, 0.92941177, 0.9254902, 1)
-position = Vector2(-157.1239, -434.6469)
+position = Vector2(-157.124, -434.647)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.405986309
+kind = "copper_beech"
+height = 6.406
 radius = 1.1
 
 [node name="Bush14" type="Marker2D" parent="Woodland/NorthWest" unique_id=1576722082]
@@ -6840,47 +6843,47 @@ radius = 0.75
 
 [node name="Pine88" type="Marker2D" parent="Woodland/NorthWest" unique_id=422528271]
 modulate = Color(0.9529412, 0.93333334, 0.9254902, 1)
-position = Vector2(-157.81268, -460.41846)
+position = Vector2(-157.813, -460.418)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.366960526
+kind = "silver_birch"
+height = 6.367
 radius = 1.1
 
 [node name="Pine89" type="Marker2D" parent="Woodland/NorthWest" unique_id=1250295316]
 modulate = Color(0.98039216, 0.9411765, 0.9372549, 1)
-position = Vector2(-151.04767, -464.89526)
+position = Vector2(-151.048, -464.895)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.127151966
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine90" type="Marker2D" parent="Woodland/NorthWest" unique_id=18666949]
 modulate = Color(0.9764706, 0.9607843, 0.9607843, 1)
-position = Vector2(-228.98857, -364.38724)
+position = Vector2(-228.989, -364.387)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.804721355
+kind = "silver_birch"
+height = 5.805
 radius = 1.1
 
 [node name="Pine91" type="Marker2D" parent="Woodland/NorthWest" unique_id=2070145035]
 modulate = Color(0.9764706, 0.9372549, 0.9372549, 1)
-position = Vector2(-126.78958, -432.5085)
+position = Vector2(-126.790, -432.509)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.091217995
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine92" type="Marker2D" parent="Woodland/NorthWest" unique_id=430912332]
 modulate = Color(0.9529412, 0.9411765, 0.9372549, 1)
-position = Vector2(-212.60423, -350.37012)
+position = Vector2(-212.604, -350.370)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.345135689
+kind = "oak"
+height = 5.345
 radius = 1.1
 
 [node name="Rock08" type="Marker2D" parent="Woodland/NorthWest" unique_id=1095448966]
@@ -6894,20 +6897,20 @@ radius = 0.75
 
 [node name="Pine93" type="Marker2D" parent="Woodland/NorthWest" unique_id=1875963969]
 modulate = Color(0.9372549, 0.8980392, 0.89411765, 1)
-position = Vector2(-168.67972, -446.74323)
+position = Vector2(-168.680, -446.743)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.337982655
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine94" type="Marker2D" parent="Woodland/NorthWest" unique_id=843015332]
 modulate = Color(0.9843137, 0.98039216, 0.98039216, 1)
-position = Vector2(-148.50847, -457.98596)
+position = Vector2(-148.508, -457.986)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.254989147
+kind = "silver_birch"
+height = 6.255
 radius = 1.1
 
 [node name="Rock09" type="Marker2D" parent="Woodland/NorthWest" unique_id=380849616]
@@ -6921,47 +6924,47 @@ radius = 0.75
 
 [node name="Pine95" type="Marker2D" parent="Woodland/NorthWest" unique_id=710668319]
 modulate = Color(0.9764706, 0.9529412, 0.9490196, 1)
-position = Vector2(-210.56137, -358.15347)
+position = Vector2(-210.561, -358.153)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.705074787
+kind = "copper_beech"
+height = 5.705
 radius = 1.1
 
 [node name="Pine96" type="Marker2D" parent="Woodland/NorthWest" unique_id=1285141965]
 modulate = Color(0.98039216, 0.95686275, 0.95686275, 1)
-position = Vector2(-149.80046, -397.03394)
+position = Vector2(-149.800, -397.034)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.741297722
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine97" type="Marker2D" parent="Woodland/NorthWest" unique_id=187155587]
 modulate = Color(0.9764706, 0.96862745, 0.9647059, 1)
-position = Vector2(-208.37881, -413.20987)
+position = Vector2(-208.379, -413.210)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.088261604
+kind = "rowan"
+height = 4.172
 radius = 1.1
 
 [node name="Pine98" type="Marker2D" parent="Woodland/NorthWest" unique_id=446232621]
 modulate = Color(0.98039216, 0.9647059, 0.95686275, 1)
-position = Vector2(-231.7144, -470.8792)
+position = Vector2(-231.714, -470.879)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.210740566
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine99" type="Marker2D" parent="Woodland/NorthWest" unique_id=1562095178]
 modulate = Color(0.9372549, 0.9137255, 0.9137255, 1)
-position = Vector2(-132.8913, -349.39984)
+position = Vector2(-132.891, -349.400)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.506947994
+kind = "rowan"
+height = 4.516
 radius = 1.1
 
 [node name="Pine100" type="Marker2D" parent="Woodland/NorthWest" unique_id=1074342599]
@@ -6998,8 +7001,8 @@ modulate = Color(0.9411765, 0.9137255, 0.9098039, 1)
 position = Vector2(210.1655, 25.324066)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.788349152
+kind = "silver_birch"
+height = 5.788
 radius = 1.1
 
 [node name="Oak02" type="Marker2D" parent="Woodland/SouthEast" unique_id=1166512952]
@@ -7088,8 +7091,8 @@ modulate = Color(0.9647059, 0.9372549, 0.9372549, 1)
 position = Vector2(144.84167, -31.232338)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.816113472
+kind = "rowan"
+height = 3.853
 radius = 1.1
 
 [node name="Rock03" type="Marker2D" parent="Woodland/SouthEast" unique_id=1760973809]
@@ -7214,8 +7217,8 @@ modulate = Color(0.93333334, 0.9254902, 0.92156863, 1)
 position = Vector2(187.54947, 33.77527)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.354399204
+kind = "silver_birch"
+height = 6.354
 radius = 1.1
 
 [node name="Oak14" type="Marker2D" parent="Woodland/SouthEast" unique_id=739663086]
@@ -7268,8 +7271,8 @@ modulate = Color(0.9372549, 0.90588236, 0.9019608, 1)
 position = Vector2(205.75146, -14.544098)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.973807812
+kind = "silver_birch"
+height = 5.974
 radius = 1.1
 
 [node name="Bush09" type="Marker2D" parent="Woodland/SouthEast" unique_id=1439111056]
@@ -7376,8 +7379,8 @@ modulate = Color(0.98039216, 0.9764706, 0.9764706, 1)
 position = Vector2(195.86465, -33.14267)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.84653759
+kind = "silver_birch"
+height = 5.847
 radius = 1.1
 
 [node name="Oak23" type="Marker2D" parent="Woodland/SouthEast" unique_id=1076193423]
@@ -7385,8 +7388,8 @@ modulate = Color(0.98039216, 0.94509804, 0.9372549, 1)
 position = Vector2(193.00479, -11.333702)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.957466602
+kind = "silver_birch"
+height = 5.957
 radius = 1.1
 
 [node name="Oak24" type="Marker2D" parent="Woodland/SouthEast" unique_id=1128651013]
@@ -7511,8 +7514,8 @@ modulate = Color(0.99215686, 0.96862745, 0.96862745, 1)
 position = Vector2(184.74237, 34.310078)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.25325489
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Oak26" type="Marker2D" parent="Woodland/SouthEast" unique_id=1293442152]
@@ -7529,8 +7532,8 @@ modulate = Color(0.93333334, 0.92156863, 0.92156863, 1)
 position = Vector2(209.83899, 19.360405)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.854541779
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush21" type="Marker2D" parent="Woodland/SouthEast" unique_id=710790973]
@@ -7664,8 +7667,8 @@ modulate = Color(0.9764706, 0.9411765, 0.93333334, 1)
 position = Vector2(234.57355, -59.280304)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.614206791
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Oak34" type="Marker2D" parent="Woodland/SouthEast" unique_id=1999483146]
@@ -7700,8 +7703,8 @@ modulate = Color(0.9490196, 0.9098039, 0.90588236, 1)
 position = Vector2(226.56009, -9.05925)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.758673668
+kind = "silver_birch"
+height = 5.759
 radius = 1.1
 
 [node name="Bush25" type="Marker2D" parent="Woodland/SouthEast" unique_id=18964578]
@@ -7736,8 +7739,8 @@ modulate = Color(0.9882353, 0.95686275, 0.9490196, 1)
 position = Vector2(213.9444, 20.300892)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.203030109
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Rock21" type="Marker2D" parent="Woodland/SouthEast" unique_id=905868549]
@@ -7835,8 +7838,8 @@ modulate = Color(0.92941177, 0.9019608, 0.8980392, 1)
 position = Vector2(159.60876, -29.012085)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.487934113
+kind = "rowan"
+height = 5.190
 radius = 1.1
 
 [node name="Willow01" type="Marker2D" parent="Woodland/SouthEast" unique_id=1699595531]
@@ -7871,8 +7874,8 @@ modulate = Color(0.9411765, 0.90588236, 0.9019608, 1)
 position = Vector2(154.6239, 4.2552643)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.021617889
+kind = "copper_beech"
+height = 5.022
 radius = 1.1
 
 [node name="Oak47" type="Marker2D" parent="Woodland/SouthEast" unique_id=184165053]
@@ -7918,7 +7921,7 @@ modulate = Color(0.93333334, 0.89411765, 0.89411765, 1)
 position = Vector2(19.683807, 29.999432)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
+kind = "copper_beech"
 height = 6.291941643
 radius = 1.1
 
@@ -7936,7 +7939,7 @@ modulate = Color(0.9843137, 0.9764706, 0.9764706, 1)
 position = Vector2(61.02881, 14.799721)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
+kind = "copper_beech"
 height = 4.617875099
 radius = 1.1
 
@@ -7981,7 +7984,7 @@ modulate = Color(0.99215686, 0.9882353, 0.9843137, 1)
 position = Vector2(24.690887, 0.058166504)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
+kind = "copper_beech"
 height = 6.190292358
 radius = 1.1
 
@@ -8008,8 +8011,8 @@ modulate = Color(0.9764706, 0.95686275, 0.9529412, 1)
 position = Vector2(2.6227417, 61.915817)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.633647919
+kind = "rowan"
+height = 3.800
 radius = 1.1
 
 [node name="Bush07" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1064409091]
@@ -8035,8 +8038,8 @@ modulate = Color(0.99215686, 0.98039216, 0.98039216, 1)
 position = Vector2(74.37854, -11.634987)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.428514481
+kind = "silver_birch"
+height = 6.429
 radius = 1.1
 
 [node name="Rock03" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1805192285]
@@ -8059,11 +8062,11 @@ radius = 0.75
 
 [node name="Bush08" type="Marker2D" parent="Woodland/SouthMideast" unique_id=868627249]
 modulate = Color(0.9764706, 0.972549, 0.972549, 1)
-position = Vector2(68.5379, -45.040237)
+position = Vector2(70.817, -52.709)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "bush"
-height = 1.518040895
+height = 1.518
 radius = 0.75
 
 [node name="Oak07" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1355134590]
@@ -8071,8 +8074,8 @@ modulate = Color(0.9411765, 0.9098039, 0.90588236, 1)
 position = Vector2(13.897873, 46.763336)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.533747673
+kind = "rowan"
+height = 4.427
 radius = 1.1
 
 [node name="Oak08" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1745457149]
@@ -8161,8 +8164,8 @@ modulate = Color(0.94509804, 0.9411765, 0.9411765, 1)
 position = Vector2(73.91925, -11.438423)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.057695389
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak11" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1874326194]
@@ -8170,8 +8173,8 @@ modulate = Color(0.9764706, 0.9529412, 0.9529412, 1)
 position = Vector2(7.1658325, 42.259975)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.712320805
+kind = "silver_birch"
+height = 5.712
 radius = 1.1
 
 [node name="Bush12" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1880745192]
@@ -8194,11 +8197,11 @@ radius = 0.75
 
 [node name="Rock09" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1983316833]
 modulate = Color(0.972549, 0.9372549, 0.9372549, 1)
-position = Vector2(76.54727, -48.667587)
+position = Vector2(79.503, -49.182)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "rock"
-height = 2.212540627
+height = 2.213
 radius = 0.75
 
 [node name="Bush14" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1512752093]
@@ -8224,17 +8227,17 @@ modulate = Color(1, 0.98039216, 0.9764706, 1)
 position = Vector2(53.441162, -46.231384)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.789496422
+kind = "silver_birch"
+height = 5.789
 radius = 1.1
 
 [node name="Oak14" type="Marker2D" parent="Woodland/SouthMideast" unique_id=229947348]
 modulate = Color(0.96862745, 0.95686275, 0.95686275, 1)
-position = Vector2(66.63272, -41.180634)
+position = Vector2(67.355, -34.218)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.66907692
+kind = "silver_birch"
+height = 5.669
 radius = 1.1
 
 [node name="Oak15" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1757794003]
@@ -8242,8 +8245,8 @@ modulate = Color(0.9843137, 0.9529412, 0.94509804, 1)
 position = Vector2(26.891449, -15.833321)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.453182697
+kind = "rowan"
+height = 3.800
 radius = 1.1
 
 [node name="Oak16" type="Marker2D" parent="Woodland/SouthMideast" unique_id=402096606]
@@ -8251,8 +8254,8 @@ modulate = Color(0.9764706, 0.9529412, 0.94509804, 1)
 position = Vector2(98.8642, -22.583046)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.902269363
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush15" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1343693966]
@@ -8305,8 +8308,8 @@ modulate = Color(0.9607843, 0.9529412, 0.9490196, 1)
 position = Vector2(50.118744, -49.94349)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.414464951
+kind = "rowan"
+height = 5.132
 radius = 1.1
 
 [node name="Oak18" type="Marker2D" parent="Woodland/SouthMideast" unique_id=880104088]
@@ -8401,20 +8404,20 @@ radius = 0.75
 
 [node name="Bush17" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1686307623]
 modulate = Color(0.96862745, 0.9529412, 0.9529412, 1)
-position = Vector2(70.96634, -36.122757)
+position = Vector2(70.910, -34.124)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "bush"
-height = 2.139699221
+height = 2.140
 radius = 0.75
 
 [node name="Oak21" type="Marker2D" parent="Woodland/SouthMideast" unique_id=499065290]
 modulate = Color(0.99607843, 0.99215686, 0.9882353, 1)
-position = Vector2(73.25702, -41.525505)
+position = Vector2(74.927, -35.763)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.845968246
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak22" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1028273309]
@@ -8503,8 +8506,8 @@ modulate = Color(1, 0.99215686, 0.99215686, 1)
 position = Vector2(84.03595, 59.05108)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.327978134
+kind = "silver_birch"
+height = 6.328
 radius = 1.1
 
 [node name="Bush23" type="Marker2D" parent="Woodland/SouthMideast" unique_id=912615705]
@@ -8557,8 +8560,8 @@ modulate = Color(0.9529412, 0.9137255, 0.9098039, 1)
 position = Vector2(70.71283, -15.598228)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.380779266
+kind = "rowan"
+height = 5.105
 radius = 1.1
 
 [node name="Rock21" type="Marker2D" parent="Woodland/SouthMideast" unique_id=79083436]
@@ -8581,11 +8584,11 @@ radius = 1.1
 
 [node name="Rock22" type="Marker2D" parent="Woodland/SouthMideast" unique_id=758476364]
 modulate = Color(0.9529412, 0.91764706, 0.91764706, 1)
-position = Vector2(69.237366, -39.053406)
+position = Vector2(63.769, -34.683)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "rock"
-height = 1.174731731
+height = 1.175
 radius = 0.75
 
 [node name="Oak31" type="Marker2D" parent="Woodland/SouthMideast" unique_id=1942704458]
@@ -8593,8 +8596,8 @@ modulate = Color(0.9529412, 0.92941177, 0.9254902, 1)
 position = Vector2(81.91962, 27.089588)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.333955765
+kind = "silver_birch"
+height = 6.334
 radius = 1.1
 
 [node name="Oak32" type="Marker2D" parent="Woodland/SouthMideast" unique_id=572727976]
@@ -8602,8 +8605,8 @@ modulate = Color(0.9490196, 0.9137255, 0.90588236, 1)
 position = Vector2(97.4751, 56.75678)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.630091667
+kind = "silver_birch"
+height = 5.630
 radius = 1.1
 
 [node name="Oak33" type="Marker2D" parent="Woodland/SouthMideast" unique_id=2114431494]
@@ -8784,8 +8787,8 @@ modulate = Color(0.9607843, 0.9490196, 0.9490196, 1)
 position = Vector2(-96.74545, 39.692017)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.183981895
+kind = "silver_birch"
+height = 6.184
 radius = 1.1
 
 [node name="Bush01" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=1509389664]
@@ -8811,8 +8814,8 @@ modulate = Color(0.9372549, 0.9019608, 0.89411765, 1)
 position = Vector2(-91.901306, -10.597885)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.207714558
+kind = "rowan"
+height = 4.166
 radius = 1.1
 
 [node name="Oak04" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=406125196]
@@ -8829,8 +8832,8 @@ modulate = Color(1, 0.99607843, 0.99607843, 1)
 position = Vector2(-105.322754, 64.685616)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.030245304
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak06" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=314738781]
@@ -8838,8 +8841,8 @@ modulate = Color(0.9372549, 0.9254902, 0.9254902, 1)
 position = Vector2(-79.90967, 68.23914)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.520359993
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak07" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=2058252179]
@@ -8847,8 +8850,8 @@ modulate = Color(0.9607843, 0.9490196, 0.94509804, 1)
 position = Vector2(-68.695984, 30.87452)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.278892994
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush02" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=250219220]
@@ -8892,8 +8895,8 @@ modulate = Color(0.9411765, 0.9098039, 0.9019608, 1)
 position = Vector2(-115.25649, 71.260826)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.543643475
+kind = "silver_birch"
+height = 5.544
 radius = 1.1
 
 [node name="Bush06" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=167204345]
@@ -8928,8 +8931,8 @@ modulate = Color(0.9529412, 0.9490196, 0.9490196, 1)
 position = Vector2(-41.213364, 70.393776)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.02602911
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush08" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=1540972526]
@@ -9018,8 +9021,8 @@ modulate = Color(0.92941177, 0.92941177, 0.9254902, 1)
 position = Vector2(-117.470604, 56.146805)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.407739639
+kind = "silver_birch"
+height = 5.408
 radius = 1.1
 
 [node name="Bush11" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=128121914]
@@ -9126,8 +9129,8 @@ modulate = Color(0.9843137, 0.972549, 0.972549, 1)
 position = Vector2(-112.752525, 74.93855)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.044697285
+kind = "silver_birch"
+height = 6.045
 radius = 1.1
 
 [node name="Oak21" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=61984363]
@@ -9225,8 +9228,8 @@ modulate = Color(0.9411765, 0.91764706, 0.9137255, 1)
 position = Vector2(-24.309875, 77.17777)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.037310123
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak27" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=1130466935]
@@ -9261,8 +9264,8 @@ modulate = Color(1, 0.972549, 0.96862745, 1)
 position = Vector2(-27.048767, -53.984604)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.062918663
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak31" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=1314773994]
@@ -9342,8 +9345,8 @@ modulate = Color(0.9882353, 0.9529412, 0.94509804, 1)
 position = Vector2(-52.2769, 29.570068)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.512089729
+kind = "copper_beech"
+height = 5.512
 radius = 1.1
 
 [node name="Bush23" type="Marker2D" parent="Woodland/SouthMidwest" unique_id=1814888925]
@@ -9414,8 +9417,8 @@ modulate = Color(0.9882353, 0.9529412, 0.9490196, 1)
 position = Vector2(-108.28131, 64.28325)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.047549725
+kind = "rowan"
+height = 4.038
 radius = 1.1
 
 [node name="SouthWest" type="Node2D" parent="Woodland" unique_id=1064081340]
@@ -9434,8 +9437,8 @@ modulate = Color(0.94509804, 0.9372549, 0.9372549, 1)
 position = Vector2(-139.60953, -30.17144)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.406308174
+kind = "rowan"
+height = 5.125
 radius = 1.1
 
 [node name="Oak03" type="Marker2D" parent="Woodland/SouthWest" unique_id=352378078]
@@ -9515,8 +9518,8 @@ modulate = Color(0.94509804, 0.9372549, 0.93333334, 1)
 position = Vector2(-208.67638, -56.401367)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.571829796
+kind = "silver_birch"
+height = 5.572
 radius = 1.1
 
 [node name="Oak07" type="Marker2D" parent="Woodland/SouthWest" unique_id=1319331411]
@@ -9524,8 +9527,8 @@ modulate = Color(0.972549, 0.972549, 0.972549, 1)
 position = Vector2(-224.71454, 26.446129)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.613759041
+kind = "silver_birch"
+height = 5.614
 radius = 1.1
 
 [node name="Oak08" type="Marker2D" parent="Woodland/SouthWest" unique_id=1515282921]
@@ -9533,8 +9536,8 @@ modulate = Color(0.9529412, 0.9137255, 0.9137255, 1)
 position = Vector2(-146.50629, -41.376617)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.524509907
+kind = "rowan"
+height = 3.800
 radius = 1.1
 
 [node name="Bush06" type="Marker2D" parent="Woodland/SouthWest" unique_id=308913115]
@@ -9650,8 +9653,8 @@ modulate = Color(0.9411765, 0.9019608, 0.8980392, 1)
 position = Vector2(-183.92285, -19.48706)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.121342659
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak14" type="Marker2D" parent="Woodland/SouthWest" unique_id=472153478]
@@ -9659,8 +9662,8 @@ modulate = Color(0.95686275, 0.9254902, 0.91764706, 1)
 position = Vector2(-132.78264, 33.15161)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.275071144
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush12" type="Marker2D" parent="Woodland/SouthWest" unique_id=446720782]
@@ -9677,8 +9680,8 @@ modulate = Color(0.9647059, 0.9411765, 0.9372549, 1)
 position = Vector2(-133.30031, 8.446617)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.637946606
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush13" type="Marker2D" parent="Woodland/SouthWest" unique_id=1210654059]
@@ -9704,8 +9707,8 @@ modulate = Color(0.9490196, 0.90588236, 0.9019608, 1)
 position = Vector2(-150.53004, -16.966911)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.40953064
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Oak17" type="Marker2D" parent="Woodland/SouthWest" unique_id=591596398]
@@ -9821,8 +9824,8 @@ modulate = Color(0.9764706, 0.95686275, 0.9490196, 1)
 position = Vector2(-193.24518, 54.54803)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.641077995
+kind = "silver_birch"
+height = 5.641
 radius = 1.1
 
 [node name="Rock08" type="Marker2D" parent="Woodland/SouthWest" unique_id=279625244]
@@ -10046,8 +10049,8 @@ modulate = Color(0.99215686, 0.94509804, 0.9411765, 1)
 position = Vector2(-173.85529, -32.88456)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.372755527
+kind = "rowan"
+height = 4.298
 radius = 1.1
 
 [node name="Bush30" type="Marker2D" parent="Woodland/SouthWest" unique_id=637184682]
@@ -10091,8 +10094,8 @@ modulate = Color(0.9490196, 0.92941177, 0.9254902, 1)
 position = Vector2(-168.71515, -31.262184)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.469053268
+kind = "copper_beech"
+height = 6.469
 radius = 1.1
 
 [node name="Bush31" type="Marker2D" parent="Woodland/SouthWest" unique_id=75566990]
@@ -10118,8 +10121,8 @@ modulate = Color(0.96862745, 0.94509804, 0.94509804, 1)
 position = Vector2(-144.99805, 39.2772)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.173888206
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Bush33" type="Marker2D" parent="Woodland/SouthWest" unique_id=1164222793]
@@ -10244,8 +10247,8 @@ modulate = Color(0.9647059, 0.9411765, 0.9372549, 1)
 position = Vector2(-209.62668, -2.7940598)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.624954224
+kind = "rowan"
+height = 4.500
 radius = 1.1
 
 [node name="Bush39" type="Marker2D" parent="Woodland/SouthWest" unique_id=2129189397]
@@ -10388,8 +10391,8 @@ modulate = Color(0.9372549, 0.9137255, 0.90588236, 1)
 position = Vector2(-231.76003, -36.607857)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.480836868
+kind = "silver_birch"
+height = 6.481
 radius = 1.1
 
 [node name="Rock21" type="Marker2D" parent="Woodland/SouthWest" unique_id=1864941066]
@@ -10406,8 +10409,8 @@ modulate = Color(0.9529412, 0.90588236, 0.90588236, 1)
 position = Vector2(-137.43665, 14.507713)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.227345467
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Rock22" type="Marker2D" parent="Woodland/SouthWest" unique_id=1229129]
@@ -10432,7 +10435,7 @@ radius = 1.1
 
 [node name="Oak01" type="Marker2D" parent="Woodland/UpperEast" unique_id=475658647]
 modulate = Color(0.98039216, 0.95686275, 0.9529412, 1)
-position = Vector2(185.46759, -284.51944)
+position = Vector2(165.589203, -281.519409)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10441,7 +10444,7 @@ radius = 1.1
 
 [node name="Oak02" type="Marker2D" parent="Woodland/UpperEast" unique_id=1117952588]
 modulate = Color(0.9372549, 0.9254902, 0.9254902, 1)
-position = Vector2(187.944, -236.65604)
+position = Vector2(162.501495, -239.656021)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10459,7 +10462,7 @@ radius = 1.1
 
 [node name="Oak04" type="Marker2D" parent="Woodland/UpperEast" unique_id=1953195220]
 modulate = Color(0.93333334, 0.9254902, 0.9254902, 1)
-position = Vector2(190.88467, -207.40582)
+position = Vector2(118.585159, -183.405792)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10477,7 +10480,7 @@ radius = 0.75
 
 [node name="Oak05" type="Marker2D" parent="Woodland/UpperEast" unique_id=1279388719]
 modulate = Color(0.99607843, 0.96862745, 0.9607843, 1)
-position = Vector2(189.22046, -242.87805)
+position = Vector2(162.573639, -245.878036)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10486,29 +10489,29 @@ radius = 1.1
 
 [node name="Oak06" type="Marker2D" parent="Woodland/UpperEast" unique_id=1031798761]
 modulate = Color(0.95686275, 0.94509804, 0.9411765, 1)
-position = Vector2(176.98706, -292.3183)
+position = Vector2(166.538574, -292.318298)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.602396965
+kind = "silver_birch"
+height = 5.602
 radius = 1.1
 
 [node name="Oak07" type="Marker2D" parent="Woodland/UpperEast" unique_id=310744287]
 modulate = Color(0.9764706, 0.96862745, 0.96862745, 1)
-position = Vector2(190.48196, -292.76453)
+position = Vector2(166.595291, -286.764526)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.846684456
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak08" type="Marker2D" parent="Woodland/UpperEast" unique_id=900660147]
 modulate = Color(0.9529412, 0.92156863, 0.9137255, 1)
-position = Vector2(179.33221, -314.86642)
+position = Vector2(169.598984, -314.866364)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.475385666
+kind = "copper_beech"
+height = 6.475
 radius = 1.1
 
 [node name="Rock01" type="Marker2D" parent="Woodland/UpperEast" unique_id=358021551]
@@ -10534,8 +10537,8 @@ modulate = Color(0.99607843, 0.9843137, 0.98039216, 1)
 position = Vector2(146.65851, -313.37405)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.142017365
+kind = "rowan"
+height = 3.800
 radius = 1.1
 
 [node name="Oak10" type="Marker2D" parent="Woodland/UpperEast" unique_id=1238664346]
@@ -10648,7 +10651,7 @@ radius = 1.1
 
 [node name="Oak15" type="Marker2D" parent="Woodland/UpperEast" unique_id=612196024]
 modulate = Color(0.9607843, 0.92941177, 0.92156863, 1)
-position = Vector2(178.47787, -326.51984)
+position = Vector2(171.212891, -326.519836)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10666,16 +10669,16 @@ radius = 0.75
 
 [node name="Oak16" type="Marker2D" parent="Woodland/UpperEast" unique_id=1166633993]
 modulate = Color(0.972549, 0.94509804, 0.9411765, 1)
-position = Vector2(187.46661, -231.04459)
+position = Vector2(159.529282, -243.044571)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.024755478
+kind = "rowan"
+height = 3.800
 radius = 1.1
 
 [node name="Oak17" type="Marker2D" parent="Woodland/UpperEast" unique_id=670617487]
 modulate = Color(0.92941177, 0.9137255, 0.9137255, 1)
-position = Vector2(187.15619, -264.6889)
+position = Vector2(163.650085, -264.688904)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10711,11 +10714,11 @@ radius = 0.75
 
 [node name="Oak19" type="Marker2D" parent="Woodland/UpperEast" unique_id=479509610]
 modulate = Color(0.9607843, 0.9490196, 0.94509804, 1)
-position = Vector2(186.12738, -295.49158)
+position = Vector2(166.946793, -298.491516)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.15846014
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Oak20" type="Marker2D" parent="Woodland/UpperEast" unique_id=1795955546]
@@ -10723,8 +10726,8 @@ modulate = Color(0.9764706, 0.9490196, 0.9411765, 1)
 position = Vector2(121.58508, -272.8229)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.834089279
+kind = "silver_birch"
+height = 5.834
 radius = 1.1
 
 [node name="Rock07" type="Marker2D" parent="Woodland/UpperEast" unique_id=664450120]
@@ -10738,7 +10741,7 @@ radius = 0.75
 
 [node name="Oak21" type="Marker2D" parent="Woodland/UpperEast" unique_id=1799903503]
 modulate = Color(0.972549, 0.9411765, 0.9411765, 1)
-position = Vector2(176.71255, -316.50894)
+position = Vector2(169.828827, -319.508911)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10747,7 +10750,7 @@ radius = 1.1
 
 [node name="Oak22" type="Marker2D" parent="Woodland/UpperEast" unique_id=1488085855]
 modulate = Color(0.9607843, 0.9372549, 0.9372549, 1)
-position = Vector2(182.34189, -328.49176)
+position = Vector2(165.479156, -322.491699)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10774,7 +10777,7 @@ radius = 1.1
 
 [node name="Oak24" type="Marker2D" parent="Woodland/UpperEast" unique_id=1898006160]
 modulate = Color(0.94509804, 0.93333334, 0.92941177, 1)
-position = Vector2(186.09955, -214.80704)
+position = Vector2(133.097702, -241.807007)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10783,7 +10786,7 @@ radius = 1.1
 
 [node name="Oak25" type="Marker2D" parent="Woodland/UpperEast" unique_id=1349323466]
 modulate = Color(1, 0.972549, 0.96862745, 1)
-position = Vector2(187.48358, -234.64462)
+position = Vector2(162.501312, -249.644608)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "oak"
@@ -10804,8 +10807,8 @@ modulate = Color(0.96862745, 0.9529412, 0.9490196, 1)
 position = Vector2(153.89548, -283.29065)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.260946751
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Rock09" type="Marker2D" parent="Woodland/UpperEast" unique_id=1432334194]
@@ -10897,11 +10900,11 @@ radius = 1.1
 
 [node name="Bush01" type="Marker2D" parent="Woodland/UpperMideast" unique_id=2096858564]
 modulate = Color(0.9647059, 0.9529412, 0.9490196, 1)
-position = Vector2(51.199707, -262.9899)
+position = Vector2(46.112, -258.182)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "bush"
-height = 1.464327693
+height = 1.464
 radius = 0.75
 
 [node name="Pine04" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1053016561]
@@ -10918,8 +10921,8 @@ modulate = Color(0.9529412, 0.9411765, 0.9411765, 1)
 position = Vector2(106.12463, -302.9475)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.678347588
+kind = "silver_birch"
+height = 5.678
 radius = 1.1
 
 [node name="Oak02" type="Marker2D" parent="Woodland/UpperMideast" unique_id=118862728]
@@ -10972,8 +10975,8 @@ modulate = Color(0.94509804, 0.9137255, 0.9137255, 1)
 position = Vector2(67.57941, -328.3849)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.352955818
+kind = "silver_birch"
+height = 5.353
 radius = 1.1
 
 [node name="Pine07" type="Marker2D" parent="Woodland/UpperMideast" unique_id=44736150]
@@ -11014,11 +11017,11 @@ radius = 1.1
 
 [node name="Pine10" type="Marker2D" parent="Woodland/UpperMideast" unique_id=719372218]
 modulate = Color(0.95686275, 0.92941177, 0.9254902, 1)
-position = Vector2(39.223755, -312.4017)
+position = Vector2(39.224, -312.402)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.934389114
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Oak05" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1129890313]
@@ -11041,11 +11044,11 @@ radius = 0.75
 
 [node name="Pine11" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1835358321]
 modulate = Color(0.92941177, 0.90588236, 0.8980392, 1)
-position = Vector2(44.866364, -267.71768)
+position = Vector2(44.951, -269.716)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.282170296
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Rock02" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1022044788]
@@ -11059,11 +11062,11 @@ radius = 0.75
 
 [node name="Pine12" type="Marker2D" parent="Woodland/UpperMideast" unique_id=759086198]
 modulate = Color(0.9372549, 0.89411765, 0.8901961, 1)
-position = Vector2(49.81021, -295.89258)
+position = Vector2(49.398, -293.936)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.137408257
+kind = "rowan"
+height = 5.033
 radius = 1.1
 
 [node name="Oak06" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1256202530]
@@ -11077,11 +11080,11 @@ radius = 1.1
 
 [node name="Pine13" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1198145455]
 modulate = Color(0.99607843, 0.9843137, 0.9843137, 1)
-position = Vector2(64.86752, -311.99255)
+position = Vector2(64.868, -311.993)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.445034027
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush05" type="Marker2D" parent="Woodland/UpperMideast" unique_id=867973091]
@@ -11095,20 +11098,20 @@ radius = 0.75
 
 [node name="Pine14" type="Marker2D" parent="Woodland/UpperMideast" unique_id=2034350330]
 modulate = Color(0.93333334, 0.9098039, 0.90588236, 1)
-position = Vector2(56.10611, -306.43195)
+position = Vector2(56.106, -306.432)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.297852039
+kind = "rowan"
+height = 4.344
 radius = 1.1
 
 [node name="Pine15" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1271883885]
 modulate = Color(0.972549, 0.9607843, 0.95686275, 1)
-position = Vector2(0.92100525, -280.98273)
+position = Vector2(0.921, -280.983)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.471398354
+kind = "oak"
+height = 6.471
 radius = 1.1
 
 [node name="Oak07" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1083012935]
@@ -11122,11 +11125,11 @@ radius = 1.1
 
 [node name="Pine16" type="Marker2D" parent="Woodland/UpperMideast" unique_id=296756463]
 modulate = Color(0.9529412, 0.94509804, 0.9411765, 1)
-position = Vector2(39.233673, -277.62103)
+position = Vector2(39.234, -277.621)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.81207037
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Rock03" type="Marker2D" parent="Woodland/UpperMideast" unique_id=658998142]
@@ -11140,11 +11143,11 @@ radius = 0.75
 
 [node name="Pine17" type="Marker2D" parent="Woodland/UpperMideast" unique_id=416524412]
 modulate = Color(0.972549, 0.9372549, 0.9372549, 1)
-position = Vector2(1.6502228, -325.0912)
+position = Vector2(1.650, -325.091)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.109513283
+kind = "copper_beech"
+height = 5.110
 radius = 1.1
 
 [node name="Bush06" type="Marker2D" parent="Woodland/UpperMideast" unique_id=45533784]
@@ -11161,17 +11164,17 @@ modulate = Color(0.9647059, 0.93333334, 0.93333334, 1)
 position = Vector2(85.62631, -311.49423)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.586220741
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Pine18" type="Marker2D" parent="Woodland/UpperMideast" unique_id=632949295]
 modulate = Color(0.9607843, 0.92156863, 0.9137255, 1)
-position = Vector2(47.14081, -326.02814)
+position = Vector2(47.141, -326.028)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.528755188
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Rock04" type="Marker2D" parent="Woodland/UpperMideast" unique_id=231760729]
@@ -11185,20 +11188,20 @@ radius = 0.75
 
 [node name="Pine19" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1930442104]
 modulate = Color(0.95686275, 0.9490196, 0.9490196, 1)
-position = Vector2(43.8136, -238.86826)
+position = Vector2(43.814, -238.868)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.582016945
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine20" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1241706476]
 modulate = Color(0.9647059, 0.94509804, 0.9411765, 1)
-position = Vector2(53.51779, -246.69952)
+position = Vector2(53.518, -246.700)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.372648239
+kind = "silver_birch"
+height = 6.373
 radius = 1.1
 
 [node name="Rock05" type="Marker2D" parent="Woodland/UpperMideast" unique_id=545829549]
@@ -11215,8 +11218,8 @@ modulate = Color(0.9529412, 0.9529412, 0.9529412, 1)
 position = Vector2(72.40344, -263.0723)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 6.412546158
+kind = "silver_birch"
+height = 6.413
 radius = 1.1
 
 [node name="Oak10" type="Marker2D" parent="Woodland/UpperMideast" unique_id=418650384]
@@ -11239,11 +11242,11 @@ radius = 0.75
 
 [node name="Pine21" type="Marker2D" parent="Woodland/UpperMideast" unique_id=521092679]
 modulate = Color(0.9529412, 0.94509804, 0.94509804, 1)
-position = Vector2(27.677216, -266.7858)
+position = Vector2(27.677, -266.786)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.801458836
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Rock07" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1144510842]
@@ -11275,11 +11278,11 @@ radius = 0.75
 
 [node name="Pine22" type="Marker2D" parent="Woodland/UpperMideast" unique_id=784411568]
 modulate = Color(0.95686275, 0.94509804, 0.94509804, 1)
-position = Vector2(48.93933, -251.01102)
+position = Vector2(48.939, -251.011)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.246612549
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Oak12" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1275900969]
@@ -11287,8 +11290,8 @@ modulate = Color(0.94509804, 0.9372549, 0.9372549, 1)
 position = Vector2(66.26071, -326.72073)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.124360085
+kind = "rowan"
+height = 4.099
 radius = 1.1
 
 [node name="Oak13" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1422708441]
@@ -11305,53 +11308,53 @@ modulate = Color(0.99215686, 0.96862745, 0.9647059, 1)
 position = Vector2(90.97836, -321.89117)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.870747089
+kind = "silver_birch"
+height = 5.200
 radius = 1.1
 
 [node name="Pine23" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1280899215]
 modulate = Color(0.96862745, 0.9647059, 0.9607843, 1)
-position = Vector2(45.299316, -302.35916)
+position = Vector2(47.271, -302.026)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.981672287
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine24" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1795464086]
 modulate = Color(0.95686275, 0.9490196, 0.9490196, 1)
-position = Vector2(62.03357, -255.9585)
+position = Vector2(62.034, -255.958)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.761558056
+kind = "silver_birch"
+height = 5.762
 radius = 1.1
 
 [node name="Pine25" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1733995049]
 modulate = Color(0.9647059, 0.9529412, 0.9529412, 1)
-position = Vector2(15.974213, -297.49896)
+position = Vector2(15.974, -297.499)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.311946869
+kind = "rowan"
+height = 5.176
 radius = 1.1
 
 [node name="Pine26" type="Marker2D" parent="Woodland/UpperMideast" unique_id=377574702]
 modulate = Color(0.9764706, 0.9529412, 0.9529412, 1)
-position = Vector2(1.5057983, -301.64905)
+position = Vector2(1.506, -301.649)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.340330601
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine27" type="Marker2D" parent="Woodland/UpperMideast" unique_id=941328682]
 modulate = Color(0.9882353, 0.94509804, 0.94509804, 1)
-position = Vector2(48.470306, -283.1711)
+position = Vector2(50.227, -282.216)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.389277935
+kind = "rowan"
+height = 5.239
 radius = 1.1
 
 [node name="Oak15" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1630669215]
@@ -11359,26 +11362,26 @@ modulate = Color(0.9490196, 0.91764706, 0.91764706, 1)
 position = Vector2(73.046265, -204.72891)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 4.435753345
+kind = "copper_beech"
+height = 4.800
 radius = 1.1
 
 [node name="Pine28" type="Marker2D" parent="Woodland/UpperMideast" unique_id=143345720]
 modulate = Color(1, 0.9882353, 0.9882353, 1)
-position = Vector2(36.831665, -309.6778)
+position = Vector2(36.832, -309.678)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.012669563
+kind = "copper_beech"
+height = 6.013
 radius = 1.1
 
 [node name="Pine29" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1633847756]
 modulate = Color(0.99215686, 0.95686275, 0.9490196, 1)
-position = Vector2(55.74344, -257.45337)
+position = Vector2(54.589, -255.820)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.957921982
+kind = "rowan"
+height = 4.885
 radius = 1.1
 
 [node name="Pine30" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1111906785]
@@ -11413,8 +11416,8 @@ modulate = Color(0.9647059, 0.9529412, 0.94509804, 1)
 position = Vector2(71.15939, -243.94849)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "oak"
-height = 5.327805519
+kind = "rowan"
+height = 4.262
 radius = 1.1
 
 [node name="Rock08" type="Marker2D" parent="Woodland/UpperMideast" unique_id=605825800]
@@ -11581,20 +11584,20 @@ radius = 1.1
 
 [node name="Pine40" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1035369020]
 modulate = Color(1, 0.9607843, 0.9490196, 1)
-position = Vector2(58.023804, -261.93253)
+position = Vector2(57.843, -255.935)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.168038845
+kind = "oak"
+height = 5.168
 radius = 1.1
 
 [node name="Pine41" type="Marker2D" parent="Woodland/UpperMideast" unique_id=1377649954]
 modulate = Color(0.9372549, 0.8980392, 0.8980392, 1)
-position = Vector2(4.381546, -227.08292)
+position = Vector2(4.382, -227.083)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.825335503
+kind = "rowan"
+height = 4.777
 radius = 1.1
 
 [node name="Bush11" type="Marker2D" parent="Woodland/UpperMideast" unique_id=704700878]
@@ -11619,29 +11622,29 @@ radius = 0.75
 
 [node name="Pine01" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1493254207]
 modulate = Color(0.9372549, 0.9137255, 0.9098039, 1)
-position = Vector2(-34.998367, -255.25049)
+position = Vector2(-34.998, -255.250)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.912023067
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine02" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1942591484]
 modulate = Color(0.9411765, 0.9137255, 0.9137255, 1)
-position = Vector2(-77.365875, -214.98859)
+position = Vector2(-77.366, -214.989)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.005793095
+kind = "oak"
+height = 6.006
 radius = 1.1
 
 [node name="Pine03" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=294517994]
 modulate = Color(0.972549, 0.9529412, 0.9529412, 1)
-position = Vector2(-88.66826, -213.52524)
+position = Vector2(-88.668, -213.525)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.306158543
+kind = "copper_beech"
+height = 6.306
 radius = 1.1
 
 [node name="Pine04" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=148134058]
@@ -11718,29 +11721,29 @@ radius = 1.1
 
 [node name="Rock04" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1033450222]
 modulate = Color(0.9411765, 0.92156863, 0.91764706, 1)
-position = Vector2(-53.33278, -203.46884)
+position = Vector2(-54.965, -204.625)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "rock"
-height = 1.882506371
+height = 1.883
 radius = 0.75
 
 [node name="Pine10" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=881789143]
 modulate = Color(0.9647059, 0.9254902, 0.91764706, 1)
-position = Vector2(-53.762787, -212.64716)
+position = Vector2(-51.234, -211.033)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
-height = 6.128051281
+height = 6.128
 radius = 1.1
 
 [node name="Pine11" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1346059241]
 modulate = Color(0.972549, 0.9490196, 0.9490196, 1)
-position = Vector2(-45.602325, -238.5647)
+position = Vector2(-43.817, -245.333)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
-height = 6.159144878
+height = 6.159
 radius = 1.1
 
 [node name="Rock05" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=570864838]
@@ -11853,11 +11856,11 @@ radius = 1.1
 
 [node name="Pine20" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1399786573]
 modulate = Color(0.93333334, 0.9137255, 0.9137255, 1)
-position = Vector2(-71.057724, -272.45938)
+position = Vector2(-71.058, -272.459)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.955228806
+kind = "oak"
+height = 5.955
 radius = 1.1
 
 [node name="Bush03" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=2130155671]
@@ -11871,83 +11874,83 @@ radius = 0.75
 
 [node name="Pine21" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=448675642]
 modulate = Color(0.9647059, 0.93333334, 0.9254902, 1)
-position = Vector2(-9.085419, -311.93192)
+position = Vector2(-9.085, -311.932)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.809779644
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine22" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=129583258]
 modulate = Color(0.9882353, 0.972549, 0.972549, 1)
-position = Vector2(-1.9746552, -280.62823)
+position = Vector2(-1.975, -280.628)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.251223087
+kind = "copper_beech"
+height = 5.251
 radius = 1.1
 
 [node name="Pine23" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=734664219]
 modulate = Color(0.9764706, 0.93333334, 0.92941177, 1)
-position = Vector2(-25.633911, -216.94418)
+position = Vector2(-25.634, -216.944)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.58998251
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine24" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=966293747]
 modulate = Color(0.9843137, 0.9411765, 0.9411765, 1)
-position = Vector2(-79.25076, -237.2309)
+position = Vector2(-79.251, -237.231)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.967909813
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine25" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1475781131]
 modulate = Color(0.9372549, 0.92156863, 0.9137255, 1)
-position = Vector2(-31.981323, -258.9056)
+position = Vector2(-31.981, -258.906)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.142923832
+kind = "oak"
+height = 6.143
 radius = 1.1
 
 [node name="Pine26" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1404693947]
 modulate = Color(0.9764706, 0.9490196, 0.94509804, 1)
-position = Vector2(-117.33123, -325.81027)
+position = Vector2(-117.331, -325.810)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.309404373
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine27" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1012419416]
 modulate = Color(0.95686275, 0.93333334, 0.92941177, 1)
-position = Vector2(-77.26346, -221.45895)
+position = Vector2(-77.263, -221.459)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.33321476
+kind = "copper_beech"
+height = 6.333
 radius = 1.1
 
 [node name="Pine28" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=145090328]
 modulate = Color(0.9490196, 0.9411765, 0.9411765, 1)
-position = Vector2(-69.43388, -265.52902)
+position = Vector2(-69.434, -265.529)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.188404083
+kind = "silver_birch"
+height = 6.188
 radius = 1.1
 
 [node name="Pine29" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1073715845]
 modulate = Color(0.9764706, 0.94509804, 0.9372549, 1)
-position = Vector2(-17.449783, -225.57898)
+position = Vector2(-17.450, -225.579)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.404193878
+kind = "rowan"
+height = 4.431
 radius = 1.1
 
 [node name="Bush04" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1393894005]
@@ -11961,11 +11964,11 @@ radius = 0.75
 
 [node name="Pine30" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=617282693]
 modulate = Color(0.92941177, 0.92156863, 0.92156863, 1)
-position = Vector2(-75.979645, -205.88248)
+position = Vector2(-75.980, -205.882)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.141228676
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Rock07" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1451552993]
@@ -11979,11 +11982,11 @@ radius = 0.75
 
 [node name="Pine31" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=2031585799]
 modulate = Color(0.972549, 0.9647059, 0.9647059, 1)
-position = Vector2(-101.55847, -222.25415)
+position = Vector2(-101.558, -222.254)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.936101913
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Bush05" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1755307018]
@@ -11997,29 +12000,29 @@ radius = 0.75
 
 [node name="Pine32" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1651162173]
 modulate = Color(0.972549, 0.972549, 0.972549, 1)
-position = Vector2(-1.7247162, -319.01843)
+position = Vector2(-1.725, -319.018)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.829864025
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine33" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=433309913]
 modulate = Color(0.98039216, 0.96862745, 0.9647059, 1)
-position = Vector2(-13.626312, -219.08646)
+position = Vector2(-13.626, -219.086)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.027873993
+kind = "oak"
+height = 6.028
 radius = 1.1
 
 [node name="Pine34" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1882733115]
 modulate = Color(0.9843137, 0.94509804, 0.9372549, 1)
-position = Vector2(-40.753174, -335.27298)
+position = Vector2(-40.753, -335.273)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.969480991
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Bush06" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=520669350]
@@ -12114,11 +12117,11 @@ radius = 1.1
 
 [node name="Pine43" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1972398124]
 modulate = Color(0.94509804, 0.9098039, 0.90588236, 1)
-position = Vector2(-44.124527, -231.6503)
+position = Vector2(-42.763, -224.784)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
-height = 5.832942486
+height = 5.833
 radius = 1.1
 
 [node name="Pine44" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=106145606]
@@ -12222,11 +12225,11 @@ radius = 0.75
 
 [node name="Pine50" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=2028839762]
 modulate = Color(0.9764706, 0.972549, 0.972549, 1)
-position = Vector2(-28.722244, -258.01547)
+position = Vector2(-28.722, -258.015)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.421977043
+kind = "oak"
+height = 6.422
 radius = 1.1
 
 [node name="Bush12" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=539679699]
@@ -12240,83 +12243,83 @@ radius = 0.75
 
 [node name="Pine51" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1610582666]
 modulate = Color(0.9843137, 0.9843137, 0.98039216, 1)
-position = Vector2(-29.610626, -245.09558)
+position = Vector2(-29.611, -245.096)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.200611115
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine52" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=502335463]
 modulate = Color(0.94509804, 0.92156863, 0.92156863, 1)
-position = Vector2(-70.479416, -210.43073)
+position = Vector2(-70.479, -210.431)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.251422882
+kind = "oak"
+height = 6.251
 radius = 1.1
 
 [node name="Pine53" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=2004948182]
 modulate = Color(0.93333334, 0.90588236, 0.90588236, 1)
-position = Vector2(-57.250854, -288.67496)
+position = Vector2(-57.251, -288.675)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.0685491560000004
+kind = "oak"
+height = 6.069
 radius = 1.1
 
 [node name="Pine54" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=490031476]
 modulate = Color(0.9647059, 0.95686275, 0.95686275, 1)
-position = Vector2(-64.39017, -242.54828)
+position = Vector2(-64.390, -242.548)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.793693542
+kind = "copper_beech"
+height = 5.794
 radius = 1.1
 
 [node name="Pine55" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=389607412]
 modulate = Color(1, 0.99607843, 0.99607843, 1)
-position = Vector2(-118.82446, -310.027)
+position = Vector2(-118.824, -310.027)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.78334713
+kind = "silver_birch"
+height = 5.783
 radius = 1.1
 
 [node name="Pine56" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1253970504]
 modulate = Color(0.94509804, 0.9411765, 0.9411765, 1)
-position = Vector2(-100.0018, -208.1655)
+position = Vector2(-100.002, -208.165)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.62537384
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Pine57" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1145201942]
 modulate = Color(0.972549, 0.93333334, 0.92941177, 1)
-position = Vector2(-52.184647, -206.36594)
+position = Vector2(-48.210, -206.815)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.6962924
+kind = "oak"
+height = 5.696
 radius = 1.1
 
 [node name="Pine58" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=815180305]
 modulate = Color(0.99215686, 0.9843137, 0.98039216, 1)
-position = Vector2(-75.96713, -268.84225)
+position = Vector2(-75.967, -268.842)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.492407799
+kind = "rowan"
+height = 5.324
 radius = 1.1
 
 [node name="Pine59" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1541083371]
 modulate = Color(0.99215686, 0.9764706, 0.9764706, 1)
-position = Vector2(-82.78102, -331.24628)
+position = Vector2(-82.781, -331.246)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.395661354
+kind = "copper_beech"
+height = 6.396
 radius = 1.1
 
 [node name="Rock09" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=636586606]
@@ -12330,47 +12333,47 @@ radius = 0.75
 
 [node name="Pine60" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=263158285]
 modulate = Color(0.99215686, 0.96862745, 0.9647059, 1)
-position = Vector2(-118.142715, -289.2177)
+position = Vector2(-118.143, -289.218)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.614975452
+kind = "copper_beech"
+height = 5.615
 radius = 1.1
 
 [node name="Pine61" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1587529226]
 modulate = Color(0.9607843, 0.93333334, 0.93333334, 1)
-position = Vector2(-54.676178, -213.32248)
+position = Vector2(-56.408, -215.772)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.158173561
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine62" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1246505397]
 modulate = Color(0.972549, 0.95686275, 0.9490196, 1)
-position = Vector2(-60.043793, -211.51657)
+position = Vector2(-60.044, -211.517)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.682557106
+kind = "silver_birch"
+height = 5.683
 radius = 1.1
 
 [node name="Pine63" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=952637033]
 modulate = Color(0.99607843, 0.9490196, 0.9490196, 1)
-position = Vector2(-61.31201, -280.3163)
+position = Vector2(-61.312, -280.316)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.10168314
+kind = "oak"
+height = 6.102
 radius = 1.1
 
 [node name="Pine64" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=1316069198]
 modulate = Color(0.95686275, 0.9411765, 0.9411765, 1)
-position = Vector2(-99.72339, -324.0698)
+position = Vector2(-99.723, -324.070)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.637968063
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Rock10" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=642148931]
@@ -12393,11 +12396,11 @@ radius = 0.75
 
 [node name="Pine65" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=42787238]
 modulate = Color(0.96862745, 0.9490196, 0.9490196, 1)
-position = Vector2(-76.26648, -211.1507)
+position = Vector2(-76.266, -211.151)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.31641674
+kind = "copper_beech"
+height = 6.316
 radius = 1.1
 
 [node name="Pine66" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=388267698]
@@ -12422,11 +12425,11 @@ radius = 1.1
 
 [node name="Pine01" type="Marker2D" parent="Woodland/UpperWest" unique_id=1959482478]
 modulate = Color(0.92941177, 0.9019608, 0.9019608, 1)
-position = Vector2(-192.14238, -239.29434)
+position = Vector2(-192.664, -241.225)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.14617157
+kind = "rowan"
+height = 5.040
 radius = 1.1
 
 [node name="Bush01" type="Marker2D" parent="Woodland/UpperWest" unique_id=1965925157]
@@ -12440,128 +12443,128 @@ radius = 0.75
 
 [node name="Pine02" type="Marker2D" parent="Woodland/UpperWest" unique_id=1084216421]
 modulate = Color(0.99215686, 0.9647059, 0.9607843, 1)
-position = Vector2(-205.7822, -310.57803)
+position = Vector2(-205.782, -310.578)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.60915947
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine03" type="Marker2D" parent="Woodland/UpperWest" unique_id=798336659]
 modulate = Color(0.9843137, 0.94509804, 0.94509804, 1)
-position = Vector2(-223.50452, -331.31607)
+position = Vector2(-223.505, -331.316)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.161161423
+kind = "rowan"
+height = 4.232
 radius = 1.1
 
 [node name="Pine04" type="Marker2D" parent="Woodland/UpperWest" unique_id=1664022300]
 modulate = Color(0.9529412, 0.9411765, 0.9411765, 1)
-position = Vector2(-206.72884, -335.2181)
+position = Vector2(-206.729, -335.218)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.038329601
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine05" type="Marker2D" parent="Woodland/UpperWest" unique_id=1004783456]
 modulate = Color(0.9372549, 0.92941177, 0.9254902, 1)
-position = Vector2(-142.53683, -233.64609)
+position = Vector2(-142.537, -233.646)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.1942186359999996
+kind = "silver_birch"
+height = 6.194
 radius = 1.1
 
 [node name="Pine06" type="Marker2D" parent="Woodland/UpperWest" unique_id=1613861075]
 modulate = Color(0.99215686, 0.9882353, 0.9882353, 1)
-position = Vector2(-227.11714, -269.39896)
+position = Vector2(-227.117, -269.399)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.493616104
+kind = "silver_birch"
+height = 6.494
 radius = 1.1
 
 [node name="Pine07" type="Marker2D" parent="Woodland/UpperWest" unique_id=528986183]
 modulate = Color(0.9843137, 0.96862745, 0.96862745, 1)
-position = Vector2(-131.00607, -267.41977)
+position = Vector2(-131.006, -267.420)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.99942255
+kind = "silver_birch"
+height = 5.999
 radius = 1.1
 
 [node name="Pine08" type="Marker2D" parent="Woodland/UpperWest" unique_id=433071472]
 modulate = Color(0.9843137, 0.972549, 0.96862745, 1)
-position = Vector2(-154.69847, -283.6045)
+position = Vector2(-154.698, -283.604)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.383803844
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine09" type="Marker2D" parent="Woodland/UpperWest" unique_id=562767679]
 modulate = Color(0.9490196, 0.92156863, 0.92156863, 1)
-position = Vector2(-207.35843, -305.1077)
+position = Vector2(-207.358, -305.108)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.310982227
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Bush02" type="Marker2D" parent="Woodland/UpperWest" unique_id=1410053073]
 modulate = Color(0.99215686, 0.9843137, 0.9843137, 1)
-position = Vector2(-202.0668, -257.96854)
+position = Vector2(-204.393, -262.394)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "bush"
-height = 1.643321633
+height = 1.643
 radius = 0.75
 
 [node name="Pine10" type="Marker2D" parent="Woodland/UpperWest" unique_id=1250718202]
 modulate = Color(0.9647059, 0.9411765, 0.93333334, 1)
-position = Vector2(-165.89682, -270.6272)
+position = Vector2(-165.897, -270.627)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.354272366
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine11" type="Marker2D" parent="Woodland/UpperWest" unique_id=613587995]
 modulate = Color(0.9529412, 0.92156863, 0.91764706, 1)
-position = Vector2(-157.34259, -322.50436)
+position = Vector2(-157.343, -322.504)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.132528782
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine12" type="Marker2D" parent="Woodland/UpperWest" unique_id=231907628]
 modulate = Color(0.94509804, 0.9019608, 0.9019608, 1)
-position = Vector2(-230.94472, -227.4148)
+position = Vector2(-230.945, -227.415)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.358947754
+kind = "copper_beech"
+height = 5.359
 radius = 1.1
 
 [node name="Pine13" type="Marker2D" parent="Woodland/UpperWest" unique_id=1843405442]
 modulate = Color(0.98039216, 0.94509804, 0.9372549, 1)
-position = Vector2(-210.36653, -273.97015)
+position = Vector2(-210.367, -273.970)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.129279137
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush03" type="Marker2D" parent="Woodland/UpperWest" unique_id=149814675]
 modulate = Color(0.9843137, 0.96862745, 0.9647059, 1)
-position = Vector2(-199.9876, -252.19641)
+position = Vector2(-210.421, -255.680)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "bush"
-height = 2.582044125
+height = 2.582
 radius = 0.75
 
 [node name="Bush04" type="Marker2D" parent="Woodland/UpperWest" unique_id=1908580064]
@@ -12575,29 +12578,29 @@ radius = 0.75
 
 [node name="Pine14" type="Marker2D" parent="Woodland/UpperWest" unique_id=1057558695]
 modulate = Color(0.9764706, 0.9411765, 0.93333334, 1)
-position = Vector2(-161.55081, -226.88904)
+position = Vector2(-161.551, -226.889)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.431363583
+kind = "rowan"
+height = 5.274
 radius = 1.1
 
 [node name="Pine15" type="Marker2D" parent="Woodland/UpperWest" unique_id=467333987]
 modulate = Color(0.9843137, 0.95686275, 0.9490196, 1)
-position = Vector2(-196.68578, -266.666)
+position = Vector2(-196.686, -266.666)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.941632271
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine16" type="Marker2D" parent="Woodland/UpperWest" unique_id=227927929]
 modulate = Color(0.9529412, 0.92941177, 0.92941177, 1)
-position = Vector2(-191.21545, -219.75098)
+position = Vector2(-191.215, -219.751)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.969047546
+kind = "rowan"
+height = 4.100
 radius = 1.1
 
 [node name="Rock01" type="Marker2D" parent="Woodland/UpperWest" unique_id=1724227111]
@@ -12611,29 +12614,29 @@ radius = 0.75
 
 [node name="Pine17" type="Marker2D" parent="Woodland/UpperWest" unique_id=382609990]
 modulate = Color(0.9843137, 0.9372549, 0.9372549, 1)
-position = Vector2(-144.69472, -337.6408)
+position = Vector2(-144.695, -337.641)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.833427906
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine18" type="Marker2D" parent="Woodland/UpperWest" unique_id=490174245]
 modulate = Color(0.92941177, 0.91764706, 0.9137255, 1)
-position = Vector2(-139.31723, -328.4516)
+position = Vector2(-139.317, -328.452)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.777977467
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine19" type="Marker2D" parent="Woodland/UpperWest" unique_id=557002859]
 modulate = Color(0.94509804, 0.9254902, 0.92156863, 1)
-position = Vector2(-178.99393, -326.65747)
+position = Vector2(-178.994, -326.657)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.130753517
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine20" type="Marker2D" parent="Woodland/UpperWest" unique_id=1504585214]
@@ -12647,11 +12650,11 @@ radius = 1.1
 
 [node name="Pine21" type="Marker2D" parent="Woodland/UpperWest" unique_id=2058658706]
 modulate = Color(0.9490196, 0.9490196, 0.9490196, 1)
-position = Vector2(-188.77089, -246.44879)
+position = Vector2(-181.471, -249.722)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
-height = 4.628419876
+height = 4.628
 radius = 1.1
 
 [node name="Bush05" type="Marker2D" parent="Woodland/UpperWest" unique_id=892491417]
@@ -12719,11 +12722,11 @@ radius = 1.1
 
 [node name="Pine28" type="Marker2D" parent="Woodland/UpperWest" unique_id=2059386042]
 modulate = Color(0.972549, 0.9607843, 0.95686275, 1)
-position = Vector2(-200.1752, -244.24341)
+position = Vector2(-202.099, -240.737)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
-height = 4.194498062
+height = 4.194
 radius = 1.1
 
 [node name="Bush06" type="Marker2D" parent="Woodland/UpperWest" unique_id=1413485504]
@@ -12746,29 +12749,29 @@ radius = 1.1
 
 [node name="Pine30" type="Marker2D" parent="Woodland/UpperWest" unique_id=707315702]
 modulate = Color(0.9529412, 0.9411765, 0.9411765, 1)
-position = Vector2(-196.06021, -241.63321)
+position = Vector2(-197.880, -240.803)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.05198288
+kind = "rowan"
+height = 4.143
 radius = 1.1
 
 [node name="Pine31" type="Marker2D" parent="Woodland/UpperWest" unique_id=2031105687]
 modulate = Color(0.93333334, 0.92941177, 0.92941177, 1)
-position = Vector2(-179.74802, -302.07285)
+position = Vector2(-179.748, -302.073)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.975327492
+kind = "copper_beech"
+height = 5.975
 radius = 1.1
 
 [node name="Pine32" type="Marker2D" parent="Woodland/UpperWest" unique_id=499716060]
 modulate = Color(0.9411765, 0.9254902, 0.9254902, 1)
-position = Vector2(-163.63034, -214.19662)
+position = Vector2(-163.630, -214.197)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.240247726
+kind = "silver_birch"
+height = 6.240
 radius = 1.1
 
 [node name="Rock02" type="Marker2D" parent="Woodland/UpperWest" unique_id=1040591968]
@@ -12782,74 +12785,74 @@ radius = 0.75
 
 [node name="Pine33" type="Marker2D" parent="Woodland/UpperWest" unique_id=1764174868]
 modulate = Color(0.9490196, 0.9254902, 0.92156863, 1)
-position = Vector2(-212.05667, -278.99307)
+position = Vector2(-212.057, -278.993)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.80350256
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine34" type="Marker2D" parent="Woodland/UpperWest" unique_id=1025234448]
 modulate = Color(0.99215686, 0.9843137, 0.9843137, 1)
-position = Vector2(-173.10971, -244.53882)
+position = Vector2(-173.110, -244.539)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.78968668
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine35" type="Marker2D" parent="Woodland/UpperWest" unique_id=2017591330]
 modulate = Color(0.93333334, 0.90588236, 0.8980392, 1)
-position = Vector2(-193.79814, -226.31717)
+position = Vector2(-193.798, -226.317)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.018787384
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine36" type="Marker2D" parent="Woodland/UpperWest" unique_id=696636430]
 modulate = Color(0.96862745, 0.9529412, 0.9529412, 1)
-position = Vector2(-214.1291, -211.15695)
+position = Vector2(-214.129, -211.157)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.674781322
+kind = "copper_beech"
+height = 5.675
 radius = 1.1
 
 [node name="Pine37" type="Marker2D" parent="Woodland/UpperWest" unique_id=1656653944]
 modulate = Color(1, 0.9647059, 0.9647059, 1)
-position = Vector2(-216.8556, -322.42996)
+position = Vector2(-216.856, -322.430)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.293538094
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine38" type="Marker2D" parent="Woodland/UpperWest" unique_id=1184134594]
 modulate = Color(0.9843137, 0.972549, 0.96862745, 1)
-position = Vector2(-187.61264, -238.53674)
+position = Vector2(-185.618, -238.690)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.005835533
+kind = "rowan"
+height = 4.925
 radius = 1.1
 
 [node name="Pine39" type="Marker2D" parent="Woodland/UpperWest" unique_id=511172510]
 modulate = Color(0.9411765, 0.9372549, 0.9372549, 1)
-position = Vector2(-136.40665, -285.7184)
+position = Vector2(-136.407, -285.718)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.354050159
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine40" type="Marker2D" parent="Woodland/UpperWest" unique_id=1337282389]
 modulate = Color(0.9372549, 0.9098039, 0.9098039, 1)
-position = Vector2(-228.65396, -253.37692)
+position = Vector2(-228.654, -253.377)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.019929886
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Bush07" type="Marker2D" parent="Woodland/UpperWest" unique_id=1155440052]
@@ -12863,83 +12866,83 @@ radius = 0.75
 
 [node name="Pine41" type="Marker2D" parent="Woodland/UpperWest" unique_id=1512284680]
 modulate = Color(0.9882353, 0.98039216, 0.9764706, 1)
-position = Vector2(-155.25952, -316.3387)
+position = Vector2(-155.260, -316.339)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.747942924
+kind = "rowan"
+height = 4.713
 radius = 1.1
 
 [node name="Pine42" type="Marker2D" parent="Woodland/UpperWest" unique_id=2028421310]
 modulate = Color(0.99215686, 0.95686275, 0.9529412, 1)
-position = Vector2(-123.24382, -234.42715)
+position = Vector2(-123.244, -234.427)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.949354172
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine43" type="Marker2D" parent="Woodland/UpperWest" unique_id=243479500]
 modulate = Color(0.9372549, 0.9098039, 0.90588236, 1)
-position = Vector2(-177.69795, -327.61203)
+position = Vector2(-177.698, -327.612)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.39841938
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine44" type="Marker2D" parent="Woodland/UpperWest" unique_id=593289062]
 modulate = Color(0.9647059, 0.9607843, 0.9607843, 1)
-position = Vector2(-140.14948, -219.67297)
+position = Vector2(-140.149, -219.673)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.387037277
+kind = "copper_beech"
+height = 5.387
 radius = 1.1
 
 [node name="Pine45" type="Marker2D" parent="Woodland/UpperWest" unique_id=700360831]
 modulate = Color(0.99607843, 0.96862745, 0.9647059, 1)
-position = Vector2(-225.7719, -326.91864)
+position = Vector2(-225.772, -326.919)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.771882057
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine46" type="Marker2D" parent="Woodland/UpperWest" unique_id=2039054606]
 modulate = Color(0.972549, 0.9254902, 0.9254902, 1)
-position = Vector2(-232.19783, -318.20782)
+position = Vector2(-232.198, -318.208)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.384576797
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine47" type="Marker2D" parent="Woodland/UpperWest" unique_id=126148349]
 modulate = Color(0.9490196, 0.94509804, 0.94509804, 1)
-position = Vector2(-215.54472, -287.05865)
+position = Vector2(-215.545, -287.059)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.647804737
+kind = "oak"
+height = 5.648
 radius = 1.1
 
 [node name="Pine48" type="Marker2D" parent="Woodland/UpperWest" unique_id=1612402667]
 modulate = Color(0.98039216, 0.972549, 0.972549, 1)
-position = Vector2(-155.81491, -321.87888)
+position = Vector2(-155.815, -321.879)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.27509594
+kind = "oak"
+height = 6.275
 radius = 1.1
 
 [node name="Pine49" type="Marker2D" parent="Woodland/UpperWest" unique_id=1461205471]
 modulate = Color(0.98039216, 0.9490196, 0.9411765, 1)
-position = Vector2(-152.58727, -236.82907)
+position = Vector2(-152.587, -236.829)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.346320152
+kind = "copper_beech"
+height = 5.346
 radius = 1.1
 
 [node name="Pine50" type="Marker2D" parent="Woodland/UpperWest" unique_id=800541902]
@@ -13034,38 +13037,38 @@ radius = 1.1
 
 [node name="Pine59" type="Marker2D" parent="Woodland/UpperWest" unique_id=369134092]
 modulate = Color(0.972549, 0.9490196, 0.94509804, 1)
-position = Vector2(-185.3416, -222.38086)
+position = Vector2(-182.185, -224.838)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
-height = 5.492903709
+height = 5.493
 radius = 1.1
 
 [node name="Pine60" type="Marker2D" parent="Woodland/UpperWest" unique_id=256455096]
 modulate = Color(0.99607843, 0.95686275, 0.9529412, 1)
-position = Vector2(-176.27206, -302.04257)
+position = Vector2(-176.272, -302.043)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.112353802
+kind = "oak"
+height = 5.112
 radius = 1.1
 
 [node name="Pine61" type="Marker2D" parent="Woodland/UpperWest" unique_id=1717765744]
 modulate = Color(0.99215686, 0.9843137, 0.9843137, 1)
-position = Vector2(-215.56413, -332.30615)
+position = Vector2(-215.564, -332.306)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.755022049
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine62" type="Marker2D" parent="Woodland/UpperWest" unique_id=160674992]
 modulate = Color(0.9607843, 0.92941177, 0.9254902, 1)
-position = Vector2(-131.69559, -201.09753)
+position = Vector2(-131.696, -201.098)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.55552578
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush08" type="Marker2D" parent="Woodland/UpperWest" unique_id=1609563320]
@@ -13079,56 +13082,56 @@ radius = 0.75
 
 [node name="Pine63" type="Marker2D" parent="Woodland/UpperWest" unique_id=90810256]
 modulate = Color(0.99607843, 0.96862745, 0.9607843, 1)
-position = Vector2(-129.85663, -248.89459)
+position = Vector2(-129.857, -248.895)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.975990295
+kind = "copper_beech"
+height = 5.100
 radius = 1.1
 
 [node name="Pine64" type="Marker2D" parent="Woodland/UpperWest" unique_id=1779152233]
 modulate = Color(0.9607843, 0.95686275, 0.9529412, 1)
-position = Vector2(-218.6229, -214.44812)
+position = Vector2(-218.623, -214.448)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.15854454
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine65" type="Marker2D" parent="Woodland/UpperWest" unique_id=1025279815]
 modulate = Color(0.9843137, 0.96862745, 0.96862745, 1)
-position = Vector2(-158.11903, -227.34009)
+position = Vector2(-158.119, -227.340)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.539829731
+kind = "rowan"
+height = 4.543
 radius = 1.1
 
 [node name="Pine66" type="Marker2D" parent="Woodland/UpperWest" unique_id=1183825830]
 modulate = Color(0.99607843, 0.95686275, 0.9490196, 1)
-position = Vector2(-225.67839, -314.0457)
+position = Vector2(-225.678, -314.046)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.565366745
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine67" type="Marker2D" parent="Woodland/UpperWest" unique_id=533099072]
 modulate = Color(0.9529412, 0.9137255, 0.9098039, 1)
-position = Vector2(-164.24182, -294.30765)
+position = Vector2(-164.242, -294.308)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.46791935
+kind = "rowan"
+height = 4.484
 radius = 1.1
 
 [node name="Pine68" type="Marker2D" parent="Woodland/UpperWest" unique_id=1255472022]
 modulate = Color(0.9647059, 0.9254902, 0.91764706, 1)
-position = Vector2(-235.5331, -215.5044)
+position = Vector2(-235.533, -215.504)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.165634155
+kind = "copper_beech"
+height = 5.166
 radius = 1.1
 
 [node name="Bush09" type="Marker2D" parent="Woodland/UpperWest" unique_id=505524219]
@@ -13142,11 +13145,11 @@ radius = 0.75
 
 [node name="Pine69" type="Marker2D" parent="Woodland/UpperWest" unique_id=1268711432]
 modulate = Color(0.9490196, 0.9372549, 0.93333334, 1)
-position = Vector2(-235.11288, -245.49716)
+position = Vector2(-235.113, -245.497)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.444687843
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush10" type="Marker2D" parent="Woodland/UpperWest" unique_id=1454902680]
@@ -13169,74 +13172,74 @@ radius = 0.75
 
 [node name="Pine70" type="Marker2D" parent="Woodland/UpperWest" unique_id=1126023752]
 modulate = Color(0.93333334, 0.9098039, 0.90588236, 1)
-position = Vector2(-144.1211, -296.71237)
+position = Vector2(-144.121, -296.712)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.781249046
+kind = "silver_birch"
+height = 5.781
 radius = 1.1
 
 [node name="Pine71" type="Marker2D" parent="Woodland/UpperWest" unique_id=819009154]
 modulate = Color(0.9882353, 0.95686275, 0.9529412, 1)
-position = Vector2(-120.89896, -244.17084)
+position = Vector2(-120.899, -244.171)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.272253513
+kind = "silver_birch"
+height = 6.272
 radius = 1.1
 
 [node name="Pine72" type="Marker2D" parent="Woodland/UpperWest" unique_id=977115199]
 modulate = Color(0.9529412, 0.9372549, 0.9372549, 1)
-position = Vector2(-180.76933, -246.10281)
+position = Vector2(-180.769, -246.103)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.431267738
+kind = "oak"
+height = 5.431
 radius = 1.1
 
 [node name="Pine73" type="Marker2D" parent="Woodland/UpperWest" unique_id=553451322]
 modulate = Color(0.9882353, 0.9529412, 0.9490196, 1)
-position = Vector2(-154.46632, -246.5008)
+position = Vector2(-154.466, -246.501)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.000861168
+kind = "oak"
+height = 6.001
 radius = 1.1
 
 [node name="Pine74" type="Marker2D" parent="Woodland/UpperWest" unique_id=1589033638]
 modulate = Color(0.98039216, 0.9529412, 0.9529412, 1)
-position = Vector2(-130.80835, -204.13614)
+position = Vector2(-130.808, -204.136)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.15793705
+kind = "copper_beech"
+height = 6.158
 radius = 1.1
 
 [node name="Pine75" type="Marker2D" parent="Woodland/UpperWest" unique_id=122543793]
 modulate = Color(0.99215686, 0.95686275, 0.9529412, 1)
-position = Vector2(-221.32175, -226.87427)
+position = Vector2(-221.322, -226.874)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.953510284
+kind = "silver_birch"
+height = 5.954
 radius = 1.1
 
 [node name="Pine76" type="Marker2D" parent="Woodland/UpperWest" unique_id=660383616]
 modulate = Color(0.9411765, 0.9372549, 0.9372549, 1)
-position = Vector2(-162.68147, -251.9367)
+position = Vector2(-162.681, -251.937)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.232009411
+kind = "rowan"
+height = 5.110
 radius = 1.1
 
 [node name="Pine77" type="Marker2D" parent="Woodland/UpperWest" unique_id=790461566]
 modulate = Color(0.98039216, 0.9647059, 0.9607843, 1)
-position = Vector2(-236.76944, -306.78476)
+position = Vector2(-236.769, -306.785)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.5275335310000004
+kind = "oak"
+height = 5.528
 radius = 1.1
 
 [node name="Rock05" type="Marker2D" parent="Woodland/UpperWest" unique_id=633121331]
@@ -13250,20 +13253,20 @@ radius = 0.75
 
 [node name="Pine78" type="Marker2D" parent="Woodland/UpperWest" unique_id=472970683]
 modulate = Color(0.99607843, 0.9529412, 0.9490196, 1)
-position = Vector2(-228.95804, -274.00864)
+position = Vector2(-228.958, -274.009)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.125370979
+kind = "rowan"
+height = 5.023
 radius = 1.1
 
 [node name="Pine79" type="Marker2D" parent="Woodland/UpperWest" unique_id=1291580454]
 modulate = Color(0.99607843, 0.99215686, 0.99215686, 1)
-position = Vector2(-160.84415, -325.82028)
+position = Vector2(-160.844, -325.820)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 6.120233536
+kind = "oak"
+height = 6.120
 radius = 1.1
 
 [node name="Pine80" type="Marker2D" parent="Woodland/UpperWest" unique_id=364947212]
@@ -13358,47 +13361,47 @@ radius = 1.1
 
 [node name="Pine90" type="Marker2D" parent="Woodland/UpperWest" unique_id=199397985]
 modulate = Color(0.99607843, 0.98039216, 0.98039216, 1)
-position = Vector2(-219.6787, -320.5652)
+position = Vector2(-219.679, -320.565)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.819002151
+kind = "rowan"
+height = 4.772
 radius = 1.1
 
 [node name="Pine91" type="Marker2D" parent="Woodland/UpperWest" unique_id=1186343506]
 modulate = Color(0.9882353, 0.98039216, 0.98039216, 1)
-position = Vector2(-213.79497, -270.73904)
+position = Vector2(-213.795, -270.739)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.759075165
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine92" type="Marker2D" parent="Woodland/UpperWest" unique_id=637116423]
 modulate = Color(0.9372549, 0.9019608, 0.8980392, 1)
-position = Vector2(-224.80594, -336.41937)
+position = Vector2(-224.806, -336.419)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.195830345
+kind = "rowan"
+height = 4.261
 radius = 1.1
 
 [node name="Pine93" type="Marker2D" parent="Woodland/UpperWest" unique_id=1931640418]
 modulate = Color(0.9647059, 0.9411765, 0.93333334, 1)
-position = Vector2(-178.75586, -203.84198)
+position = Vector2(-178.756, -203.842)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.70721674
+kind = "copper_beech"
+height = 5.707
 radius = 1.1
 
 [node name="Pine94" type="Marker2D" parent="Woodland/UpperWest" unique_id=459487446]
 modulate = Color(0.9843137, 0.9764706, 0.972549, 1)
-position = Vector2(-172.2974, -290.17474)
+position = Vector2(-172.297, -290.175)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.699697971
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Bush11" type="Marker2D" parent="Woodland/UpperWest" unique_id=1551563209]
@@ -13412,47 +13415,47 @@ radius = 0.75
 
 [node name="Pine95" type="Marker2D" parent="Woodland/UpperWest" unique_id=1235238912]
 modulate = Color(0.9490196, 0.93333334, 0.92941177, 1)
-position = Vector2(-197.59367, -268.26917)
+position = Vector2(-197.594, -268.269)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 5.419474602
+kind = "silver_birch"
+height = 5.600
 radius = 1.1
 
 [node name="Pine96" type="Marker2D" parent="Woodland/UpperWest" unique_id=363929405]
 modulate = Color(0.99215686, 0.972549, 0.96862745, 1)
-position = Vector2(-170.57959, -294.4933)
+position = Vector2(-170.580, -294.493)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.369308949
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine97" type="Marker2D" parent="Woodland/UpperWest" unique_id=1766837149]
 modulate = Color(0.9607843, 0.93333334, 0.92941177, 1)
-position = Vector2(-225.55203, -275.90768)
+position = Vector2(-225.552, -275.908)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.931904793
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine98" type="Marker2D" parent="Woodland/UpperWest" unique_id=359822620]
 modulate = Color(0.9411765, 0.92156863, 0.91764706, 1)
-position = Vector2(-225.0409, -216.24615)
+position = Vector2(-225.041, -216.246)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.087285995
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine99" type="Marker2D" parent="Woodland/UpperWest" unique_id=1395024849]
 modulate = Color(0.9490196, 0.94509804, 0.94509804, 1)
-position = Vector2(-135.00342, -299.258)
+position = Vector2(-135.003, -299.258)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.770511627
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Pine100" type="Marker2D" parent="Woodland/UpperWest" unique_id=394355394]
@@ -13583,11 +13586,11 @@ radius = 1.1
 
 [node name="Pine110" type="Marker2D" parent="Woodland/UpperWest" unique_id=650832176]
 modulate = Color(0.95686275, 0.9254902, 0.92156863, 1)
-position = Vector2(-134.31604, -237.39838)
+position = Vector2(-134.316, -237.398)
 gizmo_extents = 1.2
 script = ExtResource("3")
-kind = "pine"
-height = 4.011636734
+kind = "oak"
+height = 5.100
 radius = 1.1
 
 [node name="Bush16" type="Marker2D" parent="Woodland/UpperWest" unique_id=892642023]
@@ -13661,3 +13664,10 @@ position = Vector2(-110.14, -55.24)
 [editable path="Palestone"]
 [editable path="Fortifications"]
 [editable path="MillNeighborhood"]
+
+[node name="MixedGroves" parent="Woodland" instance=ExtResource("10_groves")]
+
+[node name="Waterways" type="Node2D" parent="."]
+script = ExtResource("11_water")
+
+[node name="WaterBanks" parent="Woodland" instance=ExtResource("12_banks")]

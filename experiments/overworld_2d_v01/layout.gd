@@ -1,6 +1,7 @@
 extends RefCounted
 # Shared by terrain, navigation, the map and scenery placement.
 const BOUNDS := Rect2(-240,-80,480,560)
+const WATERWAYS := preload("res://experiments/overworld_2d_v01/regional_water.tres")
 const START := Vector2(0,0)
 const TOWN := Vector2(-47,39)
 const MOONLIGHT := Vector2(-50,385)
@@ -49,6 +50,14 @@ static func road_x(z: float) -> float:
 static func coast_x(z: float) -> float:
  return 198+sin(z*.02)*7
 
+static func coastal_grass(p: Vector2, clearance := 0.0) -> bool:
+ # The terrain starts blending grass into sand 22 units inland of the sea.
+ # Include roots and the curve of the shore, rather than testing the trunk only.
+ if p.y+clearance<=100: return true
+ for z in [maxf(100,p.y-clearance),maxf(100,p.y),p.y+clearance]:
+  if p.x+clearance>=coast_x(z)-24: return false
+ return true
+
 static func lake_distance(p: Vector2) -> float:
  return ((p-LAKE)/LAKE_SIZE).length()
 
@@ -65,4 +74,4 @@ static func bridge_rail_blocks(p: Vector2, bridge_x := BRIDGE_X) -> bool:
  return absf(offset.x-BRIDGE_RAIL_X)<.40 and offset.y<BRIDGE_HALF_LENGTH
 
 static func safe_ground(p: Vector2, bridge_x := BRIDGE_X) -> bool:
- return BOUNDS.has_point(p) and lake_distance(p)>1.04 and (p.y<110 or p.x<coast_x(p.y)-1) and (absf(p.y-river_z(p.x))>RIVER_HALF+.7 or on_bridge(p,bridge_x))
+ return BOUNDS.has_point(p) and lake_distance(p)>1.04 and (p.y<110 or p.x<coast_x(p.y)-1) and (absf(p.y-river_z(p.x))>RIVER_HALF+.7 or on_bridge(p,bridge_x)) and WATERWAYS.signed_distance(p)>.75

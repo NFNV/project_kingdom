@@ -275,7 +275,7 @@ height = 6.1
 radius = 1.5
 
 [node name="CoastalPineNorth" type="Marker2D" parent="Scenery" unique_id=140821067]
-position = Vector2(181, -379)
+position = Vector2(170.238892, -393.999939)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "coastal_pine"
@@ -283,7 +283,7 @@ height = 5.0
 radius = 1.35
 
 [node name="CoastalPineBluff" type="Marker2D" parent="Scenery" unique_id=2120871552]
-position = Vector2(189, -366)
+position = Vector2(163.525513, -392.999969)
 gizmo_extents = 1.5
 script = ExtResource("3")
 kind = "coastal_pine"

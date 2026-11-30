@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/waterways.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+pond_names = PackedStringArray("Meadow Pond", "Westwood Mere", "Westwood Spring", "Fernpool", "Fernbrook Spring", "Birchwater Pool", "Birchwater Spring", "Northwood Pool")
+ponds = Array[Vector4]([Vector4(68, 44, 10, 7), Vector4(-197, 252, 12, 9), Vector4(-183, 219, 4.5, 3.5), Vector4(-48, 235, 12, 8), Vector4(-47, 186, 5, 4), Vector4(57, 265, 11, 7), Vector4(43, 297, 4.5, 3.3), Vector4(-165, 413, 11, 8)])
+stream_names = PackedStringArray("Meadow Brook", "Westwood Run", "Fernbrook", "Birchwater Run")
+streams = Array[PackedVector2Array]([PackedVector2Array(68, 44, 74, 49, 78, 54, 76, 61, 82, 67, 81, 75, 88, 88.84729), PackedVector2Array(-183, 219, -186, 225, -183, 231, -190, 238, -188, 244, -197, 252), PackedVector2Array(-47, 186, -52, 193, -49, 202, -55, 210, -51, 220, -48, 235), PackedVector2Array(43, 297, 48, 290, 44, 283, 53, 276, 50, 270, 57, 265)])
+stream_widths = PackedFloat32Array(2.2, 2.4, 2.0, 2.2)

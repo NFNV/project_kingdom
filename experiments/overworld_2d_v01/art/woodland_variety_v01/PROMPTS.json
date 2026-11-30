@@ -1,0 +1,19 @@
+{
+  "generator": "Built-in image_gen",
+  "common": "Use case: stylized-concept. Production reusable 2D RPG overworld tree cutout, one whole tree only. Hand-painted storybook gouache and delicate warm brown pencil/ink edges, detailed clustered leaves with sage and olive shadows and warm ivory sunlight from upper-left. Matches a charming painted European woodland village RPG, softly naturalistic rather than cartoon geometric or photorealistic. Three-quarter gameplay view, upright trunk, visible trunk root contact centred at the bottom of the tree; see a little upper canopy surface. Genuine transparent alpha background and transparent holes between the branches. Keep the ENTIRE canopy, all branches and roots inside the image with at least 10 percent fully transparent padding on every edge. Single isolated tree, no soil island, no oval floor, no painted cast shadow, no ground grass carpet, no pots, characters, buildings, fog, glow, lettering or watermark. Roots end naturally at a short flat contact line, not a floating long underground root system. Mature but compact game tree, full silhouette, no close-up crop. ",
+  "assets": [
+    [
+      "silver_birch",
+      "A slender silver birch with two graceful white trunks marked by dark charcoal horizontal bark flecks, fine slightly drooping branch tips, airy crown of small fresh light-green and yellow-green leaves. Tall narrow and elegant silhouette; visible white bark makes it instantly different from a broad oak. Natural asymmetry, no repeated leaf stamp pattern."
+    ],
+    [
+      "copper_beech",
+      "A broad compact copper beech with a sturdy smooth grey-brown trunk, rounded layered canopy of deep burgundy, copper-russet and muted plum leaves, sunlit bronze edges. This is a summer copper-leaved beech, healthy abundant foliage, no falling autumn leaves. Grounded spreading silhouette with modest roots, richly painted foliage that remains readable at game scale."
+    ],
+    [
+      "rowan",
+      "A small graceful rowan or mountain ash with an open rounded crown of pinnate sage-green leaves and several modest clusters of small warm coral-red berries, slender branching warm-grey trunk, organic asymmetrical branches. Smaller airy silhouette, berries as restrained red accents rather than oversized fruit. A charming village-edge and woodland-edge tree, detailed painted leaves and natural bark."
+    ]
+  ],
+  "birch_revision": "Production transparent-cutout correction. The reference is the EDIT TARGET. Preserve the complete silver birch tree: exact white twin trunks and bark flecks, green leaves, thin branches, warm painted texture, natural shape and proportions. Remove ALL the broad yellow/green background haze, fog, glows and brown ground shadow. Every space between leaves and branches must have genuinely transparent alpha, not a tinted fill. Retain fine leaf and twig edges with a narrow antialiased fringe only. This must be a clean reusable game tree cutout, NOT a tree inside a glowing cloud. Shrink the complete tree by 15 percent and centre it on the transparent canvas so its roots and canopy have safe empty margins. No ground plane, no extra objects, no text or checkerboard. Do not crop any leaf, branch or root."
+}

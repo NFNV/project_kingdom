@@ -1,0 +1,1721 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/palestone_prop.gd" id="1"]
+
+[node name="MixedGroves" type="Node2D"]
+
+[node name="MeadowWest" type="Node2D" parent="."]
+position = Vector2(-30.000, -4.000)
+
+[node name="Tree01" type="Marker2D" parent="MeadowWest"]
+position = Vector2(2.478, -1.531)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.936
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MeadowWest"]
+position = Vector2(10.624, 3.504)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.741
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MeadowWest"]
+position = Vector2(10.460, 8.664)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.393
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MeadowWest"]
+position = Vector2(-4.239, 1.002)
+modulate = Color(0.969, 0.969, 0.969, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.251
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MeadowWest"]
+position = Vector2(-14.363, 0.559)
+modulate = Color(0.963, 0.963, 0.963, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.414
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MeadowWest"]
+position = Vector2(-11.111, 4.976)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.717
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MeadowWest"]
+position = Vector2(-2.725, 8.798)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.131
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="MeadowWest"]
+position = Vector2(12.729, -2.749)
+modulate = Color(0.992, 0.992, 0.992, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.166
+radius = 1.0
+
+[node name="MeadowEast" type="Node2D" parent="."]
+position = Vector2(32.000, -14.000)
+
+[node name="Tree01" type="Marker2D" parent="MeadowEast"]
+position = Vector2(3.321, -13.813)
+modulate = Color(0.996, 0.996, 0.996, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.171
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MeadowEast"]
+position = Vector2(-7.516, -12.674)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.797
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MeadowEast"]
+position = Vector2(4.946, -9.199)
+modulate = Color(0.996, 0.996, 0.996, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.329
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MeadowEast"]
+position = Vector2(-0.952, 13.241)
+modulate = Color(1.000, 1.000, 1.000, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.651
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MeadowEast"]
+position = Vector2(2.131, 2.502)
+modulate = Color(0.965, 0.965, 0.965, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.402
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MeadowEast"]
+position = Vector2(-0.672, -3.589)
+modulate = Color(0.968, 0.968, 0.968, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.477
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MeadowEast"]
+position = Vector2(7.113, 9.227)
+modulate = Color(0.995, 0.995, 0.995, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.890
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="MeadowEast"]
+position = Vector2(11.912, -2.479)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.225
+radius = 1.0
+
+[node name="MeadowNorthWest" type="Node2D" parent="."]
+position = Vector2(-21.000, -48.000)
+
+[node name="Tree01" type="Marker2D" parent="MeadowNorthWest"]
+position = Vector2(3.747, 2.101)
+modulate = Color(0.988, 0.988, 0.988, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.166
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MeadowNorthWest"]
+position = Vector2(1.758, 13.069)
+modulate = Color(0.981, 0.981, 0.981, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.429
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MeadowNorthWest"]
+position = Vector2(-3.223, -12.560)
+modulate = Color(0.977, 0.977, 0.977, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.775
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MeadowNorthWest"]
+position = Vector2(14.149, 4.560)
+modulate = Color(0.969, 0.969, 0.969, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.110
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MeadowNorthWest"]
+position = Vector2(13.678, -0.534)
+modulate = Color(0.976, 0.976, 0.976, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.313
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MeadowNorthWest"]
+position = Vector2(1.476, 6.771)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 7.148
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MeadowNorthWest"]
+position = Vector2(7.689, 5.461)
+modulate = Color(0.984, 0.984, 0.984, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.107
+radius = 1.0
+
+[node name="MeadowNorthEast" type="Node2D" parent="."]
+position = Vector2(43.000, -51.000)
+
+[node name="Tree01" type="Marker2D" parent="MeadowNorthEast"]
+position = Vector2(-10.431, 5.009)
+modulate = Color(0.965, 0.965, 0.965, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.811
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MeadowNorthEast"]
+position = Vector2(-5.720, 13.465)
+modulate = Color(0.983, 0.983, 0.983, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.866
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MeadowNorthEast"]
+position = Vector2(3.057, -14.398)
+modulate = Color(0.964, 0.964, 0.964, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.432
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MeadowNorthEast"]
+position = Vector2(-8.535, -9.607)
+modulate = Color(0.986, 0.986, 0.986, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.189
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MeadowNorthEast"]
+position = Vector2(7.451, 11.194)
+modulate = Color(0.966, 0.966, 0.966, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.452
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MeadowNorthEast"]
+position = Vector2(-2.902, 5.484)
+modulate = Color(0.971, 0.971, 0.971, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.045
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MeadowNorthEast"]
+position = Vector2(8.245, -8.461)
+modulate = Color(0.986, 0.986, 0.986, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.660
+radius = 1.0
+
+[node name="MosswoodSouth" type="Node2D" parent="."]
+position = Vector2(-74.000, -4.000)
+
+[node name="Tree01" type="Marker2D" parent="MosswoodSouth"]
+position = Vector2(1.524, -1.044)
+modulate = Color(0.985, 0.985, 0.985, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.945
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MosswoodSouth"]
+position = Vector2(-12.023, -2.986)
+modulate = Color(0.979, 0.979, 0.979, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.432
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MosswoodSouth"]
+position = Vector2(-5.162, -4.213)
+modulate = Color(0.968, 0.968, 0.968, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.626
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MosswoodSouth"]
+position = Vector2(8.399, 0.714)
+modulate = Color(0.990, 0.990, 0.990, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.291
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MosswoodSouth"]
+position = Vector2(-10.987, 8.967)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.734
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MosswoodSouth"]
+position = Vector2(-11.381, 3.697)
+modulate = Color(0.965, 0.965, 0.965, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.345
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MosswoodSouth"]
+position = Vector2(0.090, -6.371)
+modulate = Color(0.974, 0.974, 0.974, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.446
+radius = 1.0
+
+[node name="MosswoodEast" type="Node2D" parent="."]
+position = Vector2(-8.000, -36.000)
+
+[node name="Tree01" type="Marker2D" parent="MosswoodEast"]
+position = Vector2(8.423, -2.218)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.253
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MosswoodEast"]
+position = Vector2(6.227, 11.000)
+modulate = Color(0.962, 0.962, 0.962, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.221
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MosswoodEast"]
+position = Vector2(7.753, 3.963)
+modulate = Color(0.963, 0.963, 0.963, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.745
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MosswoodEast"]
+position = Vector2(-12.550, 7.199)
+modulate = Color(0.968, 0.968, 0.968, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.554
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MosswoodEast"]
+position = Vector2(5.887, -9.818)
+modulate = Color(0.992, 0.992, 0.992, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.962
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MosswoodEast"]
+position = Vector2(-2.651, 14.073)
+modulate = Color(0.977, 0.977, 0.977, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.253
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MosswoodEast"]
+position = Vector2(10.894, -9.839)
+modulate = Color(0.968, 0.968, 0.968, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.770
+radius = 1.0
+
+[node name="RiverWest" type="Node2D" parent="."]
+position = Vector2(-16.000, -109.000)
+
+[node name="Tree01" type="Marker2D" parent="RiverWest"]
+position = Vector2(-11.241, 7.243)
+modulate = Color(0.990, 0.990, 0.990, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.769
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="RiverWest"]
+position = Vector2(-1.132, 12.660)
+modulate = Color(0.993, 0.993, 0.993, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.332
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="RiverWest"]
+position = Vector2(-8.245, -2.904)
+modulate = Color(0.986, 0.986, 0.986, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 6.445
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="RiverWest"]
+position = Vector2(9.704, 4.790)
+modulate = Color(0.985, 0.985, 0.985, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.925
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="RiverWest"]
+position = Vector2(-4.839, 7.873)
+modulate = Color(0.989, 0.989, 0.989, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.966
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="RiverWest"]
+position = Vector2(2.665, 6.970)
+modulate = Color(0.985, 0.985, 0.985, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.660
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="RiverWest"]
+position = Vector2(5.002, 13.448)
+modulate = Color(1.000, 1.000, 1.000, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 5.433
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="RiverWest"]
+position = Vector2(4.305, 1.538)
+modulate = Color(0.997, 0.997, 0.997, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 5.877
+radius = 1.0
+
+[node name="RiverEast" type="Node2D" parent="."]
+position = Vector2(55.000, -100.000)
+
+[node name="Tree01" type="Marker2D" parent="RiverEast"]
+position = Vector2(-9.545, -0.468)
+modulate = Color(0.975, 0.975, 0.975, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.484
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="RiverEast"]
+position = Vector2(11.901, -3.990)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.464
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="RiverEast"]
+position = Vector2(-9.804, -9.221)
+modulate = Color(0.962, 0.962, 0.962, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 6.017
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="RiverEast"]
+position = Vector2(-0.257, -14.503)
+modulate = Color(0.989, 0.989, 0.989, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 7.151
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="RiverEast"]
+position = Vector2(5.717, -4.778)
+modulate = Color(0.976, 0.976, 0.976, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.599
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="RiverEast"]
+position = Vector2(-1.772, -3.527)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.183
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="RiverEast"]
+position = Vector2(5.125, -9.606)
+modulate = Color(0.993, 0.993, 0.993, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.669
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="RiverEast"]
+position = Vector2(-3.973, -9.065)
+modulate = Color(0.975, 0.975, 0.975, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 5.499
+radius = 1.0
+
+[node name="EastBank" type="Node2D" parent="."]
+position = Vector2(110.000, -95.000)
+
+[node name="Tree01" type="Marker2D" parent="EastBank"]
+position = Vector2(12.562, -1.690)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.513
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="EastBank"]
+position = Vector2(1.449, -10.785)
+modulate = Color(0.991, 0.991, 0.991, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.374
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="EastBank"]
+position = Vector2(1.501, -4.042)
+modulate = Color(0.965, 0.965, 0.965, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 5.375
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="EastBank"]
+position = Vector2(11.069, -8.938)
+modulate = Color(0.983, 0.983, 0.983, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.784
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="EastBank"]
+position = Vector2(6.458, -10.759)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.212
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="EastBank"]
+position = Vector2(-9.953, 0.748)
+modulate = Color(0.988, 0.988, 0.988, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.723
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="EastBank"]
+position = Vector2(0.105, 2.180)
+modulate = Color(0.969, 0.969, 0.969, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.319
+radius = 1.0
+
+[node name="WestBank" type="Node2D" parent="."]
+position = Vector2(-119.000, -101.000)
+
+[node name="Tree01" type="Marker2D" parent="WestBank"]
+position = Vector2(-0.249, 3.146)
+modulate = Color(0.987, 0.987, 0.987, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.972
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="WestBank"]
+position = Vector2(5.861, 1.062)
+modulate = Color(0.998, 0.998, 0.998, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.691
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="WestBank"]
+position = Vector2(2.842, -4.624)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 5.547
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="WestBank"]
+position = Vector2(-5.348, -3.857)
+modulate = Color(0.986, 0.986, 0.986, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.417
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="WestBank"]
+position = Vector2(-3.894, -12.193)
+modulate = Color(0.993, 0.993, 0.993, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.476
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="WestBank"]
+position = Vector2(8.703, -6.620)
+modulate = Color(0.964, 0.964, 0.964, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.815
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="WestBank"]
+position = Vector2(5.615, -10.348)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.229
+radius = 1.0
+
+[node name="WindsongSouth" type="Node2D" parent="."]
+position = Vector2(-153.000, -119.000)
+
+[node name="Tree01" type="Marker2D" parent="WindsongSouth"]
+position = Vector2(4.945, -6.585)
+modulate = Color(0.973, 0.973, 0.973, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.376
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="WindsongSouth"]
+position = Vector2(0.441, -3.198)
+modulate = Color(0.961, 0.961, 0.961, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.689
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="WindsongSouth"]
+position = Vector2(-4.542, -3.221)
+modulate = Color(0.988, 0.988, 0.988, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.374
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="WindsongSouth"]
+position = Vector2(-10.705, -3.621)
+modulate = Color(0.988, 0.988, 0.988, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.605
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="WindsongSouth"]
+position = Vector2(-0.775, 6.405)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 7.125
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="WindsongSouth"]
+position = Vector2(-6.774, 3.662)
+modulate = Color(0.982, 0.982, 0.982, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.718
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="WindsongSouth"]
+position = Vector2(-12.104, -8.457)
+modulate = Color(1.000, 1.000, 1.000, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.686
+radius = 1.0
+
+[node name="WindsongNorth" type="Node2D" parent="."]
+position = Vector2(-163.000, -181.000)
+
+[node name="Tree01" type="Marker2D" parent="WindsongNorth"]
+position = Vector2(-13.057, -6.011)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.132
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="WindsongNorth"]
+position = Vector2(5.974, -12.553)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.370
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="WindsongNorth"]
+position = Vector2(0.529, -0.502)
+modulate = Color(0.981, 0.981, 0.981, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.541
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="WindsongNorth"]
+position = Vector2(-4.550, -1.111)
+modulate = Color(0.974, 0.974, 0.974, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.897
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="WindsongNorth"]
+position = Vector2(-2.701, -9.518)
+modulate = Color(0.970, 0.970, 0.970, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.786
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="WindsongNorth"]
+position = Vector2(12.671, 7.578)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.339
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="WindsongNorth"]
+position = Vector2(-3.520, 6.067)
+modulate = Color(0.988, 0.988, 0.988, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.459
+radius = 1.0
+
+[node name="WindsongEast" type="Node2D" parent="."]
+position = Vector2(-99.000, -165.000)
+
+[node name="Tree01" type="Marker2D" parent="WindsongEast"]
+position = Vector2(-5.302, -12.616)
+modulate = Color(0.997, 0.997, 0.997, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.773
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="WindsongEast"]
+position = Vector2(9.759, 8.596)
+modulate = Color(0.970, 0.970, 0.970, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.567
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="WindsongEast"]
+position = Vector2(11.330, 0.772)
+modulate = Color(0.970, 0.970, 0.970, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.466
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="WindsongEast"]
+position = Vector2(2.634, -8.412)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.460
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="WindsongEast"]
+position = Vector2(6.593, -0.142)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.109
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="WindsongEast"]
+position = Vector2(-6.167, 6.066)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.901
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="WindsongEast"]
+position = Vector2(3.056, 11.588)
+modulate = Color(0.992, 0.992, 0.992, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.294
+radius = 1.0
+
+[node name="BriarwoodWest" type="Node2D" parent="."]
+position = Vector2(-15.000, -146.000)
+
+[node name="Tree01" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(1.953, -14.147)
+modulate = Color(0.983, 0.983, 0.983, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.551
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(-10.843, 6.026)
+modulate = Color(0.975, 0.975, 0.975, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.687
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(8.265, 11.243)
+modulate = Color(0.997, 0.997, 0.997, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.609
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(-12.603, -0.175)
+modulate = Color(0.981, 0.981, 0.981, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.600
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(6.135, 6.536)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.306
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(3.862, -5.322)
+modulate = Color(0.965, 0.965, 0.965, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.232
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(10.180, -9.902)
+modulate = Color(0.985, 0.985, 0.985, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.542
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="BriarwoodWest"]
+position = Vector2(8.580, -4.398)
+modulate = Color(0.981, 0.981, 0.981, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.531
+radius = 1.0
+
+[node name="BriarwoodEast" type="Node2D" parent="."]
+position = Vector2(43.000, -154.000)
+
+[node name="Tree01" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(-10.775, 9.945)
+modulate = Color(0.971, 0.971, 0.971, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.586
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(-10.534, 1.441)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.897
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(-5.669, -6.460)
+modulate = Color(0.969, 0.969, 0.969, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.815
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(-11.817, -8.612)
+modulate = Color(0.976, 0.976, 0.976, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.254
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(7.897, 1.402)
+modulate = Color(0.977, 0.977, 0.977, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.827
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(-2.145, -2.977)
+modulate = Color(0.968, 0.968, 0.968, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.505
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(3.858, 13.676)
+modulate = Color(0.968, 0.968, 0.968, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.013
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="BriarwoodEast"]
+position = Vector2(4.906, -5.743)
+modulate = Color(0.961, 0.961, 0.961, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.461
+radius = 1.0
+
+[node name="BriarwoodNorthEast" type="Node2D" parent="."]
+position = Vector2(45.000, -201.000)
+
+[node name="Tree01" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(1.699, -14.755)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.840
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(8.790, 7.893)
+modulate = Color(0.987, 0.987, 0.987, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.433
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(7.032, -12.545)
+modulate = Color(0.989, 0.989, 0.989, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.400
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(-2.295, -11.854)
+modulate = Color(1.000, 1.000, 1.000, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.186
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(-4.266, -6.014)
+modulate = Color(0.995, 0.995, 0.995, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 7.033
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(13.681, -0.504)
+modulate = Color(0.988, 0.988, 0.988, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.218
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(1.458, 7.363)
+modulate = Color(0.975, 0.975, 0.975, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.932
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="BriarwoodNorthEast"]
+position = Vector2(2.012, -6.799)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.869
+radius = 1.0
+
+[node name="BriarwoodNorthWest" type="Node2D" parent="."]
+position = Vector2(-30.000, -199.000)
+
+[node name="Tree01" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(-12.897, 5.840)
+modulate = Color(0.982, 0.982, 0.982, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.224
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(-6.244, 0.788)
+modulate = Color(0.988, 0.988, 0.988, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.730
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(-5.235, -6.075)
+modulate = Color(0.970, 0.970, 0.970, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.235
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(-7.093, -11.812)
+modulate = Color(0.971, 0.971, 0.971, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.325
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(6.148, -9.318)
+modulate = Color(0.992, 0.992, 0.992, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.725
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(-8.465, 10.083)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.367
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(-6.104, 12.577)
+modulate = Color(0.979, 0.979, 0.979, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.811
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="BriarwoodNorthWest"]
+position = Vector2(-14.572, -0.319)
+modulate = Color(0.969, 0.969, 0.969, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.304
+radius = 1.0
+
+[node name="WillowmereSouth" type="Node2D" parent="."]
+position = Vector2(101.000, -161.000)
+
+[node name="Tree01" type="Marker2D" parent="WillowmereSouth"]
+position = Vector2(9.674, -8.807)
+modulate = Color(0.995, 0.995, 0.995, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.644
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="WillowmereSouth"]
+position = Vector2(3.690, 10.653)
+modulate = Color(0.990, 0.990, 0.990, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 5.999
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="WillowmereSouth"]
+position = Vector2(-7.651, 5.944)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 5.559
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="WillowmereSouth"]
+position = Vector2(5.258, -12.006)
+modulate = Color(0.989, 0.989, 0.989, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.710
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="WillowmereSouth"]
+position = Vector2(-7.781, -8.865)
+modulate = Color(0.962, 0.962, 0.962, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.242
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="WillowmereSouth"]
+position = Vector2(-0.680, 14.011)
+modulate = Color(0.976, 0.976, 0.976, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 7.091
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="WillowmereSouth"]
+position = Vector2(5.006, -1.704)
+modulate = Color(0.971, 0.971, 0.971, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 5.358
+radius = 1.0
+
+[node name="WillowmereWest" type="Node2D" parent="."]
+position = Vector2(91.000, -210.000)
+
+[node name="Tree01" type="Marker2D" parent="WillowmereWest"]
+position = Vector2(-8.987, 0.536)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.892
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="WillowmereWest"]
+position = Vector2(-0.587, -3.426)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.070
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="WillowmereWest"]
+position = Vector2(1.217, -8.603)
+modulate = Color(0.984, 0.984, 0.984, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 5.519
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="WillowmereWest"]
+position = Vector2(-13.886, 1.489)
+modulate = Color(1.000, 1.000, 1.000, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.638
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="WillowmereWest"]
+position = Vector2(-13.050, -5.388)
+modulate = Color(0.977, 0.977, 0.977, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 6.318
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="WillowmereWest"]
+position = Vector2(-3.423, 3.179)
+modulate = Color(0.961, 0.961, 0.961, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.576
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="WillowmereWest"]
+position = Vector2(-5.683, -5.046)
+modulate = Color(0.973, 0.973, 0.973, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.150
+radius = 1.0
+
+[node name="WillowmereNorth" type="Node2D" parent="."]
+position = Vector2(113.000, -257.000)
+
+[node name="Tree01" type="Marker2D" parent="WillowmereNorth"]
+position = Vector2(0.581, -14.863)
+modulate = Color(0.963, 0.963, 0.963, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.892
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="WillowmereNorth"]
+position = Vector2(1.870, -9.494)
+modulate = Color(0.987, 0.987, 0.987, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.564
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="WillowmereNorth"]
+position = Vector2(7.087, -9.664)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "willow"
+height = 5.906
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="WillowmereNorth"]
+position = Vector2(-4.510, -6.367)
+modulate = Color(0.989, 0.989, 0.989, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.247
+radius = 1.0
+
+[node name="IvykeepSouth" type="Node2D" parent="."]
+position = Vector2(-82.000, -275.000)
+
+[node name="Tree01" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(-5.722, 10.788)
+modulate = Color(0.976, 0.976, 0.976, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.300
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(-2.590, -3.210)
+modulate = Color(0.995, 0.995, 0.995, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.185
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(9.652, -10.212)
+modulate = Color(0.991, 0.991, 0.991, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.860
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(7.238, -2.033)
+modulate = Color(0.996, 0.996, 0.996, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.599
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(-2.172, -8.768)
+modulate = Color(0.998, 0.998, 0.998, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.412
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(0.639, 9.335)
+modulate = Color(0.985, 0.985, 0.985, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.860
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(13.248, -3.044)
+modulate = Color(0.979, 0.979, 0.979, 1)
+script = ExtResource("1")
+kind = "pine"
+height = 5.497
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="IvykeepSouth"]
+position = Vector2(3.191, -11.087)
+modulate = Color(0.968, 0.968, 0.968, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.020
+radius = 1.0
+
+[node name="IvykeepWest" type="Node2D" parent="."]
+position = Vector2(-118.000, -311.000)
+
+[node name="Tree01" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(6.664, 0.865)
+modulate = Color(0.991, 0.991, 0.991, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.861
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(-7.043, -0.213)
+modulate = Color(0.972, 0.972, 0.972, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.995
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(8.643, -10.789)
+modulate = Color(0.971, 0.971, 0.971, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.381
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(-8.621, -6.731)
+modulate = Color(0.992, 0.992, 0.992, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.841
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(-12.789, -3.562)
+modulate = Color(0.987, 0.987, 0.987, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.974
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(14.033, -3.726)
+modulate = Color(0.964, 0.964, 0.964, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.471
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(4.110, -9.121)
+modulate = Color(0.961, 0.961, 0.961, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.110
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="IvykeepWest"]
+position = Vector2(-3.331, -4.701)
+modulate = Color(0.981, 0.981, 0.981, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.311
+radius = 1.0
+
+[node name="IvykeepEast" type="Node2D" parent="."]
+position = Vector2(-18.000, -305.000)
+
+[node name="Tree01" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(8.454, -2.780)
+modulate = Color(0.985, 0.985, 0.985, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.394
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(-11.468, -3.316)
+modulate = Color(0.986, 0.986, 0.986, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.100
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(-6.669, -6.330)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.774
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(9.742, 4.060)
+modulate = Color(0.986, 0.986, 0.986, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.760
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(13.678, -2.299)
+modulate = Color(1.000, 1.000, 1.000, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.330
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(8.668, 11.912)
+modulate = Color(0.978, 0.978, 0.978, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.672
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(-6.844, -13.306)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.559
+radius = 1.0
+
+[node name="Tree08" type="Marker2D" parent="IvykeepEast"]
+position = Vector2(-7.137, -0.201)
+modulate = Color(0.970, 0.970, 0.970, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.091
+radius = 1.0
+
+[node name="IvykeepNorth" type="Node2D" parent="."]
+position = Vector2(-105.000, -344.000)
+
+[node name="Tree01" type="Marker2D" parent="IvykeepNorth"]
+position = Vector2(2.042, 4.216)
+modulate = Color(0.975, 0.975, 0.975, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.148
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="IvykeepNorth"]
+position = Vector2(8.611, -11.423)
+modulate = Color(0.993, 0.993, 0.993, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.453
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="IvykeepNorth"]
+position = Vector2(4.059, -2.053)
+modulate = Color(0.998, 0.998, 0.998, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.231
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="IvykeepNorth"]
+position = Vector2(-11.136, 1.874)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 6.434
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="IvykeepNorth"]
+position = Vector2(-9.340, 10.297)
+modulate = Color(0.995, 0.995, 0.995, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.410
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="IvykeepNorth"]
+position = Vector2(1.693, -9.181)
+modulate = Color(0.984, 0.984, 0.984, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.938
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="IvykeepNorth"]
+position = Vector2(-7.094, -5.074)
+modulate = Color(0.982, 0.982, 0.982, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.286
+radius = 1.0
+
+[node name="MoonlightWest" type="Node2D" parent="."]
+position = Vector2(-92.000, -379.000)
+
+[node name="Tree01" type="Marker2D" parent="MoonlightWest"]
+position = Vector2(6.919, 8.421)
+modulate = Color(0.987, 0.987, 0.987, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.840
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MoonlightWest"]
+position = Vector2(-5.396, -9.157)
+modulate = Color(0.991, 0.991, 0.991, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.928
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MoonlightWest"]
+position = Vector2(-6.548, 13.151)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.620
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MoonlightWest"]
+position = Vector2(-3.451, 9.415)
+modulate = Color(0.965, 0.965, 0.965, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.582
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MoonlightWest"]
+position = Vector2(4.902, -4.979)
+modulate = Color(0.961, 0.961, 0.961, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.826
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MoonlightWest"]
+position = Vector2(-9.415, 5.039)
+modulate = Color(0.964, 0.964, 0.964, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.512
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MoonlightWest"]
+position = Vector2(-5.513, -0.521)
+modulate = Color(0.972, 0.972, 0.972, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.283
+radius = 1.0
+
+[node name="MoonlightEast" type="Node2D" parent="."]
+position = Vector2(-14.000, -373.000)
+
+[node name="Tree01" type="Marker2D" parent="MoonlightEast"]
+position = Vector2(-0.333, 1.808)
+modulate = Color(0.992, 0.992, 0.992, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 7.178
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="MoonlightEast"]
+position = Vector2(-6.734, -1.836)
+modulate = Color(0.989, 0.989, 0.989, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 5.027
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="MoonlightEast"]
+position = Vector2(-7.568, -7.050)
+modulate = Color(0.992, 0.992, 0.992, 1)
+script = ExtResource("1")
+kind = "oak"
+height = 5.950
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="MoonlightEast"]
+position = Vector2(-7.453, 6.436)
+modulate = Color(0.996, 0.996, 0.996, 1)
+script = ExtResource("1")
+kind = "copper_beech"
+height = 5.542
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="MoonlightEast"]
+position = Vector2(-12.976, 7.171)
+modulate = Color(0.961, 0.961, 0.961, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.770
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="MoonlightEast"]
+position = Vector2(2.286, -8.933)
+modulate = Color(0.993, 0.993, 0.993, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.863
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="MoonlightEast"]
+position = Vector2(-4.094, -10.856)
+modulate = Color(0.975, 0.975, 0.975, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 7.083
+radius = 1.0
+
+[node name="CoastInlandSouth" type="Node2D" parent="."]
+position = Vector2(139.000, -302.000)
+
+[node name="Tree01" type="Marker2D" parent="CoastInlandSouth"]
+position = Vector2(-10.980, 3.372)
+modulate = Color(0.991, 0.991, 0.991, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.608
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="CoastInlandSouth"]
+position = Vector2(1.800, -10.208)
+modulate = Color(0.962, 0.962, 0.962, 1)
+script = ExtResource("1")
+kind = "coastal_pine"
+height = 5.219
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="CoastInlandSouth"]
+position = Vector2(12.784, 6.193)
+modulate = Color(0.994, 0.994, 0.994, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.799
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="CoastInlandSouth"]
+position = Vector2(-2.565, 1.886)
+modulate = Color(0.987, 0.987, 0.987, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.857
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="CoastInlandSouth"]
+position = Vector2(-5.167, 12.138)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 5.924
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="CoastInlandSouth"]
+position = Vector2(5.616, -4.503)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "coastal_pine"
+height = 5.391
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="CoastInlandSouth"]
+position = Vector2(-8.305, -3.890)
+modulate = Color(0.964, 0.964, 0.964, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.673
+radius = 1.0
+
+[node name="CoastInlandNorth" type="Node2D" parent="."]
+position = Vector2(118.000, -353.000)
+
+[node name="Tree01" type="Marker2D" parent="CoastInlandNorth"]
+position = Vector2(-4.030, 1.220)
+modulate = Color(0.999, 0.999, 0.999, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 5.731
+radius = 1.0
+
+[node name="Tree02" type="Marker2D" parent="CoastInlandNorth"]
+position = Vector2(-8.966, -8.456)
+modulate = Color(0.998, 0.998, 0.998, 1)
+script = ExtResource("1")
+kind = "coastal_pine"
+height = 5.408
+radius = 1.0
+
+[node name="Tree03" type="Marker2D" parent="CoastInlandNorth"]
+position = Vector2(-3.277, -10.461)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.700
+radius = 1.0
+
+[node name="Tree04" type="Marker2D" parent="CoastInlandNorth"]
+position = Vector2(-3.240, 10.356)
+modulate = Color(0.973, 0.973, 0.973, 1)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 6.014
+radius = 1.0
+
+[node name="Tree05" type="Marker2D" parent="CoastInlandNorth"]
+position = Vector2(-1.137, -5.719)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 6.292
+radius = 1.0
+
+[node name="Tree06" type="Marker2D" parent="CoastInlandNorth"]
+position = Vector2(2.933, 8.816)
+modulate = Color(0.980, 0.980, 0.980, 1)
+script = ExtResource("1")
+kind = "coastal_pine"
+height = 5.361
+radius = 1.0
+
+[node name="Tree07" type="Marker2D" parent="CoastInlandNorth"]
+position = Vector2(-12.032, 7.569)
+modulate = Color(0.967, 0.967, 0.967, 1)
+script = ExtResource("1")
+kind = "rowan"
+height = 4.935
+radius = 1.0

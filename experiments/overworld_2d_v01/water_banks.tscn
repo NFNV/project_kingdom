@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/palestone_prop.gd" id="1"]
+
+[node name="WaterBanks" type="Node2D"]
+
+[node name="Bank01" type="Marker2D" parent="."]
+position = Vector2(64.472, -52.613)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 4.900
+radius = 1.00
+
+[node name="Bank02" type="Marker2D" parent="."]
+position = Vector2(55.798, -41.026)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.800
+radius = 1.00
+
+[node name="Bank03" type="Marker2D" parent="."]
+position = Vector2(80.016, -40.041)
+script = ExtResource("1")
+kind = "willow"
+height = 4.900
+radius = 1.00
+
+[node name="Bank04" type="Marker2D" parent="."]
+position = Vector2(58.866, -51.204)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank05" type="Marker2D" parent="."]
+position = Vector2(58.150, -37.155)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank06" type="Marker2D" parent="."]
+position = Vector2(-187.467, -260.475)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 4.900
+radius = 1.00
+
+[node name="Bank07" type="Marker2D" parent="."]
+position = Vector2(-208.929, -258.731)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.800
+radius = 1.00
+
+[node name="Bank08" type="Marker2D" parent="."]
+position = Vector2(-211.354, -249.346)
+script = ExtResource("1")
+kind = "willow"
+height = 4.900
+radius = 1.00
+
+[node name="Bank09" type="Marker2D" parent="."]
+position = Vector2(-181.826, -254.387)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank10" type="Marker2D" parent="."]
+position = Vector2(-195.338, -263.561)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank11" type="Marker2D" parent="."]
+position = Vector2(-57.261, -242.806)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 4.900
+radius = 1.00
+
+[node name="Bank12" type="Marker2D" parent="."]
+position = Vector2(-59.281, -228.336)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.800
+radius = 1.00
+
+[node name="Bank13" type="Marker2D" parent="."]
+position = Vector2(-33.974, -230.825)
+script = ExtResource("1")
+kind = "willow"
+height = 4.900
+radius = 1.00
+
+[node name="Bank14" type="Marker2D" parent="."]
+position = Vector2(-32.998, -235.970)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank15" type="Marker2D" parent="."]
+position = Vector2(-62.473, -230.554)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank16" type="Marker2D" parent="."]
+position = Vector2(66.842, -258.245)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 4.900
+radius = 1.00
+
+[node name="Bank17" type="Marker2D" parent="."]
+position = Vector2(70.137, -268.869)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.800
+radius = 1.00
+
+[node name="Bank18" type="Marker2D" parent="."]
+position = Vector2(65.266, -272.357)
+script = ExtResource("1")
+kind = "willow"
+height = 4.900
+radius = 1.00
+
+[node name="Bank19" type="Marker2D" parent="."]
+position = Vector2(42.798, -266.784)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank20" type="Marker2D" parent="."]
+position = Vector2(61.937, -274.460)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank21" type="Marker2D" parent="."]
+position = Vector2(-177.567, -409.576)
+script = ExtResource("1")
+kind = "lakeside_alder"
+height = 4.900
+radius = 1.00
+
+[node name="Bank22" type="Marker2D" parent="."]
+position = Vector2(-152.365, -408.935)
+script = ExtResource("1")
+kind = "silver_birch"
+height = 5.800
+radius = 1.00
+
+[node name="Bank23" type="Marker2D" parent="."]
+position = Vector2(-170.262, -422.601)
+script = ExtResource("1")
+kind = "willow"
+height = 4.900
+radius = 1.00
+
+[node name="Bank24" type="Marker2D" parent="."]
+position = Vector2(-175.032, -405.410)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80
+
+[node name="Bank25" type="Marker2D" parent="."]
+position = Vector2(-168.503, -402.983)
+script = ExtResource("1")
+kind = "rock"
+height = 1.400
+radius = 0.80

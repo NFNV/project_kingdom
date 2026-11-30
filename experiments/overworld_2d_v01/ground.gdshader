@@ -31,6 +31,8 @@ uniform sampler2D worn_stone : source_color, filter_linear_mipmap, repeat_enable
 uniform sampler2D curb_stone : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D stone_decals : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D stone_layout : filter_linear, repeat_disable;
+uniform sampler2D regional_water : filter_linear, repeat_disable;
+uniform bool has_regional_water = false;
 uniform vec4 terrain_tint = vec4(1.0);
 uniform vec4 haze_color = vec4(.66,.79,.67,1.0);
 uniform float night_weight = 0.0;
@@ -117,6 +119,17 @@ void fragment(){
    float waterline=abs(p.y-(river_z+sin(p.x*river_rate)*river_wave));
    col=mix(col,vec3(.76,.73,.48),1.0-smoothstep(river_half,river_half+1.3,waterline));
    float water=1.0-smoothstep(river_half-.45,river_half,waterline);
+   float pool_distance=32.0;
+   float pool_water=0.0;
+   if(has_regional_water && all(greaterThanEqual(layout_uv,vec2(0.0))) && all(lessThan(layout_uv,vec2(1.0)))){
+    pool_distance=texture(regional_water,layout_uv).r;
+    // Distance and shore shape come from the same resource as foot collision.
+    float bank=1.0-smoothstep(.10,1.6,pool_distance);
+    vec3 bank_soil=mix(grass*.86,soil*vec3(.82,.86,.79),.38+noise(p*1.8)*.18);
+    col=mix(col,bank_soil,bank);
+    pool_water=1.0-smoothstep(-.16,.12,pool_distance);
+    water=max(water,pool_water);
+   }
    if(millrace_half>0.0){
     vec2 axis=millrace_end-millrace_start;
     float along=clamp(dot(p-millrace_start,axis)/max(dot(axis,axis),.001),0.0,1.0);
@@ -128,6 +141,7 @@ void fragment(){
    vec3 blue=mix(vec3(.18,.48,.54),vec3(.38,.72,.72),n);
    float ripple=pow(max(0.0,sin(p.y*2.7+sin(p.x*.85)*1.8+noise(p*.5)*2.0-world_time*1.7)),22.0);
    blue+=ripple*.075;
+   blue=mix(blue,blue*vec3(.72,.88,.92),pool_water*smoothstep(.35,3.0,-pool_distance)*.65);
    col=mix(col,blue,water);
    float lake=length((p-vec2(145.0,205.0))/vec2(30.0,38.0));
    col=mix(col,vec3(.76,.74,.51),1.0-smoothstep(.99,1.08,lake));
