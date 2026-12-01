@@ -1,0 +1,3279 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/palestone_prop.gd" id="1"]
+
+[node name="NatureDetails" type="Node2D"]
+
+[node name="MeadowEdges" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-10.002218, -39.950851)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.786245
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-40.953678, -3.466021)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.370817
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-8.684939, -44.641342)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.588467
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(20.096649, -21.348499)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.458044
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(31.609667, -19.752251)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.629062
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-4.624411, -25.464756)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.265599
+radius = 0.452000
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(28.789286, 0.363679)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.167943
+radius = 0.467177
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-0.357273, -28.447758)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.218358
+radius = 0.406119
+
+[node name="LogMossy09" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(36.674732, -12.240430)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.013878
+radius = 0.661225
+
+[node name="LogHollow10" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-0.176052, -35.802464)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 0.930365
+radius = 0.634340
+
+[node name="StumpOld11" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-4.335684, -47.817612)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.010551
+radius = 0.547382
+
+[node name="StumpMossy12" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-21.324226, -6.537571)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.676230
+radius = 0.375683
+
+[node name="BranchPile13" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-33.686844, 7.902006)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.507173
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-19.229631, -8.736470)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.464893
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-36.666553, 8.555473)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.836225
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(29.002481, -16.768011)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.360804
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-30.445246, -3.301430)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.604642
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-8.823997, -41.611095)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.484275
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-39.998672, 12.023937)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.635033
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(28.303082, -2.394368)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.273570
+radius = 0.454847
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(3.789332, -38.725529)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.212322
+radius = 0.484929
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="MeadowEdges"]
+position = Vector2(-4.681515, -22.219324)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.298096
+radius = 0.432699
+
+[node name="MosswoodVerge" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-36.796539, 12.358723)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 1.087718
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-94.878922, -11.217294)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.222711
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-71.669518, -14.637915)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.708341
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(1.423275, -28.001400)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.470780
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-24.148851, -5.475728)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.673328
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-35.603771, 6.900371)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.415563
+radius = 0.505558
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-22.746227, -35.743973)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.056476
+radius = 0.422590
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-7.163106, -65.928223)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.246950
+radius = 0.415650
+
+[node name="LogMossy09" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-20.554306, -32.557026)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.237608
+radius = 0.807136
+
+[node name="LogHollow10" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-14.204056, -39.016430)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.055719
+radius = 0.719809
+
+[node name="StumpOld11" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(2.647783, -28.830662)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.195147
+radius = 0.647371
+
+[node name="StumpMossy12" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-68.476578, -8.033634)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.688287
+radius = 0.382381
+
+[node name="BranchPile13" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-8.245532, -67.400192)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.669587
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-61.480850, -2.797627)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.474218
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-72.157265, -18.449554)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.908422
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-25.009985, -57.596821)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.106274
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-22.514919, -6.269509)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.723036
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-91.329628, -5.369857)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.584411
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-30.427547, -57.307533)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.667370
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(6.359399, -44.722309)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.156108
+radius = 0.412896
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-46.677650, 1.116231)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.016919
+radius = 0.406768
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="MosswoodVerge"]
+position = Vector2(-88.451828, -1.907341)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.223509
+radius = 0.407836
+
+[node name="MeadowPondWoods" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(100.582832, -44.098637)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.839619
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(40.314346, -23.400898)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.373351
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(73.422737, -19.095272)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.753324
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(101.179588, -19.276270)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.546958
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(32.397278, -27.176018)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.671735
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(38.074451, -21.163601)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.181150
+radius = 0.421839
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(85.814842, -69.805771)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.099382
+radius = 0.439753
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(71.988991, -12.812282)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.372502
+radius = 0.457501
+
+[node name="LogMossy09" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(37.541122, -40.057575)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.139745
+radius = 0.743312
+
+[node name="LogHollow10" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(98.009598, -39.880371)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.172594
+radius = 0.799496
+
+[node name="StumpOld11" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(34.090672, -25.166996)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.249474
+radius = 0.676798
+
+[node name="StumpMossy12" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(51.372234, -67.099915)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.682656
+radius = 0.379253
+
+[node name="BranchPile13" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(92.496788, -70.225891)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.701664
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(94.435265, -46.878105)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.573409
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(91.258484, -72.410362)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.765428
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(42.088867, -61.100567)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 0.994790
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(37.899963, -59.151920)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.728002
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(33.924831, -38.343922)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.440841
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(49.975563, -34.459938)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.627035
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(74.818970, -14.040259)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.518115
+radius = 0.542184
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(54.344051, -42.738380)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 0.956519
+radius = 0.382608
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="MeadowPondWoods"]
+position = Vector2(68.020439, -29.754631)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.265637
+radius = 0.421879
+
+[node name="RiverbendNorth" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(41.554104, -122.581970)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.837058
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(34.382805, -142.244843)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.355818
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(42.490234, -101.452148)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.631219
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-9.271118, -100.780136)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.553664
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-6.213629, -137.333984)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.595041
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(27.900377, -142.560089)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.330103
+radius = 0.475037
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(56.882538, -101.559883)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.184247
+radius = 0.473699
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-5.213966, -101.615021)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.168457
+radius = 0.389486
+
+[node name="LogMossy09" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(28.442322, -111.799973)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.018844
+radius = 0.664463
+
+[node name="LogHollow10" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-19.977488, -108.361649)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.018543
+radius = 0.694461
+
+[node name="StumpOld11" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(2.028928, -99.481033)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.148953
+radius = 0.622349
+
+[node name="StumpMossy12" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-13.849741, -99.022011)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.727916
+radius = 0.404398
+
+[node name="BranchPile13" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(52.024151, -118.649620)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.554950
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-18.949526, -102.186890)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.592395
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-2.713157, -103.667862)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.769098
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(36.843189, -122.765343)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.206650
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-15.324515, -104.700745)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.646643
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-9.999640, -109.066902)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.531819
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-0.839392, -104.701759)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.577176
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-13.514413, -96.576538)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.498959
+radius = 0.535343
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-7.474265, -107.772362)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.356381
+radius = 0.542552
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="RiverbendNorth"]
+position = Vector2(-10.785540, -105.498863)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.131518
+radius = 0.377173
+
+[node name="Briarwood" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="Briarwood"]
+position = Vector2(23.968452, -135.880295)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.989324
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="Briarwood"]
+position = Vector2(-25.553083, -147.979126)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.147423
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="Briarwood"]
+position = Vector2(-13.545483, -161.906616)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.619305
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="Briarwood"]
+position = Vector2(-1.146878, -148.333633)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.583254
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="Briarwood"]
+position = Vector2(-29.441748, -164.068817)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.511887
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="Briarwood"]
+position = Vector2(-1.657882, -133.009521)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.523071
+radius = 0.543954
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="Briarwood"]
+position = Vector2(-13.326455, -145.512177)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.071312
+radius = 0.428525
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="Briarwood"]
+position = Vector2(4.157798, -161.710510)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.537588
+radius = 0.512529
+
+[node name="LogMossy09" type="Marker2D" parent="Briarwood"]
+position = Vector2(-11.529123, -162.499542)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.006506
+radius = 0.656417
+
+[node name="LogHollow10" type="Marker2D" parent="Briarwood"]
+position = Vector2(36.098251, -198.796188)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 0.890662
+radius = 0.607270
+
+[node name="StumpOld11" type="Marker2D" parent="Briarwood"]
+position = Vector2(-8.676722, -136.510498)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.062608
+radius = 0.575579
+
+[node name="StumpMossy12" type="Marker2D" parent="Briarwood"]
+position = Vector2(22.752924, -140.932693)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.715484
+radius = 0.397491
+
+[node name="BranchPile13" type="Marker2D" parent="Briarwood"]
+position = Vector2(-32.529289, -147.542130)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.515632
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="Briarwood"]
+position = Vector2(41.709312, -191.433884)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.548624
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="Briarwood"]
+position = Vector2(29.923988, -138.831238)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.760297
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="Briarwood"]
+position = Vector2(-16.157997, -142.359222)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.117881
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="Briarwood"]
+position = Vector2(27.463331, -196.789673)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.626456
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="Briarwood"]
+position = Vector2(-29.659349, -153.684647)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.444167
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="Briarwood"]
+position = Vector2(25.928320, -158.601517)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.568829
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="Briarwood"]
+position = Vector2(35.889473, -163.400284)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.503461
+radius = 0.536950
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="Briarwood"]
+position = Vector2(44.493538, -162.139420)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.200049
+radius = 0.480020
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="Briarwood"]
+position = Vector2(-1.269603, -139.977615)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.559718
+radius = 0.519906
+
+[node name="WillowmereWoods" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(80.451469, -215.881744)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.921270
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(103.065880, -165.909790)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.051716
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(88.764656, -217.889267)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.819611
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(95.934502, -218.526642)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.496490
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(69.617165, -206.551483)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.617890
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(77.094597, -206.036636)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.539096
+radius = 0.549677
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(104.393036, -165.735703)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.248045
+radius = 0.499218
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(85.862595, -204.694336)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.574208
+radius = 0.524736
+
+[node name="LogMossy09" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(74.039284, -195.008224)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.142151
+radius = 0.744881
+
+[node name="LogHollow10" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(78.209023, -211.504196)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 0.947628
+radius = 0.646110
+
+[node name="StumpOld11" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(88.050735, -209.387177)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.149107
+radius = 0.622433
+
+[node name="StumpMossy12" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(83.310791, -213.278610)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.851221
+radius = 0.472900
+
+[node name="BranchPile13" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(86.852844, -208.420639)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.536901
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(92.427147, -215.841324)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.552072
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(84.965385, -205.802826)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.775895
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(116.714149, -167.250214)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.272263
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(84.726616, -207.720398)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.605010
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(109.130966, -168.241821)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.460988
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(124.874992, -171.238434)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.510617
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(92.158501, -209.103149)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.186182
+radius = 0.423637
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(71.715111, -207.846695)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 0.946809
+radius = 0.378724
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="WillowmereWoods"]
+position = Vector2(94.471581, -165.230347)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.296566
+radius = 0.432189
+
+[node name="WestRampartWoods" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-168.441284, -272.007812)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.928880
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-233.164246, -252.446915)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.197035
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-225.764816, -263.777710)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.739527
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-203.004349, -303.850128)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.473221
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-213.373123, -257.532776)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.524495
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-204.420944, -240.353455)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.116189
+radius = 0.398639
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-230.438324, -269.030090)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 0.957114
+radius = 0.382846
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-188.873016, -318.516510)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.337224
+radius = 0.445741
+
+[node name="LogMossy09" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-179.477356, -316.005432)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 0.886263
+radius = 0.577998
+
+[node name="LogHollow10" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-161.935944, -291.637299)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 0.882301
+radius = 0.601569
+
+[node name="StumpOld11" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-170.758224, -253.554962)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.229400
+radius = 0.665925
+
+[node name="StumpMossy12" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-213.024170, -247.718369)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.744359
+radius = 0.413533
+
+[node name="BranchPile13" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-227.570908, -257.939270)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.575510
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-162.155258, -267.660065)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.478029
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-222.770081, -318.380463)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 1.021701
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-229.613831, -297.989227)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.192033
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-223.422745, -256.154022)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.628533
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-193.979858, -262.493256)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.490462
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-174.689087, -303.567169)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.645406
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-172.995407, -301.158539)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.084278
+radius = 0.387242
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-209.447937, -277.417267)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.320792
+radius = 0.528317
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="WestRampartWoods"]
+position = Vector2(-175.816574, -286.461273)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.580924
+radius = 0.526975
+
+[node name="FernWoods" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="FernWoods"]
+position = Vector2(-76.281570, -217.939774)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.978582
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="FernWoods"]
+position = Vector2(-74.613861, -195.986038)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.132075
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="FernWoods"]
+position = Vector2(-22.231829, -201.858475)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.580424
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="FernWoods"]
+position = Vector2(-78.709229, -222.744659)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.529212
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="FernWoods"]
+position = Vector2(-39.231682, -210.016815)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.711657
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="FernWoods"]
+position = Vector2(-81.099976, -217.710709)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.533860
+radius = 0.547807
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="FernWoods"]
+position = Vector2(-19.688265, -207.317184)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.231918
+radius = 0.492767
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="FernWoods"]
+position = Vector2(-63.824593, -238.384476)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.247323
+radius = 0.415774
+
+[node name="LogMossy09" type="Marker2D" parent="FernWoods"]
+position = Vector2(-13.156270, -222.110687)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 0.866061
+radius = 0.564823
+
+[node name="LogHollow10" type="Marker2D" parent="FernWoods"]
+position = Vector2(-79.475456, -224.201660)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.150921
+radius = 0.784719
+
+[node name="StumpOld11" type="Marker2D" parent="FernWoods"]
+position = Vector2(-22.577354, -214.978699)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.089781
+radius = 0.590298
+
+[node name="StumpMossy12" type="Marker2D" parent="FernWoods"]
+position = Vector2(-47.480312, -197.653748)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.738175
+radius = 0.410097
+
+[node name="BranchPile13" type="Marker2D" parent="FernWoods"]
+position = Vector2(-76.376251, -194.145676)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.637898
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="FernWoods"]
+position = Vector2(-18.511721, -229.026917)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.639718
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="FernWoods"]
+position = Vector2(-20.496946, -226.444901)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.888994
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="FernWoods"]
+position = Vector2(-79.554527, -203.621902)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 0.983398
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="FernWoods"]
+position = Vector2(-20.974697, -218.913300)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.578982
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="FernWoods"]
+position = Vector2(-16.277487, -223.585037)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.565501
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="FernWoods"]
+position = Vector2(-75.723366, -234.625595)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.608285
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="FernWoods"]
+position = Vector2(-23.396503, -218.283478)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.481806
+radius = 0.529217
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="FernWoods"]
+position = Vector2(-36.486610, -202.479477)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.129627
+radius = 0.451851
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="FernWoods"]
+position = Vector2(-47.589405, -210.487656)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.414984
+radius = 0.471661
+
+[node name="BirchWoods" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="BirchWoods"]
+position = Vector2(38.857735, -253.397018)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.854799
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="BirchWoods"]
+position = Vector2(20.723042, -255.593185)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.367722
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="BirchWoods"]
+position = Vector2(65.099312, -282.442230)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.600795
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="BirchWoods"]
+position = Vector2(68.015816, -252.628479)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.483558
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="BirchWoods"]
+position = Vector2(68.458839, -272.146240)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.591778
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="BirchWoods"]
+position = Vector2(47.662739, -274.665070)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.327965
+radius = 0.474273
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="BirchWoods"]
+position = Vector2(61.816658, -253.155197)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.322646
+radius = 0.529059
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="BirchWoods"]
+position = Vector2(50.439232, -252.960968)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.343936
+radius = 0.447979
+
+[node name="LogMossy09" type="Marker2D" parent="BirchWoods"]
+position = Vector2(51.075260, -290.921478)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.079842
+radius = 0.704245
+
+[node name="LogHollow10" type="Marker2D" parent="BirchWoods"]
+position = Vector2(37.308971, -245.379044)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.182015
+radius = 0.805919
+
+[node name="StumpOld11" type="Marker2D" parent="BirchWoods"]
+position = Vector2(22.565248, -249.096268)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.022979
+radius = 0.554113
+
+[node name="StumpMossy12" type="Marker2D" parent="BirchWoods"]
+position = Vector2(53.613686, -240.933853)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.796173
+radius = 0.442318
+
+[node name="BranchPile13" type="Marker2D" parent="BirchWoods"]
+position = Vector2(25.458992, -266.690857)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.686937
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="BirchWoods"]
+position = Vector2(41.327953, -241.305786)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.525031
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="BirchWoods"]
+position = Vector2(29.118866, -251.347229)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.884062
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="BirchWoods"]
+position = Vector2(71.061363, -239.614182)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.208868
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="BirchWoods"]
+position = Vector2(76.613159, -261.949341)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.718594
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="BirchWoods"]
+position = Vector2(63.951809, -239.976944)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.574188
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="BirchWoods"]
+position = Vector2(24.310577, -255.695938)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.602403
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="BirchWoods"]
+position = Vector2(48.731216, -253.917358)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.531988
+radius = 0.547139
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="BirchWoods"]
+position = Vector2(31.445374, -267.336700)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.199325
+radius = 0.479730
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="BirchWoods"]
+position = Vector2(45.082352, -303.687164)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.133597
+radius = 0.377866
+
+[node name="IvykeepWoods" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-97.160553, -303.090912)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.827700
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-102.664993, -349.541504)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.349534
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-54.530117, -341.505859)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.734197
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-86.633583, -284.261200)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.521742
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-99.342194, -343.207123)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.713811
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-57.809219, -348.441467)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.283023
+radius = 0.458222
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-96.106499, -301.343170)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.353175
+radius = 0.541270
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-84.598732, -281.202118)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.455672
+radius = 0.485224
+
+[node name="LogMossy09" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-72.663513, -282.654816)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.160018
+radius = 0.756534
+
+[node name="LogHollow10" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-85.249992, -337.795776)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 0.917645
+radius = 0.625667
+
+[node name="StumpOld11" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-118.853088, -302.516296)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.139307
+radius = 0.617125
+
+[node name="StumpMossy12" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-111.218483, -316.771973)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.888154
+radius = 0.493419
+
+[node name="BranchPile13" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-97.323875, -342.262634)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.606951
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-114.366516, -328.337830)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.473725
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-90.296158, -332.356628)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.912849
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-87.108688, -342.807220)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.296212
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-65.260826, -277.661926)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.594595
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-104.574104, -318.004486)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.416884
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-101.306664, -341.339264)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.527483
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-61.399780, -289.112610)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.307915
+radius = 0.467112
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-100.407433, -299.501556)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.344673
+radius = 0.537869
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="IvykeepWoods"]
+position = Vector2(-105.305382, -343.662628)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.558454
+radius = 0.519485
+
+[node name="MoonlightVerge" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-51.432896, -371.572693)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.880756
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-51.252823, -367.629913)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.020281
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-25.161823, -373.613922)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.763292
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-16.897039, -379.123749)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.458380
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-49.127789, -347.750854)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.667695
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-50.448200, -368.712677)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.153356
+radius = 0.411913
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-30.044930, -370.303192)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.266089
+radius = 0.506436
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-78.108994, -368.440613)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.381422
+radius = 0.460474
+
+[node name="LogMossy09" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-36.520058, -365.910370)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.248305
+radius = 0.814112
+
+[node name="LogHollow10" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-66.712120, -365.779572)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.125508
+radius = 0.767392
+
+[node name="StumpOld11" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-20.813269, -372.393402)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.151248
+radius = 0.623593
+
+[node name="StumpMossy12" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-36.799198, -363.219879)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.970950
+radius = 0.539417
+
+[node name="BranchPile13" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-41.529308, -360.589630)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.520763
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-42.223694, -336.949738)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.569569
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-40.308071, -357.980713)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.919534
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-39.658329, -337.066620)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.005578
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-45.705250, -353.075867)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.727161
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-83.889320, -377.470123)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.472386
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-22.070148, -371.705902)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.584433
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-18.259483, -363.529633)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.178177
+radius = 0.420778
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-43.050972, -340.143799)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.229863
+radius = 0.491945
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="MoonlightVerge"]
+position = Vector2(-70.534126, -388.472137)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.564977
+radius = 0.521659
+
+[node name="Northwood" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="Northwood"]
+position = Vector2(-147.019943, -385.115662)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.791534
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="Northwood"]
+position = Vector2(-152.886948, -411.010437)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.041603
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="Northwood"]
+position = Vector2(-151.151184, -393.723663)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.669623
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="Northwood"]
+position = Vector2(-182.868515, -381.981964)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.463459
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="Northwood"]
+position = Vector2(-133.013367, -421.374390)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.540547
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="Northwood"]
+position = Vector2(-149.613281, -429.214813)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.384105
+radius = 0.494323
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="Northwood"]
+position = Vector2(-180.880829, -427.353180)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.016842
+radius = 0.406737
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="Northwood"]
+position = Vector2(-170.593643, -376.436890)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.144017
+radius = 0.381339
+
+[node name="LogMossy09" type="Marker2D" parent="Northwood"]
+position = Vector2(-166.243683, -443.328583)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 0.863816
+radius = 0.563358
+
+[node name="LogHollow10" type="Marker2D" parent="Northwood"]
+position = Vector2(-182.230667, -423.058441)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.158891
+radius = 0.790153
+
+[node name="StumpOld11" type="Marker2D" parent="Northwood"]
+position = Vector2(-182.412735, -450.296448)
+script = ExtResource("1")
+kind = "stump_old"
+height = 1.289092
+radius = 0.698258
+
+[node name="StumpMossy12" type="Marker2D" parent="Northwood"]
+position = Vector2(-150.977371, -420.610046)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.926047
+radius = 0.514471
+
+[node name="BranchPile13" type="Marker2D" parent="Northwood"]
+position = Vector2(-155.265366, -397.685760)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.593562
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="Northwood"]
+position = Vector2(-164.271683, -432.282471)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.531615
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="Northwood"]
+position = Vector2(-169.511566, -448.676147)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 1.064718
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="Northwood"]
+position = Vector2(-144.049759, -425.954071)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.165187
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="Northwood"]
+position = Vector2(-170.076523, -425.258148)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.626511
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="Northwood"]
+position = Vector2(-135.179062, -429.418610)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.497456
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="Northwood"]
+position = Vector2(-178.174698, -452.522491)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.677497
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="Northwood"]
+position = Vector2(-148.533920, -440.681671)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.428733
+radius = 0.510262
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="Northwood"]
+position = Vector2(-150.623505, -445.186188)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.048663
+radius = 0.419465
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="Northwood"]
+position = Vector2(-195.093201, -398.241760)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.356863
+radius = 0.452288
+
+[node name="NortheastWoods" type="Node2D" parent="."]
+
+[node name="FernBroad01" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(113.464226, -399.186523)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 0.931814
+radius = 0.000000
+
+[node name="FernUpright02" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(155.149780, -445.257050)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 0.994954
+radius = 0.000000
+
+[node name="FernUnfurling03" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(88.084747, -404.498901)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.811465
+radius = 0.000000
+
+[node name="MushroomsOchre04" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(153.525314, -414.979736)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.508486
+radius = 0.000000
+
+[node name="MushroomsRed05" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(110.757446, -409.342072)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.673971
+radius = 0.000000
+
+[node name="BushWhiteBlossom06" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(88.410690, -415.399872)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.339740
+radius = 0.478479
+
+[node name="BushBlueBlossom07" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(87.665115, -453.821991)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.138579
+radius = 0.455432
+
+[node name="BushRoseBlossom08" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(111.676964, -414.410034)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.332438
+radius = 0.444146
+
+[node name="LogMossy09" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(141.278671, -408.403259)
+script = ExtResource("1")
+kind = "log_mossy"
+height = 1.003311
+radius = 0.654333
+
+[node name="LogHollow10" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(108.146141, -400.163086)
+script = ExtResource("1")
+kind = "log_hollow"
+height = 1.089886
+radius = 0.743104
+
+[node name="StumpOld11" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(96.169266, -433.707184)
+script = ExtResource("1")
+kind = "stump_old"
+height = 0.934495
+radius = 0.506185
+
+[node name="StumpMossy12" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(93.149490, -413.456146)
+script = ExtResource("1")
+kind = "stump_mossy"
+height = 0.772995
+radius = 0.429442
+
+[node name="BranchPile13" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(83.351212, -430.375488)
+script = ExtResource("1")
+kind = "branch_pile"
+height = 0.490002
+radius = 0.000000
+
+[node name="ExposedRoots14" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(96.784691, -446.905060)
+script = ExtResource("1")
+kind = "exposed_roots"
+height = 0.480904
+radius = 0.000000
+
+[node name="FernBroad15" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(96.362907, -450.116974)
+script = ExtResource("1")
+kind = "fern_broad"
+height = 1.056570
+radius = 0.000000
+
+[node name="FernUpright16" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(89.228500, -404.973602)
+script = ExtResource("1")
+kind = "fern_upright"
+height = 1.202091
+radius = 0.000000
+
+[node name="FernUnfurling17" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(112.092728, -428.808960)
+script = ExtResource("1")
+kind = "fern_unfurling"
+height = 0.604140
+radius = 0.000000
+
+[node name="MushroomsOchre18" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(160.374680, -408.674866)
+script = ExtResource("1")
+kind = "mushrooms_ochre"
+height = 0.556038
+radius = 0.000000
+
+[node name="MushroomsRed19" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(88.222595, -440.850189)
+script = ExtResource("1")
+kind = "mushrooms_red"
+height = 0.656234
+radius = 0.000000
+
+[node name="BushWhiteBlossom20" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(103.912682, -422.131592)
+script = ExtResource("1")
+kind = "bush_white_blossom"
+height = 1.130459
+radius = 0.403735
+
+[node name="BushBlueBlossom21" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(102.481804, -408.739685)
+script = ExtResource("1")
+kind = "bush_blue_blossom"
+height = 1.116002
+radius = 0.446401
+
+[node name="BushRoseBlossom22" type="Marker2D" parent="NortheastWoods"]
+position = Vector2(135.310349, -448.089447)
+script = ExtResource("1")
+kind = "bush_rose_blossom"
+height = 1.321600
+radius = 0.440533
+
+[node name="PondBank00" type="Node2D" parent="."]
+
+[node name="ReedsTall01" type="Marker2D" parent="PondBank00"]
+position = Vector2(80.132797, -43.304317)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.542560
+radius = 0.000000
+
+[node name="ReedsShort02" type="Marker2D" parent="PondBank00"]
+position = Vector2(78.574913, -50.447891)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.900522
+radius = 0.000000
+
+[node name="Cattails03" type="Marker2D" parent="PondBank00"]
+position = Vector2(72.317001, -51.670551)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.999739
+radius = 0.000000
+
+[node name="BankGrassSoft04" type="Marker2D" parent="PondBank00"]
+position = Vector2(62.058460, -51.569153)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.657824
+radius = 0.000000
+
+[node name="BankGrassRush05" type="Marker2D" parent="PondBank00"]
+position = Vector2(60.020874, -49.845249)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.731815
+radius = 0.000000
+
+[node name="ShoreStonesSmall06" type="Marker2D" parent="PondBank00"]
+position = Vector2(56.450504, -45.064503)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.676153
+radius = 0.434670
+
+[node name="ShoreStonesLayered07" type="Marker2D" parent="PondBank00"]
+position = Vector2(58.651524, -39.794147)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 1.074663
+radius = 0.654143
+
+[node name="ShoreStonesMossy08" type="Marker2D" parent="PondBank00"]
+position = Vector2(61.924915, -35.500072)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.653837
+radius = 0.423071
+
+[node name="ReedsTall09" type="Marker2D" parent="PondBank00"]
+position = Vector2(69.855766, -35.238560)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.782286
+radius = 0.000000
+
+[node name="ReedsShort10" type="Marker2D" parent="PondBank00"]
+position = Vector2(77.235382, -38.715939)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.978618
+radius = 0.000000
+
+[node name="PoolLilies00" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies00"]
+position = Vector2(67.715149, -42.857475)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.939638
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies00"]
+position = Vector2(69.673393, -46.651833)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 0.840097
+radius = 0.000000
+
+[node name="LilyPadsGreen03" type="Marker2D" parent="PoolLilies00"]
+position = Vector2(68.483437, -46.323212)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.781068
+radius = 0.000000
+
+[node name="LilyPadsFlower04" type="Marker2D" parent="PoolLilies00"]
+position = Vector2(69.168861, -40.171024)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 1.055261
+radius = 0.000000
+
+[node name="PondBank01" type="Node2D" parent="."]
+
+[node name="ReedsShort01" type="Marker2D" parent="PondBank01"]
+position = Vector2(-183.208252, -252.769852)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 1.093588
+radius = 0.000000
+
+[node name="Cattails02" type="Marker2D" parent="PondBank01"]
+position = Vector2(-185.307846, -258.656738)
+script = ExtResource("1")
+kind = "cattails"
+height = 2.044548
+radius = 0.000000
+
+[node name="BankGrassSoft03" type="Marker2D" parent="PondBank01"]
+position = Vector2(-190.252151, -261.697021)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.502525
+radius = 0.000000
+
+[node name="BankGrassRush04" type="Marker2D" parent="PondBank01"]
+position = Vector2(-201.177994, -262.401001)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.725548
+radius = 0.000000
+
+[node name="ShoreStonesSmall05" type="Marker2D" parent="PondBank01"]
+position = Vector2(-206.585739, -259.348114)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.693486
+radius = 0.445812
+
+[node name="ShoreStonesLayered06" type="Marker2D" parent="PondBank01"]
+position = Vector2(-209.729675, -251.544861)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 1.208588
+radius = 0.735662
+
+[node name="ShoreStonesMossy07" type="Marker2D" parent="PondBank01"]
+position = Vector2(-207.265747, -244.123184)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.709646
+radius = 0.459183
+
+[node name="ReedsTall08" type="Marker2D" parent="PondBank01"]
+position = Vector2(-203.588791, -241.903549)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.469218
+radius = 0.000000
+
+[node name="ReedsShort09" type="Marker2D" parent="PondBank01"]
+position = Vector2(-191.956070, -243.318695)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.932709
+radius = 0.000000
+
+[node name="Cattails10" type="Marker2D" parent="PondBank01"]
+position = Vector2(-185.938293, -245.291061)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.479242
+radius = 0.000000
+
+[node name="PoolLilies01" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies01"]
+position = Vector2(-200.336151, -247.567429)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.946522
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies01"]
+position = Vector2(-197.976349, -254.722198)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 0.871271
+radius = 0.000000
+
+[node name="LilyPadsGreen03" type="Marker2D" parent="PoolLilies01"]
+position = Vector2(-191.746582, -252.907410)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.928848
+radius = 0.000000
+
+[node name="LilyPadsFlower04" type="Marker2D" parent="PoolLilies01"]
+position = Vector2(-199.783142, -248.968704)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 1.141994
+radius = 0.000000
+
+[node name="PondBank02" type="Node2D" parent="."]
+
+[node name="Cattails01" type="Marker2D" parent="PondBank02"]
+position = Vector2(-177.486115, -219.509140)
+script = ExtResource("1")
+kind = "cattails"
+height = 2.040483
+radius = 0.000000
+
+[node name="BankGrassSoft02" type="Marker2D" parent="PondBank02"]
+position = Vector2(-177.920288, -221.471512)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.605720
+radius = 0.000000
+
+[node name="BankGrassRush03" type="Marker2D" parent="PondBank02"]
+position = Vector2(-179.343353, -224.545151)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.864713
+radius = 0.000000
+
+[node name="ShoreStonesLayered04" type="Marker2D" parent="PondBank02"]
+position = Vector2(-189.115341, -222.343689)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 1.250814
+radius = 0.761365
+
+[node name="ShoreStonesMossy05" type="Marker2D" parent="PondBank02"]
+position = Vector2(-188.710907, -219.321121)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.888769
+radius = 0.575086
+
+[node name="ReedsTall06" type="Marker2D" parent="PondBank02"]
+position = Vector2(-188.038223, -215.052399)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.557187
+radius = 0.000000
+
+[node name="ReedsShort07" type="Marker2D" parent="PondBank02"]
+position = Vector2(-185.236786, -214.831863)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.784731
+radius = 0.000000
+
+[node name="Cattails08" type="Marker2D" parent="PondBank02"]
+position = Vector2(-181.311722, -214.226990)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.587851
+radius = 0.000000
+
+[node name="BankGrassSoft09" type="Marker2D" parent="PondBank02"]
+position = Vector2(-177.444870, -216.846451)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.551682
+radius = 0.000000
+
+[node name="PoolLilies02" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies02"]
+position = Vector2(-182.280640, -217.280624)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 1.096817
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies02"]
+position = Vector2(-184.079193, -219.382568)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 1.051213
+radius = 0.000000
+
+[node name="PondBank03" type="Node2D" parent="."]
+
+[node name="BankGrassSoft01" type="Marker2D" parent="PondBank03"]
+position = Vector2(-33.875256, -233.563187)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.648540
+radius = 0.000000
+
+[node name="BankGrassRush02" type="Marker2D" parent="PondBank03"]
+position = Vector2(-36.248875, -239.566330)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.919589
+radius = 0.000000
+
+[node name="ShoreStonesSmall03" type="Marker2D" parent="PondBank03"]
+position = Vector2(-41.335056, -244.741455)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.547982
+radius = 0.352274
+
+[node name="ShoreStonesLayered04" type="Marker2D" parent="PondBank03"]
+position = Vector2(-52.851223, -243.218613)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.912244
+radius = 0.555279
+
+[node name="ShoreStonesMossy05" type="Marker2D" parent="PondBank03"]
+position = Vector2(-59.869534, -240.494507)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.927491
+radius = 0.600141
+
+[node name="ReedsTall06" type="Marker2D" parent="PondBank03"]
+position = Vector2(-63.083309, -235.551193)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.738762
+radius = 0.000000
+
+[node name="ReedsShort07" type="Marker2D" parent="PondBank03"]
+position = Vector2(-60.725872, -230.059479)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.793702
+radius = 0.000000
+
+[node name="Cattails08" type="Marker2D" parent="PondBank03"]
+position = Vector2(-53.565292, -225.619888)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.990154
+radius = 0.000000
+
+[node name="BankGrassSoft09" type="Marker2D" parent="PondBank03"]
+position = Vector2(-45.656372, -225.034882)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.553074
+radius = 0.000000
+
+[node name="BankGrassRush10" type="Marker2D" parent="PondBank03"]
+position = Vector2(-36.732712, -229.962753)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.660661
+radius = 0.000000
+
+[node name="PoolLilies03" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies03"]
+position = Vector2(-44.462299, -236.999542)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.863871
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies03"]
+position = Vector2(-52.737801, -233.587341)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 0.828765
+radius = 0.000000
+
+[node name="LilyPadsGreen03" type="Marker2D" parent="PoolLilies03"]
+position = Vector2(-45.499439, -235.921509)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.894110
+radius = 0.000000
+
+[node name="LilyPadsFlower04" type="Marker2D" parent="PoolLilies03"]
+position = Vector2(-49.042793, -239.599731)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 0.992842
+radius = 0.000000
+
+[node name="PondBank04" type="Node2D" parent="."]
+
+[node name="BankGrassRush01" type="Marker2D" parent="PondBank04"]
+position = Vector2(-39.799114, -185.085327)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.892423
+radius = 0.000000
+
+[node name="ShoreStonesSmall02" type="Marker2D" parent="PondBank04"]
+position = Vector2(-40.212063, -190.108902)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.535756
+radius = 0.344415
+
+[node name="ShoreStonesLayered03" type="Marker2D" parent="PondBank04"]
+position = Vector2(-45.257675, -191.026108)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.954272
+radius = 0.580861
+
+[node name="ShoreStonesMossy04" type="Marker2D" parent="PondBank04"]
+position = Vector2(-48.350201, -192.304611)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.848997
+radius = 0.549351
+
+[node name="ReedsTall05" type="Marker2D" parent="PondBank04"]
+position = Vector2(-52.629845, -189.316620)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.388129
+radius = 0.000000
+
+[node name="ReedsShort06" type="Marker2D" parent="PondBank04"]
+position = Vector2(-53.358200, -185.880325)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.922649
+radius = 0.000000
+
+[node name="Cattails07" type="Marker2D" parent="PondBank04"]
+position = Vector2(-52.449959, -181.528748)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.808860
+radius = 0.000000
+
+[node name="BankGrassSoft08" type="Marker2D" parent="PondBank04"]
+position = Vector2(-49.725800, -180.019180)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.516392
+radius = 0.000000
+
+[node name="BankGrassRush09" type="Marker2D" parent="PondBank04"]
+position = Vector2(-45.893768, -180.722595)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.847238
+radius = 0.000000
+
+[node name="ShoreStonesSmall10" type="Marker2D" parent="PondBank04"]
+position = Vector2(-41.866325, -182.962860)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.666696
+radius = 0.428590
+
+[node name="PoolLilies04" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies04"]
+position = Vector2(-48.215046, -188.185867)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.905762
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies04"]
+position = Vector2(-45.921516, -186.100479)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 1.127818
+radius = 0.000000
+
+[node name="PondBank05" type="Node2D" parent="."]
+
+[node name="ShoreStonesSmall01" type="Marker2D" parent="PondBank05"]
+position = Vector2(69.762886, -264.122986)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.620650
+radius = 0.398989
+
+[node name="ShoreStonesLayered02" type="Marker2D" parent="PondBank05"]
+position = Vector2(67.477493, -270.343536)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.976495
+radius = 0.594389
+
+[node name="ShoreStonesMossy03" type="Marker2D" parent="PondBank05"]
+position = Vector2(59.809631, -274.379608)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.802739
+radius = 0.519419
+
+[node name="ReedsTall04" type="Marker2D" parent="PondBank05"]
+position = Vector2(55.137417, -274.217590)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.579806
+radius = 0.000000
+
+[node name="ReedsShort05" type="Marker2D" parent="PondBank05"]
+position = Vector2(46.777287, -269.235229)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.847586
+radius = 0.000000
+
+[node name="Cattails06" type="Marker2D" parent="PondBank05"]
+position = Vector2(44.406189, -264.805511)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.749579
+radius = 0.000000
+
+[node name="BankGrassSoft07" type="Marker2D" parent="PondBank05"]
+position = Vector2(46.779427, -259.568512)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.556137
+radius = 0.000000
+
+[node name="BankGrassRush08" type="Marker2D" parent="PondBank05"]
+position = Vector2(50.465023, -256.965759)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.710585
+radius = 0.000000
+
+[node name="ShoreStonesSmall09" type="Marker2D" parent="PondBank05"]
+position = Vector2(62.546253, -258.222382)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.642421
+radius = 0.412985
+
+[node name="ShoreStonesLayered10" type="Marker2D" parent="PondBank05"]
+position = Vector2(68.894897, -259.556946)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.955599
+radius = 0.581669
+
+[node name="PoolLilies05" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies05"]
+position = Vector2(58.482121, -264.078705)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.759436
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies05"]
+position = Vector2(57.526409, -266.623871)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 0.948830
+radius = 0.000000
+
+[node name="LilyPadsGreen03" type="Marker2D" parent="PoolLilies05"]
+position = Vector2(55.982815, -268.892090)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.873958
+radius = 0.000000
+
+[node name="LilyPadsFlower04" type="Marker2D" parent="PoolLilies05"]
+position = Vector2(57.483604, -260.878235)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 0.906595
+radius = 0.000000
+
+[node name="PondBank06" type="Node2D" parent="."]
+
+[node name="ShoreStonesLayered01" type="Marker2D" parent="PondBank06"]
+position = Vector2(50.108723, -297.754364)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.945499
+radius = 0.575521
+
+[node name="ShoreStonesMossy02" type="Marker2D" parent="PondBank06"]
+position = Vector2(47.918491, -299.656921)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.835487
+radius = 0.540609
+
+[node name="ReedsTall03" type="Marker2D" parent="PondBank06"]
+position = Vector2(44.173668, -302.571320)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.804701
+radius = 0.000000
+
+[node name="ReedsShort04" type="Marker2D" parent="PondBank06"]
+position = Vector2(41.581306, -301.513428)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.805130
+radius = 0.000000
+
+[node name="Cattails05" type="Marker2D" parent="PondBank06"]
+position = Vector2(36.824341, -299.185150)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.779811
+radius = 0.000000
+
+[node name="BankGrassSoft06" type="Marker2D" parent="PondBank06"]
+position = Vector2(35.390038, -296.410461)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.702034
+radius = 0.000000
+
+[node name="BankGrassRush07" type="Marker2D" parent="PondBank06"]
+position = Vector2(37.631325, -294.409485)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.645338
+radius = 0.000000
+
+[node name="ShoreStonesSmall08" type="Marker2D" parent="PondBank06"]
+position = Vector2(40.200527, -292.886963)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.753142
+radius = 0.484162
+
+[node name="ShoreStonesLayered09" type="Marker2D" parent="PondBank06"]
+position = Vector2(45.132401, -291.046234)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 1.093353
+radius = 0.665519
+
+[node name="PoolLilies06" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies06"]
+position = Vector2(42.198925, -297.687134)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.981432
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies06"]
+position = Vector2(41.686211, -296.863586)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 1.133331
+radius = 0.000000
+
+[node name="PondBank07" type="Node2D" parent="."]
+
+[node name="ShoreStonesMossy01" type="Marker2D" parent="PondBank07"]
+position = Vector2(-151.537079, -414.242035)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.645402
+radius = 0.417613
+
+[node name="ReedsTall02" type="Marker2D" parent="PondBank07"]
+position = Vector2(-152.970306, -419.115723)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.505830
+radius = 0.000000
+
+[node name="ReedsShort03" type="Marker2D" parent="PondBank07"]
+position = Vector2(-163.106064, -423.612701)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.885395
+radius = 0.000000
+
+[node name="Cattails04" type="Marker2D" parent="PondBank07"]
+position = Vector2(-167.986465, -421.677002)
+script = ExtResource("1")
+kind = "cattails"
+height = 2.076552
+radius = 0.000000
+
+[node name="BankGrassSoft05" type="Marker2D" parent="PondBank07"]
+position = Vector2(-177.714508, -418.368073)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.670085
+radius = 0.000000
+
+[node name="BankGrassRush06" type="Marker2D" parent="PondBank07"]
+position = Vector2(-176.829727, -411.523865)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.722818
+radius = 0.000000
+
+[node name="ShoreStonesSmall07" type="Marker2D" parent="PondBank07"]
+position = Vector2(-174.778259, -407.341461)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.568704
+radius = 0.365595
+
+[node name="ShoreStonesLayered08" type="Marker2D" parent="PondBank07"]
+position = Vector2(-171.271378, -403.539124)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 1.110312
+radius = 0.675842
+
+[node name="ShoreStonesMossy09" type="Marker2D" parent="PondBank07"]
+position = Vector2(-160.494690, -403.599091)
+script = ExtResource("1")
+kind = "shore_stones_mossy"
+height = 0.778257
+radius = 0.503578
+
+[node name="ReedsTall10" type="Marker2D" parent="PondBank07"]
+position = Vector2(-154.687775, -408.915588)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.942183
+radius = 0.000000
+
+[node name="PoolLilies07" type="Node2D" parent="."]
+
+[node name="LilyPadsGreen01" type="Marker2D" parent="PoolLilies07"]
+position = Vector2(-165.150162, -414.234314)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.974812
+radius = 0.000000
+
+[node name="LilyPadsFlower02" type="Marker2D" parent="PoolLilies07"]
+position = Vector2(-165.460846, -411.989258)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 0.953677
+radius = 0.000000
+
+[node name="LilyPadsGreen03" type="Marker2D" parent="PoolLilies07"]
+position = Vector2(-163.480347, -411.774780)
+script = ExtResource("1")
+kind = "lily_pads_green"
+height = 0.891829
+radius = 0.000000
+
+[node name="LilyPadsFlower04" type="Marker2D" parent="PoolLilies07"]
+position = Vector2(-164.009415, -417.757965)
+script = ExtResource("1")
+kind = "lily_pads_flower"
+height = 1.034148
+radius = 0.000000
+
+[node name="StreamBank00" type="Node2D" parent="."]
+
+[node name="BankGrassRush01" type="Marker2D" parent="StreamBank00"]
+position = Vector2(74.144562, -52.636806)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.872327
+radius = 0.000000
+
+[node name="BankGrassSoft02" type="Marker2D" parent="StreamBank00"]
+position = Vector2(77.964890, -48.634510)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.618005
+radius = 0.000000
+
+[node name="ReedsTall03" type="Marker2D" parent="StreamBank00"]
+position = Vector2(74.590706, -54.307606)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.508841
+radius = 0.000000
+
+[node name="Cattails04" type="Marker2D" parent="StreamBank00"]
+position = Vector2(81.790749, -54.468597)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.723822
+radius = 0.000000
+
+[node name="BankGrassRush05" type="Marker2D" parent="StreamBank00"]
+position = Vector2(73.371582, -57.002964)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.744760
+radius = 0.000000
+
+[node name="BankGrassRush06" type="Marker2D" parent="StreamBank00"]
+position = Vector2(74.014412, -64.680069)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.902646
+radius = 0.000000
+
+[node name="Cattails07" type="Marker2D" parent="StreamBank00"]
+position = Vector2(78.580574, -67.801201)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.848107
+radius = 0.000000
+
+[node name="BankGrassSoft08" type="Marker2D" parent="StreamBank00"]
+position = Vector2(83.227638, -62.748215)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.567875
+radius = 0.000000
+
+[node name="ReedsTall09" type="Marker2D" parent="StreamBank00"]
+position = Vector2(84.317566, -69.887627)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.561617
+radius = 0.000000
+
+[node name="ReedsTall10" type="Marker2D" parent="StreamBank00"]
+position = Vector2(78.473877, -73.825966)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.685529
+radius = 0.000000
+
+[node name="ReedsTall11" type="Marker2D" parent="StreamBank00"]
+position = Vector2(83.117851, -73.586487)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.733239
+radius = 0.000000
+
+[node name="ReedsShort12" type="Marker2D" parent="StreamBank00"]
+position = Vector2(79.738968, -78.997658)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.993710
+radius = 0.000000
+
+[node name="BankGrassSoft13" type="Marker2D" parent="StreamBank00"]
+position = Vector2(84.219673, -76.934448)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.630515
+radius = 0.000000
+
+[node name="BankGrassRush14" type="Marker2D" parent="StreamBank00"]
+position = Vector2(81.352409, -84.102058)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.665179
+radius = 0.000000
+
+[node name="BankGrassRush15" type="Marker2D" parent="StreamBank00"]
+position = Vector2(86.789871, -81.143860)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.697978
+radius = 0.000000
+
+[node name="StreamBank01" type="Node2D" parent="."]
+
+[node name="Cattails01" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-188.085754, -223.549118)
+script = ExtResource("1")
+kind = "cattails"
+height = 2.043357
+radius = 0.000000
+
+[node name="BankGrassRush02" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-186.782349, -229.466293)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.792727
+radius = 0.000000
+
+[node name="Cattails03" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-185.527542, -230.207001)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.618648
+radius = 0.000000
+
+[node name="BankGrassRush04" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-179.956863, -231.954773)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.713516
+radius = 0.000000
+
+[node name="Cattails05" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-188.917114, -232.527817)
+script = ExtResource("1")
+kind = "cattails"
+height = 2.036072
+radius = 0.000000
+
+[node name="ReedsTall06" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-192.991882, -239.077362)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.976476
+radius = 0.000000
+
+[node name="ReedsTall07" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-190.792465, -243.475967)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.424772
+radius = 0.000000
+
+[node name="BankGrassSoft08" type="Marker2D" parent="StreamBank01"]
+position = Vector2(-185.716614, -240.698746)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.519488
+radius = 0.000000
+
+[node name="StreamBank02" type="Node2D" parent="."]
+
+[node name="BankGrassSoft01" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-54.067875, -190.147369)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.649905
+radius = 0.000000
+
+[node name="BankGrassRush02" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-48.555759, -193.672119)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.875517
+radius = 0.000000
+
+[node name="ReedsShort03" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-53.972195, -197.769180)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.871633
+radius = 0.000000
+
+[node name="BankGrassRush04" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-48.628551, -195.017700)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.834127
+radius = 0.000000
+
+[node name="Cattails05" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-51.548824, -201.458984)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.556943
+radius = 0.000000
+
+[node name="ReedsTall06" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-46.275661, -201.463699)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.912200
+radius = 0.000000
+
+[node name="Cattails07" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-50.268238, -207.898010)
+script = ExtResource("1")
+kind = "cattails"
+height = 1.886658
+radius = 0.000000
+
+[node name="ReedsTall08" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-58.167572, -210.640427)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.382501
+radius = 0.000000
+
+[node name="ReedsTall09" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-50.432812, -214.437866)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.648575
+radius = 0.000000
+
+[node name="BankGrassSoft10" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-54.268967, -220.604889)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.501197
+radius = 0.000000
+
+[node name="BankGrassRush11" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-47.770210, -218.561539)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.695811
+radius = 0.000000
+
+[node name="ReedsTall12" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-52.409222, -224.235672)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.584045
+radius = 0.000000
+
+[node name="ReedsTall13" type="Marker2D" parent="StreamBank02"]
+position = Vector2(-46.796280, -224.550339)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.571006
+radius = 0.000000
+
+[node name="StreamBank03" type="Node2D" parent="."]
+
+[node name="ReedsTall01" type="Marker2D" parent="StreamBank03"]
+position = Vector2(48.545197, -285.573883)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.446683
+radius = 0.000000
+
+[node name="BankGrassSoft02" type="Marker2D" parent="StreamBank03"]
+position = Vector2(44.280212, -289.498535)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.706023
+radius = 0.000000
+
+[node name="ReedsTall03" type="Marker2D" parent="StreamBank03"]
+position = Vector2(47.438114, -283.681671)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.359459
+radius = 0.000000
+
+[node name="ReedsTall04" type="Marker2D" parent="StreamBank03"]
+position = Vector2(40.214912, -283.181854)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.500259
+radius = 0.000000
+
+[node name="BankGrassSoft05" type="Marker2D" parent="StreamBank03"]
+position = Vector2(48.829201, -283.543579)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.593317
+radius = 0.000000
+
+[node name="BankGrassSoft06" type="Marker2D" parent="StreamBank03"]
+position = Vector2(45.565323, -278.114746)
+script = ExtResource("1")
+kind = "bank_grass_soft"
+height = 0.685736
+radius = 0.000000
+
+[node name="ReedsShort07" type="Marker2D" parent="StreamBank03"]
+position = Vector2(48.974083, -276.214813)
+script = ExtResource("1")
+kind = "reeds_short"
+height = 0.934400
+radius = 0.000000
+
+[node name="ReedsTall08" type="Marker2D" parent="StreamBank03"]
+position = Vector2(50.124603, -275.521362)
+script = ExtResource("1")
+kind = "reeds_tall"
+height = 1.652017
+radius = 0.000000
+
+[node name="BankGrassRush09" type="Marker2D" parent="StreamBank03"]
+position = Vector2(48.699566, -273.316986)
+script = ExtResource("1")
+kind = "bank_grass_rush"
+height = 0.848665
+radius = 0.000000
+
+[node name="PalestoneBeach" type="Node2D" parent="."]
+
+[node name="DriftwoodBranch01" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(191.787872, -135.509644)
+script = ExtResource("1")
+kind = "driftwood_branch"
+height = 0.656352
+radius = 0.000000
+
+[node name="DriftwoodRoot02" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(193.901581, -132.254089)
+script = ExtResource("1")
+kind = "driftwood_root"
+height = 0.735205
+radius = 0.270865
+
+[node name="DriftwoodRoot03" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(182.379715, -161.887299)
+script = ExtResource("1")
+kind = "driftwood_root"
+height = 0.995825
+radius = 0.366883
+
+[node name="ShoreStonesSmall04" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(191.500443, -159.362167)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.528104
+radius = 0.339495
+
+[node name="ShoreStonesSmall05" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(189.144104, -185.133179)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.683287
+radius = 0.439256
+
+[node name="ShoreStonesLayered06" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(188.216019, -179.820328)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 1.187332
+radius = 0.722724
+
+[node name="ShoreStonesLayered07" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(186.803741, -203.384399)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.978994
+radius = 0.595910
+
+[node name="DriftwoodBranch08" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(179.987961, -234.625854)
+script = ExtResource("1")
+kind = "driftwood_branch"
+height = 0.552249
+radius = 0.000000
+
+[node name="DriftwoodBranch09" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(180.267868, -254.964890)
+script = ExtResource("1")
+kind = "driftwood_branch"
+height = 0.506605
+radius = 0.000000
+
+[node name="DriftwoodRoot10" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(179.498215, -256.495605)
+script = ExtResource("1")
+kind = "driftwood_root"
+height = 1.014719
+radius = 0.373844
+
+[node name="DriftwoodRoot11" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(179.359772, -276.011749)
+script = ExtResource("1")
+kind = "driftwood_root"
+height = 0.784322
+radius = 0.288961
+
+[node name="ShoreStonesSmall12" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(181.506790, -277.341949)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.688423
+radius = 0.442558
+
+[node name="ShoreStonesSmall13" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(181.889938, -303.887177)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.571815
+radius = 0.367595
+
+[node name="ShoreStonesLayered14" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(186.303986, -303.255768)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 1.264236
+radius = 0.769535
+
+[node name="ShoreStonesLayered15" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(192.877655, -328.799500)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.900681
+radius = 0.548241
+
+[node name="DriftwoodBranch16" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(198.559235, -375.622528)
+script = ExtResource("1")
+kind = "driftwood_branch"
+height = 0.563949
+radius = 0.000000
+
+[node name="DriftwoodRoot17" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(199.309158, -376.408356)
+script = ExtResource("1")
+kind = "driftwood_root"
+height = 0.725124
+radius = 0.267151
+
+[node name="DriftwoodRoot18" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(194.233871, -399.732788)
+script = ExtResource("1")
+kind = "driftwood_root"
+height = 0.900584
+radius = 0.331794
+
+[node name="ShoreStonesSmall19" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(195.067001, -401.039673)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.687993
+radius = 0.442281
+
+[node name="ShoreStonesSmall20" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(189.179962, -423.735748)
+script = ExtResource("1")
+kind = "shore_stones_small"
+height = 0.769119
+radius = 0.494433
+
+[node name="ShoreStonesLayered21" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(195.268051, -424.623688)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.978406
+radius = 0.595551
+
+[node name="ShoreStonesLayered22" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(190.838150, -447.312744)
+script = ExtResource("1")
+kind = "shore_stones_layered"
+height = 0.985891
+radius = 0.600108
+
+[node name="DriftwoodBranch23" type="Marker2D" parent="PalestoneBeach"]
+position = Vector2(185.474686, -472.626984)
+script = ExtResource("1")
+kind = "driftwood_branch"
+height = 0.686053
+radius = 0.000000

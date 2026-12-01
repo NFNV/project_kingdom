@@ -2,6 +2,7 @@ extends RefCounted
 # Shared by terrain, navigation, the map and scenery placement.
 const BOUNDS := Rect2(-240,-80,480,560)
 const WATERWAYS := preload("res://experiments/overworld_2d_v01/regional_water.tres")
+const NATURE_CROSSINGS := preload("res://experiments/overworld_2d_v01/nature_crossings.tres")
 const START := Vector2(0,0)
 const TOWN := Vector2(-47,39)
 const MOONLIGHT := Vector2(-50,385)
@@ -74,4 +75,4 @@ static func bridge_rail_blocks(p: Vector2, bridge_x := BRIDGE_X) -> bool:
  return absf(offset.x-BRIDGE_RAIL_X)<.40 and offset.y<BRIDGE_HALF_LENGTH
 
 static func safe_ground(p: Vector2, bridge_x := BRIDGE_X) -> bool:
- return BOUNDS.has_point(p) and lake_distance(p)>1.04 and (p.y<110 or p.x<coast_x(p.y)-1) and (absf(p.y-river_z(p.x))>RIVER_HALF+.7 or on_bridge(p,bridge_x)) and WATERWAYS.signed_distance(p)>.75
+ return BOUNDS.has_point(p) and lake_distance(p)>1.04 and (p.y<110 or p.x<coast_x(p.y)-1) and (absf(p.y-river_z(p.x))>RIVER_HALF+.7 or on_bridge(p,bridge_x)) and (WATERWAYS.signed_distance(p)>.75 or NATURE_CROSSINGS.allows(p))

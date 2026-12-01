@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_prop.gd" id="1"]
+[ext_resource type="Resource" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/resources/stump_old.tres" id="2"]
+
+[node name="StumpOld" type="Node2D"]
+script = ExtResource("1")
+asset = ExtResource("2")
+display_height = 115.2

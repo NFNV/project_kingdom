@@ -72,7 +72,7 @@ func run() -> void:
    var b := stream[at]
    for step in 9:
     var point := a.lerp(b,step/8.0)
-    check(not world.Map.safe_ground(point) and mask_at(mask,point)<0,water.stream_names[index]+": winding channel renders and blocks feet consistently")
+    check((not world.Map.safe_ground(point) or world.Map.NATURE_CROSSINGS.allows(point)) and mask_at(mask,point)<0,water.stream_names[index]+": channel blocks feet except at authored crossings")
     var bank: Vector2 = point+(b-a).orthogonal().normalized()*water.stream_widths[index]*.5
     error = maxf(error,absf(mask_at(mask,bank)-water.signed_distance(bank)))
  check(error<.14,"Visible shore interpolation agrees with analytic collision within a small fraction of rider clearance")
@@ -91,8 +91,9 @@ func run() -> void:
  check(road_water_free and road_samples>3000,"Road centres and both shoulders remain dry across the entire route network")
  var dry_props := true
  for prop in world.props:
+  if prop.get("flat_ground",false) or prop.get("crossing",false): continue
   dry_props = dry_props and water.signed_distance(prop.p)>.75
- check(dry_props,"No visible tree, rock, house or prop is planted in the new channels")
+ check(dry_props,"Ground scenery stays dry; only floating art and crossings occupy channels")
  var beach_trees := 0
  for marker in trees(world.region_layout):
   var at: Vector2 = world.region_layout.world_point(world.region_layout.to_local(marker.global_position))

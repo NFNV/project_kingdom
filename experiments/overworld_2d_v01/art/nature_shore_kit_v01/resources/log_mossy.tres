@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/log_mossy.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "log_mossy"
+display_name = "Mossy log"
+category = "forest"
+texture = ExtResource("2")
+source_rect = Rect2i(48, 347, 1160, 632)
+contact_pixel = Vector2(605, 859)
+map_height = 1.15
+collision_radius = 0.75
+permitted_surfaces = PackedStringArray("forest", "grass")
+placement = "ground"
+footprint = Vector2(2.111, 0.517)

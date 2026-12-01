@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/shore_stones_layered.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "shore_stones_layered"
+display_name = "Layered limestone"
+category = "shore"
+texture = ExtResource("2")
+source_rect = Rect2i(79, 196, 1095, 878)
+contact_pixel = Vector2(637, 942)
+map_height = 1.15
+collision_radius = 0.7
+permitted_surfaces = PackedStringArray("bank", "sand", "grass")
+placement = "ground"
+footprint = Vector2(1.434, 0.517)

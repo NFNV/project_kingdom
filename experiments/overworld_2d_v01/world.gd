@@ -23,6 +23,7 @@ const Atmosphere := preload("res://experiments/overworld_2d_v01/atmosphere.gd")
 const RenderSettings := preload("res://experiments/anime_hub_demo_v07/tools/render_settings.gd")
 const FieldMap := preload("res://experiments/anime_hub_demo_v07/tools/field_map.gd")
 const Dressing := preload("res://experiments/overworld_2d_v01/region_dressing.gd")
+const NatureDressing := preload("res://experiments/overworld_2d_v01/nature_dressing.gd")
 const CourtyardFountain := preload("res://experiments/overworld_2d_v01/courtyard_fountain.gd")
 const GreenshireScene := preload("res://experiments/overworld_2d_v01/greenshire_layout.tscn")
 const ClockDial := preload("res://experiments/anime_hub_demo_v07/tools/celestial_clock.gd")
@@ -80,6 +81,7 @@ var show_map := true
 var region_map := false
 var prop_grid: Dictionary = {}
 var region_layout: Node2D
+var nature_details := NatureDressing.new()
 var fortifications: Node2D
 var mill_neighborhood: Node2D
 var bridge_center := Map.bridge_center()
@@ -157,6 +159,10 @@ func _ready() -> void:
 			textures[id] = cache_texture(Dressing.CATALOG[id],Dressing.ATLAS_REGIONS.get(id,Rect2i()))
 		if id in Dressing.MILL_KINDS:
 			texture_feet[textures[id].get_instance_id()] = Dressing.PROP_ANCHORS.get(id,Vector2(.5,.95))
+	for id in Dressing.NatureCatalog.IDS:
+		var asset: Resource = Dressing.NatureCatalog.find(id)
+		textures[id] = cache_texture(asset.texture.resource_path,asset.source_rect)
+		texture_feet[textures[id].get_instance_id()] = asset.anchor_uv()
 	if linked_journey:
 		var crop: Rect2i = texture_crops[textures.lighthouse.get_instance_id()]
 		textures["lighthouse_unlit"] = cache_texture(ROOT+"art/region/lighthouse_unlit.png",crop)
@@ -318,6 +324,12 @@ func build_region() -> void:
 			dressed_props.append(prop)
 	props.append_array(dressed_props)
 	props.append_array(City.props())
+	rebuild_prop_grid()
+	props.append_array(nature_details.build(self))
+	rebuild_prop_grid()
+
+func rebuild_prop_grid() -> void:
+	prop_grid.clear()
 	for item in props:
 		item["lod"] = posmod(hash(item.p),4)
 		var cell := grid_cell(item.p)
@@ -339,6 +351,7 @@ func can_stand(p: Vector2) -> bool:
 	for x in range(cell.x-1,cell.x+2):
 		for y in range(cell.y-1,cell.y+2):
 			for item in prop_grid.get(Vector2i(x,y),[]):
+				if not item.get("blocking",true): continue
 				if item.kind=="city_building":
 					if City.blocks(item,p): return false
 				elif item.has("footprint"):
@@ -347,6 +360,9 @@ func can_stand(p: Vector2) -> bool:
 				elif p.distance_squared_to(item.p)<pow(item.radius+.65,2):
 					return false
 	return true
+
+func ground_height(p: Vector2) -> float:
+	return maxf(RiverbendBridge.deck_height(p,bridge_center),Map.NATURE_CROSSINGS.height_at(p))
 
 func move_player(direction: Vector2, delta: float, running := false) -> void:
 	var target := direction.limit_length()* (16.0 if running else 9.0)
@@ -584,6 +600,7 @@ func ground_clearance(item: Dictionary) -> float:
 func include_visible(item: Dictionary, limit: float) -> void:
 	if item.get("city_geometry",false): return
 	var depth: float = view_point(item.p).y
+	if item.get("nature_detail",false) and depth>100: return
 	if depth<4 or depth>355 or (bend()>0 and (item.p-camera_ground).length()+ground_clearance(item)>limit): return
 	if not curved and (item.kind in Dressing.TREE_KINDS or item.kind in ["rock","bush"]):
 		var lod: int = item.get("lod",0)
@@ -618,12 +635,15 @@ func draw_scene() -> void:
 	var limit := horizon_radius()
 	# Paint the road beneath the rider. Near parapets remain in the depth sort.
 	for item in visible_props:
+		if item.get("flat_ground",false):
+			nature_details.draw_ground(self,scenery,item)
 		if item.kind=="bridge_section":
 			var shade := bridge_shade(item)
 			RiverbendBridge.draw_piece(self,scenery,item,shade,RiverbendBridge.Layer.DECK_AND_ARCH)
 			if item.p.y>player.y:
 				RiverbendBridge.draw_piece(self,scenery,item,shade,RiverbendBridge.Layer.PARAPETS)
 	for item in visible_props:
+		if item.get("flat_ground",false): continue
 		var p: Vector2 = item.p
 		var at := project(p)
 		var depth := view_point(p).y
@@ -634,7 +654,7 @@ func draw_scene() -> void:
 			boss.draw_sprite(scenery, at, depth, light_tint)
 			continue
 		if item.kind=="rider":
-			draw_rider(project(p,RiverbendBridge.deck_height(p,bridge_center)))
+			draw_rider(project(p,ground_height(p)))
 			continue
 		if item.kind=="party_rider":
 			world_party.draw(scenery,item)
@@ -657,6 +677,7 @@ func draw_scene() -> void:
 		if item.kind in Dressing.HOUSE_KINDS or item.kind in ["city_illustration","windmill","watermill","lighthouse"]:
 			tint = tint.lerp(Color("f4dbaf"),lamp_weight*(.27 if item.kind=="city_illustration" else .22))
 		var shade: Color = tint.lerp(lighting.haze,smoothstep(80,330,depth)*.7)
+		if item.get("nature_detail",false): shade.a *= 1.0-smoothstep(60,100,depth)
 		if not curved:
 			var lod: int = item.get("lod",0)
 			if lod>1: shade.a *= 1.0-smoothstep(80,110,depth)
@@ -702,7 +723,7 @@ func draw_scene() -> void:
 			draw_city_grounding(at,dimensions*art_scale,rotation,shade.a,true)
 		draw_prop_details(item,art_transform,size,dimensions,foot,shade.a)
 	if grid:
-		var at := project(player,RiverbendBridge.deck_height(player,bridge_center))
+		var at := project(player,ground_height(player))
 		scenery.draw_line(at-Vector2(15,0),at+Vector2(15,0),Color("f4d386"),2)
 		scenery.draw_line(at-Vector2(0,10),at+Vector2(0,10),Color("f4d386"),2)
 
@@ -860,6 +881,10 @@ func draw_map_contents(large: bool) -> void:
 		var points := PackedVector2Array()
 		for p in route.points: points.append(map_point(p,large))
 		hud.draw_polyline(points,Color("bdab82") if route.surface==1 else Color("b29b68"),maxf(1.5,route.width*.4*scale),true)
+	for site in Map.NATURE_CROSSINGS.sites:
+		var points := PackedVector2Array()
+		for p in site.path: points.append(map_point(p,large))
+		hud.draw_polyline(points,Color("8e7650"),2.5 if large else 1.2,true)
 	for square in region_layout.squares:
 		if square.size()<3: continue
 		var points := PackedVector2Array()

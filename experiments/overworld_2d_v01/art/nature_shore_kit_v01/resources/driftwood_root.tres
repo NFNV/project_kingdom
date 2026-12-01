@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/driftwood_root.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "driftwood_root"
+display_name = "Driftwood root"
+category = "shore"
+texture = ExtResource("2")
+source_rect = Rect2i(59, 399, 1153, 591)
+contact_pixel = Vector2(647, 866)
+map_height = 0.95
+collision_radius = 0.35
+permitted_surfaces = PackedStringArray("sand", "bank")
+placement = "ground"
+footprint = Vector2(1.853, 0.427)

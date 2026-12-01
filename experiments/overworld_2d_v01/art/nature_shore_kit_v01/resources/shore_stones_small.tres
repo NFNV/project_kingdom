@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/shore_stones_small.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "shore_stones_small"
+display_name = "Smooth shore stones"
+category = "shore"
+texture = ExtResource("2")
+source_rect = Rect2i(63, 256, 1123, 791)
+contact_pixel = Vector2(624, 936)
+map_height = 0.7
+collision_radius = 0.45
+permitted_surfaces = PackedStringArray("bank", "sand", "grass")
+placement = "ground"
+footprint = Vector2(0.994, 0.315)

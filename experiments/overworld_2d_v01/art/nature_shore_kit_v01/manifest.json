@@ -1,0 +1,1182 @@
+{
+  "generator": "Built-in image_gen.imagegen",
+  "original_pngs_unmodified": true,
+  "assets": [
+    {
+      "id": "fern_broad",
+      "category": "forest",
+      "subject": "A broad, low woodland fern rosette, seven gently arching feathered fronds, fresh olive and moss green; compact readable silhouette.",
+      "height": 1,
+      "radius": 0,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: A broad, low woodland fern rosette, seven gently arching feathered fronds, fresh olive and moss green; compact readable silhouette.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-6bb1d78c-f611-4cbc-8439-eb44080c5ad4.png",
+      "display_name": "Broad fern",
+      "file": "textures/fern_broad.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        33,
+        167,
+        1192,
+        929
+      ],
+      "contact_pixel": [
+        629,
+        975
+      ],
+      "map_height": 1,
+      "footprint": [
+        1.283,
+        0.45
+      ],
+      "placement": "ground",
+      "sha256": "ca966b797aa89110ee0561ed8343319b51ea7e54a6967e483431ef6ad1624e1e",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/fern_broad.tres",
+      "scene": "props/fern_broad.tscn"
+    },
+    {
+      "id": "fern_upright",
+      "category": "forest",
+      "subject": "An upright tuft of narrow woodland fern fronds, taller and slimmer than a broad fern, asymmetrical tapering fronds in deep forest green.",
+      "height": 1.3,
+      "radius": 0,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: An upright tuft of narrow woodland fern fronds, taller and slimmer than a broad fern, asymmetrical tapering fronds in deep forest green.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-7d94d0c5-e39f-40df-b9b7-2572798d34d3.png",
+      "display_name": "Upright fern",
+      "file": "textures/fern_upright.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        108,
+        34,
+        1094,
+        1179
+      ],
+      "contact_pixel": [
+        633,
+        1189
+      ],
+      "map_height": 1.3,
+      "footprint": [
+        1.206,
+        0.585
+      ],
+      "placement": "ground",
+      "sha256": "6b45993f6f008155f2bbb73c78d663e8477fc01ce2295c187dda6a3f6e60097e",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/fern_upright.tres",
+      "scene": "props/fern_upright.tscn"
+    },
+    {
+      "id": "fern_unfurling",
+      "category": "forest",
+      "subject": "A small young woodland fern with three curled copper-green fiddleheads and four short unfurling green fronds; low compact silhouette.",
+      "height": 0.75,
+      "radius": 0,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: A small young woodland fern with three curled copper-green fiddleheads and four short unfurling green fronds; low compact silhouette.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-c8b9e970-6269-4549-976d-598ec216776c.png",
+      "display_name": "Young fern",
+      "file": "textures/fern_unfurling.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        123,
+        187,
+        1004,
+        846
+      ],
+      "contact_pixel": [
+        635,
+        999
+      ],
+      "map_height": 0.75,
+      "footprint": [
+        0.89,
+        0.338
+      ],
+      "placement": "ground",
+      "sha256": "467c726c1ea69ee65d4e4f30e1423cc47c75b4535949f389a2cbc4e65285a36e",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/fern_unfurling.tres",
+      "scene": "props/fern_unfurling.tscn"
+    },
+    {
+      "id": "bush_white_blossom",
+      "category": "forest",
+      "subject": "A rounded low green woodland bush dotted with small creamy white five-petal blossoms, dark woody twigs visible at its base.",
+      "height": 1.4,
+      "radius": 0.5,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: A rounded low green woodland bush dotted with small creamy white five-petal blossoms, dark woody twigs visible at its base.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-f0367e4f-3ea1-40cd-8668-f90ee96cd454.png",
+      "display_name": "White blossoms",
+      "file": "textures/bush_white_blossom.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        72,
+        229,
+        1115,
+        765
+      ],
+      "contact_pixel": [
+        607,
+        963
+      ],
+      "map_height": 1.4,
+      "footprint": [
+        2.041,
+        0.63
+      ],
+      "placement": "ground",
+      "sha256": "8f062f4cab35e8885344aac9a0cfdb3e2fee05059ade027039ef33d91d5667c4",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/bush_white_blossom.tres",
+      "scene": "props/bush_white_blossom.tscn"
+    },
+    {
+      "id": "bush_blue_blossom",
+      "category": "forest",
+      "subject": "An open spreading woodland bush with dusky blue-violet wildflowers and small sage green leaves, irregular airy silhouette.",
+      "height": 1.25,
+      "radius": 0.5,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: An open spreading woodland bush with dusky blue-violet wildflowers and small sage green leaves, irregular airy silhouette.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-38cec8ef-b862-46f9-94c3-dbb3cbc265c3.png",
+      "display_name": "Blue blossoms",
+      "file": "textures/bush_blue_blossom.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        52,
+        116,
+        1141,
+        1016
+      ],
+      "contact_pixel": [
+        600,
+        1102
+      ],
+      "map_height": 1.25,
+      "footprint": [
+        1.404,
+        0.562
+      ],
+      "placement": "ground",
+      "sha256": "1ce69d966b17bf96119f25cae52fd364962fa446776b58543f9eb1b2b2c8c1b2",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/bush_blue_blossom.tres",
+      "scene": "props/bush_blue_blossom.tscn"
+    },
+    {
+      "id": "bush_rose_blossom",
+      "category": "forest",
+      "subject": "A low wild rose bush with muted coral pink blossoms and warm green leaves, a few little rosehips, naturally uneven silhouette.",
+      "height": 1.5,
+      "radius": 0.5,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: A low wild rose bush with muted coral pink blossoms and warm green leaves, a few little rosehips, naturally uneven silhouette.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-58c3ed17-79de-46fa-93d6-73909a0c6de4.png",
+      "display_name": "Wild roses",
+      "file": "textures/bush_rose_blossom.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        28,
+        159,
+        1182,
+        961
+      ],
+      "contact_pixel": [
+        607,
+        1072
+      ],
+      "map_height": 1.5,
+      "footprint": [
+        1.845,
+        0.675
+      ],
+      "placement": "ground",
+      "sha256": "ba21aab71947a341dd21f42f3b1e49e6ad199a4d8ce14ecc2a2b573d19ef0cf6",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/bush_rose_blossom.tres",
+      "scene": "props/bush_rose_blossom.tscn"
+    },
+    {
+      "id": "mushrooms_ochre",
+      "category": "forest",
+      "subject": "A single compact cluster of five small ochre and chestnut woodland mushrooms at different heights, pale stems and textured domed caps.",
+      "height": 0.55,
+      "radius": 0,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: A single compact cluster of five small ochre and chestnut woodland mushrooms at different heights, pale stems and textured domed caps.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-177d56a1-dae6-4e39-805b-0e9108240cfc.png",
+      "display_name": "Ochre mushrooms",
+      "file": "textures/mushrooms_ochre.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        99,
+        110,
+        1056,
+        1053
+      ],
+      "contact_pixel": [
+        659,
+        1079
+      ],
+      "map_height": 0.55,
+      "footprint": [
+        0.552,
+        0.25
+      ],
+      "placement": "ground",
+      "sha256": "7254322ce8baba18e087b6bb1d939596060714cc432788b4dcd7cc453887ee7a",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/mushrooms_ochre.tres",
+      "scene": "props/mushrooms_ochre.tscn"
+    },
+    {
+      "id": "mushrooms_red",
+      "category": "forest",
+      "subject": "A single compact cluster of four red-orange woodland mushrooms with sparse cream flecks, varied cap sizes and pale short stems.",
+      "height": 0.65,
+      "radius": 0,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: A single compact cluster of four red-orange woodland mushrooms with sparse cream flecks, varied cap sizes and pale short stems.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-4946cfd1-a164-44e8-a5f1-acefb16d45a0.png",
+      "display_name": "Red mushrooms",
+      "file": "textures/mushrooms_red.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        97,
+        147,
+        1055,
+        973
+      ],
+      "contact_pixel": [
+        646,
+        1052
+      ],
+      "map_height": 0.65,
+      "footprint": [
+        0.705,
+        0.293
+      ],
+      "placement": "ground",
+      "sha256": "75b37348b41babe508ecf06e35595b5d7ba2a9159519fd8060affae4f63fcf38",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/mushrooms_red.tres",
+      "scene": "props/mushrooms_red.tscn"
+    },
+    {
+      "id": "log_mossy",
+      "category": "forest",
+      "subject": "One fallen chunky oak log lying left to right, broken circular end visible at the left, textured bark and soft moss patches on top; no surrounding plants.",
+      "height": 1.15,
+      "radius": 0.75,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One fallen chunky oak log lying left to right, broken circular end visible at the left, textured bark and soft moss patches on top; no surrounding plants.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-5bac7b0f-d11e-4509-9ef8-34a7d23daf7c.png",
+      "display_name": "Mossy log",
+      "file": "textures/log_mossy.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        48,
+        347,
+        1160,
+        632
+      ],
+      "contact_pixel": [
+        605,
+        859
+      ],
+      "map_height": 1.15,
+      "footprint": [
+        2.111,
+        0.517
+      ],
+      "placement": "ground",
+      "sha256": "8e9e4e3663d7d914553cb15b2fe819a7928b7688c629e4712fddd1a79779b499",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/log_mossy.tres",
+      "scene": "props/log_mossy.tscn"
+    },
+    {
+      "id": "log_hollow",
+      "category": "forest",
+      "subject": "One short fallen hollow log lying diagonally left to right, dark open hollow at its near-right end, weathered bark, a small broken branch nub; no surrounding plants.",
+      "height": 1.1,
+      "radius": 0.75,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One short fallen hollow log lying diagonally left to right, dark open hollow at its near-right end, weathered bark, a small broken branch nub; no surrounding plants.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d2622815-4a78-4b81-ab8d-86fa45c6a974.png",
+      "display_name": "Hollow log",
+      "file": "textures/log_hollow.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        48,
+        313,
+        1125,
+        649
+      ],
+      "contact_pixel": [
+        622,
+        845
+      ],
+      "map_height": 1.1,
+      "footprint": [
+        1.907,
+        0.495
+      ],
+      "placement": "ground",
+      "sha256": "125ca31867a1e6b1163646c1a8193ebab5e019451d92f4eb455d09cd806ff738",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/log_hollow.tres",
+      "scene": "props/log_hollow.tscn"
+    },
+    {
+      "id": "stump_old",
+      "category": "forest",
+      "subject": "One old broad tree stump with an uneven broken top, exposed warm wood grain, rugged gray-brown bark and spreading short roots.",
+      "height": 1.2,
+      "radius": 0.65,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One old broad tree stump with an uneven broken top, exposed warm wood grain, rugged gray-brown bark and spreading short roots.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-57ef58f8-ae77-4dd8-bc35-b86b7c47c528.png",
+      "display_name": "Broken stump",
+      "file": "textures/stump_old.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        47,
+        108,
+        1157,
+        1040
+      ],
+      "contact_pixel": [
+        637,
+        992
+      ],
+      "map_height": 1.2,
+      "footprint": [
+        1.335,
+        0.54
+      ],
+      "placement": "ground",
+      "sha256": "87cfc8879f595b1c3dc898cf86a21d5183a6c0df2d07406deffd7311cf5288f0",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stump_old.tres",
+      "scene": "props/stump_old.tscn"
+    },
+    {
+      "id": "stump_mossy",
+      "category": "forest",
+      "subject": "One small flat-topped cut tree stump, warm concentric wood rings, thick bark and moss creeping over one side, compact flared roots.",
+      "height": 0.9,
+      "radius": 0.5,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One small flat-topped cut tree stump, warm concentric wood rings, thick bark and moss creeping over one side, compact flared roots.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-0b46a73d-a07e-47f9-8101-ba6115d36076.png",
+      "display_name": "Mossy stump",
+      "file": "textures/stump_mossy.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        69,
+        242,
+        1095,
+        785
+      ],
+      "contact_pixel": [
+        627,
+        909
+      ],
+      "map_height": 0.9,
+      "footprint": [
+        1.255,
+        0.405
+      ],
+      "placement": "ground",
+      "sha256": "0f9021837c554a794561d9c16de6a29e225719c829c564a699d09c115e0f0ec3",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stump_mossy.tres",
+      "scene": "props/stump_mossy.tscn"
+    },
+    {
+      "id": "branch_pile",
+      "category": "forest",
+      "subject": "One loose low pile of five weathered fallen branches, forked ends, brown bark and a few tiny twig offshoots, natural asymmetrical arrangement.",
+      "height": 0.65,
+      "radius": 0,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One loose low pile of five weathered fallen branches, forked ends, brown bark and a few tiny twig offshoots, natural asymmetrical arrangement.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-ee890561-2650-43c3-92d4-264eeb41ea11.png",
+      "display_name": "Fallen branches",
+      "file": "textures/branch_pile.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        64,
+        179,
+        1125,
+        890
+      ],
+      "contact_pixel": [
+        638,
+        758
+      ],
+      "map_height": 0.65,
+      "footprint": [
+        0.822,
+        0.293
+      ],
+      "placement": "ground",
+      "sha256": "abac660150d62f5c3d113e97fd47d3d6d755c8ae9c2b430b5504db1de91a1eca",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/branch_pile.tres",
+      "scene": "props/branch_pile.tscn"
+    },
+    {
+      "id": "exposed_roots",
+      "category": "forest",
+      "subject": "One low exposed network of gnarled tree roots, a central broken root knot with branching woody roots spreading outward across the ground, no trunk.",
+      "height": 0.6,
+      "radius": 0,
+      "surfaces": [
+        "forest",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One low exposed network of gnarled tree roots, a central broken root knot with branching woody roots spreading outward across the ground, no trunk.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-be13302c-7bca-4976-b6d0-86c62c7841ea.png",
+      "display_name": "Exposed roots",
+      "file": "textures/exposed_roots.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        33,
+        263,
+        1186,
+        736
+      ],
+      "contact_pixel": [
+        626,
+        705
+      ],
+      "map_height": 0.6,
+      "footprint": [
+        0.967,
+        0.27
+      ],
+      "placement": "ground",
+      "sha256": "dfa84254e35b1057e41133fa6ec5d5d1ca116aa849fd7cf354a33041a5ef1b9c",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/exposed_roots.tres",
+      "scene": "props/exposed_roots.tscn"
+    },
+    {
+      "id": "reeds_tall",
+      "category": "shore",
+      "subject": "One tall airy cluster of green river reeds, slender vertical stems and elegant narrow leaves, a few pale seed heads, exposed stem bases.",
+      "height": 1.8,
+      "radius": 0,
+      "surfaces": [
+        "bank",
+        "shallow_water"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One tall airy cluster of green river reeds, slender vertical stems and elegant narrow leaves, a few pale seed heads, exposed stem bases.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-8f485b24-edf2-4599-a162-998370c813dc.png",
+      "display_name": "Tall reeds",
+      "file": "textures/reeds_tall.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        123,
+        35,
+        1010,
+        1190
+      ],
+      "contact_pixel": [
+        608,
+        1189
+      ],
+      "map_height": 1.8,
+      "footprint": [
+        1.528,
+        0.81
+      ],
+      "placement": "ground",
+      "sha256": "c2351f3fd1e846f38e7eff021f78c41f09853e00a9ab9744e987541e4cf2c0ab",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/reeds_tall.tres",
+      "scene": "props/reeds_tall.tscn"
+    },
+    {
+      "id": "reeds_short",
+      "category": "shore",
+      "subject": "One short dense fan-shaped clump of river reeds, cut and bent blades mixed with fresh olive-green leaves, uneven low silhouette and visible bases.",
+      "height": 1,
+      "radius": 0,
+      "surfaces": [
+        "bank",
+        "shallow_water"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One short dense fan-shaped clump of river reeds, cut and bent blades mixed with fresh olive-green leaves, uneven low silhouette and visible bases.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-9ef50577-54bc-4778-9c37-ddc8e47d3ab5.png",
+      "display_name": "Short reeds",
+      "file": "textures/reeds_short.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        53,
+        125,
+        1139,
+        988
+      ],
+      "contact_pixel": [
+        634,
+        1064
+      ],
+      "map_height": 1,
+      "footprint": [
+        1.153,
+        0.45
+      ],
+      "placement": "ground",
+      "sha256": "9bc87034d26dfdda0a3112fca70f62ce2a9dd777388044406aa14f9495492123",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/reeds_short.tres",
+      "scene": "props/reeds_short.tscn"
+    },
+    {
+      "id": "cattails",
+      "category": "shore",
+      "subject": "One natural cluster of six cattail stems with rich brown cylindrical seed heads, long green strap leaves bending outward and visible bases.",
+      "height": 1.9,
+      "radius": 0,
+      "surfaces": [
+        "bank",
+        "shallow_water"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One natural cluster of six cattail stems with rich brown cylindrical seed heads, long green strap leaves bending outward and visible bases.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-7ee361ef-094a-45cb-a3d7-32495e2b7e65.png",
+      "display_name": "Cattails",
+      "file": "textures/cattails.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        35,
+        25,
+        1162,
+        1190
+      ],
+      "contact_pixel": [
+        616,
+        1167
+      ],
+      "map_height": 1.9,
+      "footprint": [
+        1.855,
+        0.855
+      ],
+      "placement": "ground",
+      "sha256": "86c377f482c00a0e4c3543ecbe3c15a2d412cdbf1612f74ee42c7e5585e1ca62",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/cattails.tres",
+      "scene": "props/cattails.tscn"
+    },
+    {
+      "id": "lily_pads_green",
+      "category": "shore",
+      "subject": "One floating group of five rounded green lily pads with characteristic notches, overlapping slightly, a tiny pale yellow bud; show the leaf surfaces from a moderately elevated three-quarter view.",
+      "height": 0.18,
+      "radius": 0,
+      "surfaces": [
+        "water"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One floating group of five rounded green lily pads with characteristic notches, overlapping slightly, a tiny pale yellow bud; show the leaf surfaces from a moderately elevated three-quarter view.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-685b4701-7d82-4407-9aee-496541e2c349.png",
+      "display_name": "Green lily pads",
+      "file": "textures/lily_pads_green.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        66,
+        183,
+        1086,
+        891
+      ],
+      "contact_pixel": [
+        609,
+        718
+      ],
+      "map_height": 1.0,
+      "footprint": [
+        2.1,
+        1.5
+      ],
+      "placement": "floating",
+      "sha256": "ee66d3c7a71c07dc8caa137537377bec70a990ea3175b175fcb5c511995063e2",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/lily_pads_green.tres",
+      "scene": "props/lily_pads_green.tscn"
+    },
+    {
+      "id": "lily_pads_flower",
+      "category": "shore",
+      "subject": "One floating group of four broad green lily pads with characteristic notches and one open ivory-pink water lily blossom; show the leaf surfaces from a moderately elevated three-quarter view.",
+      "height": 0.35,
+      "radius": 0,
+      "surfaces": [
+        "water"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One floating group of four broad green lily pads with characteristic notches and one open ivory-pink water lily blossom; show the leaf surfaces from a moderately elevated three-quarter view.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-4679fe7e-e942-475c-b630-5b5b8bb9d4fb.png",
+      "display_name": "Flowering lily pads",
+      "file": "textures/lily_pads_flower.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        85,
+        176,
+        1085,
+        908
+      ],
+      "contact_pixel": [
+        628,
+        730
+      ],
+      "map_height": 1.1,
+      "footprint": [
+        2.1,
+        1.5
+      ],
+      "placement": "floating",
+      "sha256": "d32d1515c39ceb7b58818b1745347d4b4040d2139c2c4567b2440a53c62c34f7",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/lily_pads_flower.tres",
+      "scene": "props/lily_pads_flower.tscn"
+    },
+    {
+      "id": "shore_stones_small",
+      "category": "shore",
+      "subject": "One low arrangement of four rounded pale gray limestone shore stones, one large smooth stone and three smaller pebbles, muted ochre weathering and subtle moss.",
+      "height": 0.7,
+      "radius": 0.45,
+      "surfaces": [
+        "bank",
+        "sand",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One low arrangement of four rounded pale gray limestone shore stones, one large smooth stone and three smaller pebbles, muted ochre weathering and subtle moss.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-e58508db-3b07-430e-b27d-032ed4adae3d.png",
+      "display_name": "Smooth shore stones",
+      "file": "textures/shore_stones_small.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        63,
+        256,
+        1123,
+        791
+      ],
+      "contact_pixel": [
+        624,
+        936
+      ],
+      "map_height": 0.7,
+      "footprint": [
+        0.994,
+        0.315
+      ],
+      "placement": "ground",
+      "sha256": "4eb87d6d75917a98f79d2f1dbc20fe37ef3534f46ed357c1f3f1e71ce6fecc1c",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/shore_stones_small.tres",
+      "scene": "props/shore_stones_small.tscn"
+    },
+    {
+      "id": "shore_stones_layered",
+      "category": "shore",
+      "subject": "One natural arrangement of three layered weathered limestone rocks, flat stacked strata and chipped rounded edges, cream gray and muted olive lichen.",
+      "height": 1.15,
+      "radius": 0.7,
+      "surfaces": [
+        "bank",
+        "sand",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One natural arrangement of three layered weathered limestone rocks, flat stacked strata and chipped rounded edges, cream gray and muted olive lichen.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-f64ed0ad-cdf5-4526-a42e-0aca215ce7a2.png",
+      "display_name": "Layered limestone",
+      "file": "textures/shore_stones_layered.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        79,
+        196,
+        1095,
+        878
+      ],
+      "contact_pixel": [
+        637,
+        942
+      ],
+      "map_height": 1.15,
+      "footprint": [
+        1.434,
+        0.517
+      ],
+      "placement": "ground",
+      "sha256": "0417a8464c70a10d29328d8d058f076fb32b5dd75ae2e342a82fc77f88a916f8",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/shore_stones_layered.tres",
+      "scene": "props/shore_stones_layered.tscn"
+    },
+    {
+      "id": "shore_stones_mossy",
+      "category": "shore",
+      "subject": "One low irregular cluster of five dark gray rounded river stones with soft green moss patches and pale wet-looking edges; no reflected water or puddles.",
+      "height": 0.85,
+      "radius": 0.55,
+      "surfaces": [
+        "bank",
+        "shallow_water",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One low irregular cluster of five dark gray rounded river stones with soft green moss patches and pale wet-looking edges; no reflected water or puddles.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-643fc335-08aa-4202-98ef-3cf01b13b472.png",
+      "display_name": "Mossy river stones",
+      "file": "textures/shore_stones_mossy.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        49,
+        315,
+        1156,
+        630
+      ],
+      "contact_pixel": [
+        639,
+        850
+      ],
+      "map_height": 0.85,
+      "footprint": [
+        1.56,
+        0.383
+      ],
+      "placement": "ground",
+      "sha256": "9aa133748e0e11a302055a18a5377e59bcbba302f868506e2bb2864b42f3e15a",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/shore_stones_mossy.tres",
+      "scene": "props/shore_stones_mossy.tscn"
+    },
+    {
+      "id": "driftwood_branch",
+      "category": "shore",
+      "subject": "One long bleached driftwood branch lying left to right, softly twisted silver-tan wood, one forked end and smooth weather-worn grain.",
+      "height": 0.65,
+      "radius": 0,
+      "surfaces": [
+        "sand",
+        "bank"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One long bleached driftwood branch lying left to right, softly twisted silver-tan wood, one forked end and smooth weather-worn grain.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-a055eef3-2643-4885-b67c-f28135e77822.png",
+      "display_name": "Driftwood branch",
+      "file": "textures/driftwood_branch.png",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_rect": [
+        65,
+        201,
+        1406,
+        570
+      ],
+      "contact_pixel": [
+        754,
+        651
+      ],
+      "map_height": 0.65,
+      "footprint": [
+        1.603,
+        0.293
+      ],
+      "placement": "ground",
+      "sha256": "e6e2cfa0cec0ac8b54d38ab9cb4adefc0a6cf1a2c6a2af6bbf8ab77a203090fa",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "resource": "resources/driftwood_branch.tres",
+      "scene": "props/driftwood_branch.tscn"
+    },
+    {
+      "id": "driftwood_root",
+      "category": "shore",
+      "subject": "One sculptural small piece of bleached driftwood root, curved silver-tan roots and a broken central knot, low spreading silhouette.",
+      "height": 0.95,
+      "radius": 0.35,
+      "surfaces": [
+        "sand",
+        "bank"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One sculptural small piece of bleached driftwood root, curved silver-tan roots and a broken central knot, low spreading silhouette.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-2fc76126-1f22-4833-9a89-87bbcae96b43.png",
+      "display_name": "Driftwood root",
+      "file": "textures/driftwood_root.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        59,
+        399,
+        1153,
+        591
+      ],
+      "contact_pixel": [
+        647,
+        866
+      ],
+      "map_height": 0.95,
+      "footprint": [
+        1.853,
+        0.427
+      ],
+      "placement": "ground",
+      "sha256": "64c0d6196df8eb60cce63789e31faef08f4a619fed1b9db7ffd5dfc36c883b79",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/driftwood_root.tres",
+      "scene": "props/driftwood_root.tscn"
+    },
+    {
+      "id": "bank_grass_soft",
+      "category": "shore",
+      "subject": "One low soft clump of fresh riverside grass, fine arching sage and olive blades, three tiny creamy seed heads, visible grounded base.",
+      "height": 0.65,
+      "radius": 0,
+      "surfaces": [
+        "bank",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One low soft clump of fresh riverside grass, fine arching sage and olive blades, three tiny creamy seed heads, visible grounded base.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-a805e9da-6049-4bb7-b1b4-f3b2563868d6.png",
+      "display_name": "Soft bank grass",
+      "file": "textures/bank_grass_soft.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        67,
+        221,
+        1113,
+        815
+      ],
+      "contact_pixel": [
+        635,
+        995
+      ],
+      "map_height": 0.65,
+      "footprint": [
+        0.888,
+        0.293
+      ],
+      "placement": "ground",
+      "sha256": "6c4b2ab364ec8a02c34ce5cb7041295f5921f5b9e2ab83698f9166dbc05e1843",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/bank_grass_soft.tres",
+      "scene": "props/bank_grass_soft.tscn"
+    },
+    {
+      "id": "bank_grass_rush",
+      "category": "shore",
+      "subject": "One compact clump of wiry waterside rush grass, narrow stiff deep green blades, a few dry golden tips and curled blades, visible grounded base.",
+      "height": 0.85,
+      "radius": 0,
+      "surfaces": [
+        "bank",
+        "grass"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One compact clump of wiry waterside rush grass, narrow stiff deep green blades, a few dry golden tips and curled blades, visible grounded base.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-054d79cb-cc9e-4d7e-8ca6-ccd2a83a3025.png",
+      "display_name": "Rush grass",
+      "file": "textures/bank_grass_rush.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        97,
+        36,
+        1057,
+        1173
+      ],
+      "contact_pixel": [
+        615,
+        1174
+      ],
+      "map_height": 0.85,
+      "footprint": [
+        0.766,
+        0.383
+      ],
+      "placement": "ground",
+      "sha256": "2f8d4aba5aecc261cb48b050354f5a2be1afad56309bfc8d8b2b40a347241130",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/bank_grass_rush.tres",
+      "scene": "props/bank_grass_rush.tscn"
+    },
+    {
+      "id": "wooden_footbridge",
+      "category": "shore",
+      "subject": "One complete small rustic wooden footbridge spanning left to right, gently arched plank deck, two simple low timber handrails with uprights, visible wooden end supports at both ends. A practical walkable bridge, weathered warm brown timber with subdued moss. Both ends fully visible, no land, no river, no stones underneath.",
+      "height": 2,
+      "radius": 0,
+      "surfaces": [
+        "crossing"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One complete small rustic wooden footbridge spanning left to right, gently arched plank deck, two simple low timber handrails with uprights, visible wooden end supports at both ends. A practical walkable bridge, weathered warm brown timber with subdued moss. Both ends fully visible, no land, no river, no stones underneath.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-ae3e32ae-3221-446d-8fa1-7b4c5d3d187d.png",
+      "display_name": "Wooden footbridge",
+      "file": "textures/wooden_footbridge.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        20,
+        323,
+        1214,
+        674
+      ],
+      "contact_pixel": [
+        627,
+        842
+      ],
+      "map_height": 2,
+      "footprint": [
+        6.5,
+        2.4
+      ],
+      "placement": "crossing",
+      "sha256": "124bc8a25d0e43ed2e9e5e8bee96f94057e46a03b69f7c7e953e1feb0a3c9134",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/wooden_footbridge.tres",
+      "scene": "props/wooden_footbridge.tscn"
+    },
+    {
+      "id": "stepping_stones",
+      "category": "shore",
+      "subject": "One complete short chain of five broad flat irregular limestone stepping stones leading diagonally from lower-left foreground to upper-right background, clearly separated transparent gaps, pale warm gray stone with worn edges. Each stone large and flat enough for a footstep. No water, no ground.",
+      "height": 0.25,
+      "radius": 0,
+      "surfaces": [
+        "crossing",
+        "shallow_water"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: one reusable transparent PNG environment sprite for Project Kingdom, a cozy painted fantasy RPG. Style: handcrafted storybook gouache and watercolor painting, softly outlined readable shapes, rich delicate brush texture matching our painted elms, rowans and cottages; natural muted greens, warm bark browns and pale limestone. Camera: fixed three-quarter game view, looking slightly downward about 25 degrees, front and top surfaces visible, upright props not top-down. Lighting: soft neutral daylight from upper left, restrained local shading only so game lighting can tint it. Composition: exactly the requested prop or cluster alone, full silhouette with generous 12 percent clear padding all around, comfortably filling most of a square canvas. Background: genuine transparent alpha. No floor patch, soil mound, landscape, vignette, border, text, labels, watermark, contact sheet, cast shadow or glow. Do not bake shadows or water into the artwork. Preserve fine leaves and clean transparent gaps. Subject: One complete short chain of five broad flat irregular limestone stepping stones leading diagonally from lower-left foreground to upper-right background, clearly separated transparent gaps, pale warm gray stone with worn edges. Each stone large and flat enough for a footstep. No water, no ground.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-3c335df8-8b46-4f92-9ff9-f3e08a8ba78e.png",
+      "display_name": "Stepping stones",
+      "file": "textures/stepping_stones.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        60,
+        71,
+        1133,
+        1101
+      ],
+      "contact_pixel": [
+        626,
+        677
+      ],
+      "map_height": 1.9,
+      "footprint": [
+        4.8,
+        2.2
+      ],
+      "placement": "crossing",
+      "sha256": "d106d37f4a0ae960c7a29000596cf35746f9c32aab61019ab56331ac52a38a63",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stepping_stones.tres",
+      "scene": "props/stepping_stones.tscn"
+    }
+  ]
+}

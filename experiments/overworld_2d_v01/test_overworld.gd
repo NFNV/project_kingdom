@@ -333,6 +333,7 @@ func run() -> void:
 		var point := Vector2(rng.randf_range(-240,240),rng.randf_range(-80,480))
 		var brute: bool = Map.safe_ground(point,world.bridge_center.x) and not Map.bridge_rail_blocks(point,world.bridge_center.x) and point.distance_to(world.Stoneback.SITE)>=2.7 and not world.fortifications.blocks(point) and not world.mill_neighborhood.blocks(point)
 		for item in world.props:
+			if not item.get("blocking",true): continue
 			if item.kind=="city_building": brute = brute and not world.City.blocks(item,point)
 			elif item.has("footprint"):
 				var rect := Rect2(item.p+item.footprint_offset-item.footprint*.5,item.footprint).grow(.65)

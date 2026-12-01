@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/lily_pads_flower.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "lily_pads_flower"
+display_name = "Flowering lily pads"
+category = "shore"
+texture = ExtResource("2")
+source_rect = Rect2i(85, 176, 1085, 908)
+contact_pixel = Vector2(628, 730)
+map_height = 1.1
+collision_radius = 0
+permitted_surfaces = PackedStringArray("water")
+placement = "floating"
+footprint = Vector2(2.1, 1.5)

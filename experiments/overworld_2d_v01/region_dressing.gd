@@ -1,4 +1,5 @@
 extends RefCounted
+const NatureCatalog := preload("res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_catalog.gd")
 const ART := "res://experiments/anime_hub_assets_v06/"
 const PAINTED := "res://experiments/overworld_2d_v01/art/architecture/"
 const PALESTONE_ART := "res://experiments/overworld_2d_v01/art/palestone_kit/"
@@ -80,6 +81,15 @@ const EMITTER_PIXELS := {
 
 static func make_prop(kind: String, at: Vector2, height: float, radius: float,tint := Color.WHITE) -> Dictionary:
  var result := {"p":at,"kind":kind,"height":height,"radius":radius,"tint":tint,"phase":float(posmod(hash(at),100))*.1,"dressed":true}
+ if kind in NatureCatalog.IDS:
+  var asset: Resource = NatureCatalog.find(kind)
+  result.nature_detail = true
+  result.blocking = radius>0
+  result.flat_ground = asset.placement=="floating"
+  result.ground_anchor = asset.anchor_uv()
+  result.ground_footprint = asset.footprint*height/asset.map_height
+  result.ground_radius = maxf(.8,result.ground_footprint.length()*.5)
+  result.max_height = 240.0
  if kind=="moonlight_entrance":
   result.anchor_uv = Vector2(.5,.95)
   # Tall trees surround a shallow threshold, not a deep building foundation.

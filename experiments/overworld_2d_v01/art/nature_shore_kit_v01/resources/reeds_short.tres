@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/reeds_short.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "reeds_short"
+display_name = "Short reeds"
+category = "shore"
+texture = ExtResource("2")
+source_rect = Rect2i(53, 125, 1139, 988)
+contact_pixel = Vector2(634, 1064)
+map_height = 1
+collision_radius = 0
+permitted_surfaces = PackedStringArray("bank", "shallow_water")
+placement = "ground"
+footprint = Vector2(1.153, 0.45)

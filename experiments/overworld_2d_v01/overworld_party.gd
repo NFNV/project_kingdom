@@ -79,5 +79,5 @@ func append_visible(result: Array[Dictionary], limit: float) -> void:
 func draw(canvas: CanvasItem, item: Dictionary) -> void:
  var member: Dictionary = item.member
  var depth: float = world.view_point(member.p).y
- var at: Vector2 = world.project(member.p,world.RiverbendBridge.deck_height(member.p,world.bridge_center))
+ var at: Vector2 = world.project(member.p,world.ground_height(member.p))
  member.rider.draw(canvas,at,world.FOCAL/depth*.021)

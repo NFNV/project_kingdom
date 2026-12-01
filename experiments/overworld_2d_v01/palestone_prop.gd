@@ -6,11 +6,11 @@ const CONTACTS := "res://experiments/overworld_2d_v01/art/ground_contacts.json"
 static var previews: Dictionary
 static var contacts: Dictionary
 
-@export_enum("palestone_cottage","ivy_cottage","balcony_cottage","bakery","grocer_shop","bookshop","country_hall","lamp","coastal_lantern","oak","willow","pine","coastal_pine","lakeside_alder","bush","rock","produce_stall","bakery_stall","bench","flowers","watermill","windmill","lighthouse","ruins","city_illustration","moonlight_entrance","mill_well","grain_cart","grain_sacks","firewood","vegetable_bed","wheat_patch","apple_tree","garden_fountain","silver_birch","copper_beech","rowan") var kind := "palestone_cottage":
+@export_enum("palestone_cottage","ivy_cottage","balcony_cottage","bakery","grocer_shop","bookshop","country_hall","lamp","coastal_lantern","oak","willow","pine","coastal_pine","lakeside_alder","bush","rock","produce_stall","bakery_stall","bench","flowers","watermill","windmill","lighthouse","ruins","city_illustration","moonlight_entrance","mill_well","grain_cart","grain_sacks","firewood","vegetable_bed","wheat_patch","apple_tree","garden_fountain","silver_birch","copper_beech","rowan","fern_broad","fern_upright","fern_unfurling","bush_white_blossom","bush_blue_blossom","bush_rose_blossom","mushrooms_ochre","mushrooms_red","log_mossy","log_hollow","stump_old","stump_mossy","branch_pile","exposed_roots","reeds_tall","reeds_short","cattails","lily_pads_green","lily_pads_flower","shore_stones_small","shore_stones_layered","shore_stones_mossy","driftwood_branch","driftwood_root","bank_grass_soft","bank_grass_rush","wooden_footbridge","stepping_stones") var kind := "palestone_cottage":
 	set(value):
 		kind = value
 		queue_redraw()
-@export_range(.5,12,.1) var height := 4.5:
+@export_range(.1,12,.05) var height := 4.5:
 	set(value):
 		height = value
 		queue_redraw()
@@ -33,12 +33,13 @@ func _draw() -> void:
 	if not Engine.is_editor_hint():
 		return
 	if not previews.has(kind):
-		var file: String = Dressing.CATALOG[kind]
+		var nature: Resource = Dressing.NatureCatalog.find(kind)
+		var file: String = nature.texture.resource_path if nature else Dressing.CATALOG[kind]
 		var texture: Texture2D = load(file)
 		if contacts.is_empty():
 			contacts = JSON.parse_string(FileAccess.get_file_as_string(CONTACTS)).assets
-		var source := Rect2(Dressing.ATLAS_REGIONS.get(kind,Rect2i(Vector2i.ZERO,Vector2i(texture.get_size()))))
-		var foot: Vector2 = source.position+source.size*Dressing.PROP_ANCHORS.get(kind,Vector2(.5,.95))
+		var source := Rect2(nature.source_rect) if nature else Rect2(Dressing.ATLAS_REGIONS.get(kind,Rect2i(Vector2i.ZERO,Vector2i(texture.get_size()))))
+		var foot: Vector2 = nature.contact_pixel if nature else source.position+source.size*Dressing.PROP_ANCHORS.get(kind,Vector2(.5,.95))
 		if contacts.has(file):
 			var data: Dictionary = contacts[file]
 			var bounds: Array = data.solid_bounds

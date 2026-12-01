@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/fern_broad.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "fern_broad"
+display_name = "Broad fern"
+category = "forest"
+texture = ExtResource("2")
+source_rect = Rect2i(33, 167, 1192, 929)
+contact_pixel = Vector2(629, 975)
+map_height = 1
+collision_radius = 0
+permitted_surfaces = PackedStringArray("forest", "grass")
+placement = "ground"
+footprint = Vector2(1.283, 0.45)

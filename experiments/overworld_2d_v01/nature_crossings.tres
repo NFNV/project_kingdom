@@ -1,0 +1,27 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/nature_crossings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+sites = Array[Dictionary]([{
+"name": "Meadow Footbridge",
+"kind": "wooden_footbridge",
+"center": Vector2(76, 60),
+"height": 3.6,
+"footprint": Vector2(6.5, 2.4),
+"flat": false,
+"half_width": 0.85,
+"rise": 0.72,
+"path": PackedVector2Array(72.8, 59.1, 76, 60, 79.2, 60.9)
+}, {
+"name": "Fernbrook Stepping Stones",
+"kind": "stepping_stones",
+"center": Vector2(-51, 219),
+"height": 1.9,
+"footprint": Vector2(8.8, 4.5),
+"flat": true,
+"half_width": 0.66,
+"rise": 0.0,
+"path": PackedVector2Array(-54.344, 217.47, -52.32, 218.505, -50.56, 219.36, -48.976, 220.305, -47.568, 221.115)
+}])

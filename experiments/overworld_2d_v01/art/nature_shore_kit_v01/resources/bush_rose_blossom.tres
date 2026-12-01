@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/textures/bush_rose_blossom.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "bush_rose_blossom"
+display_name = "Wild roses"
+category = "forest"
+texture = ExtResource("2")
+source_rect = Rect2i(28, 159, 1182, 961)
+contact_pixel = Vector2(607, 1072)
+map_height = 1.5
+collision_radius = 0.5
+permitted_surfaces = PackedStringArray("forest", "grass")
+placement = "ground"
+footprint = Vector2(1.845, 0.675)

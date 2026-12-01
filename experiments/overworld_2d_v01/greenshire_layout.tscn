@@ -14,6 +14,8 @@
 [ext_resource type="Script" path="res://experiments/overworld_2d_v01/waterway_preview.gd" id="11_water"]
 [ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/water_banks.tscn" id="12_banks"]
 
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/nature_details.tscn" id="13_nature"]
+
 [sub_resource type="Curve2D" id="Curve_NorthRoad"]
 bake_interval = 2.0
 _data = {
@@ -11730,7 +11732,7 @@ radius = 0.75
 
 [node name="Pine10" type="Marker2D" parent="Woodland/UpperMidwest" unique_id=881789143]
 modulate = Color(0.9647059, 0.9254902, 0.91764706, 1)
-position = Vector2(-51.234, -211.033)
+position = Vector2(-63.999996, -210.999985)
 gizmo_extents = 1.2
 script = ExtResource("3")
 kind = "pine"
@@ -13671,3 +13673,5 @@ position = Vector2(-110.14, -55.24)
 script = ExtResource("11_water")
 
 [node name="WaterBanks" parent="Woodland" instance=ExtResource("12_banks")]
+
+[node name="NatureDetails" parent="." instance=ExtResource("13_nature")]

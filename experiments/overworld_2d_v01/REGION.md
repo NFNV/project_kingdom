@@ -46,6 +46,34 @@ were moved inland, with room for roots beyond the sand-to-grass transition.
 Runtime placement applies the same coastal grass check to all tree species,
 including decorative coastal pines, while leaving the beach walkable.
 
+The forest-and-shore kit is now placed throughout the live region. There are
+458 editable details in 34 groups under **NatureDetails**, plus a wooden
+footbridge over Meadow Brook and stepping stones at Fernbrook. All 28 painted
+asset types are used. Forest groups cluster ferns, flowering shrubs, mushrooms,
+logs, stumps, branches and roots near existing trees. Reeds, cattails, grasses
+and stones frame water; lily pads occupy calm pools. Beach details use sparse
+driftwood and stones, keeping forest vegetation inland.
+
+Open `nature_details.tscn` to move whole groups or individual markers. The existing
+**Kind** dropdown now includes the full kit. Anchors, crops and habitat guidance
+come from its shared resources in `art/nature_shore_kit_v01`. Placement checks
+leave the full painted width clear of roads and exclude unsafe habitats and
+wildlife shelter points. Ground cover is nonblocking; larger rocks, shrubs,
+logs and stumps have foot collision. A spatial road index keeps startup checks
+local. Details fade beyond 60–100 units; source PNGs remain unchanged.
+
+Floating leaves and stepping stones project onto the curved ground plane, with
+normal world lighting and depth. `nature_crossings.tres` shares the crossing
+art sites, footprints and walkable paths with terrain collision and both maps.
+Only those narrow paths permit walking over the streams. Rider and party use
+the footbridge's deck height. When moving a crossing, adjust its art centre,
+footprint and path together, then check both ends against dry banks.
+
+`test_nature_placement.gd` verifies actual placements, all 28 asset kinds, habitats,
+ground anchors, nonblocking cover, solid props, road clearance, crossing movement
+and wildlife shelters. Native `-- --capture` saves meadow, ponds, woods, coast,
+crossings and night views to `/tmp/kingdom_nature_world_*.png`.
+
 Press **M** for a larger north-up region map with roads, water, vegetation areas,
 landmark artwork and place names. Movement and animation pause while the map is
 open. **Esc** or **M** returns to roaming. **1–8** preview the eight destinations;
