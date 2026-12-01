@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/dungeon_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/textures/candle_stand.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "candle_stand"
+display_name = "Bronze candle stand"
+area = "chapel"
+placement = "floor"
+texture = ExtResource("2")
+source_rect = Rect2i(83, 21, 627, 1941)
+contact_uv = Vector2(0.5, 1.0)
+display_height = 155.0
+footprints = Array[Rect2]([Rect2(-0.22, -0.08, 0.44, 0.1)])
+candle = true
+flame_uv = Vector2(0.5, 0.09)

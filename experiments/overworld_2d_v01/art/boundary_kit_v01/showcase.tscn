@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cbur0lo1r442l"]
+
+[ext_resource type="Script" uid="uid://dahu30a1rmjbs" path="res://experiments/overworld_2d_v01/art/boundary_kit_v01/showcase.gd" id="1"]
+
+[node name="BoundaryKitShowcase" type="Node2D" unique_id=741125672]
+script = ExtResource("1")

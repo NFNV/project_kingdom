@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/village_life_kit_v01/textures/firewood_stack.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "firewood_stack"
+display_name = "Stacked firewood"
+category = "village"
+texture = ExtResource("2")
+source_rect = Rect2i(59, 266, 1132, 793)
+contact_pixel = Vector2(625, 988)
+map_height = 0.9
+collision_radius = 0.65
+permitted_surfaces = PackedStringArray("settlement", "yard", "grass", "paving")
+placement = "ground"
+footprint = Vector2(1.285, 0.45)

@@ -10,8 +10,8 @@ var items: Array[Dictionary] = []
 static func water_distance(point: Vector2) -> float:
 	return minf(Map.WATERWAYS.signed_distance(point),(Map.lake_distance(point)-1.0)*30.0)
 
-static func road_clear(world: Node2D, point: Vector2, margin: float) -> bool:
-	if world.region_layout.reserved(point): return false
+static func road_clear(world: Node2D, point: Vector2, margin: float, respect_reserved := true) -> bool:
+	if respect_reserved and world.region_layout.reserved(point): return false
 	if road_owner!=world.region_layout.get_instance_id():
 		road_cells.clear()
 		road_owner = world.region_layout.get_instance_id()

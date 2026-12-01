@@ -16,6 +16,8 @@
 
 [ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/nature_details.tscn" id="13_nature"]
 
+[ext_resource type="PackedScene" path="res://experiments/overworld_2d_v01/village_details.tscn" id="14_village"]
+
 [sub_resource type="Curve2D" id="Curve_NorthRoad"]
 bake_interval = 2.0
 _data = {
@@ -13675,3 +13677,5 @@ script = ExtResource("11_water")
 [node name="WaterBanks" parent="Woodland" instance=ExtResource("12_banks")]
 
 [node name="NatureDetails" parent="." instance=ExtResource("13_nature")]
+
+[node name="VillageDetails" parent="." instance=ExtResource("14_village")]

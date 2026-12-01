@@ -74,6 +74,33 @@ ground anchors, nonblocking cover, solid props, road clearance, crossing movemen
 and wildlife shelters. Native `-- --capture` saves meadow, ponds, woods, coast,
 crossings and night views to `/tmp/kingdom_nature_world_*.png`.
 
+The modular boundary library lives in `art/boundary_kit_v01/`. Its 12 original
+paintings include timber rails/posts, a working open/closed gate, hedges,
+endcaps, low limestone walls/pillars and three broken passage pieces. Reusable
+piece scenes provide connection markers and ground collision; run scenes repeat
+panels with shared supports along editable points. `showcase.tscn` is an
+isolated assembly playground (WASD marker, Space/G gate), with 61 automated
+checks for resources, open passages and joins in `test_boundaries.gd`. The
+library does not replace existing live overworld boundaries.
+
+The village-life kit adds 16 reusable paintings and 60 placed props in 25 groups:
+barrels, crates, baskets, sacks, carts, washing lines, pictogram signs and
+firewood. **VillageDetails** instances `village_details.tscn`, with groups named
+for their district and nearby building. Shop displays, cottage household goods
+and mill deliveries keep doors, gates and roads clear. Carts and washing lines
+use wide rectangular collision; other goods use small foot colliders.
+`village_dressing.gd` permits square paving while protecting road lanes, crop
+plots, property boundaries, destination approaches and animal shelters. The
+mill fountain court and connecting apron stay free of household/storage props;
+flour and receiving goods belong inside its work yard. The windmill frontage
+and adjacent cottages have their added loose props removed. The kit remains
+available for reuse; selected kinds appear across Greenshire,
+Windsong, the mill garden and Palestone.
+The shared resource/prop system supplies crops, ground anchors, scaling and
+lighting. See `art/village_life_kit_v01/README.md` for reusable scenes, prompts,
+source metadata and previews. `test_village_life.gd` checks the kit and live
+placements; native `-- --capture` saves day and night village views in `/tmp`.
+
 Press **M** for a larger north-up region map with roads, water, vegetation areas,
 landmark artwork and place names. Movement and animation pause while the map is
 open. **Esc** or **M** returns to roaming. **1–8** preview the eight destinations;

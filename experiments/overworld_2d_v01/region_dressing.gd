@@ -1,5 +1,6 @@
 extends RefCounted
 const NatureCatalog := preload("res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_catalog.gd")
+const VillageCatalog := preload("res://experiments/overworld_2d_v01/art/village_life_kit_v01/village_catalog.gd")
 const ART := "res://experiments/anime_hub_assets_v06/"
 const PAINTED := "res://experiments/overworld_2d_v01/art/architecture/"
 const PALESTONE_ART := "res://experiments/overworld_2d_v01/art/palestone_kit/"
@@ -79,17 +80,30 @@ const EMITTER_PIXELS := {
  "city_illustration":[Vector2(345,335),Vector2(373,350),Vector2(475,291),Vector2(439,347),Vector2(496,340),Vector2(530,413),Vector2(596,375),Vector2(651,441),Vector2(699,284),Vector2(850,282),Vector2(690,348),Vector2(859,350),Vector2(1020,332),Vector2(1067,339),Vector2(1126,288),Vector2(951,438),Vector2(1023,449),Vector2(1097,458),Vector2(1210,438),Vector2(1247,453),Vector2(1311,438),Vector2(1355,433),Vector2(355,542),Vector2(247,580),Vector2(450,545),Vector2(516,690),Vector2(545,626),Vector2(677,664),Vector2(1060,648),Vector2(1090,588),Vector2(1205,617),Vector2(1165,687),Vector2(1228,678),Vector2(632,533),Vector2(925,573),Vector2(675,855),Vector2(966,839)]
 }
 
+static func asset_for(kind: String) -> Resource:
+ return NatureCatalog.find(kind) if kind in NatureCatalog.IDS else VillageCatalog.find(kind)
+
+static func reusable_assets() -> Array[Resource]:
+ var assets := NatureCatalog.all()
+ assets.append_array(VillageCatalog.all())
+ return assets
+
 static func make_prop(kind: String, at: Vector2, height: float, radius: float,tint := Color.WHITE) -> Dictionary:
  var result := {"p":at,"kind":kind,"height":height,"radius":radius,"tint":tint,"phase":float(posmod(hash(at),100))*.1,"dressed":true}
- if kind in NatureCatalog.IDS:
-  var asset: Resource = NatureCatalog.find(kind)
-  result.nature_detail = true
+ var asset: Resource = asset_for(kind)
+ if asset:
+  result.nature_detail = asset.category!="village"
+  result.village_detail = asset.category=="village"
   result.blocking = radius>0
   result.flat_ground = asset.placement=="floating"
   result.ground_anchor = asset.anchor_uv()
   result.ground_footprint = asset.footprint*height/asset.map_height
   result.ground_radius = maxf(.8,result.ground_footprint.length()*.5)
   result.max_height = 240.0
+  if asset.category=="village" and (kind.begins_with("washing_line") or kind.begins_with("handcart")):
+   result.footprint = result.ground_footprint
+   result.footprint_offset = Vector2.ZERO
+   result.blocking = true
  if kind=="moonlight_entrance":
   result.anchor_uv = Vector2(.5,.95)
   # Tall trees surround a shallow threshold, not a deep building foundation.

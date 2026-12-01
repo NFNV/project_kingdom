@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/column_intact.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/column_intact.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/banner_castle.tscn" id="3"]
+
+[node name="PassageSupports" type="Node2D"]
+y_sort_enabled = true
+
+[node name="ColumnIntact0" parent="." instance=ExtResource("1")]
+position = Vector2(-160, 0)
+height_override = 240.0
+
+[node name="ColumnIntact1" parent="." instance=ExtResource("2")]
+position = Vector2(160, 0)
+height_override = 240.0
+
+[node name="BannerCastle2" parent="." instance=ExtResource("3")]
+position = Vector2(0, -70)
+height_override = 155.0

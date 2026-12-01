@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/dungeon_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/textures/arch_rooted.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "arch_rooted"
+display_name = "Root-wrapped archway"
+area = "chapel"
+placement = "frame"
+texture = ExtResource("2")
+source_rect = Rect2i(85, 3, 1097, 1224)
+contact_uv = Vector2(0.5, 1.0)
+display_height = 280.0
+footprints = Array[Rect2]([Rect2(-0.5, -0.065, 0.27165, 0.08), Rect2(0.214676, -0.065, 0.285324, 0.08)])
+candle = false
+flame_uv = Vector2(0.5, 0.09)

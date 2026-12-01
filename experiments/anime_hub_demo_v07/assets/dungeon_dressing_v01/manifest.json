@@ -1,0 +1,607 @@
+{
+  "generator": "Built-in image_gen.imagegen",
+  "original_pngs_unmodified": true,
+  "assets": [
+    {
+      "id": "column_intact",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-aea440a8-0c2e-46a8-bf1e-b44cb9b5da34.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One complete freestanding medieval limestone column: square layered plinth, stout cylindrical shaft made of five worn stone drums, plain carved ring capital with square top. Subtle cracks and small moss at base only. Modest useful architecture, no sculpture, no plant creeping beyond silhouette. Height-to-width3:1.",
+      "name": "Intact limestone column",
+      "area": "shared",
+      "placement": "floor",
+      "file": "textures/column_intact.png",
+      "source_size": [
+        724,
+        2172
+      ],
+      "source_rect": [
+        82,
+        131,
+        555,
+        1894
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 240,
+      "footprints": [
+        [
+          -0.34,
+          -0.09,
+          0.68,
+          0.11
+        ]
+      ],
+      "sha256": "7cee0d3bd1fdaec24fa8505b80b6839171bf6e8984bb49f44b887fa7f321d7d4",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/column_intact.tres",
+      "scene": "props/column_intact.tscn"
+    },
+    {
+      "id": "column_broken",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-63fc7036-3c1b-4f11-83fb-ccb9fe26d485.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One broken medieval limestone column stump on square layered plinth, three remaining gray stone drums with jagged fractured top; two attached chips at foot, tiny moss in cracks. Match plain ringed medieval stone columns. No detached ground patch. Height-to-width1.6:1.",
+      "name": "Broken column",
+      "area": "undercroft",
+      "placement": "floor",
+      "file": "textures/column_broken.png",
+      "source_size": [
+        992,
+        1586
+      ],
+      "source_rect": [
+        130,
+        39,
+        702,
+        1504
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 140,
+      "footprints": [
+        [
+          -0.39,
+          -0.12,
+          0.78,
+          0.14
+        ]
+      ],
+      "sha256": "c442b26481c466a96baa5a47d08dd3e62825d84151c431f22ae53dcfe98b5351",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/column_broken.tres",
+      "scene": "props/column_broken.tscn"
+    },
+    {
+      "id": "arch_round",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-72c62592-d0ad-4ca0-9e52-0189b0e727b5.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One freestanding rounded medieval stone doorway ARCH FRAME, two solid short square piers and curved limestone voussoirs with central keystone. Broad clear central opening completely transparent from curve to baseline, no door and no back wall. Level pier feet, width-to-height.85:1. Gray stone with lavender shaded sides, small moss at lower corners.",
+      "name": "Passage archway",
+      "area": "passages",
+      "placement": "frame",
+      "file": "textures/arch_round.png",
+      "source_size": [
+        1362,
+        1155
+      ],
+      "source_rect": [
+        128,
+        18,
+        1079,
+        1103
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 280,
+      "footprints": [
+        [
+          -0.5,
+          -0.065,
+          0.2428174235403151,
+          0.08
+        ],
+        [
+          0.2377201112140871,
+          -0.065,
+          0.2622798887859129,
+          0.08
+        ]
+      ],
+      "sha256": "5962e5cf8d2f17f55e9c0765d4404d613c8c164cbd4c5041d8b91f565b53dac4",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/arch_round.tres",
+      "scene": "props/arch_round.tscn"
+    },
+    {
+      "id": "arch_rooted",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-ba5b174a-2b62-4039-84d1-3614a1e6c3f4.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One freestanding pointed Gothic stone doorway ARCH FRAME, two gray limestone piers and elegant pointed arch, old warm brown tree roots winding around OUTSIDE piers and top with small sage leaves. Large central walk-through opening completely transparent all the way to ground; no roots crossing passage. No door or back wall. Width-to-height.9:1.",
+      "name": "Root-wrapped archway",
+      "area": "chapel",
+      "placement": "frame",
+      "file": "textures/arch_rooted.png",
+      "source_size": [
+        1262,
+        1246
+      ],
+      "source_rect": [
+        85,
+        3,
+        1097,
+        1224
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 280,
+      "footprints": [
+        [
+          -0.5,
+          -0.065,
+          0.2716499544211486,
+          0.08
+        ],
+        [
+          0.2146763901549681,
+          -0.065,
+          0.2853236098450319,
+          0.08
+        ]
+      ],
+      "sha256": "03cc8a0ac891273f53e24974e8a01ffd2c6640d7da5d15a3da1e9b68b79e2b5d",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/arch_rooted.tres",
+      "scene": "props/arch_rooted.tscn"
+    },
+    {
+      "id": "door_oak",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-a11183d5-dfae-4c6f-acb5-eb62bf093555.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One CLOSED arched oak dungeon DOOR LEAF only, rounded top, vertical weathered dark honey oak planks, three dark iron strap hinges LEFT and a ring pull RIGHT, small rivets. No frame or stone surround. Full leaf only ready to put inside an arch. Width-to-height.6:1.",
+      "name": "Oak passage door",
+      "area": "passages",
+      "placement": "door",
+      "file": "textures/door_oak.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        849,
+        17,
+        461,
+        685
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 190,
+      "footprints": [
+        [
+          -0.43,
+          -0.05,
+          0.86,
+          0.1
+        ]
+      ],
+      "sha256": "b3c6dbcac846d27116208bc1fe31f54d8d09588d1a53501d9ffa274e8e69ae4f",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/door_oak.tres",
+      "scene": "props/door_oak.tscn"
+    },
+    {
+      "id": "door_iron",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-c6486ff5-86b5-46f1-8109-390d96857936.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One CLOSED arched iron-bound oak dungeon DOOR LEAF only, rounded top, dark desaturated brown vertical oak planks reinforced by iron bands and a plain small barred rectangular peephole with dark interior. Small ring handle RIGHT, hinges LEFT. No frame, arch or stone surround. Width-to-height.6:1.",
+      "name": "Iron-bound crypt door",
+      "area": "undercroft",
+      "placement": "door",
+      "file": "textures/door_iron.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        848,
+        10,
+        454,
+        704
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 190,
+      "footprints": [
+        [
+          -0.43,
+          -0.05,
+          0.86,
+          0.1
+        ]
+      ],
+      "sha256": "bf9b19721b9c9e6cb6633d0ebfab1a6194624a8961f6e62354e8e917fd5bb9d0",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/door_iron.tres",
+      "scene": "props/door_iron.tscn"
+    },
+    {
+      "id": "rubble_small",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-9e65ec19-7af5-482d-9a18-6dce9c3bd34a.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One small compact pile of five gray limestone fragments with chipped corners, a broken coping stone and two pebbles. Soft lavender shadows between pieces, tiny moss on one stone. Readable low cluster for a corridor edge, no soil, no floor, no plants. Width-to-height2.3:1.",
+      "name": "Small masonry scatter",
+      "area": "passages",
+      "placement": "floor",
+      "file": "textures/rubble_small.png",
+      "source_size": [
+        1903,
+        826
+      ],
+      "source_rect": [
+        114,
+        92,
+        1552,
+        637
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 64,
+      "footprints": [
+        [
+          -0.4,
+          -0.13,
+          0.8,
+          0.15
+        ]
+      ],
+      "sha256": "f4cc6469e6347f771c4f87a5af21cde4148c2f9f166bdac3f62b0bf3daf9460b",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/rubble_small.tres",
+      "scene": "props/rubble_small.tscn"
+    },
+    {
+      "id": "rubble_large",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-58722849-5e33-4205-a34a-904a982b6990.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One substantial low pile of collapsed gray limestone masonry, about nine angular blocks, one half of a broken carved column drum, worn moss in a few joints. Compact triangular silhouette, readable individual stones, no ground, no dust cloud, no surrounding ruins. Width-to-height2:1.",
+      "name": "Collapsed masonry",
+      "area": "undercroft",
+      "placement": "floor",
+      "file": "textures/rubble_large.png",
+      "source_size": [
+        1774,
+        887
+      ],
+      "source_rect": [
+        112,
+        66,
+        1549,
+        764
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 110,
+      "footprints": [
+        [
+          -0.43,
+          -0.16,
+          0.86,
+          0.18
+        ]
+      ],
+      "sha256": "deab32f788b165cff6ca9f12c2cd5044a2f01e066fbd8904379f96bace0fd73e",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/rubble_large.tres",
+      "scene": "props/rubble_large.tscn"
+    },
+    {
+      "id": "roots_wall",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-5998a7e3-48e7-49e3-a9de-c827321f102d.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One vertical branching tangle of ancient warm umber tree roots for overlaying a dungeon wall: thick main root curves from bottom left toward upper right, thinner roots cling outwards and curl at ends, a few tiny sage green leaves. Root network alone, no attached tree trunk, no wall, no dirt, open transparent gaps. Height-to-width1.7:1.",
+      "name": "Climbing wall roots",
+      "area": "chapel",
+      "placement": "wall",
+      "file": "textures/roots_wall.png",
+      "source_size": [
+        962,
+        1635
+      ],
+      "source_rect": [
+        5,
+        1,
+        957,
+        1634
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 250,
+      "footprints": [],
+      "sha256": "0d46c6a2b6ea7c43cb5b341c6620e536de0b0e2f018fa10f44db33b4c3947daf",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/roots_wall.tres",
+      "scene": "props/roots_wall.tscn"
+    },
+    {
+      "id": "roots_floor",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-f9d3a95a-3e23-4edc-bca2-766222fad8d5.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One low sprawling cluster of ancient warm umber tree roots for a dungeon floor edge, a thick sinuous root crossing from left to right, three small curved offshoots, delicate moss at bends. Shallow readable silhouette, no trees or wall or ground patch, open transparent gaps. Width-to-height2.8:1.",
+      "name": "Sprawling floor roots",
+      "area": "chapel",
+      "placement": "floor",
+      "file": "textures/roots_floor.png",
+      "source_size": [
+        2098,
+        749
+      ],
+      "source_rect": [
+        54,
+        104,
+        1993,
+        601
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 90,
+      "footprints": [],
+      "sha256": "86c6addc12f86b395e0b69e356ad79e747e49bcc98179322232fcd148633b2bb",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/roots_floor.tres",
+      "scene": "props/roots_floor.tscn"
+    },
+    {
+      "id": "candles_cluster",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-2d62652f-37cc-4001-b99b-e29dda5dd1cf.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One compact group of THREE ivory wax candles of different heights on a small dull bronze drip tray, simple warm tiny teardrop flames, melted wax drips, short charred wicks. Full tray and all flames visible. No giant light halo, no glow cloud, no floor. Width-to-height1:1.",
+      "name": "Candle offering tray",
+      "area": "chapel",
+      "placement": "floor",
+      "file": "textures/candles_cluster.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        108,
+        79,
+        1030,
+        1069
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 75,
+      "footprints": [],
+      "sha256": "be53f23588fc1223d684a6e6230f38d8514d9af6d0d7b9fa8ebf6bf8e9b74681",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/candles_cluster.tres",
+      "scene": "props/candles_cluster.tscn"
+    },
+    {
+      "id": "candle_stand",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-7e810413-0151-41da-afc9-418db6a8ef7c.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One freestanding slender aged bronze candle stand with small tripod foot, hand-forged central stem and three branching arms holding three ivory wax candles. Tiny amber teardrop flames, melted wax drips, subtle bronze patina. No glow halo or ground. Height-to-width2.5:1.",
+      "name": "Bronze candle stand",
+      "area": "chapel",
+      "placement": "floor",
+      "file": "textures/candle_stand.png",
+      "source_size": [
+        793,
+        1983
+      ],
+      "source_rect": [
+        83,
+        21,
+        627,
+        1941
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 155,
+      "footprints": [
+        [
+          -0.22,
+          -0.08,
+          0.44,
+          0.1
+        ]
+      ],
+      "sha256": "118863b49f5f1f03ea31b11ed8a60983a939f346f2d104ddfd647b4eeafe9b45",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/candle_stand.tres",
+      "scene": "props/candle_stand.tscn"
+    },
+    {
+      "id": "banner_castle",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-6fc58b54-29ee-498e-8600-aeefeb7400ab.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One medieval wall banner on a short horizontal dark oak hanging rod with two small metal finials: faded deep indigo cloth, narrow old gold edging and a simple gold crescent moon emblem, two pointed lower tails. Soft folds, a few frayed threads. No lettering, no wall or mounting scene. Height-to-width1.8:1.",
+      "name": "Moon banner",
+      "area": "passages",
+      "placement": "wall",
+      "file": "textures/banner_castle.png",
+      "source_size": [
+        934,
+        1685
+      ],
+      "source_rect": [
+        59,
+        104,
+        820,
+        1520
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 185,
+      "footprints": [],
+      "sha256": "ce0346de0e3dfb5e72a9e84b80b6bc39629d89541e763ea07c53a4a63e589726",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/banner_castle.tres",
+      "scene": "props/banner_castle.tscn"
+    },
+    {
+      "id": "banner_tattered",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-66bfed2c-0964-44bc-ab43-c2094d60805a.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One ancient torn wall banner on a short dark oak horizontal hanging rod: muted moss-sage cloth with faded ivory stylized ROOT/TREE emblem, frayed ragged lower edge with two long tears and missing cloth, soft folds. Small old brass end finials. No lettering, no wall. Height-to-width1.8:1.",
+      "name": "Tattered root banner",
+      "area": "chapel",
+      "placement": "wall",
+      "file": "textures/banner_tattered.png",
+      "source_size": [
+        936,
+        1681
+      ],
+      "source_rect": [
+        65,
+        117,
+        807,
+        1478
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 185,
+      "footprints": [],
+      "sha256": "91942919cfe5e8b58b9a64aedd69ddd40a9ef2c1d48caf70c640172ba19e67dc",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/banner_tattered.tres",
+      "scene": "props/banner_tattered.tscn"
+    },
+    {
+      "id": "tomb_sarcophagus",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-31a2d845-4421-4c34-a140-7aca3a3cbd81.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One closed low rectangular medieval limestone sarcophagus, gently beveled heavy lid with a simple incised leaf/crescent carving, short stout stone feet, subtle moss at corners, worn gray stone with lavender blue shaded side. Three-quarter front view showing lid and front/right faces. No bones, no human effigy, no ground. Width-to-height1.8:1.",
+      "name": "Sealed sarcophagus",
+      "area": "undercroft",
+      "placement": "floor",
+      "file": "textures/tomb_sarcophagus.png",
+      "source_size": [
+        1682,
+        935
+      ],
+      "source_rect": [
+        68,
+        66,
+        1546,
+        819
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 140,
+      "footprints": [
+        [
+          -0.4,
+          -0.3,
+          0.8,
+          0.32
+        ]
+      ],
+      "sha256": "23c77d039a1b795fdab54931d977f1c1a9c8b4cf1ffd581726716ad76ba31b30",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/tomb_sarcophagus.tres",
+      "scene": "props/tomb_sarcophagus.tscn"
+    },
+    {
+      "id": "tomb_slab",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-4ca992c9-3985-479a-b132-88bb249381e4.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's hand-painted fantasy RPG dungeon route (Lower Passages, Undercroft, Root Chapel). Medium: storybook gouache and watercolor with visible delicate brush texture and softly inked readable contours, matching lovingly painted medieval stone rooms overtaken by old roots. Cool gray limestone with muted lavender-blue shadows, aged oak and iron, restrained moss/sage green, warm ivory candle wax. Camera fixed three-quarter game view looking down about 20 degrees, front and a little top/right face visible, upright vertical lines, NOT steep isometric. Soft neutral upper-left daylight local shading only; game's lighting supplies environmental mood. Exactly requested object or compact group, centered complete silhouette with generous transparent padding. Genuinely transparent RGBA background including openings and gaps. No floor tile patch, no cast shadow cloud, no surrounding scene or wall, no characters, no labels, text, watermark, frame or glow haze. Subject: One horizontal flat rectangular grave ledger slab of worn gray limestone, beveled border, a simple shallow incised tree-roots emblem in center, two cracks and tiny moss along edge. Very low solid stone slab, three-quarter view showing broad top and thin front/right edge. No upright headstone, no lettering, no bones, no ground. Width-to-height2:1.",
+      "name": "Worn grave ledger",
+      "area": "undercroft",
+      "placement": "floor",
+      "file": "textures/tomb_slab.png",
+      "source_size": [
+        1774,
+        887
+      ],
+      "source_rect": [
+        77,
+        237,
+        1613,
+        463
+      ],
+      "contact_uv": [
+        0.5,
+        1
+      ],
+      "display_height": 90,
+      "footprints": [
+        [
+          -0.42,
+          -0.5,
+          0.84,
+          0.5
+        ]
+      ],
+      "sha256": "7824f3eb0f043ab16b3f75677717ef4db537728e19d57a4ee9886ab747813cdd",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/tomb_slab.tres",
+      "scene": "props/tomb_slab.tscn"
+    }
+  ]
+}

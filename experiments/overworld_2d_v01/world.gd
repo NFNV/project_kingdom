@@ -24,6 +24,7 @@ const RenderSettings := preload("res://experiments/anime_hub_demo_v07/tools/rend
 const FieldMap := preload("res://experiments/anime_hub_demo_v07/tools/field_map.gd")
 const Dressing := preload("res://experiments/overworld_2d_v01/region_dressing.gd")
 const NatureDressing := preload("res://experiments/overworld_2d_v01/nature_dressing.gd")
+const VillageDressing := preload("res://experiments/overworld_2d_v01/village_dressing.gd")
 const CourtyardFountain := preload("res://experiments/overworld_2d_v01/courtyard_fountain.gd")
 const GreenshireScene := preload("res://experiments/overworld_2d_v01/greenshire_layout.tscn")
 const ClockDial := preload("res://experiments/anime_hub_demo_v07/tools/celestial_clock.gd")
@@ -82,6 +83,7 @@ var region_map := false
 var prop_grid: Dictionary = {}
 var region_layout: Node2D
 var nature_details := NatureDressing.new()
+var village_details := VillageDressing.new()
 var fortifications: Node2D
 var mill_neighborhood: Node2D
 var bridge_center := Map.bridge_center()
@@ -159,8 +161,8 @@ func _ready() -> void:
 			textures[id] = cache_texture(Dressing.CATALOG[id],Dressing.ATLAS_REGIONS.get(id,Rect2i()))
 		if id in Dressing.MILL_KINDS:
 			texture_feet[textures[id].get_instance_id()] = Dressing.PROP_ANCHORS.get(id,Vector2(.5,.95))
-	for id in Dressing.NatureCatalog.IDS:
-		var asset: Resource = Dressing.NatureCatalog.find(id)
+	for asset in Dressing.reusable_assets():
+		var id: String = asset.asset_id
 		textures[id] = cache_texture(asset.texture.resource_path,asset.source_rect)
 		texture_feet[textures[id].get_instance_id()] = asset.anchor_uv()
 	if linked_journey:
@@ -326,6 +328,8 @@ func build_region() -> void:
 	props.append_array(City.props())
 	rebuild_prop_grid()
 	props.append_array(nature_details.build(self))
+	rebuild_prop_grid()
+	props.append_array(village_details.build(self))
 	rebuild_prop_grid()
 
 func rebuild_prop_grid() -> void:
@@ -600,7 +604,7 @@ func ground_clearance(item: Dictionary) -> float:
 func include_visible(item: Dictionary, limit: float) -> void:
 	if item.get("city_geometry",false): return
 	var depth: float = view_point(item.p).y
-	if item.get("nature_detail",false) and depth>100: return
+	if (item.get("nature_detail",false) or item.get("village_detail",false)) and depth>100: return
 	if depth<4 or depth>355 or (bend()>0 and (item.p-camera_ground).length()+ground_clearance(item)>limit): return
 	if not curved and (item.kind in Dressing.TREE_KINDS or item.kind in ["rock","bush"]):
 		var lod: int = item.get("lod",0)
@@ -677,7 +681,7 @@ func draw_scene() -> void:
 		if item.kind in Dressing.HOUSE_KINDS or item.kind in ["city_illustration","windmill","watermill","lighthouse"]:
 			tint = tint.lerp(Color("f4dbaf"),lamp_weight*(.27 if item.kind=="city_illustration" else .22))
 		var shade: Color = tint.lerp(lighting.haze,smoothstep(80,330,depth)*.7)
-		if item.get("nature_detail",false): shade.a *= 1.0-smoothstep(60,100,depth)
+		if item.get("nature_detail",false) or item.get("village_detail",false): shade.a *= 1.0-smoothstep(60,100,depth)
 		if not curved:
 			var lod: int = item.get("lod",0)
 			if lod>1: shade.a *= 1.0-smoothstep(80,110,depth)

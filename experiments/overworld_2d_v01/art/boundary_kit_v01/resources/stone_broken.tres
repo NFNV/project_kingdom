@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/boundary_kit_v01/boundary_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/boundary_kit_v01/textures/stone_broken.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "stone_broken"
+display_name = "Ruined wall opening"
+material = "stone"
+texture = ExtResource("2")
+source_rect = Rect2i(28, 161, 2120, 473)
+nominal_span = 192.0
+display_height = 64.0
+base_lift = 0.0
+painted_fraction = 1.0
+ground_depth = 10.0
+solid_spans = PackedVector2Array(0, 0.367453, 0.612736, 1)

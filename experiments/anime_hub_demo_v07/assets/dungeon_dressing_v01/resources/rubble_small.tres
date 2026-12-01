@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/dungeon_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/textures/rubble_small.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "rubble_small"
+display_name = "Small masonry scatter"
+area = "passages"
+placement = "floor"
+texture = ExtResource("2")
+source_rect = Rect2i(114, 92, 1552, 637)
+contact_uv = Vector2(0.5, 1.0)
+display_height = 64.0
+footprints = Array[Rect2]([Rect2(-0.4, -0.13, 0.8, 0.15)])
+candle = false
+flame_uv = Vector2(0.5, 0.09)

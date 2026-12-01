@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/dungeon_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/textures/column_intact.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "column_intact"
+display_name = "Intact limestone column"
+area = "shared"
+placement = "floor"
+texture = ExtResource("2")
+source_rect = Rect2i(82, 131, 555, 1894)
+contact_uv = Vector2(0.5, 1.0)
+display_height = 240.0
+footprints = Array[Rect2]([Rect2(-0.34, -0.09, 0.68, 0.11)])
+candle = false
+flame_uv = Vector2(0.5, 0.09)

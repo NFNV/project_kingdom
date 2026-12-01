@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/tomb_sarcophagus.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/candles_cluster.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/rubble_small.tscn" id="3"]
+
+[node name="BurialNiche" type="Node2D"]
+y_sort_enabled = true
+
+[node name="TombSarcophagus0" parent="." instance=ExtResource("1")]
+position = Vector2(0, 0)
+height_override = 140.0
+
+[node name="CandlesCluster1" parent="." instance=ExtResource("2")]
+position = Vector2(130, 10)
+height_override = 60.0
+
+[node name="RubbleSmall2" parent="." instance=ExtResource("3")]
+position = Vector2(-150, 35)
+height_override = 55.0

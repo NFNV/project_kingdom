@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/boundary_kit_v01/boundary_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/boundary_kit_v01/textures/timber_gate_closed.png" id="2"]
+
+[ext_resource type="Resource" path="res://experiments/overworld_2d_v01/art/boundary_kit_v01/resources/timber_gate_open.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "timber_gate_closed"
+display_name = "Garden gate - closed"
+material = "timber"
+texture = ExtResource("2")
+source_rect = Rect2i(85, 52, 1830, 710)
+nominal_span = 192.0
+display_height = 72.0
+base_lift = 6.0
+painted_fraction = 1.0
+ground_depth = 10.0
+solid_spans = PackedVector2Array(0, 1)
+open_variant = ExtResource("3")

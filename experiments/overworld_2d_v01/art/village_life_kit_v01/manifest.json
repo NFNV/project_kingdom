@@ -1,0 +1,582 @@
+{
+  "generator": "Built-in image_gen.imagegen",
+  "original_pngs_unmodified": true,
+  "assets": [
+    {
+      "id": "barrel_closed",
+      "name": "Sealed barrel",
+      "subject": "One upright stout oak storage barrel with a fitted wooden lid, two dark iron hoops, warm weathered staves and a small wooden bung.",
+      "height": 1.15,
+      "radius": 0.52,
+      "role": "storage",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One upright stout oak storage barrel with a fitted wooden lid, two dark iron hoops, warm weathered staves and a small wooden bung.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-f30bb964-a70f-4520-bae0-3dce794fcd43.png",
+      "file": "textures/barrel_closed.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        226,
+        89,
+        791,
+        1102
+      ],
+      "contact_pixel": [
+        622,
+        1158
+      ],
+      "footprint": [
+        0.825,
+        0.575
+      ],
+      "sha256": "5836400b38a4a4a26ce1a14b091611805df23cf0c92962a5d1bcd78997edb070",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/barrel_closed.tres",
+      "scene": "props/barrel_closed.tscn"
+    },
+    {
+      "id": "barrel_apples",
+      "name": "Apple barrel",
+      "subject": "One open stout oak barrel filled with small red and golden apples, two dark iron hoops, warm weathered wooden staves. The apples sit naturally just above the rim.",
+      "height": 1.15,
+      "radius": 0.55,
+      "role": "produce",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One open stout oak barrel filled with small red and golden apples, two dark iron hoops, warm weathered wooden staves. The apples sit naturally just above the rim.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-574e3fe4-6410-4fc1-9d8c-39996b9e6b06.png",
+      "file": "textures/barrel_apples.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        200,
+        73,
+        851,
+        1121
+      ],
+      "contact_pixel": [
+        626,
+        1160
+      ],
+      "footprint": [
+        0.873,
+        0.575
+      ],
+      "sha256": "9812fc295e5e7c91a783b74d2254d28162b50fb34a1fc38dd4e828b2c58d0082",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/barrel_apples.tres",
+      "scene": "props/barrel_apples.tscn"
+    },
+    {
+      "id": "crate_closed",
+      "name": "Closed crate",
+      "subject": "One small closed rectangular timber shipping crate, corner battens, a diagonal brace on its front, warm weathered wood, simple forged nail heads.",
+      "height": 0.85,
+      "radius": 0.48,
+      "role": "storage",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One small closed rectangular timber shipping crate, corner battens, a diagonal brace on its front, warm weathered wood, simple forged nail heads.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-cc8b4e3e-3999-420e-9271-17861eaee8bb.png",
+      "file": "textures/crate_closed.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        135,
+        133,
+        983,
+        987
+      ],
+      "contact_pixel": [
+        646,
+        1061
+      ],
+      "footprint": [
+        0.847,
+        0.425
+      ],
+      "sha256": "e380a53ae03e3c733f07e802b3fb0fe10ff825929c9321e500d6c28886cbcefd",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/crate_closed.tres",
+      "scene": "props/crate_closed.tscn"
+    },
+    {
+      "id": "crate_vegetables",
+      "name": "Vegetable crate",
+      "subject": "One shallow slatted wooden produce crate containing a few cabbages, carrots with leafy tops and green leeks, visibly separate vegetables, sturdy warm wooden handles.",
+      "height": 0.85,
+      "radius": 0.48,
+      "role": "produce",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One shallow slatted wooden produce crate containing a few cabbages, carrots with leafy tops and green leeks, visibly separate vegetables, sturdy warm wooden handles.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-747b577c-7318-4e55-82fb-61d2d44b9985.png",
+      "file": "textures/crate_vegetables.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        49,
+        151,
+        1170,
+        972
+      ],
+      "contact_pixel": [
+        634,
+        1065
+      ],
+      "footprint": [
+        1.023,
+        0.425
+      ],
+      "sha256": "af069a3d4c832977506e3f47025b46eaf86a1c9f06a16a3dcadbeaf8f476e464",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/crate_vegetables.tres",
+      "scene": "props/crate_vegetables.tscn"
+    },
+    {
+      "id": "basket_bread",
+      "name": "Bread basket",
+      "subject": "One oval handwoven wicker market basket filled with three rustic golden loaves and a small round bread roll, low wicker handles, soft pale linen lining.",
+      "height": 0.7,
+      "radius": 0.32,
+      "role": "bakery",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One oval handwoven wicker market basket filled with three rustic golden loaves and a small round bread roll, low wicker handles, soft pale linen lining.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-0f01d3c4-ba1d-43e9-bee1-bb8be781cc1c.png",
+      "file": "textures/basket_bread.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        82,
+        274,
+        1082,
+        743
+      ],
+      "contact_pixel": [
+        623,
+        980
+      ],
+      "footprint": [
+        1.019,
+        0.35
+      ],
+      "sha256": "cc1b1ff67dad4d73323dc0488a87c7f45db2e9be4355c3ae4569c286e1e12faf",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/basket_bread.tres",
+      "scene": "props/basket_bread.tscn"
+    },
+    {
+      "id": "basket_apples",
+      "name": "Apple basket",
+      "subject": "One round handwoven wicker basket with a curved carrying handle, filled with small muted red and golden apples and a few green leaves.",
+      "height": 0.8,
+      "radius": 0.35,
+      "role": "produce",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One round handwoven wicker basket with a curved carrying handle, filled with small muted red and golden apples and a few green leaves.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-f0486ed7-267a-4ea6-a852-36c763d28d8d.png",
+      "file": "textures/basket_apples.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        125,
+        52,
+        989,
+        1163
+      ],
+      "contact_pixel": [
+        620,
+        1157
+      ],
+      "footprint": [
+        0.68,
+        0.4
+      ],
+      "sha256": "a0aaafb97ec02d164aef722c40e7f310433e64d25a4b0ca026148636970ba77e",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/basket_apples.tres",
+      "scene": "props/basket_apples.tscn"
+    },
+    {
+      "id": "sacks_flour",
+      "name": "Flour sacks",
+      "subject": "A single compact group of three pale unmarked linen flour sacks resting together, two tied upright and one smaller sack leaning, natural fabric folds and simple twine ties.",
+      "height": 1.1,
+      "radius": 0.6,
+      "role": "mill",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: A single compact group of three pale unmarked linen flour sacks resting together, two tied upright and one smaller sack leaning, natural fabric folds and simple twine ties.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-b37b763e-663f-4c9a-b27b-29d4afdeb6ee.png",
+      "file": "textures/sacks_flour.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        116,
+        125,
+        1017,
+        1031
+      ],
+      "contact_pixel": [
+        645,
+        1104
+      ],
+      "footprint": [
+        1.085,
+        0.55
+      ],
+      "sha256": "2dc57d599867d1164571e42d956bf47e74290e43b653b9373c288f5214429b5d",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/sacks_flour.tres",
+      "scene": "props/sacks_flour.tscn"
+    },
+    {
+      "id": "sacks_grain",
+      "name": "Grain sacks",
+      "subject": "A single compact group of two coarse tan burlap grain sacks, one tied upright and one open showing golden grain at its rim, natural fabric folds and plain rope ties.",
+      "height": 1.05,
+      "radius": 0.55,
+      "role": "mill",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: A single compact group of two coarse tan burlap grain sacks, one tied upright and one open showing golden grain at its rim, natural fabric folds and plain rope ties.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-ce8da030-bbb8-49f8-88d6-d40adbb88f58.png",
+      "file": "textures/sacks_grain.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        116,
+        91,
+        1018,
+        1078
+      ],
+      "contact_pixel": [
+        625,
+        1115
+      ],
+      "footprint": [
+        0.992,
+        0.525
+      ],
+      "sha256": "6732ca20ad16b7e44ff835c6c8c15091fe9cb24c378e23e5bd2fe4943fca099d",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/sacks_grain.tres",
+      "scene": "props/sacks_grain.tscn"
+    },
+    {
+      "id": "handcart_empty",
+      "name": "Empty handcart",
+      "subject": "One small empty rustic wooden two-wheeled handcart, open shallow plank bed, two large wooden spoked wheels and two short wooden handles extending forward to the left, all parts fully visible. Warm weathered wood and restrained iron fittings.",
+      "height": 1.65,
+      "radius": 0.9,
+      "role": "yard",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One small empty rustic wooden two-wheeled handcart, open shallow plank bed, two large wooden spoked wheels and two short wooden handles extending forward to the left, all parts fully visible. Warm weathered wood and restrained iron fittings.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-b627b196-cfd7-46ee-8646-75bda027ee5b.png",
+      "file": "textures/handcart_empty.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        59,
+        245,
+        1131,
+        797
+      ],
+      "contact_pixel": [
+        772,
+        970
+      ],
+      "footprint": [
+        2.65,
+        1.25
+      ],
+      "sha256": "92a2ea69008266de0ee8e8d4cac69275a8ef9cf594bdc05e80faab304071e387",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/handcart_empty.tres",
+      "scene": "props/handcart_empty.tscn"
+    },
+    {
+      "id": "handcart_produce",
+      "name": "Produce handcart",
+      "subject": "One small rustic wooden two-wheeled handcart loaded with two low crates of cabbages, carrots and a few red apples, two wooden spoked wheels and short handles extending forward to the left, all parts fully visible, warm weathered wood.",
+      "height": 1.8,
+      "radius": 1,
+      "role": "produce",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One small rustic wooden two-wheeled handcart loaded with two low crates of cabbages, carrots and a few red apples, two wooden spoked wheels and short handles extending forward to the left, all parts fully visible, warm weathered wood.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-9a91a8e9-9fda-46bc-a9ba-e6dce582082f.png",
+      "file": "textures/handcart_produce.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        34,
+        161,
+        1131,
+        920
+      ],
+      "contact_pixel": [
+        747,
+        1007
+      ],
+      "footprint": [
+        2.65,
+        1.25
+      ],
+      "sha256": "8b87d2aaa17b012353fe4981b8bb834e10009d070511c1a79674aba007229445",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/handcart_produce.tres",
+      "scene": "props/handcart_produce.tscn"
+    },
+    {
+      "id": "washing_line_linen",
+      "name": "Linen washing line",
+      "subject": "One complete small freestanding washing line with two slender wooden posts and their fully visible bases, a single gently sagging rope between them, two cream linen sheets and one pale sage tea towel held by wooden pegs. Wide horizontal silhouette. No support furniture, no ground, no shadows.",
+      "height": 2,
+      "radius": 0,
+      "role": "cottage",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One complete small freestanding washing line with two slender wooden posts and their fully visible bases, a single gently sagging rope between them, two cream linen sheets and one pale sage tea towel held by wooden pegs. Wide horizontal silhouette. No support furniture, no ground, no shadows.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-6a40bdfb-ce68-4b64-9dc2-aa42a9af0b33.png",
+      "file": "textures/washing_line_linen.png",
+      "source_size": [
+        1774,
+        887
+      ],
+      "source_rect": [
+        78,
+        104,
+        1619,
+        707
+      ],
+      "contact_pixel": [
+        888,
+        790
+      ],
+      "footprint": [
+        4.122,
+        0.65
+      ],
+      "sha256": "7abf544109db9c92ad7c3db6d8620798c1918bdc50ee6f6af02f5a78a0c7a4b4",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/washing_line_linen.tres",
+      "scene": "props/washing_line_linen.tscn"
+    },
+    {
+      "id": "washing_line_clothes",
+      "name": "Clothes washing line",
+      "subject": "One complete small freestanding washing line with two slender wooden posts and their fully visible bases, a gently sagging rope, a cream shirt, muted sage trousers, a faded coral small scarf and a pair of cream socks hanging from wooden pegs. Wide horizontal silhouette. No ground or shadows.",
+      "height": 2,
+      "radius": 0,
+      "role": "cottage",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One complete small freestanding washing line with two slender wooden posts and their fully visible bases, a gently sagging rope, a cream shirt, muted sage trousers, a faded coral small scarf and a pair of cream socks hanging from wooden pegs. Wide horizontal silhouette. No ground or shadows.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-69a87d80-cfed-46c9-a984-a4121a8570b0.png",
+      "file": "textures/washing_line_clothes.png",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_rect": [
+        59,
+        127,
+        1417,
+        787
+      ],
+      "contact_pixel": [
+        768,
+        890
+      ],
+      "footprint": [
+        3.241,
+        0.65
+      ],
+      "sha256": "15544c76b794162a3e79d6b81f17882d49277c87ba2ed1cf549d72687ed6e4f2",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "resource": "resources/washing_line_clothes.tres",
+      "scene": "props/washing_line_clothes.tscn"
+    },
+    {
+      "id": "sign_bakery",
+      "name": "Bakery sign",
+      "subject": "One freestanding rustic wooden shop signpost, one upright timber post with a short bracket and a small hanging rounded wooden board showing ONLY a simple painted golden bread-loaf pictogram on a faded sage background. A compact supported base. No letters, words or numbers.",
+      "height": 1.7,
+      "radius": 0.28,
+      "role": "bakery",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One freestanding rustic wooden shop signpost, one upright timber post with a short bracket and a small hanging rounded wooden board showing ONLY a simple painted golden bread-loaf pictogram on a faded sage background. A compact supported base. No letters, words or numbers.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-541636bb-c839-4b84-ae2e-c45f752ecaf5.png",
+      "file": "textures/sign_bakery.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        195,
+        11,
+        846,
+        1223
+      ],
+      "contact_pixel": [
+        423,
+        1197
+      ],
+      "footprint": [
+        1.176,
+        0.85
+      ],
+      "sha256": "8255fd382e872470890e8c376a4f55054d85319d8009f15d8e54db624789ee55",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/sign_bakery.tres",
+      "scene": "props/sign_bakery.tscn"
+    },
+    {
+      "id": "sign_inn",
+      "name": "Inn sign",
+      "subject": "One freestanding rustic wooden inn signpost, one upright timber post with a short curved wooden bracket and a hanging rounded board showing ONLY a simple painted warm lantern pictogram on a muted dark green background. A compact supported base. No letters, words or numbers.",
+      "height": 1.85,
+      "radius": 0.28,
+      "role": "inn",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One freestanding rustic wooden inn signpost, one upright timber post with a short curved wooden bracket and a hanging rounded board showing ONLY a simple painted warm lantern pictogram on a muted dark green background. A compact supported base. No letters, words or numbers.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-3ec875ea-8565-4431-b1e0-aff014003151.png",
+      "file": "textures/sign_inn.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        232,
+        18,
+        783,
+        1218
+      ],
+      "contact_pixel": [
+        467,
+        1199
+      ],
+      "footprint": [
+        1.189,
+        0.925
+      ],
+      "sha256": "90eff595e7dec35ca7d427cdd50e7bef990b0254702f868476aca3d2fb30d7ce",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/sign_inn.tres",
+      "scene": "props/sign_inn.tscn"
+    },
+    {
+      "id": "firewood_stack",
+      "name": "Stacked firewood",
+      "subject": "One neatly stacked low pile of split firewood on two short wooden skids, golden cut ends facing forward, darker rough bark, several uneven split logs stacked in a stable low triangular arrangement.",
+      "height": 0.9,
+      "radius": 0.65,
+      "role": "cottage",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One neatly stacked low pile of split firewood on two short wooden skids, golden cut ends facing forward, darker rough bark, several uneven split logs stacked in a stable low triangular arrangement.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-c6e83535-2fdb-4a33-bca6-53b00f456dcc.png",
+      "file": "textures/firewood_stack.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        59,
+        266,
+        1132,
+        793
+      ],
+      "contact_pixel": [
+        625,
+        988
+      ],
+      "footprint": [
+        1.285,
+        0.45
+      ],
+      "sha256": "4a3fad88fcbe0e78087190b73067f894945d0766e09d32d3ca3412bb2e43fab4",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/firewood_stack.tres",
+      "scene": "props/firewood_stack.tscn"
+    },
+    {
+      "id": "firewood_basket",
+      "name": "Firewood basket",
+      "subject": "One low sturdy wicker log basket filled with five short split firewood logs, visible pale cut wood ends and brown bark, simple woven handles on either side.",
+      "height": 0.75,
+      "radius": 0.34,
+      "role": "cottage",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent environment sprite for Project Kingdom's painted fantasy RPG, matching our existing forest floor cutouts, cottages and market stalls. Style: handcrafted storybook gouache and watercolor with delicate visible brush texture, softly defined readable contours, warm oak and wicker browns, muted sage greens, cream linen, restrained iron gray. Charming and practical village craftsmanship, no cartoon faces. Camera: fixed three-quarter game view looking slightly downward about 25 degrees; front and top surfaces visible, no steep top-down isometric view. Lighting: soft neutral daylight from upper left, restrained local form shading, no cast shadow or ground patch so the game's day/night lighting can tint it. Composition: exactly the requested prop or single compact group alone, full silhouette, generous 10 percent transparent padding on all sides; comfortable square canvas. Background: genuinely transparent alpha, including all gaps through spokes, handles, slats and between laundry. No surrounding scenery, people, animals, frame, ground, floor, labels, logos, watermark or glow. Subject: One low sturdy wicker log basket filled with five short split firewood logs, visible pale cut wood ends and brown bark, simple woven handles on either side.",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d6ef90d9-1dde-4454-b2b0-2308d6caf60d.png",
+      "file": "textures/firewood_basket.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        52,
+        241,
+        1153,
+        858
+      ],
+      "contact_pixel": [
+        628,
+        1056
+      ],
+      "footprint": [
+        1.008,
+        0.375
+      ],
+      "sha256": "a2e0b6c99d2ef80158e13087e22ffbac14d6d43daf2e46663505b252f3072513",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/firewood_basket.tres",
+      "scene": "props/firewood_basket.tscn"
+    }
+  ]
+}

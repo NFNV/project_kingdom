@@ -1,0 +1,476 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/palestone_prop.gd" id="1"]
+
+[node name="VillageDetails" type="Node2D"]
+
+[node name="Greenshire_BalconyCottage01_00" type="Node2D" parent="."]
+
+[node name="WashingLineLinen01" type="Marker2D" parent="Greenshire_BalconyCottage01_00"]
+position = Vector2(-8.699999, -56.199997)
+script = ExtResource("1")
+kind = "washing_line_linen"
+height = 1.863101
+radius = 0.000000
+
+[node name="FirewoodBasket02" type="Marker2D" parent="Greenshire_BalconyCottage01_00"]
+position = Vector2(-18.500000, -56.199997)
+script = ExtResource("1")
+kind = "firewood_basket"
+height = 0.689300
+radius = 0.312483
+
+[node name="BarrelClosed03" type="Marker2D" parent="Greenshire_BalconyCottage01_00"]
+position = Vector2(-18.500000, -51.499996)
+script = ExtResource("1")
+kind = "barrel_closed"
+height = 1.099302
+radius = 0.497076
+
+[node name="Greenshire_Bookshop01_01" type="Node2D" parent="."]
+
+[node name="FirewoodStack01" type="Marker2D" parent="Greenshire_Bookshop01_01"]
+position = Vector2(-13.500000, -32.200001)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.831831
+radius = 0.600767
+
+[node name="CrateClosed02" type="Marker2D" parent="Greenshire_Bookshop01_01"]
+position = Vector2(-6.500000, -32.200001)
+script = ExtResource("1")
+kind = "crate_closed"
+height = 0.777763
+radius = 0.439207
+
+[node name="Greenshire_IvyCottage02_02" type="Node2D" parent="."]
+
+[node name="FirewoodBasket01" type="Marker2D" parent="Greenshire_IvyCottage02_02"]
+position = Vector2(-23.499998, 10.799999)
+script = ExtResource("1")
+kind = "firewood_basket"
+height = 0.706247
+radius = 0.320166
+
+[node name="BarrelClosed02" type="Marker2D" parent="Greenshire_IvyCottage02_02"]
+position = Vector2(-30.499998, 10.799999)
+script = ExtResource("1")
+kind = "barrel_closed"
+height = 1.109919
+radius = 0.501876
+
+[node name="Greenshire_GrocerShop01_03" type="Node2D" parent="."]
+
+[node name="CrateVegetables01" type="Marker2D" parent="Greenshire_GrocerShop01_03"]
+position = Vector2(-73.500000, 4.799999)
+script = ExtResource("1")
+kind = "crate_vegetables"
+height = 0.800790
+radius = 0.452211
+
+[node name="BasketApples02" type="Marker2D" parent="Greenshire_GrocerShop01_03"]
+position = Vector2(-66.500000, 4.799999)
+script = ExtResource("1")
+kind = "basket_apples"
+height = 0.811337
+radius = 0.354960
+
+[node name="BarrelApples03" type="Marker2D" parent="Greenshire_GrocerShop01_03"]
+position = Vector2(-73.500000, 9.500000)
+script = ExtResource("1")
+kind = "barrel_apples"
+height = 1.120852
+radius = 0.536060
+
+[node name="Windsong_GrocerShop02_06" type="Node2D" parent="."]
+
+[node name="HandcartProduce01" type="Marker2D" parent="Windsong_GrocerShop02_06"]
+position = Vector2(-152.499985, -180.500000)
+script = ExtResource("1")
+kind = "handcart_produce"
+height = 1.720138
+radius = 0.955632
+
+[node name="CrateVegetables02" type="Marker2D" parent="Windsong_GrocerShop02_06"]
+position = Vector2(-145.499985, -185.199997)
+script = ExtResource("1")
+kind = "crate_vegetables"
+height = 0.799445
+radius = 0.451451
+
+[node name="BasketApples03" type="Marker2D" parent="Windsong_GrocerShop02_06"]
+position = Vector2(-152.499985, -185.199997)
+script = ExtResource("1")
+kind = "basket_apples"
+height = 0.710998
+radius = 0.311062
+
+[node name="BarrelApples04" type="Marker2D" parent="Windsong_GrocerShop02_06"]
+position = Vector2(-145.499985, -187.000000)
+script = ExtResource("1")
+kind = "barrel_apples"
+height = 1.078211
+radius = 0.515666
+
+[node name="Windsong_Bookshop02_07" type="Node2D" parent="."]
+
+[node name="FirewoodStack01" type="Marker2D" parent="Windsong_Bookshop02_07"]
+position = Vector2(-168.499985, -144.199997)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.831863
+radius = 0.600790
+
+[node name="CrateClosed02" type="Marker2D" parent="Windsong_Bookshop02_07"]
+position = Vector2(-161.499985, -144.199997)
+script = ExtResource("1")
+kind = "crate_closed"
+height = 0.852018
+radius = 0.481139
+
+[node name="Greenshire_Bakery02_08" type="Node2D" parent="."]
+
+[node name="WashingLineLinen01" type="Marker2D" parent="Greenshire_Bakery02_08"]
+position = Vector2(-5.699999, -126.199989)
+script = ExtResource("1")
+kind = "washing_line_linen"
+height = 1.757801
+radius = 0.000000
+
+[node name="SignBakery02" type="Marker2D" parent="Greenshire_Bakery02_08"]
+position = Vector2(-8.499999, -126.199989)
+script = ExtResource("1")
+kind = "sign_bakery"
+height = 1.570045
+radius = 0.258596
+
+[node name="BasketBread03" type="Marker2D" parent="Greenshire_Bakery02_08"]
+position = Vector2(-15.499999, -126.199989)
+script = ExtResource("1")
+kind = "basket_bread"
+height = 0.685502
+radius = 0.313372
+
+[node name="SacksFlour04" type="Marker2D" parent="Greenshire_Bakery02_08"]
+position = Vector2(-15.499999, -121.499992)
+script = ExtResource("1")
+kind = "sacks_flour"
+height = 1.040891
+radius = 0.567759
+
+[node name="Greenshire_IvyCottage04_09" type="Node2D" parent="."]
+
+[node name="FirewoodStack01" type="Marker2D" parent="Greenshire_IvyCottage04_09"]
+position = Vector2(23.499998, -130.199982)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.874227
+radius = 0.631386
+
+[node name="CrateClosed02" type="Marker2D" parent="Greenshire_IvyCottage04_09"]
+position = Vector2(30.499998, -130.199982)
+script = ExtResource("1")
+kind = "crate_closed"
+height = 0.736751
+radius = 0.416047
+
+[node name="Greenshire_BalconyCottage03_10" type="Node2D" parent="."]
+
+[node name="FirewoodBasket01" type="Marker2D" parent="Greenshire_BalconyCottage03_10"]
+position = Vector2(-23.499998, -193.199982)
+script = ExtResource("1")
+kind = "firewood_basket"
+height = 0.711686
+radius = 0.322631
+
+[node name="BarrelClosed02" type="Marker2D" parent="Greenshire_BalconyCottage03_10"]
+position = Vector2(-30.499998, -193.199982)
+script = ExtResource("1")
+kind = "barrel_closed"
+height = 1.113767
+radius = 0.503616
+
+[node name="Greenshire_Bookshop03_11" type="Node2D" parent="."]
+
+[node name="FirewoodStack01" type="Marker2D" parent="Greenshire_Bookshop03_11"]
+position = Vector2(76.500000, -199.199982)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.786351
+radius = 0.567920
+
+[node name="CrateClosed02" type="Marker2D" parent="Greenshire_Bookshop03_11"]
+position = Vector2(83.500000, -199.199982)
+script = ExtResource("1")
+kind = "crate_closed"
+height = 0.826785
+radius = 0.466890
+
+[node name="Greenshire_IvyCottage05_12" type="Node2D" parent="."]
+
+[node name="WashingLineClothes01" type="Marker2D" parent="Greenshire_IvyCottage05_12"]
+position = Vector2(77.699989, -222.000000)
+script = ExtResource("1")
+kind = "washing_line_clothes"
+height = 1.853353
+radius = 0.000000
+
+[node name="FirewoodBasket02" type="Marker2D" parent="Greenshire_IvyCottage05_12"]
+position = Vector2(87.499992, -225.199997)
+script = ExtResource("1")
+kind = "firewood_basket"
+height = 0.714180
+radius = 0.323762
+
+[node name="BarrelClosed03" type="Marker2D" parent="Greenshire_IvyCottage05_12"]
+position = Vector2(80.499992, -225.199997)
+script = ExtResource("1")
+kind = "barrel_closed"
+height = 1.162567
+radius = 0.525683
+
+[node name="Greenshire_CountryHall01_13" type="Node2D" parent="."]
+
+[node name="FirewoodStack01" type="Marker2D" parent="Greenshire_CountryHall01_13"]
+position = Vector2(-100.500000, -333.200012)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.887178
+radius = 0.640739
+
+[node name="CrateClosed02" type="Marker2D" parent="Greenshire_CountryHall01_13"]
+position = Vector2(-93.500000, -333.200012)
+script = ExtResource("1")
+kind = "crate_closed"
+height = 0.848163
+radius = 0.478963
+
+[node name="Greenshire_IvyCottage06_14" type="Node2D" parent="."]
+
+[node name="FirewoodBasket01" type="Marker2D" parent="Greenshire_IvyCottage06_14"]
+position = Vector2(-103.499992, -301.199982)
+script = ExtResource("1")
+kind = "firewood_basket"
+height = 0.701364
+radius = 0.317952
+
+[node name="BarrelClosed02" type="Marker2D" parent="Greenshire_IvyCottage06_14"]
+position = Vector2(-110.499992, -301.199982)
+script = ExtResource("1")
+kind = "barrel_closed"
+height = 1.026247
+radius = 0.464042
+
+[node name="Greenshire_Bookshop04_15" type="Node2D" parent="."]
+
+[node name="FirewoodStack01" type="Marker2D" parent="Greenshire_Bookshop04_15"]
+position = Vector2(52.500000, -279.299988)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.806968
+radius = 0.582810
+
+[node name="CrateClosed02" type="Marker2D" parent="Greenshire_Bookshop04_15"]
+position = Vector2(52.500000, -281.200012)
+script = ExtResource("1")
+kind = "crate_closed"
+height = 0.821374
+radius = 0.463835
+
+[node name="Greenshire_BakeryStall02_17" type="Node2D" parent="."]
+
+[node name="SignBakery01" type="Marker2D" parent="Greenshire_BakeryStall02_17"]
+position = Vector2(94.499992, -206.299988)
+script = ExtResource("1")
+kind = "sign_bakery"
+height = 1.508177
+radius = 0.248406
+
+[node name="BasketBread02" type="Marker2D" parent="Greenshire_BakeryStall02_17"]
+position = Vector2(94.499992, -204.999985)
+script = ExtResource("1")
+kind = "basket_bread"
+height = 0.605949
+radius = 0.277005
+
+[node name="SacksFlour03" type="Marker2D" parent="Greenshire_BakeryStall02_17"]
+position = Vector2(94.499992, -208.199982)
+script = ExtResource("1")
+kind = "sacks_flour"
+height = 1.106701
+radius = 0.603655
+
+[node name="Greenshire_ProduceStall02_18" type="Node2D" parent="."]
+
+[node name="HandcartProduce01" type="Marker2D" parent="Greenshire_ProduceStall02_18"]
+position = Vector2(28.500000, -145.299988)
+script = ExtResource("1")
+kind = "handcart_produce"
+height = 1.698078
+radius = 0.943377
+
+[node name="CrateVegetables02" type="Marker2D" parent="Greenshire_ProduceStall02_18"]
+position = Vector2(21.500000, -145.299988)
+script = ExtResource("1")
+kind = "crate_vegetables"
+height = 0.755520
+radius = 0.426647
+
+[node name="BasketApples03" type="Marker2D" parent="Greenshire_ProduceStall02_18"]
+position = Vector2(21.500000, -147.199982)
+script = ExtResource("1")
+kind = "basket_apples"
+height = 0.756098
+radius = 0.330793
+
+[node name="BarrelApples04" type="Marker2D" parent="Greenshire_ProduceStall02_18"]
+position = Vector2(21.500000, -142.499985)
+script = ExtResource("1")
+kind = "barrel_apples"
+height = 1.022586
+radius = 0.489063
+
+[node name="Windsong_BakeryStall03_19" type="Node2D" parent="."]
+
+[node name="SignBakery01" type="Marker2D" parent="Windsong_BakeryStall03_19"]
+position = Vector2(-119.499992, -183.300003)
+script = ExtResource("1")
+kind = "sign_bakery"
+height = 1.521702
+radius = 0.250633
+
+[node name="BasketBread02" type="Marker2D" parent="Windsong_BakeryStall03_19"]
+position = Vector2(-119.499992, -185.199997)
+script = ExtResource("1")
+kind = "basket_bread"
+height = 0.666234
+radius = 0.304564
+
+[node name="SacksFlour03" type="Marker2D" parent="Windsong_BakeryStall03_19"]
+position = Vector2(-119.499992, -180.500000)
+script = ExtResource("1")
+kind = "sacks_flour"
+height = 1.020618
+radius = 0.556701
+
+[node name="Palestone_FishingCottage_20" type="Node2D" parent="."]
+
+[node name="WashingLineClothes01" type="Marker2D" parent="Palestone_FishingCottage_20"]
+position = Vector2(151.300003, -367.299988)
+script = ExtResource("1")
+kind = "washing_line_clothes"
+height = 1.947849
+radius = 0.000000
+
+[node name="FirewoodBasket02" type="Marker2D" parent="Palestone_FishingCottage_20"]
+position = Vector2(148.500000, -367.299988)
+script = ExtResource("1")
+kind = "firewood_basket"
+height = 0.673926
+radius = 0.305513
+
+[node name="BarrelClosed03" type="Marker2D" parent="Palestone_FishingCottage_20"]
+position = Vector2(141.500000, -367.299988)
+script = ExtResource("1")
+kind = "barrel_closed"
+height = 1.008232
+radius = 0.455896
+
+[node name="Palestone_BlueShutterHouse_21" type="Node2D" parent="."]
+
+[node name="FirewoodStack01" type="Marker2D" parent="Palestone_BlueShutterHouse_21"]
+position = Vector2(151.499985, -371.299957)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.853589
+radius = 0.616481
+
+[node name="CrateClosed02" type="Marker2D" parent="Palestone_BlueShutterHouse_21"]
+position = Vector2(158.499985, -371.299957)
+script = ExtResource("1")
+kind = "crate_closed"
+height = 0.844334
+radius = 0.476800
+
+[node name="Palestone_CoastalBakehouse_22" type="Node2D" parent="."]
+
+[node name="SignBakery01" type="Marker2D" parent="Palestone_CoastalBakehouse_22"]
+position = Vector2(167.499985, -366.299957)
+script = ExtResource("1")
+kind = "sign_bakery"
+height = 1.604724
+radius = 0.264307
+
+[node name="BasketBread02" type="Marker2D" parent="Palestone_CoastalBakehouse_22"]
+position = Vector2(167.499985, -368.199982)
+script = ExtResource("1")
+kind = "basket_bread"
+height = 0.677214
+radius = 0.309584
+
+[node name="SacksFlour03" type="Marker2D" parent="Palestone_CoastalBakehouse_22"]
+position = Vector2(160.499985, -368.199982)
+script = ExtResource("1")
+kind = "sacks_flour"
+height = 0.941862
+radius = 0.513743
+
+[node name="Palestone_ProduceStall_23" type="Node2D" parent="."]
+
+[node name="CrateVegetables01" type="Marker2D" parent="Palestone_ProduceStall_23"]
+position = Vector2(135.500000, -354.799957)
+script = ExtResource("1")
+kind = "crate_vegetables"
+height = 0.817213
+radius = 0.461485
+
+[node name="BasketApples02" type="Marker2D" parent="Palestone_ProduceStall_23"]
+position = Vector2(142.500000, -354.799957)
+script = ExtResource("1")
+kind = "basket_apples"
+height = 0.744572
+radius = 0.325750
+
+[node name="BarrelApples03" type="Marker2D" parent="Palestone_ProduceStall_23"]
+position = Vector2(135.500000, -356.699982)
+script = ExtResource("1")
+kind = "barrel_apples"
+height = 1.001488
+radius = 0.478973
+
+[node name="MillGarden_NorthCottageWall" type="Node2D" parent="."]
+
+[node name="HouseholdLogs" type="Marker2D" parent="MillGarden_NorthCottageWall"]
+position = Vector2(-106.800003, -66.099998)
+script = ExtResource("1")
+kind = "firewood_stack"
+height = 0.785007
+radius = 0.566949
+
+[node name="MillGarden_GardenCorner" type="Node2D" parent="."]
+
+[node name="CottageLogs" type="Marker2D" parent="MillGarden_GardenCorner"]
+position = Vector2(-121.839996, -51.680000)
+script = ExtResource("1")
+kind = "firewood_basket"
+height = 0.725852
+radius = 0.329053
+
+[node name="MillGarden_FlourPacking" type="Node2D" parent="."]
+
+[node name="PackedFlour" type="Marker2D" parent="MillGarden_FlourPacking"]
+position = Vector2(-86.906815, -66.351768)
+script = ExtResource("1")
+kind = "sacks_flour"
+height = 0.961987
+radius = 0.524720
+
+[node name="MillGarden_Receiving" type="Node2D" parent="."]
+
+[node name="ReceivingBarrel" type="Marker2D" parent="MillGarden_Receiving"]
+position = Vector2(-95.500000, -66.500000)
+script = ExtResource("1")
+kind = "barrel_closed"
+height = 1.016805
+radius = 0.459773
+

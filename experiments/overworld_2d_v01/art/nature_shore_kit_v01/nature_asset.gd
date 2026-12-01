@@ -3,7 +3,7 @@ extends Resource
 ## Original art plus shared placement guidance; world adapters choose navigation.
 @export var asset_id := ""
 @export var display_name := ""
-@export_enum("forest", "shore") var category := "forest"
+@export_enum("forest", "shore", "village") var category := "forest"
 @export var texture: Texture2D:
 	set(value):
 		texture = value

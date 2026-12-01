@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/overworld_2d_v01/art/nature_shore_kit_v01/nature_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/overworld_2d_v01/art/village_life_kit_v01/textures/sacks_grain.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "sacks_grain"
+display_name = "Grain sacks"
+category = "village"
+texture = ExtResource("2")
+source_rect = Rect2i(116, 91, 1018, 1078)
+contact_pixel = Vector2(625, 1115)
+map_height = 1.05
+collision_radius = 0.55
+permitted_surfaces = PackedStringArray("settlement", "yard", "grass", "paving")
+placement = "ground"
+footprint = Vector2(0.992, 0.525)

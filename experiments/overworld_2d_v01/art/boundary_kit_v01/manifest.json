@@ -1,0 +1,384 @@
+{
+  "generator": "Built-in image_gen.imagegen",
+  "original_pngs_unmodified": true,
+  "assets": [
+    {
+      "id": "timber_panel",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-4dc4b8c4-0f83-4e78-8222-ddc43733d4c8.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: Two horizontal weathered honey-oak fence rails spanning between invisible attachment points, with a short central vertical batten connecting the rails. NO end posts. Rail ends both terminate cleanly at the same vertical edge, ready to connect to separately drawn posts. A low rustic farm fence section. Width to height about 3:1.",
+      "name": "Timber rails",
+      "file": "textures/timber_panel.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        29,
+        176,
+        2110,
+        418
+      ],
+      "span": 192,
+      "height": 56,
+      "base_lift": 16,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "51155877187cdbd26baebb760fa377ccf85e0066a57b132f825f002998384f46",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/timber_panel.tres",
+      "scene": "pieces/timber_panel.tscn"
+    },
+    {
+      "id": "timber_post",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-8632f9f8-7feb-486d-8d43-62670ea6292f.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One upright square honey-oak fence post, sturdy hand-hewn timber with a softly bevelled pyramidal top and a few woodgrain marks, front and narrow right side visible. No rails and no attached fence. Tall narrow object, height to width about 4:1. Flat level bottom.",
+      "name": "Oak joining post",
+      "file": "textures/timber_post.png",
+      "source_size": [
+        724,
+        2172
+      ],
+      "source_rect": [
+        173,
+        111,
+        375,
+        1983
+      ],
+      "span": 22,
+      "height": 88,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "32a231e790946a4bea83c66c713b647a0cbbddce419cfc5a4e24098fbe3f553b",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/timber_post.tres",
+      "scene": "pieces/timber_post.tscn"
+    },
+    {
+      "id": "timber_gate_closed",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-1ba65a05-af71-4b52-93d2-95e416af933c.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One closed rustic wooden garden gate leaf, framed rectangular honey-oak timber with three horizontal rails and a diagonal brace, two small dark iron hinges at its LEFT edge and a latch at the RIGHT edge. NO separate support posts. Gate standing square to camera, horizontal baseline, width to height about 2.5:1. Small visible gaps between rails.",
+      "name": "Garden gate - closed",
+      "file": "textures/timber_gate_closed.png",
+      "source_size": [
+        1983,
+        793
+      ],
+      "source_rect": [
+        85,
+        52,
+        1830,
+        710
+      ],
+      "span": 192,
+      "height": 72,
+      "base_lift": 6,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "f073f94329040d5667829022665838d03910562377b424b921b78e551a58dbab",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/timber_gate_closed.tres",
+      "scene": "pieces/timber_gate_closed.tscn"
+    },
+    {
+      "id": "timber_gate_open",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-47143321-0bc3-4bd7-96ee-ee7a6b370be1.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One OPEN rustic wooden garden gate leaf: honey-oak rectangular three-rail frame with diagonal brace, swung 80 degrees AWAY around its LEFT hinge. Gate is foreshortened toward upper right, narrow diagonal silhouette. Two small dark iron hinges at LEFT. NO support posts. Same simple three horizontal rails as a farm gate. Height to visible width about1.4:1.",
+      "name": "Garden gate - open",
+      "file": "textures/timber_gate_open.png",
+      "source_size": [
+        1312,
+        1199
+      ],
+      "source_rect": [
+        320,
+        58,
+        647,
+        1087
+      ],
+      "span": 192,
+      "height": 72,
+      "base_lift": 6,
+      "solid_spans": [
+        0,
+        0.12
+      ],
+      "sha256": "d071d57575078c3f2a245086a116713c99465da31d61415dbdb454e2415f7d0c",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/timber_gate_open.tres",
+      "scene": "pieces/timber_gate_open.tscn"
+    },
+    {
+      "id": "timber_broken",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-4e1a79b2-ba81-4c2b-bc78-7d8edff2e71d.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One damaged honey-oak fence section: two horizontal rails, splintered ends, one middle batten on each surviving side, NO end posts. Two remnants at far left and right, walk-through break in middle40%, center completely transparent. No debris bridging opening. Full span width-to-height3:1.",
+      "name": "Broken timber rails",
+      "file": "textures/timber_broken.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        9,
+        183,
+        2152,
+        430
+      ],
+      "span": 192,
+      "height": 56,
+      "base_lift": 16,
+      "solid_spans": [
+        0,
+        0.34107806691449816,
+        0.6621747211895911,
+        1
+      ],
+      "sha256": "fe196e786e8bf5158ce57d1022d13a0543eb1c686219faa4dd94e3eecc4682ec",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/timber_broken.tres",
+      "scene": "pieces/timber_broken.tscn"
+    },
+    {
+      "id": "hedge_panel",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d6dcaee4-4650-43c9-95eb-216914f316f6.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One straight modular low clipped garden hedge: dense tiny olive and sage green leaves in softly squared rectangular volume, subtle warm top highlights, dark leafy base. LEFT and RIGHT edges straight for joining. No trunks, flowers, ground. Width-to-height3:1.",
+      "name": "Clipped hedge",
+      "file": "textures/hedge_panel.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        130,
+        158,
+        1913,
+        418
+      ],
+      "span": 192,
+      "height": 70,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "a20af7c99a7049d05c52ab42c86d1a1564124d6679b8fbd00ad8b23615837bab",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "resource": "resources/hedge_panel.tres",
+      "scene": "pieces/hedge_panel.tscn"
+    },
+    {
+      "id": "hedge_end",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d057171b-f55f-42b9-aeaf-3edec925b1bc.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One low clipped garden hedge endcap: tiny olive and sage green leaves, short softly rectangular shrub with flat square attachment face LEFT and smoothly rounded RIGHT tip. No trunks, flowers or ground. Width-to-height1.2:1.",
+      "name": "Rounded hedge end",
+      "file": "textures/hedge_end.png",
+      "source_size": [
+        1374,
+        1145
+      ],
+      "source_rect": [
+        126,
+        325,
+        1124,
+        546
+      ],
+      "span": 84,
+      "height": 70,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "099286e067dc670f387797aa05ddea5c393b1e251b00fea4ed200fb94d045833",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/hedge_end.tres",
+      "scene": "pieces/hedge_end.tscn"
+    },
+    {
+      "id": "hedge_gap",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-60dfd513-27b6-4523-b173-40df3756334a.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One damaged clipped hedge boundary, leafy remnants at far LEFT and RIGHT, clean walk-through gap in CENTER40%, completely transparent down through base. Tiny olive and sage green leaves, ragged inner ends, outer edges straight for joining. No trunks, stones, ground, vegetation in opening. Full width-to-height3:1.",
+      "name": "Hedge opening",
+      "file": "textures/hedge_gap.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        20,
+        221,
+        2136,
+        391
+      ],
+      "span": 192,
+      "height": 70,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        0.35346441947565543,
+        0.648876404494382,
+        1
+      ],
+      "sha256": "cbf9dfcb77dd1983c7876c4470e35a4181023cc5fb02c209f5b510adbd216eef",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/hedge_gap.tres",
+      "scene": "pieces/hedge_gap.tscn"
+    },
+    {
+      "id": "stone_panel",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-910db546-f192-40e6-9a33-aa10bc113ba4.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One low straight modular limestone garden wall, three irregular courses of cream and ochre handcut stone, flat worn coping on top, tiny touches moss in joints. Both LEFT and RIGHT ends square for joining. NO pillars, grass, ground or rubble. Width-to-height3:1, front-on with slim top visible.",
+      "name": "Low limestone wall",
+      "file": "textures/stone_panel.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        65,
+        176,
+        2042,
+        366
+      ],
+      "span": 192,
+      "height": 64,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "156d0f19d01c3f8cf5f210f8c7030c8717f344724067c19d611843e8c55b6651",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stone_panel.tres",
+      "scene": "pieces/stone_panel.tscn"
+    },
+    {
+      "id": "stone_pillar",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-894888be-ceee-4744-b7e8-3aae571891b2.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One squat square limestone wall end pillar: cream ochre handcut stone, four courses, softly overhanging weathered pyramidal cap, touches moss in joints. Front and narrow right side visible, level base, height-to-width2:1. No wall attached or ground.",
+      "name": "Limestone joining pillar",
+      "file": "textures/stone_pillar.png",
+      "source_size": [
+        1312,
+        1199
+      ],
+      "source_rect": [
+        305,
+        64,
+        680,
+        1036
+      ],
+      "span": 42,
+      "height": 84,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "ff652b22e113d7a6109e679771b94c21be7393231c7c2b08a36d49f1cdbfb3c3",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stone_pillar.tres",
+      "scene": "pieces/stone_pillar.tscn"
+    },
+    {
+      "id": "stone_broken",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-fc87a330-565d-4d06-8337-200ac466f160.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One ruined low limestone wall: jagged stone remnants LEFT and RIGHT with walk-through opening in CENTER40%, center completely transparent. Cream ochre stones, touches moss, broken coping, few stones attached at remaining ends only, none in gap. No plants, ground, pillars. Full width-to-height3:1.",
+      "name": "Ruined wall opening",
+      "file": "textures/stone_broken.png",
+      "source_size": [
+        2172,
+        724
+      ],
+      "source_rect": [
+        28,
+        161,
+        2120,
+        473
+      ],
+      "span": 192,
+      "height": 64,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        0.36745283018867925,
+        0.6127358490566037,
+        1
+      ],
+      "sha256": "a940ffa78fed5a731299b014d5c7fe4d18e76a8b67da4c0427a428ff6c169b41",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stone_broken.tres",
+      "scene": "pieces/stone_broken.tscn"
+    },
+    {
+      "id": "stone_end",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-7602a4c5-9490-4e11-8ee8-d602c1fe28a2.png",
+      "prompt": "Use case: stylized-concept. Asset type: reusable 2D game cutout for Project Kingdom, cozy hand-painted storybook JRPG. A single modular boundary component on a genuinely transparent RGBA background. Warm honey oak or mossy limestone, soft visible gouache brushwork, fine dark brown hand-inked contours, gentle top-left daylight, same charming detailed illustration quality as village cottages in a pastoral RPG, not vector, not pixel art, not photorealistic. Camera: almost front-on, only a little top surface visible, horizontal baseline and vertical uprights, no isometric diagonal. No ground patch, no grass, no shadow cloud, no scene, no labels, no extra objects. Entire object comfortably inside image with transparent padding. Subject: One short low limestone wall endcap: three courses cream ochre irregular stones, softly worn coping. LEFT edge flush for joining, RIGHT finished with visible thick stone end face, tiny moss in lower joints. No pillars, grass or ground. Width-to-height1.2:1.",
+      "name": "Finished wall end",
+      "file": "textures/stone_end.png",
+      "source_size": [
+        1374,
+        1145
+      ],
+      "source_rect": [
+        87,
+        320,
+        1201,
+        509
+      ],
+      "span": 78,
+      "height": 64,
+      "base_lift": 0,
+      "solid_spans": [
+        0,
+        1
+      ],
+      "sha256": "bd6d6ef03003592a61b7192addb2a6537bc03d5cd23ff234315cf75862e94468",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stone_end.tres",
+      "scene": "pieces/stone_end.tscn"
+    }
+  ]
+}

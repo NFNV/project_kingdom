@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/dungeon_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/textures/tomb_slab.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "tomb_slab"
+display_name = "Worn grave ledger"
+area = "undercroft"
+placement = "floor"
+texture = ExtResource("2")
+source_rect = Rect2i(77, 237, 1613, 463)
+contact_uv = Vector2(0.5, 1.0)
+display_height = 90.0
+footprints = Array[Rect2]([Rect2(-0.42, -0.5, 0.84, 0.5)])
+candle = false
+flame_uv = Vector2(0.5, 0.09)

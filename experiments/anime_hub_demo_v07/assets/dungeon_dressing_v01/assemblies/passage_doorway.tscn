@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/arch_round.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/door_oak.tscn" id="2"]
+
+[node name="PassageDoorway" type="Node2D"]
+
+[node name="Arch" parent="." instance=ExtResource("1")]
+height_override = 240.0
+
+[node name="Door" parent="." instance=ExtResource("2")]
+height_override = 169.0
