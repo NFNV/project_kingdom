@@ -1,7 +1,6 @@
 extends Node2D
-## Reuses the painted spell sheets; caller owns timing and lifetime.
-const SkillArt := preload("res://experiments/combat_lab_v01/skill_art.gd")
-const Sheets := preload("res://experiments/combat_lab_v01/spell_vfx.gd").SHEETS
+## Reusable painted effects and dynamic feedback; caller owns timing and lifetime.
+const Art := preload("res://experiments/turn_based_lab_v01/effect_art.gd")
 const Numbers := preload("res://experiments/turn_based_lab_v01/painted_numbers.gd")
 const Painted := preload("res://experiments/turn_based_lab_v01/painted_skill_effects.gd")
 var kind := "slash"
@@ -20,9 +19,12 @@ var annotation := ""
 var annotation_ink := Color("f5db9c")
 var freeze_left := 0.0
 var feedback: Node2D
+var follow_target: Node2D
 
 func _ready() -> void:
  texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+ var asset := Art.asset_for(kind)
+ if asset!=null: duration = maxf(duration,asset.lifetime())
  if not words.is_empty() and mode=="impact": duration = maxf(duration,.95)
  feedback = FloatingFeedback.new()
  feedback.effect = self
@@ -33,6 +35,8 @@ func hold(seconds: float) -> void:
  freeze_left = maxf(freeze_left,seconds)
 
 func _process(delta: float) -> void:
+ # The parent effects layer shares the battlefield's coordinate space.
+ if is_instance_valid(follow_target): position = follow_target.position
  delta*=playback_speed
  var frozen := minf(delta,freeze_left)
  freeze_left-=frozen
@@ -42,48 +46,8 @@ func _process(delta: float) -> void:
  if is_instance_valid(feedback): feedback.queue_redraw()
 
 func _draw() -> void:
- var t := elapsed/duration
- var alpha := 1.0-smoothstep(.55,1,t)
  var center := Vector2(0,-anchor_height)
- if Painted.ASSETS.has(kind):
-  Painted.draw(self,kind,elapsed,duration,mode,Vector2.ZERO if mode=="gather" else center,size_factor)
-  return
- if mode=="gather":
-  var glow := Color("a9d7ef") if kind=="dart" else (Color("f8c17c") if kind in ["blast","charge"] else Color("b4e6bc"))
-  var pulse := sin(t*PI)
-  for i in 3:
-   draw_arc(Vector2.ZERO,18+i*9+pulse*8,-PI*.8+t*2,PI*.6+t*2,40,Color(glow,pulse*.7),2,true)
-  if kind in ["dart","wind","blast"]:
-   var icon: Texture2D = SkillArt.SKILLS[{"dart":0,"wind":1,"blast":2}.get(kind,0)].texture
-   draw_texture_rect(icon,Rect2(Vector2(-28,-28),Vector2(56,56)),false,Color(1,1,1,pulse*.8))
-  return
- if mode=="travel":
-  var point := destination*t
-  if kind=="blast":
-   point.y-=sin(t*PI)*75
-   draw_set_transform(point,-.35+t*1.5)
-   draw_texture_rect(SkillArt.SKILLS[2].texture,Rect2(Vector2(-30,-35),Vector2(60,70)),false)
-  else:
-   draw_set_transform(point,destination.angle())
-   var sheet: Texture2D = Sheets[kind]
-   var cell := sheet.get_size()/2
-   var frame := mini(3,int(t*4))
-   var extent := Vector2(160,95) if kind=="dart" else Vector2(180,180)
-   draw_texture_rect_region(sheet,Rect2(-extent*.5,extent),Rect2(Vector2(frame%2,frame/2)*cell,cell))
-  draw_set_transform(Vector2.ZERO)
-  return
- # Floating numbers linger longer; existing spell/contact paintings keep
- # their original playback speed and fade instead of slowing down with them.
- t = clampf(elapsed/minf(duration,.65),0,1)
- alpha = 1.0-smoothstep(.55,1,t)
- if kind in ["dart","wind","blast"]:
-  var sheet: Texture2D = Sheets[kind]
-  var cell := sheet.get_size()/2
-  var frame := mini(3,int(t*4))
-  var extent := Vector2(290,290)*size_factor
-  if kind=="blast": extent*=1.3
-  if kind=="dart": extent = Vector2(310,180)*size_factor
-  draw_texture_rect_region(sheet,Rect2(center-extent*.5,extent),Rect2(Vector2(frame%2,frame/2)*cell,cell),Color(1,1,1,alpha))
+ Art.draw(self,kind,elapsed,duration,mode,Vector2.ZERO if mode=="gather" else center,size_factor,destination)
 
 func draw_feedback(canvas: CanvasItem) -> void:
  if mode!="impact": return

@@ -187,8 +187,10 @@ at less than their source pixel density; no new bitmap assets were needed.
 `battle.gd` owns the sequential turn rules and action history without scene
 dependencies.
 `arena.gd` connects that model to animation and menu input. `figure.gd` adapts
-existing sprite/attack art; `effect.gd` draws the existing spell sheets and hit
-feedback; `hud.gd` owns portraits, commands, target buttons and HP/MP bars.
+existing sprite/attack art; `effect.gd` draws catalogue paintings through
+`effect_art.gd` and keeps damage feedback on its own clock; `status_visuals.gd`
+follows real statuses with looping art. `hud.gd` owns portraits, commands,
+target buttons and HP/MP bars.
 Keeping commands explicit leaves a useful foundation for a later co-op trial.
 The journey bridge already owns world encounters, rewards and saves; networking
 and broader character progression remain future work.
@@ -211,8 +213,16 @@ cycle, play the painted sword poses, then return to their original formation
 slot. Enemy nameplates briefly clear the close attack. Casting adapts the
 existing charged poses, with skill paintings gathering near the hand. Aster's
 Moon Dart travels along its committed target direction using the original dart
-sheet. Bramble throws the painted Moonfire bottle along an arc before the
-original explosion sheet plays. Wind and healing share the casting timing.
+sheet. Bramble sends the painted Moonfire cels along an arc before the
+explosion plays. Wind and healing share the casting timing.
+
+The twenty-effect catalogue in `assets/combat_effects_kit_v01/` supplies live
+journey and arena battles. Old effect names map to shared resources, including
+larger boss impacts, layered hit sparks and ground-level quake waves. Burn,
+Rally, Armour Break, Granite Guard and defending have loops tied to actual
+combat state, removed on expiry, death, reset or battle outcome. New elemental
+paintings and poison/stun/bleed symbols are supported by the renderer; adding
+abilities or gameplay definitions for those types remains a separate step.
 
 Small contact sparks, grounded recoil, a brief local impact pause, matching
 sound cues and live HP/MP updates reinforce the hit. Body scale stays fixed;
@@ -281,6 +291,10 @@ Run the scripts with Godot's `--headless --fixed-fps 60 --script` options:
   final/simultaneous KOs, intent targeting, encounter cleanup, eight full tactical
   encounters, real skill animations and visible status/weakness UI. Run natively
   with `-- --capture-tactics` for `/tmp/kingdom_tactics_*.png` previews.
+- `test_live_effects.gd`: all twenty resources through the battle layer,
+  existing action coverage, real impact timing, single number feedback,
+  status following/expiry/cleanup and boss sizing. Native capture flag:
+  `-- --capture`, writing `/tmp/kingdom_live_effects_*.png`.
 
 Run `capture.gd` in native Godot for QHD previews under
 `/tmp/kingdom_turn_arena_*.png`, including the immediate spell, next ally's menu
@@ -407,3 +421,15 @@ Their prompts and original-file hashes are recorded alongside the assets.
 pause/speed/cleanup, and real Armour Break, Defend, Rally, Mend, MP recovery and
 revival. `-- --capture-painted-skills` under native Godot saves live previews
 in `/tmp`; the Stoneback suite covers its painted boss skills.
+
+## Obtainable equipment families
+
+The journey now offers Greenwood, Hearthsteel and Tideglass sword/staff/charm
+families at Emberforge, plus Moonroot gear in the Lower Passages archive cache,
+Undercroft cistern cache and Root Chapel vault. All twelve items use the same
+paintings in inventory and combat. Staves favor Magic, retain basic melee
+attacks and remain held through casting poses. Family pendants follow the lead
+character; swords and staves keep measured grip attachments and fixed body size.
+Existing saves migrate to version 12 with exact persistent party resources;
+returning players can recover new Moonroot gear from their previously opened
+caches once. See the equipment family's README for prices and item locations.

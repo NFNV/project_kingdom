@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/equipment_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/textures/greenwood_sword.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "family_greenwood_sword"
+display_name = "Greenwood Sword"
+family_id = "greenwood"
+category = "sword"
+texture = ExtResource("2")
+source_rect = Rect2i(452, 40, 348, 1166)
+mount_pixel = Vector2(624, 966)
+axis_pixel = Vector2(624, 51)
+display_length = 126.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/equipment_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/textures/hearthsteel_sword.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "family_hearthsteel_sword"
+display_name = "Hearthsteel Sword"
+family_id = "hearthsteel"
+category = "sword"
+texture = ExtResource("2")
+source_rect = Rect2i(491, 72, 272, 1125)
+mount_pixel = Vector2(626, 980)
+axis_pixel = Vector2(626, 83)
+display_length = 126.0

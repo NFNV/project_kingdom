@@ -17,6 +17,8 @@ var hit_stop := 0.0
 var tuned := true
 const Bandit := preload("res://experiments/anime_hub_demo_v07/tools/bandit.gd")
 const Map := preload("res://experiments/anime_hub_demo_v07/tools/woodland_map.gd")
+const Exploration := preload("res://experiments/anime_hub_demo_v07/tools/exploration_rewards.gd")
+var exploration_rewards: Node2D
 const Resident := preload("res://experiments/anime_hub_demo_v07/tools/resident_motion.gd")
 const Human := preload("res://experiments/anime_hub_demo_v07/tools/human_resident.gd")
 const HUMAN_ART := "res://experiments/anime_hub_assets_v08_humans/"
@@ -300,6 +302,7 @@ func _load_zone(destination: String, entry: String) -> void:
 	bakery_room = null
 	lighthouse_glow = null
 	moonlight_area = null
+	exploration_rewards = null
 	night_fireflies = null
 	nearest = ""
 	near_exit = ""
@@ -372,6 +375,7 @@ func _load_zone(destination: String, entry: String) -> void:
 	else:
 		_build_forest()
 	exits = Map.exits_for(zone)
+	exploration_rewards = Exploration.build(self)
 	_build_navigation()
 	if zone in ["town","district","trail","river","wilds","mill_garden",Lighthouse.COAST,Moonlight.FOREST]:
 		night_fireflies = NightFireflies.instantiate()
@@ -1306,6 +1310,9 @@ func interact(id := "") -> void:
 		collect_loot(id.trim_prefix("loot:"))
 		return
 	if not interactables.has(id) or (interactables[id].has("anchor") and not interactables[id].anchor.visible):
+		return
+	if id.begins_with("explore:"):
+		exploration_rewards.use(id.trim_prefix("explore:"))
 		return
 	audio.play_event("ui_open",player.position,-12)
 	if zone == "town" and id == "quest_board":

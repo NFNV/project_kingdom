@@ -202,7 +202,7 @@ func _process(delta: float) -> void:
 		motion.visible = not posing
 		combat.visible = posing
 		blade.equip(member.get("weapon","travel_sword"))
-		blade.visible = posing and current_action in ["attack","armour_break"] and blade.texture!=null
+		blade.visible = posing and (current_action in ["attack","armour_break"] or (blade.is_staff and choreography.get("cast",false))) and blade.texture!=null
 		sword_paw.visible = blade.visible and member.art=="cat"
 		if posing:
 			if choreography.cast:

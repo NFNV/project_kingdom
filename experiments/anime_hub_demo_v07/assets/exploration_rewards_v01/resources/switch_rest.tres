@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/reward_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/textures/switch_rest.png" id="2"]
+[ext_resource type="Resource" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/resources/switch_active.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "switch_rest"
+display_name = "Moon lever - resting"
+category = "switch"
+action_label = "Activate"
+texture = ExtResource("2")
+source_rect = Rect2i(98, 42, 890, 1335)
+contact_pixel = Vector2(548.0, 1377)
+reference_width = 880.0
+display_width = 112.0
+footprint = Rect2(-0.4, -0.18, 0.8, 0.2)
+alternate_state = ExtResource("3")

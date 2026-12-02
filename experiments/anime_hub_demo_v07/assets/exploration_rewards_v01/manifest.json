@@ -1,0 +1,500 @@
+{
+  "generator": "Built-in image_gen.imagegen",
+  "original_pngs_unmodified": true,
+  "assets": [
+    {
+      "id": "herb_moonleaf",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-9cc96cbb-41bd-4138-bd4f-95bca7010dc7.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One low compact medicinal herb patch: about eight soft sage-silver pointed leaves clustered around three tiny pale blue-white star flowers, short stems join at a visible small root crown. Clearly readable as a collectible herb, no dirt, soil, pot, stones, ground patch or loose leaves. Width-to-height1.2:1.",
+      "name": "Moonleaf herb",
+      "category": "herb",
+      "action_label": "Gather",
+      "file": "textures/herb_moonleaf.png",
+      "source_size": [
+        1374,
+        1145
+      ],
+      "source_rect": [
+        86,
+        142,
+        1203,
+        856
+      ],
+      "contact_pixel": [
+        687.5,
+        998
+      ],
+      "reference_width": 1203,
+      "display_width": 100,
+      "footprint": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "f80ef1de56dbbe96b776355d8921c17c312fdaa93690b4c7d8475276daa1c18b",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/herb_moonleaf.tres",
+      "scene": "props/herb_moonleaf.tscn",
+      "scene_asset": "herb_moonleaf"
+    },
+    {
+      "id": "herb_redbloom",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-739aff29-200f-48cb-a820-f083347d560d.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One low compact medicinal herb patch: a small rosette of rounded deep sage leaves and three little warm coral-red flowers on short stems, botanical hand-painted details, stems join at small visible root crown. No pot, soil, dirt or ground patch. Width-to-height1.2:1.",
+      "name": "Redbloom herb",
+      "category": "herb",
+      "action_label": "Gather",
+      "file": "textures/herb_redbloom.png",
+      "source_size": [
+        1374,
+        1145
+      ],
+      "source_rect": [
+        128,
+        63,
+        1114,
+        1024
+      ],
+      "contact_pixel": [
+        685.0,
+        1087
+      ],
+      "reference_width": 1114,
+      "display_width": 100,
+      "footprint": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "dfe695badcd483dd8ce2de54294a6da856cd8ecc63f9ec02ad4db6ded7ee092a",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/herb_redbloom.tres",
+      "scene": "props/herb_redbloom.tscn",
+      "scene_asset": "herb_redbloom"
+    },
+    {
+      "id": "ore_iron",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-c0346e68-3b74-4628-af17-4e22d4f2b5cd.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One compact naturally occurring iron ore deposit: three attached angular cool gray rocks, rusty orange and charcoal metallic veins on fractured faces, small silvery glints. Low chunky mound, unmistakable mineable rock, no mining tools, grass, soil or floor patch. Width-to-height1.6:1.",
+      "name": "Iron ore deposit",
+      "category": "ore",
+      "action_label": "Mine",
+      "file": "textures/ore_iron.png",
+      "source_size": [
+        1586,
+        992
+      ],
+      "source_rect": [
+        116,
+        62,
+        1344,
+        876
+      ],
+      "contact_pixel": [
+        788.0,
+        938
+      ],
+      "reference_width": 1344,
+      "display_width": 140,
+      "footprint": [
+        -0.38,
+        -0.16,
+        0.76,
+        0.18
+      ],
+      "sha256": "35f7e8eacd145914a354d9367344b6d7de5c472ac3f68bbd635ca0e419f047b9",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/ore_iron.tres",
+      "scene": "props/ore_iron.tscn",
+      "scene_asset": "ore_iron"
+    },
+    {
+      "id": "ore_moonstone",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-30648401-297e-4b9e-9bab-753078edfdbe.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One compact naturally occurring moonstone ore deposit: gray-lavender rock base with a cluster of five pale blue-lilac translucent mineral crystals emerging from it, gentle painted highlights with NO surrounding light halo. Small silver mineral veins, readable mineable object. No ground patch, grass, tools or dirt. Width-to-height1.3:1.",
+      "name": "Moonstone deposit",
+      "category": "ore",
+      "action_label": "Mine",
+      "file": "textures/ore_moonstone.png",
+      "source_size": [
+        1430,
+        1100
+      ],
+      "source_rect": [
+        234,
+        36,
+        880,
+        1044
+      ],
+      "contact_pixel": [
+        674.0,
+        1080
+      ],
+      "reference_width": 880,
+      "display_width": 130,
+      "footprint": [
+        -0.38,
+        -0.16,
+        0.76,
+        0.18
+      ],
+      "sha256": "eec3e16cee3ebfddcc6abfb13a1d18078185344a8a85ab4eeced9694953c72be",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/ore_moonstone.tres",
+      "scene": "props/ore_moonstone.tscn",
+      "scene_asset": "ore_moonstone"
+    },
+    {
+      "id": "loot_leather",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-1c5cb5ff-8dfe-4276-b577-0ae154a947a0.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One small warm chestnut leather loot pouch, loosely tied gathered top with a simple braided cord, stitched seams, two tiny aged gold coins just visible at its mouth. Soft stout bag resting on its own flat bottom. No scattered coins, floor or other objects. Width-to-height1:1.",
+      "name": "Leather loot pouch",
+      "category": "loot",
+      "action_label": "Take",
+      "file": "textures/loot_leather.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "source_rect": [
+        190,
+        71,
+        847,
+        1133
+      ],
+      "contact_pixel": [
+        613.5,
+        1204
+      ],
+      "reference_width": 847,
+      "display_width": 84,
+      "footprint": [
+        -0.28,
+        -0.12,
+        0.56,
+        0.14
+      ],
+      "sha256": "3599b00e0b30cfb57669e965a0666e8ecb3e3e6751449e97fa542e1a769a6f56",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/loot_leather.tres",
+      "scene": "props/loot_leather.tscn",
+      "scene_asset": "loot_leather"
+    },
+    {
+      "id": "loot_cloth",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-41c22802-70ac-429d-8269-b746e5243d8e.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One small moss-green canvas supply bundle tied with tan braided rope in a cross, folded cloth corners, a short brown leather strap and simple brass clasp. Stout compact practical adventurer's loot bag. No ground, weapons, labels or extra items. Width-to-height1.15:1.",
+      "name": "Canvas supply bundle",
+      "category": "loot",
+      "action_label": "Take",
+      "file": "textures/loot_cloth.png",
+      "source_size": [
+        1345,
+        1169
+      ],
+      "source_rect": [
+        147,
+        90,
+        1021,
+        986
+      ],
+      "contact_pixel": [
+        657.5,
+        1076
+      ],
+      "reference_width": 1021,
+      "display_width": 105,
+      "footprint": [
+        -0.3,
+        -0.12,
+        0.6,
+        0.14
+      ],
+      "sha256": "509b7645d2a9bc016900c69e62a8c88748eb7c204f95cc84ddd27581fe63733d",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/loot_cloth.tres",
+      "scene": "props/loot_cloth.tscn",
+      "scene_asset": "loot_cloth"
+    },
+    {
+      "id": "relic_moon",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d22c18bf-d596-42ea-8d14-237d5b977303.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One small ancient crescent reliquary standing on its own squat integral bronze foot: a weathered bronze crescent frame cradles one milky blue round stone, modest incised filigree and small ivory inlays. Palm-sized collectible artifact, a quiet painted highlight, NO halo or beam. No separate pedestal, ground or surrounding objects. Height-to-width1.3:1.",
+      "name": "Crescent reliquary",
+      "category": "relic",
+      "action_label": "Recover",
+      "file": "textures/relic_moon.png",
+      "source_size": [
+        1100,
+        1429
+      ],
+      "source_rect": [
+        114,
+        113,
+        842,
+        1216
+      ],
+      "contact_pixel": [
+        535.0,
+        1329
+      ],
+      "reference_width": 842,
+      "display_width": 84,
+      "footprint": [
+        -0.23,
+        -0.09,
+        0.46,
+        0.12
+      ],
+      "sha256": "6b22c0df57796be9683ad04b0ff211f4cd4299ae792b3570af9f301c4bef5f6a",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/relic_moon.tres",
+      "scene": "props/relic_moon.tscn",
+      "scene_asset": "relic_moon"
+    },
+    {
+      "id": "relic_roots",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-4b9cecc0-8d0a-4037-8dac-caba2a7bba09.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One small ancient root-shaped stone relic on its own integral squat base: pale gray-lavender carved stone, an elegant branching tree/root motif wraps around a small moss-green polished central stone. Worn edges and a few restrained old gold inlays. Palm-sized collectible, no face, no letters, no halo, no separate pedestal or ground. Height-to-width1.3:1.",
+      "name": "Rootstone relic",
+      "category": "relic",
+      "action_label": "Recover",
+      "file": "textures/relic_roots.png",
+      "source_size": [
+        1100,
+        1429
+      ],
+      "source_rect": [
+        197,
+        58,
+        685,
+        1253
+      ],
+      "contact_pixel": [
+        539.5,
+        1311
+      ],
+      "reference_width": 685,
+      "display_width": 84,
+      "footprint": [
+        -0.23,
+        -0.09,
+        0.46,
+        0.12
+      ],
+      "sha256": "c780dedc9e72281c7b3be0c459d3e49b2d1ef304457458f18aae7fce520b5094",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/relic_roots.tres",
+      "scene": "props/relic_roots.tscn",
+      "scene_asset": "relic_roots"
+    },
+    {
+      "id": "switch_rest",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-bbab010a-bcdf-4d16-a7dc-c2bd6d340eb1.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One small reusable dungeon lever mechanism: a squat square gray limestone plinth, a simple aged-bronze hinge bracket on top, one dark oak lever shaft with a round worn bronze grip, tilted clearly toward the LEFT in its resting position. A small plain crescent carving on front face of plinth. Flat stable base. No attached wall, cables or scenery. Compact full object, height-to-width1.3:1.",
+      "name": "Moon lever - resting",
+      "category": "switch",
+      "action_label": "Activate",
+      "file": "textures/switch_rest.png",
+      "source_size": [
+        1100,
+        1429
+      ],
+      "source_rect": [
+        98,
+        42,
+        890,
+        1335
+      ],
+      "contact_pixel": [
+        548.0,
+        1377
+      ],
+      "reference_width": 880,
+      "display_width": 112,
+      "footprint": [
+        -0.4,
+        -0.18,
+        0.8,
+        0.2
+      ],
+      "sha256": "ef4a081e339e25d8c7910158038b792bf7f8bdc7c2550f6da8d47109e9b7106b",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/switch_rest.tres",
+      "scene": "props/switch_rest.tscn",
+      "scene_asset": "switch_rest",
+      "base_bounds": [
+        108,
+        1083,
+        880,
+        294
+      ]
+    },
+    {
+      "id": "switch_active",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-3866ea18-3ae8-40c6-bb88-c6caabf28ed4.png",
+      "prompt": "Use case: precise-object-edit. Create the ACTIVATED state of this exact painted dungeon lever. Change ONLY the wooden shaft and its bronze ball grip so the lever pivots about its existing hinge and tilts to the RIGHT instead of left. Preserve the entire limestone plinth, crescent carving, bronze hinge bracket, screws, camera, lighting, hand-painted brushwork and their exact position and size. Keep the same canvas dimensions and ground contact; entire handle remains within the canvas. Transparent background including every gap, no ground or glow. This must be visibly the same object in a second state.",
+      "edit_source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-bbab010a-bcdf-4d16-a7dc-c2bd6d340eb1.png",
+      "name": "Moon lever - activated",
+      "category": "switch",
+      "action_label": "Reset lever",
+      "file": "textures/switch_active.png",
+      "source_size": [
+        1100,
+        1430
+      ],
+      "source_rect": [
+        105,
+        35,
+        886,
+        1346
+      ],
+      "contact_pixel": [
+        548.0,
+        1381
+      ],
+      "reference_width": 886,
+      "display_width": 112,
+      "footprint": [
+        -0.4,
+        -0.18,
+        0.8,
+        0.2
+      ],
+      "sha256": "2abb890f70170947bb79bda3adf1e65b64c140f11ee1fcb313e6b61e50f0384f",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/switch_active.tres",
+      "scene": "props/switch_active.tscn",
+      "scene_asset": "switch_rest",
+      "base_bounds": [
+        105,
+        1084,
+        886,
+        297
+      ]
+    },
+    {
+      "id": "container_locked",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d9440d42-df5e-4a03-855d-30a431754776.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent exploration prop for Project Kingdom's handcrafted storybook fantasy RPG. Detailed gouache and watercolor illustration, delicate visible brushwork, softly inked contours, charming practical medieval craftsmanship. Match painted gray-lavender dungeon stone, warm honey oak, old bronze, sage foliage and ivory/gold details. Camera fixed three-quarter front view, looking down about20 degrees: front and some top/right visible, upright verticals. Neutral soft upper-left daylight, no baked environmental darkness. Complete object centered on a genuinely transparent RGBA background with generous transparent padding including every internal gap. No floor/soil patch, cast shadow cloud, surrounding scene, characters, lettering, labels, frames, watermark or giant glow. Subject: One small sturdy CLOSED treasure coffer, honey-oak planks, gently arched hinged lid, bronze corner straps and dark iron hinge fittings, small brass crescent emblem on lid, a clearly visible closed iron padlock on FRONT clasp. Three-quarter front-right view showing front and right side and a little lid. NO contents visible. Short stout feet, no ground. Width-to-height1.5:1. Practical matching world prop and inventory illustration.",
+      "name": "Locked moon coffer",
+      "category": "container",
+      "action_label": "Open",
+      "file": "textures/container_locked.png",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_rect": [
+        170,
+        19,
+        1187,
+        987
+      ],
+      "contact_pixel": [
+        749.5,
+        1006
+      ],
+      "reference_width": 1137,
+      "display_width": 135,
+      "footprint": [
+        -0.4,
+        -0.22,
+        0.8,
+        0.24
+      ],
+      "sha256": "1eaa1390f7be9d50ec9fd8c031b8788c75e9b584b5ba9470460f075eb9a01e4e",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "resource": "resources/container_locked.tres",
+      "scene": "props/container_locked.tscn",
+      "scene_asset": "container_locked",
+      "base_bounds": [
+        181,
+        788,
+        1137,
+        218
+      ]
+    },
+    {
+      "id": "container_open",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d29a9fa6-7e1c-4222-be6a-12799785683f.png",
+      "prompt": "Use case: precise-object-edit. Create the OPENED/EMPTY state of this exact painted treasure coffer. Open the existing curved wooden lid upward and backward on its rear hinges, revealing a dark EMPTY wooden interior. Remove the closed padlock and leave the front clasp unlatched. Preserve the chest's lower box, feet, bronze straps, ivy details, camera, lighting, brushwork, base position and base size exactly. Keep the same canvas dimensions and all artwork inside the canvas; lid upright but slightly tilted back. Genuine transparent background including gaps, no ground, drop shadow cloud, surrounding scene or glow. No coins or contents. This is the same object after it has been looted.",
+      "edit_source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-d9440d42-df5e-4a03-855d-30a431754776.png",
+      "name": "Moon coffer - empty",
+      "category": "container",
+      "action_label": "Open",
+      "file": "textures/container_open.png",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "source_rect": [
+        198,
+        10,
+        1080,
+        989
+      ],
+      "contact_pixel": [
+        719.0,
+        999
+      ],
+      "reference_width": 1038,
+      "display_width": 135,
+      "footprint": [
+        -0.4,
+        -0.22,
+        0.8,
+        0.24
+      ],
+      "sha256": "78bd9e8db6746edf9d3b0155fad5c547bdd8fce33cf508a4c7c435e1ce4e2e7e",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "resource": "resources/container_open.tres",
+      "scene": "props/container_open.tscn",
+      "scene_asset": "container_locked",
+      "base_bounds": [
+        200,
+        781,
+        1038,
+        218
+      ]
+    }
+  ]
+}

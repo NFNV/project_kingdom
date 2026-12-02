@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/reward_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/textures/herb_redbloom.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "herb_redbloom"
+display_name = "Redbloom herb"
+category = "herb"
+action_label = "Gather"
+texture = ExtResource("2")
+source_rect = Rect2i(128, 63, 1114, 1024)
+contact_pixel = Vector2(685.0, 1087)
+reference_width = 1114.0
+display_width = 100.0
+footprint = Rect2(0, 0, 0, 0)

@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/tomb_sarcophagus.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/tomb_slab.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/candles_cluster.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/rubble_small.tscn" id="4"]
+
+[node name="UndercroftBurialNiche" type="Node2D"]
+y_sort_enabled = true
+modulate = Color(0.9, 0.91, 0.94, 1)
+
+[node name="NicheSarcophagus" parent="." instance=ExtResource("1")]
+position = Vector2(425, 820)
+height_override = 100.0
+
+[node name="NicheLedger" parent="." instance=ExtResource("2")]
+position = Vector2(445, 970)
+height_override = 43.0
+
+[node name="NicheOffering" parent="." instance=ExtResource("3")]
+position = Vector2(555, 816)
+height_override = 47.0
+
+[node name="NicheMasonry" parent="." instance=ExtResource("4")]
+position = Vector2(370, 910)
+height_override = 45.0

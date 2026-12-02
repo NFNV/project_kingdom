@@ -10,6 +10,7 @@ const Battle := preload("res://experiments/turn_based_lab_v01/battle.gd")
 const Figure := preload("res://experiments/turn_based_lab_v01/figure.gd")
 const HUD := preload("res://experiments/turn_based_lab_v01/hud.gd")
 const Effect := preload("res://experiments/turn_based_lab_v01/effect.gd")
+const StatusVisuals := preload("res://experiments/turn_based_lab_v01/status_visuals.gd")
 const Render := preload("res://experiments/anime_hub_demo_v07/tools/render_settings.gd")
 const ROOT := "res://experiments/anime_hub_demo_v07/"
 const ALL_ENEMIES := "all_enemies"
@@ -23,6 +24,7 @@ var model := Battle.new()
 var figures := {}
 var world: Node2D
 var effects: Node2D
+var status_visuals: Node2D
 var ui: Control
 var current_hero := "aster"
 var menu_mode := "command"
@@ -52,7 +54,7 @@ func _ready() -> void:
 		get_window().title = "Project Kingdom — Turn-based Arena"
 	scale = Vector2.ONE*Render.SCALE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	Effect.Painted.prepare()
+	Effect.Art.prepare()
 	set_environment(environment_id)
 	world = Node2D.new()
 	world.y_sort_enabled = true
@@ -60,6 +62,9 @@ func _ready() -> void:
 	effects = Node2D.new()
 	effects.z_index = 4
 	add_child(effects)
+	status_visuals = StatusVisuals.new()
+	status_visuals.z_index = 5
+	add_child(status_visuals)
 	ui = HUD.new()
 	ui.arena = self
 	ui.z_index = 10
@@ -167,6 +172,7 @@ func reset_battle(kind := "patrol") -> void:
 	menu_mode = "command"
 	pending_action = ""
 	battle_log.clear()
+	status_visuals.clear()
 	for node in world.get_children():
 		world.remove_child(node)
 		node.queue_free()
@@ -236,6 +242,7 @@ func finish_entry(token: int) -> void:
 	refresh()
 
 func refresh() -> void:
+	sync_status_visuals()
 	for figure in figures.values():
 		figure.selected = not input_locked and model.phase=="planning" and figure.member.id==current_hero
 		figure.is_target = false
@@ -245,6 +252,9 @@ func refresh() -> void:
 		ui.cards[id].target_button.visible = menu_mode=="target" and model.phase=="planning" and model.valid_targets(current_hero,pending_action).any(func(t): return t.id==id)
 	ui.highlight_target("")
 	ui.render()
+
+func sync_status_visuals() -> void:
+	status_visuals.sync(model.enemies+model.party,figures,model.phase not in ["victory","defeat"] and not journey_returned,speed)
 
 func highlight_target(id: String) -> void:
 	var all: bool = Battle.ACTIONS.get(pending_action,{}).get("all",false)
@@ -334,6 +344,14 @@ func effect(at: Vector2, kind: String, words := "", ink := Color("fff0c5")) -> N
 	effects.add_child(flash)
 	return flash
 
+func target_effect(target: Node2D, kind: String, words := "", ink := Color("fff0c5")) -> Node2D:
+	var flash := effect(target.position,kind,words,ink)
+	flash.follow_target = target
+	flash.anchor_height = target.height*.52
+	flash.number_height = target.height+18
+	flash.size_factor = clampf(target.height/185.0,1,1.35)
+	return flash
+
 func resolve_actions(token: int) -> void:
 	while token==battle_token and model.phase=="resolving":
 		var command: Dictionary = model.turn_queue[0]
@@ -372,12 +390,13 @@ func resolve_actions(token: int) -> void:
 			if timing.travel>0 and not await wait(timing.travel,token): return
 			figure.contact()
 		var event: Dictionary = model.resolve_next()
+		sync_status_visuals()
 		if not event.skipped:
 			ui.message.text = event.text
 			battle_log.append(event.text)
 			if battle_log.size()>3: battle_log.pop_front()
 			if event.action in ["defend","charge"]:
-				var ward := effect(figure.position,"guard" if event.action=="defend" else ("stone_guard" if actor.art=="stoneback" else "charge"))
+				var ward := target_effect(figure,"guard" if event.action=="defend" else ("stone_guard" if actor.art=="stoneback" else "charge"))
 				ward.anchor_height = figure.height*.50
 			if event.action in ["stone_recover","stone_stagger"]:
 				var dust := effect(figure.position,"stone_dust")
@@ -390,9 +409,8 @@ func resolve_actions(token: int) -> void:
 				var healing: bool = result.type in ["heal","mp","revive"]
 				var damaging: bool = result.type=="damage"
 				var words := (("+" if healing else "−")+str(result.amount)+( " MP" if result.type=="mp" else "")) if healing or damaging else ""
-				var impact := effect(target.position,Battle.ACTIONS[event.action].effect,words,Color("b3edc3") if healing else Color("fff0cc"))
-				impact.anchor_height = target.height*.52
-				impact.number_height = target.height+18
+				var impact := target_effect(target,Battle.ACTIONS[event.action].effect,words,Color("b3edc3") if healing else Color("fff0cc"))
+				if event.action=="attack" and is_instance_valid(figure.blade) and figure.blade.is_staff: impact.kind = "impact_spark"
 				impact.number_style = "healing" if healing else "damage"
 				var annotations: Array[String] = []
 				if float(result.get("affinity",1))>1: annotations.append("WEAK!")
@@ -406,15 +424,19 @@ func resolve_actions(token: int) -> void:
 					target.hurt(figure.position)
 					target.hold(timing.pause)
 					impact.hold(timing.pause)
+					if impact.kind!="impact_spark" and event.action in ["attack","armour_break","cleave","stone_bash"]:
+						var spark := target_effect(target,"impact_spark")
+						spark.size_factor*=.6
+						spark.hold(timing.pause)
 			for tick in event.get("status_ticks",[]):
 				var burned: Node2D = figures[tick.id]
-				var ember := effect(burned.position,"blast","−"+str(tick.amount))
-				ember.size_factor = .35
-				ember.anchor_height = burned.height*.52
-				ember.number_height = burned.height+18
-				ember.annotation = "BURN"
+				var status_id: String = tick.get("status","burn")
+				var ember := target_effect(burned,StatusVisuals.ART.get(status_id,"impact_spark"),"−"+str(tick.amount))
+				ember.size_factor*=.35
+				ember.annotation = model.Catalog.status(status_id).display_name.to_upper()
 				burned.hurt()
-			sound("sword_0" if event.action in ["attack","armour_break","cleave"] else ("ui_confirm" if event.action in ["defend","potion","ether","revive","mend","rally"] else "hit_0"))
+			var staff_attack: bool = event.action=="attack" and is_instance_valid(figure.blade) and figure.blade.is_staff
+			sound("sword_0" if not staff_attack and event.action in ["attack","armour_break","cleave"] else ("ui_confirm" if event.action in ["defend","potion","ether","revive","mend","rally"] else "hit_0"))
 			ui.render()
 			figure.hold(timing.pause)
 			if timing.pause>0 and not await wait(timing.pause,token): return
@@ -435,10 +457,12 @@ func resolve_actions(token: int) -> void:
 func _process(_delta: float) -> void:
 	for figure in figures.values(): figure.playback_speed = speed
 	for flash in effects.get_children(): flash.playback_speed = speed
+	if is_instance_valid(status_visuals): sync_status_visuals()
 
 func return_to_journey() -> void:
 	if not journey_mode or journey_returned or input_locked or model.phase not in ["victory","defeat"]: return
 	journey_returned = true
+	status_visuals.clear()
 	journey_return_requested.emit(model.phase)
 
 func _unhandled_input(event: InputEvent) -> void:

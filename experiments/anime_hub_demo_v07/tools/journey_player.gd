@@ -1,5 +1,7 @@
 extends "res://experiments/combat_lab_v01/player.gd"
 ## The arena's tested swordplay with journey scale, equipment, menus and travel.
+const FamilyView := preload("res://experiments/anime_hub_demo_v07/tools/family_equipment_view.gd")
+var family_view: Node2D
 
 func _ready() -> void:
 	super._ready()
@@ -7,6 +9,12 @@ func _ready() -> void:
 	sprite.appearance = {}
 	combat_art.configure_reference(sprite.metadata,sprite.display_height)
 	set_appearance(hub.state.appearance)
+	family_view=FamilyView.new()
+	family_view.motion=sprite
+	family_view.state=hub.state
+	family_view.height=sprite.display_height
+	family_view.draw_weapon=false
+	add_child(family_view)
 	collision_mask = 1 # Preserve navigation around NPCs and existing scenery.
 
 func can_fight() -> bool:

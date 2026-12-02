@@ -24,6 +24,10 @@ var hint: Label
 var character_image: TextureRect
 var character_preview: AnimatedSprite2D
 var name_label: Label
+var bag_page := 0
+var page_label: Label
+var page_previous: Button
+var page_next: Button
 
 func _ready() -> void:
 	size = Vector2(1920,1080)
@@ -61,11 +65,16 @@ func _ready() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var bag := UI.panel(sheet,Vector2(670,110),Vector2(365,630))
 	UI.text(bag,"BACKPACK",Vector2(17,18),330,13,UI.GOLD)
+	page_previous=UI.button(bag,"‹",Vector2(197,10),Vector2(34,29))
+	page_label=UI.text(bag,"",Vector2(238,15),70,14,UI.MUTED)
+	page_next=UI.button(bag,"›",Vector2(315,10),Vector2(34,29))
+	page_previous.pressed.connect(func(): bag_page-=1; refresh())
+	page_next.pressed.connect(func(): bag_page+=1; refresh())
 	for i in 4:
 		var key: String = ["all","gear","food","quest"][i]
 		var button := UI.button(bag,["All","Gear","Food","Quest"][i],Vector2(15+i*84,52),Vector2(79,34))
 		button.add_theme_font_size_override("font_size",14)
-		button.pressed.connect(func(): filter=key; refresh())
+		button.pressed.connect(func(): filter=key; bag_page=0; refresh())
 		filters[key] = button
 	for index in 24:
 		var button := Slot.new()
@@ -136,7 +145,7 @@ func refresh() -> void:
 	var customized := Motion.HeroLook.uses_palette(appearance)
 	character_image.visible = not customized
 	character_preview.visible = customized
-	if customized and character_preview.appearance!=appearance:
+	if character_preview.visible and character_preview.appearance!=appearance:
 		character_preview.set_appearance(appearance)
 		character_preview.set_pose("idle","s",0)
 	if selected!="" and state.definitions.has(selected) and state.definitions[selected].has("slot"):
@@ -151,8 +160,14 @@ func refresh() -> void:
 		if state.count(id)>0 and (filter=="all" or state.definitions[id].kind==filter):
 			ids.append(id)
 	ids.sort_custom(func(a: String,b: String): return state.definitions[a].name<state.definitions[b].name)
+	var pages := maxi(1,ceili(ids.size()/24.0))
+	bag_page=clampi(bag_page,0,pages-1)
+	page_label.text="%d / %d" % [bag_page+1,pages]
+	page_previous.disabled=bag_page==0
+	page_next.disabled=bag_page==pages-1
 	for index in grid.size():
-		var id: String = ids[index] if index<ids.size() else ""
+		var offset: int=bag_page*24+index
+		var id: String = ids[offset] if offset<ids.size() else ""
 		grid[index].configure(id,"bag","",state.count(id) if id!="" else 0)
 		grid[index].mark(id!="" and id==selected and source=="bag")
 	for key in filters:

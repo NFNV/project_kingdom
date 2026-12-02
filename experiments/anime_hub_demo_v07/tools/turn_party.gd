@@ -18,7 +18,7 @@ static func battle_stats(state: Node, replacements: Dictionary = {}) -> Dictiona
  var field: Dictionary = state.stats(replacements)
  var hero := primary(state.appearance)
  var profile: Resource = Catalog.profile("cat" if hero=="aster" else "dog")
- return {"max_hp":capacity(hero,hero,int(field.hearts)*2),"attack":int(profile.attack)+maxi(0,int(field.attack)-1)*4 if field.attack>0 else 6,"defence":int(profile.defence)+roundi(float(field.guard)*2),"magic_bonus":maxi(0,int(field.wind)-3)*2+roundi(maxf(0,6.0-field.recharge)*2),"speed":field.speed}
+ return {"max_hp":capacity(hero,hero,int(field.hearts)*2),"attack":int(profile.attack)+maxi(0,int(field.attack)-1)*4 if field.attack>0 else 6,"defence":int(profile.defence)+roundi(float(field.guard)*2),"magic_bonus":maxi(0,int(field.wind)-3)*2+roundi(maxf(0,6.0-field.recharge)*2)+int(field.magic),"speed":field.speed}
 static func field_target(state: Node, id: String) -> Dictionary:
  sync(state)
  var hero := primary(state.appearance)

@@ -106,9 +106,11 @@ func party_members(model: RefCounted) -> Array:
   member.appearance = identity.appearance.duplicate()
   member.weapon = "travel_sword"
   member.shield = "trail_shield"
+  member.charm = ""
   if id==primary:
    member.weapon = hub.state.equipped_id("weapon")
    member.shield = hub.state.equipped_id("shield")
+   member.charm = hub.state.equipped_id("charm")
    member.appearance = hub.state.appearance.duplicate()
    member.name = hub.state.appearance.name
    var equipment := Party.battle_stats(hub.state)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/reward_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/textures/herb_moonleaf.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "herb_moonleaf"
+display_name = "Moonleaf herb"
+category = "herb"
+action_label = "Gather"
+texture = ExtResource("2")
+source_rect = Rect2i(86, 142, 1203, 856)
+contact_pixel = Vector2(687.5, 998)
+reference_width = 1203.0
+display_width = 100.0
+footprint = Rect2(0, 0, 0, 0)

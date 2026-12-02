@@ -1,0 +1,487 @@
+{
+  "new_paintings": 8,
+  "reused_paintings": 12,
+  "unmodified_originals": true,
+  "assets": [
+    {
+      "id": "slash",
+      "name": "Sword sweep",
+      "category": "slash",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/slash_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/slash_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "c495bf524dcfefdcfda7b27e7372415e63d5eebdcdb308fb951806ef4cad7ba4",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/slash.tres",
+      "scene": "effects/slash.tscn"
+    },
+    {
+      "id": "impact_spark",
+      "name": "Gold impact spark",
+      "category": "impact",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/impact_spark_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-7dd6dccb-2a62-488b-81c8-636da7a477a7.png",
+      "size": [
+        1246,
+        1263
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "35dcc3b1016c90946ed2ac80eda6e3691fa5f6da195e4d1431674138373a191f",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/impact_spark.tres",
+      "scene": "effects/impact_spark.tscn"
+    },
+    {
+      "id": "moonfire",
+      "name": "Moonfire",
+      "category": "elemental",
+      "new_art": false,
+      "texture": "res://experiments/combat_lab_v01/assets/spells/moonfire_sheet.png",
+      "source": "res://experiments/combat_lab_v01/assets/spells/moonfire_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "25edde830e2dc3acbefa8cca5df740a7cd1caec0904691aaf8ab63b8deb76b54",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/moonfire.tres",
+      "scene": "effects/moonfire.tscn"
+    },
+    {
+      "id": "ice_burst",
+      "name": "Ice burst",
+      "category": "elemental",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/ice_burst_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-460731f5-d8e2-4fcb-9943-1d49773dcda6.png",
+      "size": [
+        1261,
+        1247
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "92ad8b716a96118ec70aa82216cc2121e62bad3171ae15b11329b1cf89b3af43",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/ice_burst.tres",
+      "scene": "effects/ice_burst.tscn"
+    },
+    {
+      "id": "lightning_strike",
+      "name": "Lightning strike",
+      "category": "elemental",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/lightning_strike_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-91d4b40e-1699-4710-bc2f-b1d519939ce7.png",
+      "size": [
+        1262,
+        1246
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "2127c3f05fee8d7931f51050acf52e0eda0207e7684fa3ae16dc5928348a80b6",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/lightning_strike.tres",
+      "scene": "effects/lightning_strike.tscn"
+    },
+    {
+      "id": "water_splash",
+      "name": "Water splash",
+      "category": "elemental",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/water_splash_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-39f028d6-b5ea-4ad3-8902-da2b2dc14d48.png",
+      "size": [
+        1263,
+        1246
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "970a7b414d5132dc272ab94b55d4feee5a73f76c91b779611b8e5bfd0df6cb85",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/water_splash.tres",
+      "scene": "effects/water_splash.tscn"
+    },
+    {
+      "id": "wind_burst",
+      "name": "Wind arc",
+      "category": "elemental",
+      "new_art": false,
+      "texture": "res://experiments/combat_lab_v01/assets/spells/wind_burst_sheet.png",
+      "source": "res://experiments/combat_lab_v01/assets/spells/wind_burst_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "c591d16acc347d8e8ca7212c6fb662c11a2e946fd61491be6e5e80d3a0135807",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/wind_burst.tres",
+      "scene": "effects/wind_burst.tscn"
+    },
+    {
+      "id": "moon_dart",
+      "name": "Moon dart",
+      "category": "elemental",
+      "new_art": false,
+      "texture": "res://experiments/combat_lab_v01/assets/spells/moon_dart_sheet.png",
+      "source": "res://experiments/combat_lab_v01/assets/spells/moon_dart_sheet.png",
+      "size": [
+        1774,
+        887
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "dcac0f0342da834f063c51160be38a967f0d353a35ed967a6e0e544a2186216d",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "resource": "resources/moon_dart.tres",
+      "scene": "effects/moon_dart.tscn"
+    },
+    {
+      "id": "shadow_burst",
+      "name": "Shadow burst",
+      "category": "elemental",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/shadow_burst_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-861286a8-7152-4a52-9324-967d7db9b82c.png",
+      "size": [
+        1269,
+        1240
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "4839d33dc1374f65ee1bf5fe468814ecd95317cba27bbbc90192e197f33a6afa",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/shadow_burst.tres",
+      "scene": "effects/shadow_burst.tscn"
+    },
+    {
+      "id": "mend",
+      "name": "Mend / healing",
+      "category": "healing",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/mend_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/mend_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "cc7fcd979022d1d89ff6b16a21dd295b16eefb8cc498cffe4793e97e5d1bb3eb",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/mend.tres",
+      "scene": "effects/mend.tscn"
+    },
+    {
+      "id": "mana",
+      "name": "Mana restoration",
+      "category": "healing",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/mana_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/mana_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "b3ce3beb103cc7b020aa8f97d4ee331f17b8f220261439f0366afa091603d2c0",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/mana.tres",
+      "scene": "effects/mana.tscn"
+    },
+    {
+      "id": "ward",
+      "name": "Leaf ward",
+      "category": "buff",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/ward_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/ward_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "f589bb0caab2c0208cf45daba1f8e24f6a50d9c7dd5a7d20a39d23c2a6f170f2",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/ward.tres",
+      "scene": "effects/ward.tscn"
+    },
+    {
+      "id": "rally",
+      "name": "Rally blessing",
+      "category": "buff",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/rally_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/rally_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "92c2b2f5e701e3f91790802409d7cab8667f610d0936993ab15de3535d952192",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/rally.tres",
+      "scene": "effects/rally.tscn"
+    },
+    {
+      "id": "armour_break",
+      "name": "Armour break",
+      "category": "impact",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/armour_break_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/armour_break_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "4ad51912feccad74310727916abc3f0c83551e785675c39e10cb9a4cd0d4340f",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/armour_break.tres",
+      "scene": "effects/armour_break.tscn"
+    },
+    {
+      "id": "stone_quake",
+      "name": "Ground quake",
+      "category": "elemental",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/stone_quake_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/stone_quake_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "7664819cee13770e6087e9bd51a245cfec1b66a9710b56610e2a48ff53276350",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stone_quake.tres",
+      "scene": "effects/stone_quake.tscn"
+    },
+    {
+      "id": "stone_hit",
+      "name": "Stone impact",
+      "category": "impact",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/stone_hit_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/stone_hit_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "21ff6a7ed153d7e48aa82f0ba72d483992bdc70693485ac31da5dc2d4f68a9e4",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stone_hit.tres",
+      "scene": "effects/stone_hit.tscn"
+    },
+    {
+      "id": "granite_guard",
+      "name": "Granite guard",
+      "category": "buff",
+      "new_art": false,
+      "texture": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/granite_guard_sheet.png",
+      "source": "res://experiments/turn_based_lab_v01/assets/skill_effects_v01/granite_guard_sheet.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "0f2086a41632ac68110ab4ca7fb32876bbbaafe1addb0251678f03ef09c1a170",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/granite_guard.tres",
+      "scene": "effects/granite_guard.tscn"
+    },
+    {
+      "id": "poison_status",
+      "name": "Poison status",
+      "category": "status",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/poison_status_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-e7557aa4-6a77-41a3-a390-0e9597e7f7d8.png",
+      "size": [
+        1261,
+        1247
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "45cb355a947affbcfeaecf09266f9dc528eab8e47a2844b1665450a84cb55576",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/poison_status.tres",
+      "scene": "effects/poison_status.tscn"
+    },
+    {
+      "id": "stun_status",
+      "name": "Stun status",
+      "category": "status",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/stun_status_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-fe5fa824-1f8a-45c6-b573-9ea085b2fec5.png",
+      "size": [
+        1264,
+        1244
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "71b5d45265b6518009125f55795317a59d5a2765d21de22a3fbfcb4eccf39c1c",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/stun_status.tres",
+      "scene": "effects/stun_status.tscn"
+    },
+    {
+      "id": "bleed_status",
+      "name": "Bleed status",
+      "category": "status",
+      "new_art": true,
+      "texture": "res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/textures/bleed_status_sheet.png",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-78f66c2c-7a11-44ac-bfd7-20a01115160f.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        2,
+        2
+      ],
+      "frames": 4,
+      "sha256": "8b3ccf48ad553e9d59a71ac6ea988f5919ef6165850b1107ae730d9065f22c48",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "resource": "resources/bleed_status.tres",
+      "scene": "effects/bleed_status.tscn"
+    }
+  ]
+}

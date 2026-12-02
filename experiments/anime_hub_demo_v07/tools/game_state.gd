@@ -24,6 +24,9 @@ const SLOTS := ["head","chest","legs","gloves","boots","weapon","charm","shield"
 const SLOT_NAMES := {"head":"Helmet","chest":"Chest","legs":"Pants","gloves":"Gloves","boots":"Boots","weapon":"Weapon","charm":"Charm","shield":"Shield"}
 const STARTER := {"head":"","chest":"traveller_tunic","legs":"field_trousers","gloves":"riding_gloves","boots":"trail_boots","weapon":"travel_sword","charm":"","shield":"trail_shield"}
 const FORGE_STOCK := ["leather_cap","reinforced_vest","hunter_boots","swift_charm","ironleaf_shield"]
+const EquipmentFamilies := preload("res://experiments/anime_hub_demo_v07/tools/equipment_families.gd")
+var equipment_rewards: Dictionary = {}
+var exploration_claims: Dictionary = {}
 static var shared_prototypes: JSON
 var definitions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"data/items.json"))
 var bag: Inventory
@@ -113,7 +116,7 @@ func owned(id: String) -> int:
 	return total
 
 func stats(replacements: Dictionary = {}) -> Dictionary:
-	var result := {"hearts":Hearts.BASE_HEARTS,"attack":0,"recharge":6.0,"speed":1.0,"wind":0,"guard":0.0}
+	var result := {"hearts":Hearts.BASE_HEARTS,"attack":0,"recharge":6.0,"speed":1.0,"wind":0,"guard":0.0,"magic":0}
 	for slot in SLOTS:
 		var id: String = replacements.get(slot,equipped_id(slot))
 		if not definitions.has(id):
@@ -124,6 +127,7 @@ func stats(replacements: Dictionary = {}) -> Dictionary:
 		result.recharge -= float(item.get("haste",0))
 		result.speed += float(item.get("speed",0))
 		result.guard += float(item.get("guard",0))
+		result.magic += int(item.get("magic",0))
 	result.wind = 2+int(result.attack) if int(result.attack)>0 else 0
 	return result
 
@@ -158,7 +162,7 @@ func unequip_item(slot: String) -> bool:
 	return true
 
 func buy_equipment(id: String) -> bool:
-	if id not in FORGE_STOCK or owned(id)>0 or coins<int(definitions[id].price):
+	if id not in forge_stock() or owned(id)>0 or coins<int(definitions[id].price):
 		return false
 	if not add_item(id):
 		return false
@@ -166,9 +170,31 @@ func buy_equipment(id: String) -> bool:
 	changed.emit()
 	return true
 
+func forge_stock() -> Array:
+	return FORGE_STOCK+EquipmentFamilies.shop_stock()
+
+func claim_equipment_reward(cache_id: String) -> String:
+	if not EquipmentFamilies.REWARDS.has(cache_id) or equipment_rewards.has(cache_id): return ""
+	var eligible: bool = moonlight.vault_claimed if cache_id=="vault" else bool(MoonQuest.data(moonlight).get(cache_id,false))
+	if not eligible: return ""
+	var id: String=EquipmentFamilies.REWARDS[cache_id]
+	if not add_item(id): return ""
+	equipment_rewards[cache_id]=true
+	changed.emit()
+	return definitions[id].name
+
 func equipment_summary(id: String) -> String:
 	var item: Dictionary = definitions[id]
 	var parts: PackedStringArray = []
+	if id.begins_with("family_"):
+		if int(item.get("attack",0))>1: parts.append("+%d Attack" % ((int(item.attack)-1)*4))
+		var magic := maxi(0,int(item.get("attack",1))-1)*2+roundi(float(item.get("haste",0))*2)+int(item.get("magic",0))
+		if magic>0: parts.append("+%d Magic" % magic)
+		if item.has("hearts"): parts.append("+%d max heart" % int(item.hearts))
+		if item.has("guard"): parts.append("+%d Defence" % roundi(float(item.guard)*2))
+		if item.has("speed"): parts.append("+%d%% movement" % roundi(float(item.speed)*100))
+		parts.append("Staff" if item.get("weapon_type")=="staff" else SLOT_NAMES[item.slot])
+		return " · ".join(parts)
 	if item.has("hearts"):
 		parts.append("+%d maximum heart%s" % [int(item.hearts),"s" if int(item.hearts)!=1 else ""])
 	if item.has("speed"):
@@ -177,6 +203,8 @@ func equipment_summary(id: String) -> String:
 		parts.append("Wind burst recharge: %.1f seconds" % (6-float(item.haste)))
 	if item.has("attack"):
 		parts.append("%d sword damage" % int(item.attack))
+	if item.has("magic"):
+		parts.append("+%d Magic" % int(item.magic))
 	if item.has("guard"):
 		parts.append("Guard stamina cost: %d%%" % roundi(100/float(item.guard)))
 	parts.append(SLOT_NAMES[item.slot])
@@ -487,7 +515,7 @@ func snapshot() -> Dictionary:
 		"forest_defeated":forest_defeated.keys(),"forest_recoveries":forest_recoveries,
 		"forest_patrol_defeated":forest_patrol_defeated.keys(),
 		"loot":pending_loot.duplicate(true),"items":item_counts(),
-		"equipment":equipped_ids(),"tracked_quest":tracked_quest,
+		"equipment":equipped_ids(),"equipment_rewards":equipment_rewards.duplicate(),"exploration_claims":exploration_claims.keys(),"tracked_quest":tracked_quest,
 		"appearance":appearance.duplicate(),
 		"stoneback_stage":stoneback_stage,
 		"lighthouse_stage":lighthouse_stage,
@@ -517,6 +545,9 @@ func restore(data: Dictionary, player_health: int) -> void:
 	for id in data.get("forest_patrol_defeated",[]):
 		forest_patrol_defeated[id] = true
 	pending_loot = data.loot.duplicate(true)
+	equipment_rewards = data.get("equipment_rewards",{}).duplicate()
+	exploration_claims.clear()
+	for id in data.get("exploration_claims",[]): exploration_claims[id]=true
 	accepted = bool(data.quest.accepted)
 	rewarded = bool(data.quest.rewarded)
 	smith_accepted = bool(data.smith.accepted)

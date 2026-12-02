@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/showcase.gd" id="1"]
+
+[node name="EquipmentFamilies" type="Node2D"]
+script = ExtResource("1")

@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/column_intact.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/banner_castle.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/rubble_small.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/props/candles_cluster.tscn" id="4"]
+
+[node name="PassageLanding" type="Node2D"]
+y_sort_enabled = true
+modulate = Color(0.76, 0.7, 0.88, 1)
+
+[node name="LandingColumn" parent="." instance=ExtResource("1")]
+position = Vector2(1030, 1065)
+height_override = 250.0
+
+[node name="LandingMoonBanner" parent="." instance=ExtResource("2")]
+position = Vector2(1130, 950)
+height_override = 175.0
+
+[node name="LandingMasonry" parent="." instance=ExtResource("3")]
+position = Vector2(1140, 1175)
+height_override = 50.0
+
+[node name="LandingCandles" parent="." instance=ExtResource("4")]
+position = Vector2(935, 1095)
+height_override = 45.0

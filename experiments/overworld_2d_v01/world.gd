@@ -24,6 +24,8 @@ const RenderSettings := preload("res://experiments/anime_hub_demo_v07/tools/rend
 const FieldMap := preload("res://experiments/anime_hub_demo_v07/tools/field_map.gd")
 const Dressing := preload("res://experiments/overworld_2d_v01/region_dressing.gd")
 const NatureDressing := preload("res://experiments/overworld_2d_v01/nature_dressing.gd")
+const ExplorationRewards := preload("res://experiments/overworld_2d_v01/exploration_rewards.gd")
+var exploration_rewards := ExplorationRewards.new()
 const VillageDressing := preload("res://experiments/overworld_2d_v01/village_dressing.gd")
 const CourtyardFountain := preload("res://experiments/overworld_2d_v01/courtyard_fountain.gd")
 const GreenshireScene := preload("res://experiments/overworld_2d_v01/greenshire_layout.tscn")
@@ -330,6 +332,8 @@ func build_region() -> void:
 	props.append_array(nature_details.build(self))
 	rebuild_prop_grid()
 	props.append_array(village_details.build(self))
+	rebuild_prop_grid()
+	props.append_array(exploration_rewards.build(self))
 	rebuild_prop_grid()
 
 func rebuild_prop_grid() -> void:
@@ -673,6 +677,9 @@ func draw_scene() -> void:
 		if item.kind=="property_boundary":
 			mill_neighborhood.draw_piece(self,scenery,item)
 			continue
+		if item.kind=="exploration_reward":
+			exploration_rewards.draw(self,scenery,item,depth)
+			continue
 		var size: float = sprite_height(item,depth)
 		var sway := sin(clock*1.35+item.phase)*.004 if item.kind in Dressing.TREE_KINDS else 0.0
 		var tint: Color = item.tint*light_tint
@@ -813,7 +820,11 @@ func draw_hud() -> void:
 		if stage in [journey_loadout.StonebackStage.ACCEPTED, journey_loadout.StonebackStage.RETURN]:
 			panel(Rect2(24,24,450,40))
 			text(Vector2(40,50),journey_loadout.stoneback_text(),15)
-	if player.distance_to(Stoneback.SITE)<19 and boss.phase == "idle":
+	var discovery: String=exploration_rewards.nearest(self)
+	if not discovery.is_empty():
+		panel(Rect2(710,184,500,40))
+		text(Vector2(728,210),ExplorationRewards.Rewards.Catalog.find(ExplorationRewards.Rewards.SITES[discovery].art).display_name+" · F Recover",16)
+	elif player.distance_to(Stoneback.SITE)<19 and boss.phase == "idle":
 		panel(Rect2(710,184,500,40))
 		text(Vector2(728,210),"IVYKEEP RUINS  ·  F Accept Stoneback's challenge",16)
 	elif can_enter_moonlight():
@@ -998,6 +1009,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				save_requested.emit()
 				get_viewport().set_input_as_handled()
 		KEY_F:
+			if not paused and not region_map and not transitioning and boss.phase=="idle" and exploration_rewards.use_nearest(self):
+				get_viewport().set_input_as_handled()
+				return
 			if not paused and not region_map and boss.phase == "idle" and player.distance_to(Stoneback.SITE)<19:
 				velocity = Vector2.ZERO
 				enter_ivykeep.call_deferred()

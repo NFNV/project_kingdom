@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/effect_player.gd" id="1"]
+[ext_resource type="Resource" path="res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/resources/water_splash.tres" id="2"]
+
+[node name="WaterSplash" type="Node2D"]
+script = ExtResource("1")
+asset = ExtResource("2")
+anchor_offset = Vector2(0, -105)

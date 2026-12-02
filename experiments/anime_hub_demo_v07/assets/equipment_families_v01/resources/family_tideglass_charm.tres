@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/equipment_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/textures/tideglass_charm.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "family_tideglass_charm"
+display_name = "Tideglass Charm"
+family_id = "tideglass"
+category = "charm"
+texture = ExtResource("2")
+source_rect = Rect2i(296, 96, 651, 1079)
+mount_pixel = Vector2(627, 120)
+axis_pixel = Vector2(627, 1160)
+display_length = 30.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/equipment_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/textures/hearthsteel_charm.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "family_hearthsteel_charm"
+display_name = "Hearthsteel Charm"
+family_id = "hearthsteel"
+category = "charm"
+texture = ExtResource("2")
+source_rect = Rect2i(322, 95, 602, 1097)
+mount_pixel = Vector2(626, 122)
+axis_pixel = Vector2(626, 1180)
+display_length = 30.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/equipment_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/textures/hearthsteel_staff.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "family_hearthsteel_staff"
+display_name = "Hearthsteel Staff"
+family_id = "hearthsteel"
+category = "staff"
+texture = ExtResource("2")
+source_rect = Rect2i(514, 35, 224, 1183)
+mount_pixel = Vector2(627, 850)
+axis_pixel = Vector2(627, 48)
+display_length = 182.0

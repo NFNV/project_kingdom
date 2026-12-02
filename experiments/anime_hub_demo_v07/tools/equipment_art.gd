@@ -1,5 +1,6 @@
 extends RefCounted
 const ROOT := "res://experiments/anime_hub_demo_v07/assets/"
+const Families := preload("res://experiments/anime_hub_demo_v07/assets/equipment_families_v01/equipment_catalog.gd")
 static var textures: Dictionary = {}
 static var generation: Dictionary = {}
 
@@ -13,6 +14,9 @@ static func icon(id: String, definitions: Dictionary = {}) -> Texture2D:
 			textures[id] = atlas
 		return textures[id]
 	var name: String = definitions.get(id,{}).get("icon",id)
+	if name.begins_with("family_"):
+		var asset := Families.find(name)
+		return asset.icon() if asset!=null else null
 	var path := ROOT+"equipment/"+name+".png"
 	if not FileAccess.file_exists(path):
 		path = ROOT+"items/"+id+".svg"

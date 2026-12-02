@@ -108,9 +108,9 @@ func save_from_overworld() -> void:
 
 func save_arena_loot() -> void:
 	if hub.autosave_enabled and not save_checkpoint(true):
-		if is_instance_valid(overworld.arena): overworld.arena.loot_message = "Ivykeep Seal collected · Autosave failed"
+		if is_instance_valid(overworld.arena): overworld.arena.loot_message = "Reward collected · Autosave failed"
 		else:
-			overworld.notice = "Ivykeep Seal collected · Autosave failed"
+			overworld.notice = "Reward collected · Autosave failed"
 			overworld.notice_left = 7
 
 func _process(_delta: float) -> void:

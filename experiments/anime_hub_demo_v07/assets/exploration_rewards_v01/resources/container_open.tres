@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/reward_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/textures/container_open.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "container_open"
+display_name = "Moon coffer - empty"
+category = "container"
+action_label = "Open"
+texture = ExtResource("2")
+source_rect = Rect2i(198, 10, 1080, 989)
+contact_pixel = Vector2(719.0, 999)
+reference_width = 1038.0
+display_width = 135.0
+footprint = Rect2(-0.4, -0.22, 0.8, 0.24)

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Whitelisted, versioned JSON. Validate everything before touching live state.
-const VERSION := 10
+const VERSION := 12
+const Exploration := preload("res://experiments/anime_hub_demo_v07/tools/exploration_rewards.gd")
 const POTION_IDS := ["healing_draught","wind_tonic"]
 const Legacy := preload("res://experiments/anime_hub_demo_v07/tools/save_v1.gd")
 const State := preload("res://experiments/anime_hub_demo_v07/tools/game_state.gd")
@@ -63,6 +64,7 @@ func validate(doc: Variant) -> bool:
 	if data.has("appearance") and not State.HeroLook.valid(data.appearance):
 		return false
 	if not data.has("turn_party"): return false
+	if not Exploration.valid_claims(data.get("exploration_claims")): return false
 	if not whole(data.get("coins"),0,999999) or not whole(data.get("delivery_stage"),0,5) or not number(data.get("clock"),0,3.99999999) or not whole(data.get("forest_recoveries"),0,999999):
 		return false
 	if not ids_valid(data.get("discoveries"),MEMORIES) or not ids_valid(data.get("district_places"),PLACES) or not ids_valid(data.get("forest_defeated"),enemy_ids()):
@@ -97,6 +99,17 @@ func validate(doc: Variant) -> bool:
 	for id in definitions:
 		if definitions[id].has("slot") and owned[id]>1:
 			return false
+	var grants: Variant = data.get("equipment_rewards")
+	if not grants is Dictionary or grants.size()>State.EquipmentFamilies.REWARDS.size(): return false
+	for cache_id in grants:
+		if not State.EquipmentFamilies.REWARDS.has(cache_id) or not grants[cache_id] is bool or not grants[cache_id]: return false
+	for cache_id in State.EquipmentFamilies.REWARDS:
+		var claimed: bool = grants.has(cache_id)
+		if int(owned[State.EquipmentFamilies.REWARDS[cache_id]])!=int(claimed): return false
+		if claimed:
+			var progress: Dictionary = data.get("moonlight",{})
+			var eligible: bool = progress.get("vault_claimed",false) if cache_id=="vault" else State.MoonQuest.data(progress).get(cache_id,false)
+			if not eligible: return false
 	for id in State.STARTER.values():
 		if id!="" and owned[id]!=1:
 			return false
@@ -164,6 +177,16 @@ func upgrade(source: Variant) -> Dictionary:
 	if not source is Dictionary:
 		last_error = "The save is incomplete or contains invalid game data."
 		return {}
+	if whole(source.get("version"),2,10):
+		source = add_family_items(source)
+		if source.is_empty(): return {}
+	if source.get("version")==11:
+		if not source.get("state") is Dictionary or source.state.get("exploration_claims",[])!=[]: return {}
+		var upgraded: Dictionary=source.duplicate(true)
+		upgraded.state.exploration_claims=[]
+		upgraded.version=VERSION
+		migrated=true
+		return upgraded
 	if source.get("version")==1:
 		var legacy := Legacy.new()
 		if not legacy.validate(source):
@@ -216,9 +239,34 @@ func upgrade(source: Variant) -> Dictionary:
 		return upgrade_lighthouse(source.duplicate(true))
 	if source.get("version")==9:
 		return upgrade_turn_party(source.duplicate(true))
+	if source.get("version")==10:
+		source.state.exploration_claims=[]
+		source.version = VERSION
+		migrated = true
+		return source
 	if source.get("version") in [7,8]:
 		return upgrade_adventure(source.duplicate(true))
 	return source
+
+func add_family_items(source: Dictionary) -> Dictionary:
+	# Earlier migrations can already have zero-initialized new definitions.
+	# Reject partial family lists and gear injected into an older schema.
+	if not source.get("state") is Dictionary or not source.state.get("items") is Dictionary or not source.state.get("equipment") is Dictionary: return {}
+	var ids := State.EquipmentFamilies.Catalog.ids()
+	var present := 0
+	for id in ids:
+		if source.state.items.has(id):
+			present+=1
+			if not whole(source.state.items[id],0,0): return {}
+	if present!=0 and present!=ids.size(): return {}
+	var claims: Variant=source.state.get("equipment_rewards",{})
+	if not claims is Dictionary or not claims.is_empty(): return {}
+	for id in source.state.get("equipment",{}).values():
+		if id in ids: return {}
+	var result: Dictionary = source.duplicate(true)
+	for id in ids: result.state.items[id]=0
+	result.state.equipment_rewards={}
+	return result
 
 func upgrade_health(doc: Dictionary) -> Dictionary:
 	var player: Variant = doc.get("player")
@@ -267,6 +315,8 @@ func upgrade_turn_party(doc: Dictionary) -> Dictionary:
 	for id in data.equipment.values(): maximum+=int(definitions.get(id,{}).get("hearts",0))*State.Hearts.UNITS_PER_HEART
 	if not whole(doc.player.get("health"),1,maximum): return {}
 	data.turn_party = State.TurnParty.fresh(data.get("appearance",{}),int(doc.player.health),maximum)
+	data.equipment_rewards = {}
+	data.exploration_claims = []
 	doc.version = VERSION
 	migrated = true
 	return doc

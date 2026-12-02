@@ -1,0 +1,353 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "assets": {
+    "family_greenwood_sword": {
+      "file": "textures/greenwood_sword.png",
+      "family": "greenwood",
+      "category": "sword",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-b43edeb4-c36e-42f4-89fa-22216dc1588f.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        452,
+        40,
+        800,
+        1206
+      ],
+      "mount_pixel": [
+        624,
+        966
+      ],
+      "axis_pixel": [
+        624,
+        51
+      ],
+      "sha256": "7312ec56638478a4d708687ed648143c21504a6d29ada2b0d065e9ed9350648e"
+    },
+    "family_greenwood_staff": {
+      "file": "textures/greenwood_staff.png",
+      "family": "greenwood",
+      "category": "staff",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-ade8e387-a549-4f5a-840c-c8f4ef6ac3e4.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        531,
+        20,
+        737,
+        1235
+      ],
+      "mount_pixel": [
+        606,
+        836
+      ],
+      "axis_pixel": [
+        606,
+        32
+      ],
+      "sha256": "ed0494fc9784274bf3ef915f69d74720da3b51dc15ef95096c5c10d8127521e8"
+    },
+    "family_greenwood_charm": {
+      "file": "textures/greenwood_charm.png",
+      "family": "greenwood",
+      "category": "charm",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-3fc51880-353d-4bb9-88ff-e53042c813cf.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        358,
+        76,
+        871,
+        1137
+      ],
+      "mount_pixel": [
+        617,
+        99
+      ],
+      "axis_pixel": [
+        617,
+        1124
+      ],
+      "sha256": "19ea6b2689c35d782e9502c059b96d93d7726273e30724057dfe68e9029a2b48"
+    },
+    "family_hearthsteel_sword": {
+      "file": "textures/hearthsteel_sword.png",
+      "family": "hearthsteel",
+      "category": "sword",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-8211f41e-d31e-43fb-9517-5ca91079fe81.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        491,
+        72,
+        763,
+        1197
+      ],
+      "mount_pixel": [
+        626,
+        980
+      ],
+      "axis_pixel": [
+        626,
+        83
+      ],
+      "sha256": "da24085121004d14a959721a90b4b67e3b7a2035001d1074814f0d86837981f1"
+    },
+    "family_hearthsteel_staff": {
+      "file": "textures/hearthsteel_staff.png",
+      "family": "hearthsteel",
+      "category": "staff",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-a978a5f9-41fb-452c-9b56-4a4c4f44363d.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        514,
+        35,
+        738,
+        1218
+      ],
+      "mount_pixel": [
+        627,
+        850
+      ],
+      "axis_pixel": [
+        627,
+        48
+      ],
+      "sha256": "2df315a766385b92357c6221ef00a0cdbdbf2d4c63f4eb6cd3e5a3a6fc066b7d"
+    },
+    "family_hearthsteel_charm": {
+      "file": "textures/hearthsteel_charm.png",
+      "family": "hearthsteel",
+      "category": "charm",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-cd99e6a6-2c72-4976-a573-ea0157eda18e.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        322,
+        95,
+        924,
+        1192
+      ],
+      "mount_pixel": [
+        626,
+        122
+      ],
+      "axis_pixel": [
+        626,
+        1180
+      ],
+      "sha256": "eb885fe7e0ac998359a331a34349cd53267188d70f57b60c5ec52a6abcd14089"
+    },
+    "family_moonroot_sword": {
+      "file": "textures/moonroot_sword.png",
+      "family": "moonroot",
+      "category": "sword",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-1fae26b8-0487-4fa6-b691-94a77f03b8b8.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        490,
+        20,
+        763,
+        1212
+      ],
+      "mount_pixel": [
+        626,
+        1020
+      ],
+      "axis_pixel": [
+        626,
+        30
+      ],
+      "sha256": "be8764260380ef6cc43766a8c53a929cfe6bab4b50731abf791cdae8e54eacf1"
+    },
+    "family_moonroot_staff": {
+      "file": "textures/moonroot_staff.png",
+      "family": "moonroot",
+      "category": "staff",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-6b3aa3c7-661a-4822-af8f-517e0a6d7821.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        483,
+        38,
+        758,
+        1210
+      ],
+      "mount_pixel": [
+        627,
+        825
+      ],
+      "axis_pixel": [
+        627,
+        45
+      ],
+      "sha256": "15dd72df2fdcd4030e42ff148b513e24f30f3a71f2d0ad68eeb50671a0c7a1a3"
+    },
+    "family_moonroot_charm": {
+      "file": "textures/moonroot_charm.png",
+      "family": "moonroot",
+      "category": "charm",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-f9ab6705-d862-48f5-b792-fb8c3b23f265.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        303,
+        60,
+        944,
+        1170
+      ],
+      "mount_pixel": [
+        626,
+        78
+      ],
+      "axis_pixel": [
+        626,
+        1158
+      ],
+      "sha256": "9912c13a24f5cd95ff4c142f07f8743fc480ff87a9c25fa0ea97d2aa00b4a400"
+    },
+    "family_tideglass_sword": {
+      "file": "textures/tideglass_sword.png",
+      "family": "tideglass",
+      "category": "sword",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-18fdd03f-c97d-4530-8f8f-2a55babbb22c.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        481,
+        61,
+        773,
+        1194
+      ],
+      "mount_pixel": [
+        625,
+        936
+      ],
+      "axis_pixel": [
+        625,
+        70
+      ],
+      "sha256": "17edc7ac63c15627aec3aef716f4a153d36334e39e13f894cb688ef098e0e0f0"
+    },
+    "family_tideglass_staff": {
+      "file": "textures/tideglass_staff.png",
+      "family": "tideglass",
+      "category": "staff",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-11eeaa84-f539-4bf2-b2ed-2cf48c5848f7.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        514,
+        38,
+        717,
+        1215
+      ],
+      "mount_pixel": [
+        618,
+        850
+      ],
+      "axis_pixel": [
+        618,
+        48
+      ],
+      "sha256": "8ebe8a20b43e40bee2286f814db2257db057180c85186f37133fb2c51e675f8e"
+    },
+    "family_tideglass_charm": {
+      "file": "textures/tideglass_charm.png",
+      "family": "tideglass",
+      "category": "charm",
+      "source": "/Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-b110f5f2-4ed0-4484-9e9f-a67428be597f.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "source_bounds": [
+        296,
+        96,
+        947,
+        1175
+      ],
+      "mount_pixel": [
+        627,
+        120
+      ],
+      "axis_pixel": [
+        627,
+        1160
+      ],
+      "sha256": "673b627eb6ff21cdc61448b165d4341f7b8b059383eb264ed3d054fd29c0316b"
+    }
+  }
+}

@@ -15,6 +15,10 @@ func check(ok: bool, label: String) -> void:
 		push_error(label)
 func ticks(count: int) -> void:
 	for i in count: await physics_frame
+func historical_gear(doc: Dictionary) -> void:
+	# These historical schemas existed before the equipment-family drops.
+	for id in game.state.EquipmentFamilies.Catalog.ids(): doc.state.items.erase(id)
+	doc.state.erase("equipment_rewards")
 func quiet() -> void:
 	for dog in game.dogs: dog.process_mode = Node.PROCESS_MODE_DISABLED
 	game.player.grace = 999
@@ -200,6 +204,7 @@ func run() -> void:
 	game.toggle_journal()
 	# Version-seven journeys predate this quest and item, including already-won vaults.
 	var old: Dictionary = game.make_save_document().duplicate(true)
+	historical_gear(old)
 	old.version = 7
 	old.state.items.erase(Quest.REWARD_ITEM)
 	old.state.equipment.charm = ""
@@ -221,6 +226,7 @@ func run() -> void:
 	check(progress.winch,"An older completed vault remains physically accessible without prechecking its quest")
 	# Version eight stored inferred checks; migrate those once without touching loot.
 	var legacy: Dictionary = game.make_save_document().duplicate(true)
+	historical_gear(legacy)
 	legacy.version = 8
 	legacy.state.equipment.charm = ""
 	legacy.state.items[Quest.REWARD_ITEM] = 0
@@ -233,6 +239,7 @@ func run() -> void:
 	check(repaired.state.moonlight.adventure.accepted and repaired.state.moonlight.adventure.steps.is_empty() and not Quest.entry(repaired.state.moonlight).objectives.slice(1).any(func(o): return o.done),"An accepted version-eight quest clears its historical checks on migration")
 	check(repaired.state.moonlight.vault_claimed and repaired.state.moonlight.adventure.passage_cache,"Checklist repair preserves previous loot and cache claims")
 	legacy = game.make_save_document().duplicate(true)
+	historical_gear(legacy)
 	legacy.version = 8
 	legacy.state.moonlight.adventure.erase("steps")
 	repaired = game.saves.upgrade(legacy)

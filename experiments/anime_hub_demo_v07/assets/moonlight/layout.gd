@@ -4,6 +4,7 @@ extends Node2D
 const ROOT := "res://experiments/anime_hub_demo_v07/assets/moonlight/"
 const BACKGROUNDS := {"moonlight_forest":"forest_crossing.png","moonlight_passage":"castle_passage_v02.png","moonlight_cistern":"undercroft.png","moonlight_chapel":"chapel.png"}
 const DETAIL_PREVIEWS := {"DetailPreview":"moonlight_forest","PassageDetailPreview":"moonlight_passage","CisternDetailPreview":"moonlight_cistern","ChapelDetailPreview":"moonlight_chapel"}
+const DRESSING := preload("res://experiments/anime_hub_demo_v07/tools/dungeon_dressing.gd")
 @export_enum("moonlight_forest","moonlight_passage","moonlight_cistern","moonlight_chapel") var preview_zone := "moonlight_forest":
 	set(value):
 		preview_zone = value
@@ -39,6 +40,9 @@ func add_adventure_previews() -> void:
 	alcove.scale = Vector2.ONE*(500.0/alcove.texture.get_height())
 	alcove.position = Vector2(1161,650)
 	get_node("moonlight_passage").add_child(alcove)
+	for zone in DRESSING.SCENES:
+		var dressing: Node2D = load(DRESSING.ROOT+DRESSING.SCENES[zone]).instantiate()
+		get_node(zone).add_child(dressing)
 
 func show_room() -> void:
 	for room in get_children():

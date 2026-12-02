@@ -10,9 +10,10 @@ const SIZE := Vector2i(3072,1728)
 const CASTLE_BOUNDS := Rect2(1100,260,880,320)
 const BRIDGE := Rect2(1770,765,200,210)
 const STONES := Rect2(2340,805,150,125)
-const CHEST := preload("res://experiments/anime_hub_demo_v07/assets/loot/treasure_chest.tscn")
+const Rewards := preload("res://experiments/anime_hub_demo_v07/tools/exploration_rewards.gd")
 const LAYOUT := preload("res://experiments/anime_hub_demo_v07/assets/moonlight/layout.tscn")
 const LANTERN_LIGHT := preload("res://experiments/anime_hub_demo_v07/assets/moonlight/lantern_light.tscn")
+const Dressing := preload("res://experiments/anime_hub_demo_v07/tools/dungeon_dressing.gd")
 const Quest := preload("res://experiments/anime_hub_demo_v07/tools/moonlight_quest.gd")
 const ENEMIES := ["glade_1","glade_2","creek_1","creek_2","cistern_1","cistern_2","chapel_1","chapel_2","vault_keeper","passage_1","passage_2","passage_3","cistern_3","cistern_4"]
 const RESPAWN_SECONDS := 300.0
@@ -30,6 +31,11 @@ var cistern_detail: Node2D
 var forest_detail: Node2D
 var lantern_lights: Array[Node2D] = []
 var supply_chests: Dictionary = {}
+var dungeon_props: Array[Node2D] = []
+var reward_bodies := {}
+var lever: Node2D
+var sealed_coffer: Node2D
+var relic: Node2D
 
 static func fresh_progress() -> Dictionary:
  return {"defeated":[],"forest_shortcut":false,"chapel_shortcut":false,"winch":false,"moonwell_claimed":false,"vault_claimed":false,"checkpoint":FOREST,"respawn_at":{},"adventure":Quest.fresh()}
@@ -129,8 +135,13 @@ static func build(game: Node2D) -> Node2D:
  elif game.zone==PASSAGE: area.build_passage()
  elif game.zone==CISTERN: area.build_cistern()
  else: area.build_chapel()
+ area.dungeon_props = Dressing.build(game)
+ area.bind_dungeon_dressing.call_deferred()
  game.combat_active = game.dogs.any(func(dog): return dog.active)
  return area
+
+func bind_dungeon_dressing() -> void:
+ for prop in dungeon_props: prop.occlusion_target = hub.player
 
 func point(id: String) -> Vector2:
  return layout.get_node(hub.zone+"/"+id).position
@@ -186,14 +197,38 @@ func rect_solid(rect: Rect2) -> StaticBody2D:
  return hub._solid(PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]))
 
 func supply_cache(id: String, at: Vector2, title: String) -> void:
- var box: Node2D = CHEST.instantiate()
- box.position = at
- box.display_width = 90
- hub.world.add_child(box)
- if Quest.data(hub.state.moonlight)[id]: box.open()
- hub._solid(hub._ellipse(at,Vector2(34,19)))
+ var box := reward_piece("loot_cloth",at,54)
  supply_chests[id] = box
- interactable("moon_"+id,title,at+Vector2(0,58),"An old supply chest, set aside from the main route.")
+ interactable("moon_"+id,title,at+Vector2(0,35),"A bundle of provisions, set aside from the main route.")
+ sync_supply(id)
+
+func reward_piece(id: String, at: Vector2, width: float) -> Node2D:
+ var prop := Rewards.Prop.new()
+ prop.asset=Rewards.Catalog.find(id)
+ prop.collision_enabled=false
+ prop.position=at
+ prop.width_override=width
+ hub.world.add_child(prop)
+ var footprint: Rect2=prop.asset.footprint
+ if footprint.has_area():
+  var polygon := PackedVector2Array()
+  for p in [footprint.position,Vector2(footprint.end.x,footprint.position.y),footprint.end,Vector2(footprint.position.x,footprint.end.y)]: polygon.append(at+p*width)
+  reward_bodies[prop.get_instance_id()]={"polygon":polygon,"body":hub._solid(polygon)}
+ return prop
+
+func sync_supply(id: String) -> void:
+ var spent: bool=Quest.data(hub.state.moonlight)[id] and hub.state.equipment_rewards.has(id)
+ var prop: Node2D=supply_chests[id]
+ prop.claimed=spent
+ if not spent: return
+ hub.interactables.erase("moon_"+id)
+ var body: Dictionary=reward_bodies.get(prop.get_instance_id(),{})
+ if not body.is_empty() and is_instance_valid(body.body):
+  hub.blockers.erase(body.polygon)
+  body.body.get_parent().remove_child(body.body)
+  body.body.queue_free()
+  reward_bodies.erase(prop.get_instance_id())
+  if is_instance_valid(hub.player) and hub.zone_root.is_ancestor_of(hub.player): hub._build_navigation()
 
 func build_forest() -> void:
  var detail := preload("res://experiments/anime_hub_demo_v07/assets/moonlight/forest_detail.gd").new()
@@ -264,8 +299,8 @@ func build_cistern() -> void:
  cistern_detail.z_index = -9
  hub.zone_root.add_child(cistern_detail)
  var winch := point("Winch")+Vector2(55,-30)
- region_prop(ROOT+"winch.png",winch,125)
- hub._solid(hub._ellipse(winch,Vector2(30,18)))
+ lever=reward_piece("switch_rest",winch,50)
+ lever.activated=hub.state.moonlight.winch
  var water_material := ShaderMaterial.new()
  water_material.shader = load(ROOT+"cistern_water.gdshader")
  hub.backgrounds[0].material = water_material
@@ -288,17 +323,23 @@ func build_chapel() -> void:
  detail.panel_root = ROOT+"chapel_panels/"
  detail.z_index = -9
  hub.zone_root.add_child(detail)
+ sealed_coffer=reward_piece("container_locked",point("Chest"),76)
+ sealed_coffer.opened=hub.state.moonlight.vault_claimed
+ sealed_coffer.locked=not sealed_coffer.opened
+ interactable("moon_locked_coffer","Vault coffer · Empty" if sealed_coffer.opened else "Sealed coffer · Locked",point("Chest")+Vector2(0,30),"Blackthorn's seal holds the vault shut.")
  for id in ["chapel_1","chapel_2"]: guard(id,"ashen_vanguard" if id=="chapel_1" else "briar_spearman")
  guard("vault_keeper","blackthorn_captain")
 
 func show_chest() -> void:
  if is_instance_valid(chest): return
- chest = CHEST.instantiate()
- chest.position = point("Chest")
- chest.display_width = 115
- hub.world.add_child(chest)
- if hub.state.moonlight.vault_claimed: chest.open()
- interactable("moon_chest","Sealed Vault · Treasure chest",chest.position,"A chest left beneath the roots.")
+ chest = sealed_coffer if is_instance_valid(sealed_coffer) else reward_piece("container_locked",point("Chest"),76)
+ chest.unlock()
+ chest.opened=hub.state.moonlight.vault_claimed
+ hub.interactables.erase("moon_locked_coffer")
+ interactable("moon_chest","Sealed Vault · Treasure chest",chest.position+Vector2(0,30),"A chest left beneath the roots.")
+ if not hub.state.moonlight.vault_claimed:
+  relic=reward_piece("relic_moon",point("Chest")+Vector2(-65,0),33)
+  interactable("moon_relic","Moonlit relic · Recover",relic.position+Vector2(0,22),"The chapel relic rests beside the unlocked coffer.")
 
 func can_use_safe_point() -> bool:
  return not hub.dogs.any(func(dog): return dog.active and dog.alerted and dog.position.distance_to(hub.player.position)<400)
@@ -306,6 +347,12 @@ func can_use_safe_point() -> bool:
 func use(id: String) -> void:
  var progress: Dictionary = hub.state.moonlight
  match id:
+  "moon_locked_coffer":
+   if progress.vault_claimed: hub._say("The empty coffer","The vault's treasure has already been collected.")
+   else: hub._say("The sealed coffer","Defeat Blackthorn Captain to break the seal.")
+  "moon_relic":
+   use("moon_chest")
+   return
   "moon_inscription":
    Quest.record(progress,"castle")
    hub._say("The moonlit waystone","The old guard swore to keep the relic beneath the roots. The castle stairs descend to the lower halls; beyond them, the eastern cistern winch opens Root Chapel.")
@@ -316,7 +363,10 @@ func use(id: String) -> void:
    var key := id.trim_prefix("moon_")
    var quest := Quest.ensure(progress)
    if quest[key]:
-    hub._say("An empty supply chest","These supplies have already been collected.")
+    var gear: String = hub.state.claim_equipment_reward(key)
+    sync_supply(key)
+    hub._say("Equipment recovered" if gear!="" else "Supplies collected",gear+" packed safely. I opens your equipment." if gear!="" else "These supplies have already been collected.")
+    if gear!="": hub.queue_autosave()
     return
    if hub.state.count("healing_draught")>997:
     hub._say("Supplies kept safe","Use a draught before collecting these two bottles.")
@@ -324,8 +374,9 @@ func use(id: String) -> void:
    quest[key] = true
    hub.coins += 8
    hub.state.add_item("healing_draught",2)
-   supply_chests[key].open()
-   hub._say("Supplies recovered","8 coins and two healing draughts collected. This cache stays empty when the guards return.")
+   var gear: String = hub.state.claim_equipment_reward(key)
+   sync_supply(key)
+   hub._say("Supplies recovered","8 coins, two healing draughts"+(" and "+gear if gear!="" else "")+" collected. This cache stays empty when the guards return.")
   "moon_entry":
    if not can_use_safe_point():
     hub._say("Catch your breath","Draw the nearby enemies away before resting.")
@@ -336,6 +387,7 @@ func use(id: String) -> void:
   "moon_winch":
    Quest.record(progress,"winch")
    progress.winch = true
+   lever.activated = true
    cistern_detail.set_door_open(true)
    if gates.has("grate"):
     var body: StaticBody2D = gates.grate
@@ -348,19 +400,35 @@ func use(id: String) -> void:
    hub._say("The chapel doors open","The path into Root Chapel is open.")
   "moon_chest":
    if not is_instance_valid(chest): return
+   if not progress.vault_claimed and (hub.state.count("healing_draught")>996 or hub.coins>999899):
+    hub._say("Treasure kept safe","Make room for three healing draughts and 100 coins before collecting the vault treasure.")
+    return
    var recovered := Quest.record(progress,"relic")
    if progress.vault_claimed:
+    var gear: String = hub.state.claim_equipment_reward("vault")
     if not recovered:
-     hub._say("An empty chest","You have collected the vault treasure.")
+     hub._say("Equipment recovered" if gear!="" else "An empty chest",gear+" packed safely. I opens your equipment." if gear!="" else "You have collected the vault treasure.")
+     if gear!="": hub.queue_autosave()
      return
-    hub._say("The moonlit relic","The relic for Mallow is recovered. Return through the castle passages to Moonlight Forest, then travel to Garden Square.")
+    hub._say("The moonlit relic",(gear+" packed safely. " if gear!="" else "")+"The relic for Mallow is recovered. Return through the castle passages to Moonlight Forest, then travel to Garden Square.")
    else:
     progress.vault_claimed = true
     hub.coins += 100
     hub.state.add_item("healing_draught",3)
+    var gear: String = hub.state.claim_equipment_reward("vault")
     hub.audio.play_event("victory",hub.player.position,-5)
-    hub._say("The Sealed Vault",("The moonlit relic is recovered. " if recovered else "")+"100 coins and three healing draughts collected. Return through the castle passages to Moonlight Forest.")
-   chest.open()
+    hub._say("The Sealed Vault",("The moonlit relic is recovered. " if recovered else "")+"100 coins, three healing draughts"+(" and "+gear if gear!="" else "")+" collected. Return through the castle passages to Moonlight Forest.")
+   chest.opened = true
+   if is_instance_valid(relic):
+    relic.claimed=true
+    hub.interactables.erase("moon_relic")
+    var body: Dictionary=reward_bodies.get(relic.get_instance_id(),{})
+    if not body.is_empty() and is_instance_valid(body.body):
+     hub.blockers.erase(body.polygon)
+     body.body.get_parent().remove_child(body.body)
+     body.body.queue_free()
+     reward_bodies.erase(relic.get_instance_id())
+    hub._build_navigation()
  hub.queue_autosave()
  hub._update_hud()
  queue_redraw()

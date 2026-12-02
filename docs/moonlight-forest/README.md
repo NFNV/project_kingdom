@@ -3,8 +3,11 @@
 [Reusable dungeon dressing kit](../../experiments/anime_hub_demo_v07/assets/dungeon_dressing_v01/README.md)
 provides 16 new painted cutouts, individual prop scenes and small doorway,
 burial-niche and chapel arrangements. Its isolated `showcase.tscn` previews the
-pieces for Lower Passages, Undercroft and Root Chapel. The kit is available for
-later placement; it does not change the live route or existing quest states.
+pieces for Lower Passages, Undercroft and Root Chapel. The initial live pass
+places 12 props by the western passage landing, a western Undercroft burial
+niche and the chapel entrance. The room placement editor uses the same scenes;
+solid ground footprints also participate in click-to-move navigation. Original
+entrances, winch operation and quest progression are retained.
 
 [Complete adventure: Beneath the Moonlit Roots](ADVENTURE.md) now connects the
 four existing maps into one journal quest. Accept Mallow's notice at Garden

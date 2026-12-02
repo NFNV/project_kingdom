@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/turn_based_lab_v01/assets/combat_effects_kit_v01/effect_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/turn_based_lab_v01/assets/skill_effects_v01/granite_guard_sheet.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "granite_guard"
+display_name = "Granite guard"
+category = "buff"
+texture = ExtResource("2")
+grid = Vector2i(2, 2)
+frame_durations = PackedFloat32Array(0.12, 0.15, 0.16, 0.19)
+extent = Vector2(370, 430)
+pivot = Vector2(0.5, 0.5)
+motion = Vector2(0, 0)
+loop = false
+contact_frame = 1
+fade_in = 0.035
+fade_out = 0.12
+crossfade = 0.035

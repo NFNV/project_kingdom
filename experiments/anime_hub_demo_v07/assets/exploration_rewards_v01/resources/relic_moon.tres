@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/reward_asset.gd" id="1"]
+[ext_resource type="Texture2D" path="res://experiments/anime_hub_demo_v07/assets/exploration_rewards_v01/textures/relic_moon.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+asset_id = "relic_moon"
+display_name = "Crescent reliquary"
+category = "relic"
+action_label = "Recover"
+texture = ExtResource("2")
+source_rect = Rect2i(114, 113, 842, 1216)
+contact_pixel = Vector2(535.0, 1329)
+reference_width = 842.0
+display_width = 84.0
+footprint = Rect2(-0.23, -0.09, 0.46, 0.12)

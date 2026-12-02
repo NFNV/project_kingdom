@@ -35,11 +35,19 @@ func _draw() -> void:
 func _get_drag_data(_at: Vector2) -> Variant:
 	if item_id=="":
 		return null
-	var preview := TextureRect.new()
-	preview.texture = icon
+	# Keep the drag host independent of the source painting's minimum size.
+	var preview := Control.new()
+	preview.name = "EquipmentDragPreview"
 	preview.size = Vector2(72,72)
-	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.position = -preview.size*.5
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var image := TextureRect.new()
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.texture = icon
+	preview.add_child(image)
+	image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	set_drag_preview(preview)
 	return {"item":item_id,"origin":origin,"slot":equipment_slot}
 
