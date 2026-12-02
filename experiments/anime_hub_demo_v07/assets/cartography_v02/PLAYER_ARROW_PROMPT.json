@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "prompt": "Use case: illustration-story. Asset type: ONE reusable transparent sprite for a tiny live player-direction arrow on a hand-painted storybook game map. Create a single beautiful hand-painted cartographer's arrow pointing STRAIGHT UP, centred, on a genuinely transparent background. A bold, simple narrow compass-needle / travelling arrow silhouette: sharp north-pointing tip, two gently swept shoulders, short lower tail with a V notch; clear upward direction. Warm vermilion red watercolor and gouache with a darker red shaded fold along one side, a tiny warm ochre-gold highlight along the centre ridge, subtly irregular sepia ink contour. A THIN, painted ivory parchment rim follows the arrow silhouette so it reads against green forests and blue water; the rim must NOT become a disk, medallion or solid background. Very tactile pigment and delicate pencil hatching, charming illustrated fantasy atlas aesthetic, matching aged cream paper and sage/ochre watercolor maps. Readable at 18–28 pixels tall: strong simple silhouette, restrained handmade texture, no tiny ornament. Arrow occupies about 80 percent of square image height and 45 percent of width. No words, letters, numbers, compass rose, circle, shadow platform, cast shadow, glow, UI panel, extra arrows or other objects. Not a computer cursor, not a vector icon, not a glossy 3D emblem. Entire arrow and thin ivory rim remain inside the canvas.",
+  "output_hint": "Generated images are saved to /Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f as /Users/n/.codex/generated_images/01a17f34-8e6a-74a2-bc29-e0d2d90d3a0f/exec-162abfb1-8660-44ca-9bb3-5055c648dd8c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "region": [
+    347,
+    54,
+    537,
+    1152
+  ],
+  "source_direction": "north",
+  "usage": "Live directional player marker and both atlas legends; rotating original painted texture."
+}

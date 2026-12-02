@@ -1,0 +1,90 @@
+{
+  "generator": "built-in image_gen.imagegen",
+  "pages": 17,
+  "region_bounds": [
+    -240,
+    -80,
+    480,
+    560
+  ],
+  "assets": [
+    {
+      "file": "region.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "7a96c89385c0ed18b318d75c542ee35ead0cd61de9166535f1c8b0791ddf671f"
+    },
+    {
+      "file": "areas_1.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "473f9a04abf9b8c3f1df39d9db03acc4500dfa8c189c2c73c595c2c3b0065be4"
+    },
+    {
+      "file": "areas_2.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "8c61087735634b6e9d27fe56ec584936c3a9d5f30f8c3ca09069b4a7a149161b"
+    },
+    {
+      "file": "areas_3.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "a9069bb1e4bf6dae2db4d7509bea181d0230ae004a9d5a3738c24e5d87447d95"
+    },
+    {
+      "file": "areas_4.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "3d85f3736454156ffe8fc311d5e271097ce51939489030fa1612138a5d762922"
+    },
+    {
+      "file": "player_arrow.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "8596e7bb17da73f01315ebc76c1dd9bfad60ac32dd6909e2879a8af3dd19bbdd",
+      "region": [
+        347,
+        54,
+        537,
+        1152
+      ],
+      "source_direction": "north"
+    },
+    {
+      "file": "player_arrow_round.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "8fca5688a5846a668392db19a7f934f81c79b8d8462545ff74fab4d799bc87db",
+      "region": [
+        114,
+        175,
+        1015,
+        886
+      ],
+      "source_direction": "north"
+    },
+    {
+      "file": "minimap_round_frame.png",
+      "dimensions": [
+        1298,
+        1212
+      ],
+      "sha256": "e7ba0df82b3e5590cc85ce405311b160e5c8b154aaf40247a5b82c13035942f7"
+    }
+  ]
+}

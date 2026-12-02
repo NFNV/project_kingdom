@@ -21,6 +21,10 @@ var arena_fade: ColorRect
 
 const Atmosphere := preload("res://experiments/overworld_2d_v01/atmosphere.gd")
 const RenderSettings := preload("res://experiments/anime_hub_demo_v07/tools/render_settings.gd")
+const PaintedMaps := preload("res://experiments/anime_hub_demo_v07/tools/painted_cartography.gd")
+const MiniAtlas := preload("res://experiments/anime_hub_demo_v07/tools/mini_atlas.gd")
+var minimap: Control
+const MINI_SCALE := .80
 const FieldMap := preload("res://experiments/anime_hub_demo_v07/tools/field_map.gd")
 const Dressing := preload("res://experiments/overworld_2d_v01/region_dressing.gd")
 const NatureDressing := preload("res://experiments/overworld_2d_v01/nature_dressing.gd")
@@ -194,6 +198,11 @@ func _ready() -> void:
 	hud = Node2D.new()
 	hud.draw.connect(draw_hud)
 	add_child(hud)
+	minimap=MiniAtlas.new()
+	minimap.position=Vector2(1650,22)
+	minimap.open_map=func(): region_map=not region_map
+	minimap.paint_map=func(canvas: CanvasItem, _rect: Rect2): draw_map_contents(false,canvas)
+	add_child(minimap)
 	clock_dial = ClockDial.new()
 	clock_dial.position = Vector2(848,7)
 	clock_dial.scale = Vector2(.8,.8)
@@ -538,6 +547,9 @@ func _process(_delta: float) -> void:
 	for sky in sky_tiles: sky.visible = not region_map
 	celestial_layer.visible = not region_map
 	clock_dial.visible = not region_map
+	minimap.visible = show_map and not region_map
+	minimap.caption = "Open regional map"
+	minimap.title = "The Greenshire" if near_landmark.is_empty() else near_landmark.capitalize()
 	if region_map:
 		hud.queue_redraw()
 		return
@@ -845,8 +857,6 @@ func draw_hud() -> void:
 	if notice_left>0:
 		panel(Rect2(540,882,1040,52),Color("e9dfb9"))
 		text(Vector2(562,916),notice,20,Color("294c3e"))
-	if show_map:
-		draw_minimap()
 	if hop_study:
 		panel(Rect2(28,340,440,480),Color("e9dfb9"))
 		text(Vector2(50,376),"MOUNTED HOP STUDY",20,Color("294c3e"))
@@ -865,85 +875,50 @@ func draw_hud() -> void:
 		text(Vector2(856,482),"RESTING",28,Color("294c3e"))
 		text(Vector2(786,526),"Press Esc to continue roaming",22,Color("294c3e"))
 
-func map_point(p: Vector2, large := false) -> Vector2:
-	return (Vector2(846,535) if large else Vector2(1770,116))+(p-Vector2(0,200))*(Vector2(1.17,-1.17) if large else Vector2(.21,-.21))
+func minimap_center() -> Vector2:
+	# Keep the north-up local view inside the region, including its coastline.
+	var half := (MiniAtlas.VIEW.size*.5-Vector2(24,24))/MINI_SCALE
+	return player.clamp(Map.BOUNDS.position+half,Map.BOUNDS.end-half)
 
-func draw_map_contents(large: bool) -> void:
-	var scale := 1.17 if large else .21
-	# Vegetation washes and sea shape stay in map coordinates, north always up.
-	for area in [[Vector2(-80,265),Vector2(100,125)],[Vector2(60,365),Vector2(90,75)]]:
-		hud.draw_set_transform(map_point(area[0],large),0,area[1]*scale)
-		hud.draw_circle(Vector2.ZERO,1,Color(.33,.49,.31,.18))
-		hud.draw_set_transform(Vector2.ZERO)
-	var sea := PackedVector2Array([map_point(Vector2(240,110),large),map_point(Vector2(240,480),large)])
-	for z in range(480,109,-10): sea.append(map_point(Vector2(Map.coast_x(z),z),large))
-	hud.draw_colored_polygon(sea,Color("8ebbb4"))
-	var river := PackedVector2Array()
-	for x in range(-240,241,5): river.append(map_point(Vector2(x,Map.river_z(x)),large))
-	hud.draw_polyline(river,Color("78aaa5"),maxf(3,9*scale),true)
-	hud.draw_set_transform(map_point(Map.LAKE,large),0,Map.LAKE_SIZE*scale)
-	hud.draw_circle(Vector2.ZERO,1,Color("78aaa5"))
-	hud.draw_set_transform(Vector2.ZERO)
-	for index in Map.WATERWAYS.ponds.size():
-		var outline := PackedVector2Array()
-		for point in Map.WATERWAYS.pond_outline(index): outline.append(map_point(point,large))
-		hud.draw_colored_polygon(outline,Color("78aaa5"))
-	for index in Map.WATERWAYS.streams.size():
-		var points := PackedVector2Array()
-		for point in Map.WATERWAYS.stream_path(index): points.append(map_point(point,large))
-		hud.draw_polyline(points,Color("78aaa5"),maxf(.8,Map.WATERWAYS.stream_widths[index]*scale),true)
-	for route in region_layout.routes:
-		var points := PackedVector2Array()
-		for p in route.points: points.append(map_point(p,large))
-		hud.draw_polyline(points,Color("bdab82") if route.surface==1 else Color("b29b68"),maxf(1.5,route.width*.4*scale),true)
-	for site in Map.NATURE_CROSSINGS.sites:
-		var points := PackedVector2Array()
-		for p in site.path: points.append(map_point(p,large))
-		hud.draw_polyline(points,Color("8e7650"),2.5 if large else 1.2,true)
-	for square in region_layout.squares:
-		if square.size()<3: continue
-		var points := PackedVector2Array()
-		for p in square: points.append(map_point(p,large))
-		hud.draw_colored_polygon(points,Color("c2a675"))
-	var markers := Map.landmarks(bridge_center.x)
-	for i in markers.size():
-		var at := map_point(markers[i].get("location",markers[i].p),large)
-		hud.draw_circle(at,7 if large else 3,Color("496b48"))
-		if large:
-			var glyph := {2:"pine",3:"city_illustration",4:"windmill",6:"ruins",7:"rock",8:"moonlight_entrance"}
-			if glyph.has(i):
-				var texture: Texture2D = textures[glyph[i]]
-				var size := Vector2(texture.get_width()*38.0/texture.get_height(),38)
-				hud.draw_texture_rect(texture,Rect2(at-Vector2(size.x*.5,39),size),false,Color(1,1,1,.85))
-			text(at+Vector2(10,5),str(i+1)+" "+markers[i].short,16,Color("335140"))
+func map_point(p: Vector2, large := false) -> Vector2:
+	if large: return Vector2(846,535)+(p-Vector2(0,200))*Vector2(1.17,-1.17)
+	return MiniAtlas.VIEW.size*.5+(p-minimap_center())*Vector2(MINI_SCALE,-MINI_SCALE)
+
+func draw_map_contents(large: bool, canvas: CanvasItem=null) -> void:
+	if canvas==null: canvas=hud
+	var scale := 1.17 if large else MINI_SCALE
+	var top_left := map_point(Vector2(-240,480),large)
+	canvas.draw_texture_rect(PaintedMaps.sheet("region.png"),Rect2(top_left,Vector2(480,560)*scale),false)
 	if large:
-		for extra in [["watermill",Map.WATERMILL,"Watermill"],["lighthouse",Map.LIGHTHOUSE,"Lighthouse"]]:
-			var marker := map_point(extra[1],true)
-			var texture: Texture2D = textures[extra[0]]
-			var size := Vector2(texture.get_width()*28.0/texture.get_height(),28)
-			hud.draw_texture_rect(texture,Rect2(marker-Vector2(size.x*.5,28),size),false,Color.WHITE)
-			text(marker+Vector2(8,4),extra[2],13,Color("53694b"))
+		var markers := Map.landmarks(bridge_center.x)
+		for i in markers.size():
+			var at := map_point(markers[i].get("location",markers[i].p),true)
+			canvas.draw_circle(at,10.5,Color("fff0cc"),true,-1,true)
+			canvas.draw_circle(at,9,Color("3b503e"),true,-1,true)
+			canvas.draw_string(font,at+Vector2(-8,5),str(i+1),HORIZONTAL_ALIGNMENT_CENTER,16,13,Color("fff0cc"))
 	if lighthouse_quest_tracked():
 		var target: Vector2 = Map.TOWN if journey_loadout.lighthouse_stage==journey_loadout.LighthouseStage.AVAILABLE else Map.COAST
-		FieldMap.draw_quest_pin(hud,map_point(target,large)+Vector2(0,-14 if large else -8),9 if large else 5)
+		if large: FieldMap.draw_quest_pin(canvas,map_point(target,true)+Vector2(0,-14),9)
+		else: MiniAtlas.objective_in_view(canvas,map_point(target),Rect2(Vector2.ZERO,MiniAtlas.VIEW.size))
 	if is_instance_valid(journey_loadout) and journey_loadout.tracked_quest==journey_loadout.MoonQuest.ID:
 		var quest: Dictionary = journey_loadout.MoonQuest.data(journey_loadout.moonlight)
 		if quest.accepted and not quest.rewarded:
 			var target: Vector2 = Map.TOWN if "relic" in quest.steps else Map.MOONLIGHT
-			FieldMap.draw_quest_pin(hud,map_point(target,large)+Vector2(0,-14 if large else -8),9 if large else 5)
+			if large: FieldMap.draw_quest_pin(canvas,map_point(target,true)+Vector2(0,-14),9)
+			else: MiniAtlas.objective_in_view(canvas,map_point(target),Rect2(Vector2.ZERO,MiniAtlas.VIEW.size))
+	if is_instance_valid(journey_loadout) and journey_loadout.tracked_quest==journey_loadout.STONEBACK_QUEST and journey_loadout.stoneback_stage in [journey_loadout.StonebackStage.ACCEPTED,journey_loadout.StonebackStage.RETURN]:
+		var target: Vector2=Map.RUINS if journey_loadout.stoneback_stage==journey_loadout.StonebackStage.ACCEPTED else Map.WINDMILL
+		if large: FieldMap.draw_quest_pin(canvas,map_point(target,true)+Vector2(0,-14),9)
+		else: MiniAtlas.objective_in_view(canvas,map_point(target),Rect2(Vector2.ZERO,MiniAtlas.VIEW.size))
 	var at := map_point(player,large)
-	FieldMap.draw_position(hud,at,9 if large else 6)
-	hud.draw_line(at,map_point(player+camera_forward()*18,large),Color("9e6543"),2,true)
+	var look := camera_forward()*Vector2(1,-1)
+	var wing := look.orthogonal()
+	canvas.draw_colored_polygon(PackedVector2Array([at,at+look*21+wing*11,at+look*21-wing*11]),Color(.42,.49,.34,.18))
+	MiniAtlas.player_marker(canvas,at,14 if large else 9,facing*Vector2(1,-1))
 
 func lighthouse_quest_tracked() -> bool:
 	return is_instance_valid(journey_loadout) and journey_loadout.tracked_quest==journey_loadout.LIGHTHOUSE_QUEST and journey_loadout.lighthouse_stage!=journey_loadout.LighthouseStage.COMPLETE
 
-func draw_minimap() -> void:
-	FieldMap.draw_paper(hud,Rect2(1640,22,254,178))
-	text(Vector2(1654,45),"THE GREENSHIRE",13,Color("335140"))
-	draw_map_contents(false)
-	text(Vector2(1856,45),"N ↑",12,Color("335140"))
-	text(Vector2(1654,185),("M   "+near_landmark.capitalize()) if not near_landmark.is_empty() else "M   Regional map",12,Color("294538"))
 
 func draw_region_map() -> void:
 	hud.draw_rect(Rect2(0,0,1920,1080),Color(.08,.17,.14,1))

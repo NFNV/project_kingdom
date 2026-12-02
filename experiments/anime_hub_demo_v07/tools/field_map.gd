@@ -1,12 +1,13 @@
 extends Control
 
+const Painted := preload("res://experiments/anime_hub_demo_v07/tools/painted_cartography.gd")
+const Atlas := preload("res://experiments/anime_hub_demo_v07/tools/mini_atlas.gd")
 const UI := preload("res://experiments/anime_hub_demo_v07/tools/rpg_ui.gd")
 const PAPER := preload("res://experiments/anime_hub_demo_v07/assets/field_ui/atlas_paper.png")
 const INK := Color("294538")
-const ROAD := Color("a68251")
-const PLAYER := Color("aa4c3d")
 const SHEET := Rect2(330,121,1260,838)
 
+var atlas: Control
 var hub: Node2D
 var detailed := false
 var font := ThemeDB.fallback_font
@@ -19,9 +20,18 @@ func _ready() -> void:
 		var close := UI.button(self,"Close map   ·   M / Esc",Vector2(1261,867),Vector2(248,42))
 		close.pressed.connect(func(): hub.toggle_map())
 	else:
-		size = Vector2(244,170)
+		size = Vector2(244,228)
+		atlas=Atlas.new()
+		atlas.title=hub.zone_title()
+		atlas.caption="Open area map"
+		atlas.open_map=func(): hub.toggle_map()
+		atlas.paint_map=func(canvas: CanvasItem, rect: Rect2): draw_area(rect,canvas)
+		add_child(atlas)
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		tooltip_text = "Open area map (M)"
+
+func _has_point(point: Vector2) -> bool:
+	return Rect2(Vector2.ZERO,size).has_point(point) if detailed else Atlas.card_contains(point,size)
 
 func _gui_input(event: InputEvent) -> void:
 	if not detailed and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
@@ -30,6 +40,7 @@ func _gui_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	if visible:
+		if is_instance_valid(atlas): atlas.title=hub.zone_title()
 		queue_redraw()
 
 static func draw_paper(canvas: CanvasItem, rect: Rect2) -> void:
@@ -37,18 +48,10 @@ static func draw_paper(canvas: CanvasItem, rect: Rect2) -> void:
 	canvas.draw_texture_rect(PAPER,rect,false)
 
 static func draw_position(canvas: CanvasItem, at: Vector2, radius: float) -> void:
-	var diamond := PackedVector2Array([Vector2.UP,Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT])
-	for i in diamond.size():
-		diamond[i] = at + diamond[i] * radius
-	canvas.draw_colored_polygon(diamond,PLAYER)
-	diamond.append(diamond[0])
-	canvas.draw_polyline(diamond,Color("fff4d7"),1.8,true)
+	Atlas.player_marker(canvas,at,radius,Vector2.UP)
 
 static func draw_quest_pin(canvas: CanvasItem, at: Vector2, radius: float) -> void:
-	canvas.draw_circle(at,radius,INK,true,-1,true)
-	canvas.draw_circle(at,radius-1.4,Color("edbc58"),true,-1,true)
-	canvas.draw_line(at-Vector2(0,radius*.51),at+Vector2(0,radius*.12),INK,1.5,true)
-	canvas.draw_circle(at+Vector2(0,radius*.48),1,INK,true,-1,true)
+	Atlas.objective(canvas,at,radius)
 
 func _draw() -> void:
 	if not is_instance_valid(hub.player):
@@ -72,76 +75,34 @@ func _draw() -> void:
 			draw_string(font,Vector2(1277,y+25),"Tracked objective",HORIZONTAL_ALIGNMENT_LEFT,-1,18,INK)
 		draw_line(Vector2(1223,298),Vector2(1223,764),Color("b99c63"),1,true)
 		draw_area(Rect2(412,296,773,514))
-	else:
-		draw_paper(self,Rect2(Vector2.ZERO,size))
-		draw_string(serif,Vector2(13,28),hub.zone_title(),HORIZONTAL_ALIGNMENT_CENTER,size.x-26,18,INK)
-		draw_area(Rect2(18,38,size.x-36,101))
-		draw_string(font,Vector2(15,156),"M   Area map",HORIZONTAL_ALIGNMENT_LEFT,-1,12,INK)
-
-func draw_area(rect: Rect2) -> void:
-	if hub.FLOOR.is_empty():
-		return
-	var bounds := Rect2(hub.FLOOR[0],Vector2.ZERO)
-	for point in hub.FLOOR:
-		bounds = bounds.expand(point)
-	for exit in hub.exits.values():
-		bounds = bounds.expand(exit.at)
-	bounds = bounds.grow(48)
-	var ratio := minf(rect.size.x/bounds.size.x,rect.size.y/bounds.size.y)
-	var origin := rect.get_center()-bounds.get_center()*ratio
-	var outline := PackedVector2Array()
-	for point in hub.FLOOR:
-		outline.append(origin+point*ratio)
-	if outline.size()>=3:
-		draw_colored_polygon(outline,Color(.34,.49,.34,.24))
-		outline.append(outline[0])
-		draw_polyline(outline,Color(.29,.40,.27,.68),1.5 if detailed else 1.0,true)
-	if hub.zone=="town":
-		var fountain: Vector2 = origin+hub.PLAZA_FOUNTAIN*ratio
-		draw_set_transform(fountain,0,Vector2(1,.55))
-		draw_circle(Vector2.ZERO,144*ratio,ROAD,true,-1,true)
-		draw_circle(Vector2.ZERO,118*ratio,Color("76a6a1"),true,-1,true)
-		draw_circle(Vector2.ZERO,40*ratio,Color("e5cc94"),true,-1,true)
-		draw_set_transform(Vector2.ZERO)
-		if detailed:
-			draw_string(serif,fountain+Vector2(-80,144*ratio*.55+24),"Fountain",HORIZONTAL_ALIGNMENT_CENTER,160,19,INK)
-	elif hub.zone=="wilds":
-		var route := PackedVector2Array()
-		for point in hub.Map.Wilds.ROUTE:
-			route.append(origin+point*ratio)
-		draw_polyline(route,ROAD,4 if detailed else 2,true)
+func draw_area(rect: Rect2, canvas: CanvasItem=null) -> void:
+	if canvas==null: canvas=self
+	if not is_instance_valid(hub.player): return
+	var projection := Painted.draw_area(canvas,hub.zone,rect,not detailed)
+	if hub.zone=="wilds":
 		for i in hub.Map.Wilds.CAMPS.size():
 			var cleared := true
 			for member in 3:
 				cleared = cleared and hub.forest_defeated.has("wild_dog_%d_%d" % [i,member])
-			draw_circle(origin+hub.Map.Wilds.CAMPS[i]*ratio,6 if detailed else 3,Color("68835a") if cleared else Color("b77252"),true,-1,true)
-	elif hub.zone in hub.Moonlight.ZONES:
-		for polygon in hub.blockers:
-			var obstacle := PackedVector2Array()
-			for point in polygon: obstacle.append(origin+point*ratio)
-			draw_colored_polygon(obstacle,Color(.27,.39,.43,.5))
+			var at: Vector2=projection*hub.Map.Wilds.CAMPS[i]
+			canvas.draw_arc(at,6 if detailed else 2.5,0,TAU,16,Color("68835a") if cleared else Color("b77252"),1.2,true)
+	if detailed and hub.zone in hub.Moonlight.ZONES:
 		for id in hub.interactables:
-			var marker: Vector2 = origin+hub.interactables[id].at*ratio
-			draw_circle(marker,4 if detailed else 2,ROAD,true,-1,true)
-			if detailed:
-				draw_string(font,marker+Vector2(7,-7),hub.interactables[id].name.split(" · ")[0],HORIZONTAL_ALIGNMENT_LEFT,190,13,INK)
-	elif hub.zone=="district":
-		for road in hub.Map.District.ROADS:
-			draw_line(origin+hub.Map.District.iso(road,0)*ratio,origin+hub.Map.District.iso(road,13)*ratio,ROAD,3 if detailed else 1,true)
-			draw_line(origin+hub.Map.District.iso(0,road)*ratio,origin+hub.Map.District.iso(13,road)*ratio,ROAD,3 if detailed else 1,true)
-		for id in ["plaza","park","market","civic"]:
-			draw_circle(origin+hub.Map.District.PLACES[id]*ratio,6 if detailed else 3,Color("7a8858"),true,-1,true)
+			if id.begins_with("explore:") or id.begins_with("loot:"): continue
+			var marker: Vector2=projection*hub.interactables[id].at
+			canvas.draw_string(font,marker+Vector2(7,-7),hub.interactables[id].name.split(" · ")[0],HORIZONTAL_ALIGNMENT_LEFT,190,13,INK)
 	var index := 1
 	for exit in hub.exits.values():
-		var at: Vector2 = origin+exit.at*ratio
-		draw_circle(at,11 if detailed else 4,INK,true,-1,true)
+		var at: Vector2=projection*exit.at
 		if detailed:
-			draw_string(font,at+Vector2(-9,5),str(index),HORIZONTAL_ALIGNMENT_CENTER,18,14,Color("fff4d7"))
-		index += 1
-	var quest: Dictionary = hub.lighthouse_quest_target()
+			canvas.draw_circle(at,11,INK,true,-1,true)
+			canvas.draw_string(font,at+Vector2(-9,5),str(index),HORIZONTAL_ALIGNMENT_CENTER,18,14,Color("fff4d7"))
+		else: Atlas.symbol(canvas,at,"gate",3.5)
+		index+=1
+	var quest: Dictionary=hub.lighthouse_quest_target()
 	if hub.zone in hub.Moonlight.ZONES and hub.state.tracked_quest==hub.GameState.MoonQuest.ID:
-		quest = hub.moonlight_area.quest_target()
+		quest=hub.moonlight_area.quest_target()
 	if not quest.is_empty():
 		var pin_size := 9.0 if detailed else 5.0
-		draw_quest_pin(self,origin+quest.at*ratio+Vector2.UP*(pin_size+3),pin_size)
-	draw_position(self,origin+hub.player.position*ratio,10 if detailed else 5)
+		draw_quest_pin(canvas,projection*quest.at+Vector2.UP*(pin_size+3),pin_size)
+	Atlas.player_marker(canvas,projection*hub.player.position,14 if detailed else 8,Vector2(hub.player.facing.x,hub.player.facing.y*hub.player.GROUND_Y))

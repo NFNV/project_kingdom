@@ -95,9 +95,26 @@ and use the same saved lines for collision. Open `mill_neighborhood.tscn` to edi
 the block, or expand **MillNeighborhood** in `greenshire_layout.tscn`.
 [Neighborhood editing and kit](MILL_NEIGHBORHOOD.md).
 
-The north-up regional map shows roads, water, vegetation areas, eight places and
-a player/view marker. The world pauses and stops rendering behind the opaque
-map. Destination keys are development previews, not unlocked fast travel.
+The parchment minimap follows the party through a north-up local view.
+Watercolor-style paintings now supply the terrain, roads, woodland, buildings
+and water in both the small view and the full atlas;
+landmark symbols, a directional red party arrow and a camera cone identify your
+surroundings. Tracked lighthouse, dungeon and Stoneback objectives stay pinned
+to the edge when outside the view. The same frame, compass and legend are used
+for the walking areas' room overviews. Click the small map or press M to open
+the atlas; Tab still toggles the overworld minimap.
+
+The full regional atlas shows all nine destinations. The world pauses and stops
+rendering behind this opaque map. Destination keys are development previews,
+not unlocked fast travel.
+
+[Minimap rework preview](../anime_hub_demo_v07/previews/minimap_rework.png).
+`../anime_hub_demo_v07/tools/test_minimap.gd` verifies area titles, map edge
+tracking, north orientation, scrolling, and actual mouse/keyboard controls:
+Painted pages and navigation are verified in the native renderer.
+[Painted atlas artwork and layout guides](../anime_hub_demo_v07/assets/cartography_v02/README.md).
+Add `-- --capture-minimap` for
+walking-area, coast, lake and atlas screenshots under `/tmp/kingdom_minimap_*`.
 
 ## Painted skies and shared day/night cycle
 
